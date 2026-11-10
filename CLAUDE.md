@@ -1,4 +1,4 @@
-# CLAUDE.MD -- Academic Project Development with Claude Code
+# CLAUDE.md — ECON 8310: Business Forecasting
 
 **Project:** ECON 8310: Business Forecasting
 **Institution:** University of Nebraska at Omaha
@@ -12,7 +12,7 @@
 - **Verify after** -- compile/render and confirm output at the end of every task
 - **Single source of truth** -- Beamer `.tex` is authoritative; Quarto `.qmd` derives from it
 - **Quality gates** -- nothing ships below 80/100
-- **[LEARN] tags** -- when corrected, save `[LEARN:category] wrong → right` to MEMORY.md
+- **Where decisions are recorded** -- standing rules go in this file (Writing, Working with the owner); design decisions in `quality_reports/decisions/` (ADRs); session notes in Claude's auto-memory for this project, which is local to one machine. `MEMORY.md` has not been written to since 2026-08-24 and still holds the template's entries
 - **Python-first** -- labs and analysis use Python (statsmodels, scikit-learn, matplotlib); `random_state=42`
 
 ---
@@ -69,19 +69,24 @@ lead-ins should still be a full sentence."*
 ## Folder Structure
 
 ```
-bsad8310-forecasting/
-├── CLAUDE.MD                    # This file
-├── .claude/                     # Rules, skills, agents, hooks
+Forecasting-Course/
+├── CLAUDE.md                    # This file
+├── .claude/                     # Rules, skills, agents, hooks (template framework; see Skills)
 ├── Bibliography_base.bib        # Centralized bibliography
 ├── Figures/                     # Figures and images
 ├── Preambles/header.tex         # LaTeX headers
-├── Slides/                      # Beamer .tex files (LectureNN_Title.tex)
+├── Slides/                      # Beamer .tex files (LectureNN_Title.tex) -- the source of truth
+├── Quarto/                      # RevealJS .qmd mirrors + theme
 ├── Labs/                        # In-class hands-on exercises (LectureNN_lab.qmd)
-├── Narration/                   # Recording scripts (LectureNN_script.md)
-├── Quarto/                      # RevealJS .qmd files + theme
-├── docs/                        # GitHub Pages (auto-generated)
-├── scripts/                     # Utility scripts + Python notebooks
-├── quality_reports/             # Plans, session logs, merge reports
+├── Homework/                    # Assignments (HWxx_*.qmd), copied to the student repo
+├── Narration/                   # Recording scripts (LectureNN_script.md) + STYLE_GUIDE.md
+├── book/  workbook/             # Generated from decks, labs and narration (prefaces hand-written)
+├── data/                        # Course datasets
+├── syllabi/                     # Syllabus source
+├── guide/                       # The template's workflow guide (not published)
+├── docs/                        # GitHub Pages (generated)
+├── scripts/                     # Gate scripts, generators, figure code
+├── quality_reports/             # Plans, session logs, decisions, review reports
 ├── explorations/                # Research sandbox (see rules)
 ├── templates/                   # Session log, quality report templates
 └── master_supporting_docs/      # Papers and existing slides
@@ -90,6 +95,11 @@ bsad8310-forecasting/
 ---
 
 ## Commands
+
+**Interpreter.** `python` below means the repo's Python 3.12 venv: run `source .venv/bin/activate`
+first, or call `.venv/bin/python`. In a fresh shell the bare `python` is an older system
+interpreter without the packages, and the gate scripts fail on it (the pre-commit hook included:
+commit with the venv on `PATH`).
 
 ```bash
 # LaTeX (3-pass, XeLaTeX only)
@@ -148,6 +158,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 # Narrated lecture video from a deck's PDF and its recording script (offline neural voice,
 # its own venv; output to ~/Movies/ECON8310/, never the repo). Closed captions come with it:
 # <Deck>.vtt and <Deck>.srt beside the .mp4, and the same captions as a track inside it.
+# (.venv-video is not on this machine as of 2026-11-10; the first line creates it.)
 python3.12 -m venv .venv-video && .venv-video/bin/pip install -r scripts/video_requirements.txt
 .venv-video/bin/python scripts/make_lecture_video.py Lecture09_Part2    # --only 1 2 3 for a preview
 ```
@@ -170,65 +181,50 @@ The full workflow ships in `.claude/` (60 skills, 19 agents, 8 hooks, 37 rules),
 from the [claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow)
 template at v2.5.1. The ones that matter most for this course:
 
-**Slides and lectures**
+**Used in this repo** (session record, 2026-09-10 to 2026-11-05): the skill `/commit`, and
+the agents `house-style-checker`, `pedagogy-reviewer` and `proofreader`. Most work here is done
+with the scripts under Commands, not with skills.
 
-| Command | What It Does |
-|---------|-------------|
-| `/compile-latex [file]` | 3-pass XeLaTeX + bibtex |
-| `/deploy [LectureNN_Title]` | Render Quarto + sync to docs/ |
-| `/create-lecture` | Full lecture creation workflow |
-| `/translate-to-quarto [file]` | Beamer → Quarto translation |
-| `/qa-quarto [LectureN]` | Adversarial Quarto vs Beamer QA |
-| `/extract-tikz [LectureN]` | TikZ → PDF → SVG |
-| `/new-diagram` | Author a new TikZ diagram |
-| `/slide-excellence [file]` | Combined multi-agent review |
-| `/visual-audit [file]` | Slide layout audit |
-| `/pedagogy-review [file]` | Narrative, notation, pacing review |
-| `/proofread [file]` | Grammar/typo/overflow review |
-| `/devils-advocate` | Challenge slide design |
-| `/validate-bib` | Cross-reference citations |
+**Came with the template and has not been used here.** Slides: `/compile-latex`, `/deploy`,
+`/create-lecture`, `/translate-to-quarto`, `/qa-quarto`, `/extract-tikz`, `/new-diagram`,
+`/slide-excellence`, `/visual-audit`, `/pedagogy-review`, `/proofread`, `/devils-advocate`,
+`/validate-bib`. Teaching: `/syllabus`, `/scaffold-exercises`, `/teach-from-paper`. Analysis:
+`/data-analysis`, `/capture-environment`, `/diagnose`. Session: `/checkpoint`, `/context-status`,
+`/compress-session`, `/learn`, `/verify-claims`, `/deep-audit`. The paper, grant, R and Stata skills
+have no use in a course repo. Three do not fit this repo as written:
 
-**Teaching**
-
-| Command | What It Does |
-|---------|-------------|
-| `/syllabus` | Draft or revise the syllabus |
-| `/scaffold-exercises` | Generate problem sets / homework scaffolding |
-| `/teach-from-paper [file]` | Turn a paper into teaching material |
-
-**Analysis and code**
-
-| Command | What It Does |
-|---------|-------------|
-| `/data-analysis [dataset]` | End-to-end Python analysis (statsmodels/sklearn) |
-| `/review-r [file]` | R code quality review (R scripts only) |
-| `/capture-environment` | Record the runtime environment |
-| `/diagnose` | Debug a failing build or script |
-
-**Research**
-
-| Command | What It Does |
-|---------|-------------|
-| `/lit-review [topic]` | Literature search + synthesis |
-| `/research-ideation [topic]` | Research questions + strategies |
-| `/interview-me [topic]` | Interactive research interview |
-| `/review-paper [file]` | Manuscript review |
-
-**Session and repo**
-
-| Command | What It Does |
-|---------|-------------|
-| `/commit [msg]` | Stage, commit, PR, merge |
-| `/checkpoint` | Save a session checkpoint |
-| `/context-status` | Report context usage |
-| `/compress-session` | Compress the session log |
-| `/learn` | Record a [LEARN] entry to MEMORY.md |
-| `/verify-claims` | Check stated claims against reality |
-| `/deep-audit` | Full repo audit |
+- `/deploy` copies Beamer PDFs into `docs/`, and PDFs are deliberately not published. Use
+  `./scripts/sync_to_docs.sh`.
+- `/commit` ends with a pull request and a merge; `gh` is not installed, and the repo commits
+  straight to `main`.
+- `/review-r`: the repo has no R files.
 
 Run `ls .claude/skills` for the complete list. Gate scripts live in `scripts/`
 (`check-*.py`); `scripts/backtest.sh` runs them all, though several are
 template-maintenance gates that this course repo does not satisfy.
+
+---
+
+## Sibling Repos
+
+Their own instruction files do not load in a session started here, so the rules that bind are
+stated here.
+
+- **`../forecasting-instructor`** (**private**; this repo and the student repo are **public**).
+  It holds the 11 solution keys, their recording scripts, the Canvas page generators, and
+  `grade_check.py`.
+  - **A solution key never enters this repo or the student repo.** The copies under
+    `Homework/solutions/` and `Narration/HW*_solutions_script.md` in this working tree are ignored
+    by git and are not the source: the instructor repo is. Never `git add -f` them, and never
+    quote a key in a tracked file.
+  - Its `canvas/` pages are generated: regenerate, do not edit, and ask first whether a page was
+    edited in Canvas.
+  - Numbers in the keys move with the decks: a correction here is not finished until the key
+    and its script are checked.
+- **`../Forecasting-Env`** (public; the student homework environment). Assignments are authored
+  here in `Homework/` and copied there; the setup guide, AI policy and quickstart are authored
+  there and rendered here (`python scripts/check-assignment-sync.py`). Students' assistants
+  read its `AGENTS.md`; do not add a `CLAUDE.md` there.
 
 ---
 
