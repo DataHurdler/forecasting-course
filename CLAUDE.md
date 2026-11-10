@@ -177,13 +177,20 @@ python3.12 -m venv .venv-video && .venv-video/bin/pip install -r scripts/video_r
 
 ## Skills Quick Reference
 
-The full workflow ships in `.claude/` (60 skills, 19 agents, 8 hooks, 37 rules), inherited
+The full workflow ships in `.claude/` (62 skills, 19 agents, 8 hooks, 37 rules), inherited
 from the [claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow)
 template at v2.5.1. The ones that matter most for this course:
 
 **Used in this repo** (session record, 2026-09-10 to 2026-11-05): the skill `/commit`, and
 the agents `house-style-checker`, `pedagogy-reviewer` and `proofreader`. Most work here is done
 with the scripts under Commands, not with skills.
+
+**The course's own skills** (added November 10, 2026): `/propagate-correction` carries one
+correction through the deck, its mirror, narration, lab, the site, the student repo and the
+instructor repo, in order, with the check for each step. `/narration` writes or revises a
+recording script, checks it with `house-style-checker`, and builds its video where the builder
+exists; its text is the source for the copy in `../research-method-course` and stays identical
+to it, so change it here and copy.
 
 **Came with the template and has not been used here.** Slides: `/compile-latex`, `/deploy`,
 `/create-lecture`, `/translate-to-quarto`, `/qa-quarto`, `/extract-tikz`, `/new-diagram`,

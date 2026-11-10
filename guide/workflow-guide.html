@@ -2541,7 +2541,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">October 31, 2026</p>
+      <p class="date-modified">November 10, 2026</p>
     </div>
   </div>
     
@@ -2740,7 +2740,7 @@ The Bottom Line
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>You talk, Claude orchestrates.</strong> The 19 agents, 60 skills, and 37 rules exist so you don’t have to think about them. Describe your goal, approve the plan, and let the system work.</p>
+<p><strong>You talk, Claude orchestrates.</strong> The 19 agents, 62 skills, and 37 rules exist so you don’t have to think about them. Describe your goal, approve the plan, and let the system work.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -2753,7 +2753,7 @@ You Don’t Need All of This on Day One
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This guide describes the full system — 19 agents, 60 skills, 37 rules. That is the ceiling, not the floor. <strong>Start with just CLAUDE.md and 2–3 skills</strong> (<code>/compile-latex</code>, <code>/proofread</code>, <code>/commit</code>). Add rules and agents as you discover what you need. The template is designed for progressive adoption: fork it, fill in the placeholders, and start working. Everything else is there when you’re ready.</p>
+<p>This guide describes the full system — 19 agents, 62 skills, 37 rules. That is the ceiling, not the floor. <strong>Start with just CLAUDE.md and 2–3 skills</strong> (<code>/compile-latex</code>, <code>/proofread</code>, <code>/commit</code>). Add rules and agents as you discover what you need. The template is designed for progressive adoption: fork it, fill in the placeholders, and start working. Everything else is there when you’re ready.</p>
 </div>
 </div>
 <hr>
@@ -3923,7 +3923,7 @@ Built-In Skills
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Claude Code ships with built-in skills beyond this template’s 60 (as of Aug 2026): <code>/batch</code> orchestrates parallel refactoring across your codebase (using git worktrees for isolation), <code>/simplify</code> reviews recent changes for simplification opportunities, and <code>/debug</code> helps troubleshoot sessions. These complement the academic skills above.</p>
+<p>Claude Code ships with built-in skills beyond this template’s 62 (as of Aug 2026): <code>/batch</code> orchestrates parallel refactoring across your codebase (using git worktrees for isolation), <code>/simplify</code> reviews recent changes for simplification opportunities, and <code>/debug</code> helps troubleshoot sessions. These complement the academic skills above.</p>
 </div>
 </div>
 </section>
@@ -6853,7 +6853,7 @@ What ships preloaded vs. what you customize
 </section>
 <section id="sec-create-skills" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="sec-create-skills"><span class="header-section-number">7.4</span> Step 4: Creating Custom Skills</h2>
-<p>The guide includes 60 <a href="#skills---reusable-slash-commands">skills</a> for common academic tasks. But if you have repetitive workflows specific to your domain, you can create your own.</p>
+<p>The guide includes 62 <a href="#skills---reusable-slash-commands">skills</a> for common academic tasks. But if you have repetitive workflows specific to your domain, you can create your own.</p>
 <section id="when-to-create-a-skill" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="when-to-create-a-skill"><span class="header-section-number">7.4.1</span> When to Create a Skill</h3>
 <p>Create a skill when: - You repeatedly explain the same 3+ step workflow to Claude - You need domain-specific quality checks (citation style, notation consistency, lab protocols) - You enforce field-specific output formats (thesis structure, journal templates) - You coordinate multi-tool workflows (data → analysis → manuscript)</p>
@@ -7623,6 +7623,16 @@ Extending with MCP Servers
 <td><code>/submission-disclosures</code></td>
 <td><code>.claude/skills/submission-disclosures/</code></td>
 <td>Submission-time disclosure block: journal-matched AI-use, CRediT roles, conflict-of-interest, and data-availability statements (v2.1)</td>
+</tr>
+<tr class="odd">
+<td><code>/propagate-correction</code></td>
+<td><code>.claude/skills/propagate-correction/</code></td>
+<td>Carry one correction through deck, mirror, narration, lab, site, student repo and instructor repo, in order, with the check for each step</td>
+</tr>
+<tr class="even">
+<td><code>/narration</code></td>
+<td><code>.claude/skills/narration/</code></td>
+<td>Write or revise a recording script, check it with <code>house-style-checker</code>, build its PDF or video where a builder exists</td>
 </tr>
 </tbody>
 </table>

@@ -92,7 +92,9 @@ shipped.
 
 - **The `house-style-checker` agent and `scripts/review_diff.py`, 2026-10-31.** The agent reads one file against the house writing rules in `CLAUDE.md` and `Narration/STYLE_GUIDE.md`, qualified in the ledger against planted errors. The script shows a prose edit as before/after paragraphs. Both come from the owner's Ocarina Museum repo.
 
-**Inventory at release: 60 skills, 19 agents, 37 rules, 8 hooks, 13 gates**
+- **The `/propagate-correction` and `/narration` skills, 2026-11-10.** The first carries one correction through the deck, its mirror, narration, lab, the site, the student repo and the instructor repo, in order, with the check for each step. The second writes or revises a recording script, checks it with `house-style-checker`, and builds its video where the builder exists; the same text is installed in the ECON 8400 repo. Both were written from the record of how the work was done (the 2026-10-19 fix pass and the 2026-10-27 narration rewrite).
+
+**Inventory at release: 62 skills, 19 agents, 37 rules, 8 hooks, 13 gates**
 (was 60 / 18 / 37 / 8 / 10 at template v2.5.1).
 
 ---
