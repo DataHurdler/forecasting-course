@@ -1219,7 +1219,7 @@ s_t = \textstyle\sum_{k=1}^{K}\left[a_k \sin\!\left(\tfrac{2\pi k t}{P}\right)
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href></a><span class="cf">with</span> pm.Model() <span class="im">as</span> model:</span>
 <span id="cb1-2"><a href></a>    sigma_level <span class="op">=</span> pm.Exponential(<span class="st">&quot;sigma_level&quot;</span>, <span class="fl">10.0</span>)</span>
-<span id="cb1-3"><a href></a>    z           <span class="op">=</span> pm.Normal(<span class="st">&quot;z&quot;</span>, <span class="dv">0</span>, <span class="dv">1</span>, shape<span class="op">=</span>n)     <span class="co"># non-centered</span></span>
+<span id="cb1-3"><a href></a>    z           <span class="op">=</span> pm.Normal(<span class="st">&quot;z&quot;</span>, <span class="dv">0</span>, <span class="dv">1</span>, shape<span class="op">=</span>n)     <span class="co"># non-centered; n = 225 training weeks</span></span>
 <span id="cb1-4"><a href></a>    level <span class="op">=</span> pm.Deterministic(<span class="st">&quot;level&quot;</span>, pm.math.cumsum(z <span class="op">*</span> sigma_level))</span>
 <span id="cb1-5"><a href></a>    beta  <span class="op">=</span> pm.Normal(<span class="st">&quot;beta&quot;</span>, <span class="dv">0</span>, <span class="fl">0.5</span>, shape<span class="op">=</span><span class="dv">2</span><span class="op">*</span>K)    <span class="co"># Fourier</span></span>
 <span id="cb1-6"><a href></a>    sigma <span class="op">=</span> pm.Exponential(<span class="st">&quot;sigma&quot;</span>, <span class="fl">1.0</span>)</span>

@@ -148,7 +148,7 @@ Local level $+$ Fourier seasonality
 ```python
 with pm.Model() as model:
     sigma_level = pm.Exponential("sigma_level", 10.0)
-    z           = pm.Normal("z", 0, 1, shape=n)     # non-centered
+    z           = pm.Normal("z", 0, 1, shape=n)     # non-centered; n = 225 training weeks
     level = pm.Deterministic("level", pm.math.cumsum(z * sigma_level))
     beta  = pm.Normal("beta", 0, 0.5, shape=2*K)    # Fourier
     sigma = pm.Exponential("sigma", 1.0)

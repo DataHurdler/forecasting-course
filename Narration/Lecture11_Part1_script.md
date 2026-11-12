@@ -421,7 +421,8 @@ Here's everything from the last three slides, in about eight lines.
 *(Walk the code.)*
 
 First comes `sigma_level`, with an Exponential prior. It has to be positive, so it gets an
-Exponential, not a Normal. Then there's `z`, a vector of standard Normals. Then the level is the
+Exponential, not a Normal. Then there's `z`, a vector of standard Normals, one for each of the two hundred twenty-five
+training weeks, which is what the comment on that line says. Then the level is the
 **cumulative sum** of z times sigma-level.
 
 Stop on that line for a second, because it's the clever bit. The `cumsum` of scaled Normal draws

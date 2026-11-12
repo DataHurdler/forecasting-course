@@ -187,7 +187,7 @@
     {\tiny\linespread{1.0}\selectfont
     \texttt{with pm.Model() as model:}\\
     \texttt{\mbox{}\ \ sigma\_level = pm.Exponential("sigma\_level", 10.0)}\\
-    \texttt{\mbox{}\ \ z\ \ \ \ \ \ \ \ \ \ \ = pm.Normal("z", 0, 1, shape=n)\ \ \ \# non-centered}\\
+    \texttt{\mbox{}\ \ z\ \ \ \ \ \ \ \ \ \ \ = pm.Normal("z", 0, 1, shape=n)\ \ \ \# non-centered; n = 225 training weeks}\\
     \texttt{\mbox{}\ \ level = pm.Deterministic("level", pm.math.cumsum(z * sigma\_level))}\\
     \texttt{\mbox{}\ \ beta\ = pm.Normal("beta", 0, 0.5, shape=2*K)\ \ \ \ \ \ \# Fourier}\\
     \texttt{\mbox{}\ \ sigma = pm.Exponential("sigma", 1.0)}\\[2pt]
