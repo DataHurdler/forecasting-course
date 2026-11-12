@@ -72,13 +72,22 @@ Write the series as a sum of parts you can name, and put a prior on each.
 
 ---
 
+## Why It Is Called Structural
+
+- In time series, **structural** means built from parts you can name (level, seasonality, noise), each with its own equation [@Harvey1989].
+- **Not the econometric sense.** No behavioral or causal parameters; no identification argument.
+- **The counterpart is ARIMA** (Lecture 2), which models the autocorrelation directly; its coefficients name nothing.
+- **The two meet.** A drifting level plus noise has ARIMA(0,1,1) as its *reduced form*, and simple exponential smoothing (Lecture 1) as its best forecast. Same forecasts, but here the parameters are how fast the level moves and how noisy the weeks are.
+
+---
+
 ## Structural Time Series: One Equation
 
-The GAM decomposition from Lecture 3, with priors attached:
+The GAM decomposition from Lecture 3, with priors attached (on standardized sales):
 
 $$
 y_t \;=\; \underbrace{\mu_t}_{\text{level}} \;+\; \underbrace{s_t}_{\text{seasonality}}
-\;+\; \underbrace{\varepsilon_t}_{\text{noise}}, \qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^2)
+\;+\; \underbrace{\varepsilon_t}_{\text{noise}}, \qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^2), \quad \sigma \sim \text{Exponential}(1)
 $$
 
 ![](../Figures/Lecture11_Part1/decomposition.svg){fig-align="center" height="300px"}
@@ -91,9 +100,9 @@ $$
 
 The simplest useful trend is a **local level** — the series has a level, and the level itself drifts:
 
-$$\mu_t = \mu_{t-1} + \eta_t, \qquad \eta_t \sim \mathcal{N}(0, \sigma_{\text{level}}^2)$$
+$$\mu_t = \mu_{t-1} + \eta_t, \qquad \eta_t \sim \mathcal{N}(0, \sigma_{\text{level}}^2), \qquad \sigma_{\text{level}} \sim \text{Exponential}(10)$$
 
-Read it as a sentence: this week's level is last week's level, plus a shock. And $\sigma_{\text{level}}$ — which you put a prior on — controls **how fast the level is allowed to move**.
+Read it as a sentence: this week's level is last week's level, plus a shock. And $\sigma_{\text{level}}$, whose prior has mean 0.1, controls **how fast the level is allowed to move**.
 
 | | |
 |---|---|
@@ -111,7 +120,8 @@ Fifty-two weekly seasonal parameters would be a lot to estimate. Build the shape
 ::: {.smaller}
 $$
 s_t = \textstyle\sum_{k=1}^{K}\left[a_k \sin\!\left(\tfrac{2\pi k t}{P}\right)
-+ b_k \cos\!\left(\tfrac{2\pi k t}{P}\right)\right]
++ b_k \cos\!\left(\tfrac{2\pi k t}{P}\right)\right],
+\qquad a_k, b_k \sim \mathcal{N}(0, 0.5^2)
 $$
 :::
 

@@ -2,7 +2,7 @@
 
 **ECON 8310: Business Forecasting · Bayesian Statistics II — Time Series**
 
-Deck: `Slides/Lecture11_Part1_BayesianTS.pdf` (20 pages) · Measured runtime: see the timing guide
+Deck: `Slides/Lecture11_Part1_BayesianTS.pdf` (21 pages) · Measured runtime: see the timing guide
 
 ---
 
@@ -10,10 +10,10 @@ Deck: `Slides/Lecture11_Part1_BayesianTS.pdf` (20 pages) · Measured runtime: se
 
 - **`▶ SLIDE n — Title`** marks where to advance. The number is the PDF page.
 - *Italic parentheticals* are stage directions. **[pause]** means stop for a beat.
-- Slide 4 sets expectations low on purpose and slides 16–17 collect on it. The argument of this
+- Slide 4 sets expectations low on purpose and slides 17–18 collect on it. The argument of this
   lecture is that a **calibrated but useless** interval is still a better deliverable than a point
   forecast, because you can *establish* that it's useless. Do not soften that.
-- Slides 12–13 are the first of two sampler failures in this pair of lectures. Treat them as a
+- Slides 13–14 are the first of two sampler failures in this pair of lectures. Treat them as a
   rehearsal for Part 2.
 
 ---
@@ -144,7 +144,45 @@ The next section writes the series as a sum of parts you can name, and puts a pr
 
 ---
 
-# ▶ SLIDE 7 — Structural Time Series: One Equation
+# ▶ SLIDE 7 — Why It Is Called Structural
+
+The word structural needs a minute here, because in an economics department it usually means
+something else.
+
+In econometrics, a structural model is one whose parameters describe behavior, like a demand curve
+or a firm's pricing rule, and estimating it takes an identification argument. Its counterpart is the
+reduced form, which describes the pattern in the data without claiming to explain it.
+
+In time series, the word is narrower. A structural model is one built from parts you can name: a
+level, a seasonal pattern, and noise, each with its own equation. The term comes from Andrew Harvey's
+nineteen eighty-nine book on these models. Nothing on the next few slides is a behavioral or causal
+parameter, and there's no identification argument anywhere in this lecture.
+
+*(Point at the third line.)*
+
+The counterpart here is ARIMA, which was Lecture 2. ARIMA models the autocorrelation directly, and
+its coefficients don't name anything. You can't point at a moving-average coefficient and say that
+it's our August peak.
+
+*(Point at the last line.)*
+
+The two meet, though, and that's where the economist's phrase reduced form comes back. Take the
+simplest structural model, a level that drifts a little each week, plus noise. If you difference that
+series, the level's drift and the noise combine into exactly the pattern a single moving-average term
+produces. So its reduced form, the model you'd write by describing only the pattern in the data, is
+ARIMA zero, one, one. And the best forecast from that model is simple exponential smoothing, from
+Lecture 1, which was the first week of the course.
+
+**[pause]**
+
+So the forecasts can be the same. What changes is what the parameters mean. ARIMA gives you a
+moving-average coefficient. The structural version gives you two numbers you can talk about: how fast
+the level moves, and how noisy the weeks are. Exponential smoothing's alpha is set by the ratio of
+those two, and you'll see that connection again on the slide after next.
+
+---
+
+# ▶ SLIDE 8 — Structural Time Series: One Equation
 
 The whole idea is additive, and you've seen this shape before.
 
@@ -182,11 +220,45 @@ likely suspect in California is SNAP, whose benefits arrive in the first ten day
 Those are the flags you used in Homework 2, the GAMs assignment, and SNAP is a covariate this model
 was never given.
 
+*(Point at the prior next to the equation.)*
+
+Now connect that gray row to the prior written next to the equation, because the two are easy to mix
+up. Sigma is not the residual. The residual is the gray line itself, and the model says each week's
+residual is a draw from a Normal distribution centered at zero, with standard deviation sigma. That's
+why it swings above and below zero. Sigma is the yardstick for those swings. It's one number, and it
+says how far a typical week strays from zero.
+
+Sigma has its own prior, an Exponential with rate one, and there are two reasons for that choice. The
+first is the support, which was the rule from Lecture 10, last week. A residual can be negative, but
+its size can't, so the prior has to live on positive numbers only, and the Exponential does. The
+second is the scale. Every prior in this model is set on standardized sales, which is what the note
+at the top of the slide says, and on that scale the whole series has a standard deviation of one. An
+Exponential with rate one has a median of about zero point seven, and it puts ninety-five percent of
+its weight below three. So it says the noise is probably no bigger than the series' own variation,
+and it rules out absurd values without choosing an answer for us.
+
+Here's what that means in units. Over the training weeks, sales have a standard deviation of about
+two thousand eight hundred units. So the prior's median for sigma is about nineteen hundred fifty
+units, and it puts ninety-five percent of its weight below about eighty-four hundred. After the model
+has seen two hundred twenty-five weeks, sigma's posterior mean is zero point four eight, which is
+about thirteen hundred forty units. If the residuals are Normal with that sigma, most weeks should
+land within two sigmas of zero, about twenty-seven hundred units either way, and a few should land
+beyond it. That's what the gray row shows, with swings of up to about three thousand units.
+
+So the data set sigma, not the prior. It's the same lesson as the updating pictures in Lecture 10:
+with two hundred twenty-five weeks of data, a loose prior barely pulls.
+
+The monthly rhythm we just found adds one catch. A Normal noise term treats each week as unrelated to
+the next, so it can't represent a rhythm. That rhythm gets absorbed into sigma instead, and sigma
+comes out larger than it would be if the model had a term for that rhythm. That's a limit of the model's
+structure, not of the prior. And the reason the scale matters so much comes on slide twelve, where we
+fit the model in PyMC.
+
 *(Point at the start of the blue line.)*
 
 There's one honest note to make about the blue line. Its first few weeks, falling steeply from about
 nineteen thousand, partly reflect where this version of the model makes the walk begin. We'll come
-back to that on slide thirteen.
+back to that on slide fourteen.
 
 And here's why the split matters in practice. **Each piece is something a business person can
 name**, and each one gets its own posterior.
@@ -201,7 +273,7 @@ each part there is.
 
 **[pause]**
 
-Contrast that with ARIMA, which we spent Lecture 2 on. There, trend and seasonality are handled by
+Go back to the contrast with ARIMA from the last slide. In ARIMA, trend and seasonality are handled by
 *differencing*. You remove them rather than model them, and the parameters that come out are
 autocorrelation coefficients. Nobody has ever walked into a planning meeting and explained the
 business implications of an MA-two coefficient.
@@ -223,7 +295,7 @@ now. Stating your assumptions gets you more, and it makes you responsible for th
 
 ---
 
-# ▶ SLIDE 8 — The Level: A Random Walk with a Prior on It
+# ▶ SLIDE 9 — The Level: A Random Walk with a Prior on It
 
 The simplest useful trend is a **local level**. The series has a level, and the level itself drifts
 over time.
@@ -231,8 +303,11 @@ over time.
 The equation says mu-t equals mu-t-minus-one, plus a shock. Read as a sentence, it says that this
 week's level is last week's level, plus a random disturbance.
 
-That disturbance has a standard deviation, sigma-level, and you put a prior on it. That single
-parameter controls **how fast the level is allowed to move**.
+That disturbance has a standard deviation, sigma-level, and you put a prior on it. The prior is
+written at the end of the equation: an Exponential with rate ten, which has a mean of zero point one.
+That's ten times tighter than the prior on the noise, because we expect the level to move only a
+little from one week to the next, while the noise can be as large as the series' own variation. That
+single parameter controls **how fast the level is allowed to move**.
 
 *(Walk the two rows.)*
 
@@ -258,7 +333,7 @@ Part 2, we'll name it properly.
 
 ---
 
-# ▶ SLIDE 9 — Seasonality as Fourier Terms
+# ▶ SLIDE 10 — Seasonality as Fourier Terms
 
 Now for seasonality. Our data is weekly with an annual cycle, so a naive approach would estimate
 fifty-two separate seasonal parameters. That's a lot to estimate, and most of it would be noise.
@@ -312,7 +387,9 @@ think it is.
 *(Point at the last line.)*
 
 K trades flexibility against overfitting, exactly the way spline knots did in Lecture 3. We use K
-equals three, which means six coefficients standing in for fifty-two parameters.
+equals three, which means six coefficients standing in for fifty-two parameters. Each one gets a
+Normal prior with a mean of zero and a standard deviation of zero point five, which is written at the
+end of the equation.
 
 **[pause]**
 
@@ -331,13 +408,13 @@ in Homework 2.
 
 ---
 
-# ▶ SLIDE 10 — Section divider: Fitting It in PyMC
+# ▶ SLIDE 11 — Section divider: Fitting It in PyMC
 
 The next section puts the model in code, along with the check you run before believing any of it.
 
 ---
 
-# ▶ SLIDE 11 — The Model in PyMC
+# ▶ SLIDE 12 — The Model in PyMC
 
 Here's everything from the last three slides, in about eight lines.
 
@@ -351,7 +428,8 @@ Stop on that line for a second, because it's the clever bit. The `cumsum` of sca
 **is** a random walk. That's the definition: each step adds a scaled Normal shock to the running
 total.
 
-Then comes `beta`, the Fourier coefficients, and then sigma, the observation noise. Last is the
+Then comes `beta`, the Fourier coefficients, and then sigma, the observation noise. Sigma is
+positive too, so it also gets an Exponential, with rate one, for the reasons on slide eight. Last is the
 likelihood, which says the observed data is Normal around the level plus the Fourier terms.
 
 **[pause]**
@@ -381,7 +459,7 @@ statement about magnitudes. If you don't know the magnitudes, you don't know wha
 
 ---
 
-# ▶ SLIDE 12 — The First Fit Failed — Here Is What That Looks Like
+# ▶ SLIDE 13 — The First Fit Failed — Here Is What That Looks Like
 
 *(This is the honest-failure slide. Deliver it as a story, not a footnote.)*
 
@@ -430,7 +508,7 @@ And yes, the two rows sit at different heights. Hold that thought for one slide.
 
 ---
 
-# ▶ SLIDE 13 — The Fix: Reparameterize, Do Not Sample More
+# ▶ SLIDE 14 — The Fix: Reparameterize, Do Not Sample More
 
 *(Walk the table, left column, then right.)*
 
@@ -477,13 +555,13 @@ prior.
 
 ---
 
-# ▶ SLIDE 14 — Section divider: Reading the Forecast
+# ▶ SLIDE 15 — Section divider: Reading the Forecast
 
 The next section is about the point estimate, the interval, and whether either one is any use.
 
 ---
 
-# ▶ SLIDE 15 — Does It Work? The Point Forecast
+# ▶ SLIDE 16 — Does It Work? The Point Forecast
 
 This is CA_1 FOODS, with fifty-two weeks held out.
 
@@ -530,7 +608,7 @@ So the point forecast is not the reason to do this. That brings us to the slide 
 
 ---
 
-# ▶ SLIDE 16 — The Interval Is the Product
+# ▶ SLIDE 17 — The Interval Is the Product
 
 Every forecast comes with a ninety-four percent predictive interval. And there are **two** questions
 you can ask about it. They're different questions, and they're the heart of this lecture.
@@ -561,7 +639,7 @@ the data. It's honest at every horizon, and it's too wide to order against at al
 
 ---
 
-# ▶ SLIDE 17 — Honest, and Too Wide to Order Against
+# ▶ SLIDE 18 — Honest, and Too Wide to Order Against
 
 *(This is the sentence of the lecture.)*
 
@@ -615,13 +693,13 @@ you something true about how much you actually know. That's worth far more than 
 
 ---
 
-# ▶ SLIDE 18 — Section divider: Key Takeaways
+# ▶ SLIDE 19 — Section divider: Key Takeaways
 
 This last section pulls together what structural models are for.
 
 ---
 
-# ▶ SLIDE 19 — Lecture 11, Part 1: Key Takeaways
+# ▶ SLIDE 20 — Lecture 11, Part 1: Key Takeaways
 
 Here are the main points.
 
@@ -655,6 +733,6 @@ ten series and some of them barely have any data, and it starts with a question 
 
 ---
 
-# ▶ SLIDE 20 — References
+# ▶ SLIDE 21 — References
 
 *(Advance and close. No narration is needed.)*

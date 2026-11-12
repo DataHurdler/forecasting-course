@@ -1140,12 +1140,21 @@ Department of Economics
 <h1>The Structural Decomposition</h1>
 <p>Write the series as a sum of parts you can name, and put a prior on each.</p>
 </section>
+<section id="why-it-is-called-structural" class="slide level2">
+<h2>Why It Is Called Structural</h2>
+<ul>
+<li>In time series, <strong>structural</strong> means built from parts you can name (level, seasonality, noise), each with its own equation <span class="citation" data-cites="Harvey1989">(<a href="#/references" role="doc-biblioref" onclick>Harvey 1989</a>)</span>.</li>
+<li><strong>Not the econometric sense.</strong> No behavioral or causal parameters; no identification argument.</li>
+<li><strong>The counterpart is ARIMA</strong> (Lecture 2), which models the autocorrelation directly; its coefficients name nothing.</li>
+<li><strong>The two meet.</strong> A drifting level plus noise has ARIMA(0,1,1) as its <em>reduced form</em>, and simple exponential smoothing (Lecture 1) as its best forecast. Same forecasts, but here the parameters are how fast the level moves and how noisy the weeks are.</li>
+</ul>
+</section>
 <section id="structural-time-series-one-equation" class="slide level2">
 <h2>Structural Time Series: One Equation</h2>
-<p>The GAM decomposition from Lecture 3, with priors attached:</p>
+<p>The GAM decomposition from Lecture 3, with priors attached (on standardized sales):</p>
 <p><span class="math display">\[
 y_t \;=\; \underbrace{\mu_t}_{\text{level}} \;+\; \underbrace{s_t}_{\text{seasonality}}
-\;+\; \underbrace{\varepsilon_t}_{\text{noise}}, \qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^2)
+\;+\; \underbrace{\varepsilon_t}_{\text{noise}}, \qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^2), \quad \sigma \sim \text{Exponential}(1)
 \]</span></p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1157,8 +1166,8 @@ y_t \;=\; \underbrace{\mu_t}_{\text{level}} \;+\; \underbrace{s_t}_{\text{season
 <section id="the-level-a-random-walk-with-a-prior-on-it" class="slide level2">
 <h2>The Level: A Random Walk with a Prior on It</h2>
 <p>The simplest useful trend is a <strong>local level</strong> — the series has a level, and the level itself drifts:</p>
-<p><span class="math display">\[\mu_t = \mu_{t-1} + \eta_t, \qquad \eta_t \sim \mathcal{N}(0, \sigma_{\text{level}}^2)\]</span></p>
-<p>Read it as a sentence: this week’s level is last week’s level, plus a shock. And <span class="math inline">\(\sigma_{\text{level}}\)</span> — which you put a prior on — controls <strong>how fast the level is allowed to move</strong>.</p>
+<p><span class="math display">\[\mu_t = \mu_{t-1} + \eta_t, \qquad \eta_t \sim \mathcal{N}(0, \sigma_{\text{level}}^2), \qquad \sigma_{\text{level}} \sim \text{Exponential}(10)\]</span></p>
+<p>Read it as a sentence: this week’s level is last week’s level, plus a shock. And <span class="math inline">\(\sigma_{\text{level}}\)</span>, whose prior has mean 0.1, controls <strong>how fast the level is allowed to move</strong>.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1183,7 +1192,8 @@ y_t \;=\; \underbrace{\mu_t}_{\text{level}} \;+\; \underbrace{s_t}_{\text{season
 <div class="smaller">
 <p><span class="math display">\[
 s_t = \textstyle\sum_{k=1}^{K}\left[a_k \sin\!\left(\tfrac{2\pi k t}{P}\right)
-+ b_k \cos\!\left(\tfrac{2\pi k t}{P}\right)\right]
++ b_k \cos\!\left(\tfrac{2\pi k t}{P}\right)\right],
+\qquad a_k, b_k \sim \mathcal{N}(0, 0.5^2)
 \]</span></p>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -1340,6 +1350,9 @@ s_t = \textstyle\sum_{k=1}^{K}\left[a_k \sin\!\left(\tfrac{2\pi k t}{P}\right)
 <section id="references" class="slide level2 smaller scrollable">
 <h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Harvey1989" class="csl-entry" role="listitem">
+Harvey, Andrew C. 1989. <em>Forecasting, Structural Time Series Models and the <span>K</span>alman Filter</em>. Cambridge University Press.
+</div>
 <div id="ref-MartinKumarLao2021" class="csl-entry" role="listitem">
 Martin, Osvaldo A., Ravin Kumar, and Junpeng Lao. 2021. <em>Bayesian Modeling and Computation in Python</em>. Chapman; Hall/CRC. <a href="https://bayesiancomputationbook.com/">https://bayesiancomputationbook.com/</a>.
 </div>
