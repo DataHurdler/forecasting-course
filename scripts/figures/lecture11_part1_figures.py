@@ -534,8 +534,65 @@ def traces() -> None:
     save(fig, "traces")
 
 
+def funnel() -> None:
+    """Why the centered walk crawls: one weekly step against sigma_level, drawn from the priors.
+
+    sigma_level ~ Exponential(10) and a step ~ Normal(0, sigma_level) on standardized sales, shown
+    in units a week. Centered, the step's spread is sigma_level itself, so the cloud is a funnel;
+    non-centered, the sampler holds z = step / sigma_level, which spreads by 1 at every height.
+    These are prior draws (no fit); Lecture 11 Part 2's funnel is the same shape in a posterior.
+    """
+    ysd = measured()["y_sd"]
+    rng = np.random.default_rng(42)
+    sl = rng.exponential(scale=1 / 10.0, size=4000) * ysd          # sigma_level, units a week
+    z = rng.standard_normal(4000)
+    step = sl * z
+    Y0, Y1, XL, ZL = 10, 1500, 2600, 4.3
+    keep = (sl >= Y0) & (sl <= Y1)
+    yy = np.geomspace(Y0, Y1, 200)
+    mid = "#A3A3A3"
+    fig = plt.figure(figsize=sz(14.4, 4.25))
+    gs = fig.add_gridspec(1, 2, wspace=0.10)
+
+    ax = fig.add_subplot(gs[0])
+    ax.scatter(step[keep], sl[keep], s=5, color=mid, alpha=0.35, lw=0, zorder=2)
+    for sgn in (-1, 1):
+        ax.plot(sgn * 2 * yy, yy, color=BLACK, lw=1.1, ls=(0, (4, 3)), zorder=3)
+    ax.set_xlim(-XL, XL)
+    ax.set_xticks([-2000, -1000, 0, 1000, 2000], ["−2,000", "−1,000", "0", "1,000", "2,000"])
+    ax.set_xlabel(r"one weekly step, $\mu_t - \mu_{t-1}$ (units; centered)", fontsize=12)
+    ax.set_title("centered: a funnel", fontsize=12, color=CRIMSON, pad=6)
+    ax.text(150, 22, r"±2$\sigma_{\mathrm{level}}$", ha="left", va="center", fontsize=11,
+            color=BLACK)
+    axl = ax
+
+    ax = fig.add_subplot(gs[1], sharey=axl)
+    ax.scatter(z[keep], sl[keep], s=5, color=mid, alpha=0.35, lw=0, zorder=2)
+    for sgn in (-1, 1):
+        ax.plot([sgn * 2, sgn * 2], [Y0, Y1], color=BLACK, lw=1.1, ls=(0, (4, 3)), zorder=3)
+    ax.set_xlim(-ZL, ZL)
+    ax.set_xticks([-2, 0, 2])
+    ax.set_xlabel(r"$z_t$ = step / $\sigma_{\mathrm{level}}$  (non-centered)", fontsize=12)
+    ax.set_title("non-centered: a column", fontsize=12, color=GREEN, pad=6)
+    ax.text(2.25, 22, "±2", ha="left", va="center", fontsize=11, color=BLACK)
+    plt.setp(ax.get_yticklabels(), visible=False)
+    axr = ax
+
+    for ax in (axl, axr):
+        ax.set_yscale("log")
+        ax.set_ylim(Y0, Y1)
+        ax.set_yticks([10, 30, 100, 300, 1000], ["10", "30", "100", "300", "1,000"])
+        ax.minorticks_off()
+        ax.tick_params(labelsize=11)
+    axl.set_ylabel(r"$\sigma_{\mathrm{level}}$ (units a week, log scale)", fontsize=12)
+    print(f"    funnel: {int(keep.sum())} of 4,000 prior draws with sigma_level in [{Y0}, {Y1}]; "
+          f"{int((np.abs(step[keep]) > XL).sum())} steps beyond ±{XL:,}")
+    save(fig, "funnel")
+
+
 FIGURES = {"interval_band": interval_band, "band_width": band_width,
-           "fourier_pairs": fourier_pairs, "decomposition": decomposition, "traces": traces}
+           "fourier_pairs": fourier_pairs, "decomposition": decomposition, "traces": traces,
+           "funnel": funnel}
 
 if __name__ == "__main__":
     pick = [a for a in sys.argv[1:] if not a.startswith("--")] or list(FIGURES)
