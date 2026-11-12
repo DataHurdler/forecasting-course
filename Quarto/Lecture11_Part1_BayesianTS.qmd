@@ -165,13 +165,27 @@ Line for line this is the equations above — `cumsum` of scaled Normal draws *i
 
 ## The First Fit Failed — Here Is What That Looks Like
 
-Written the obvious way, with `pm.GaussianRandomWalk`, the model fails Lecture 10's checks (want $\hat{R} < 1.01$, ESS $> 400$), even at `target_accept=0.95`:
+Written the obvious way, with `pm.GaussianRandomWalk`, the model failed Lecture 10's checks. Each line is one chain: the $\sigma_{\text{level}}$ the sampler visited at each draw.
 
-![](../Figures/Lecture11_Part1/traces.svg){fig-align="center" height="300px"}
+![](../Figures/Lecture11_Part1/traces.svg){fig-align="center" height="290px"}
 
-**Nothing crashed**, and the forecast looked reasonable. But the top chains wander: 6,000 draws, worth about 274 independent ones. Only the diagnostics objected.
+::: {.smaller}
+Healthy chains look like the bottom row: four overlapping fuzzy bands. The top row wanders, each draw mostly a copy of the last, so 6,000 draws are worth about 274 independent ones (ESS; want $> 400$), and the chains disagree a little ($\hat{R}$ 1.022; want $< 1.01$). **Nothing crashed**, and the forecast looked reasonable.
+:::
 
-[The two rows also sit at different heights. The next slide says why.]{.neutral}
+---
+
+## Why the First Fit Crawls
+
+Centered, the sampler moves $\sigma_{\text{level}}$ and all 225 levels at once, and every weekly step $\mu_t - \mu_{t-1}$ must be about $\sigma_{\text{level}}$ in size:
+
+![](../Figures/Lecture11_Part1/funnel.svg){fig-align="center" height="300px"}
+
+::: {.smaller}
+To change $\sigma_{\text{level}}$, all 225 steps must widen or narrow with it, and the sampler can only manage that in small moves: it crawls. Divide each step by $\sigma_{\text{level}}$ and the funnel becomes a column, the same width at every height.
+:::
+
+[Drawn from the priors. Next week's hierarchy shows the same shape in a posterior.]{.neutral}
 
 ---
 
@@ -180,13 +194,28 @@ Written the obvious way, with `pm.GaussianRandomWalk`, the model fails Lecture 1
 | **Centered** (the first fit) | **Non-centered** (the fix) |
 |---|---|
 | `level = pm.GaussianRandomWalk("level", sigma=sigma_level, shape=n)` | `z = pm.Normal("z", 0, 1, shape=n)`<br>`level = pm.math.cumsum(z * sigma_level)` |
-| Resize $\sigma_{\text{level}}$ and all 225 levels must move with it: the sampler crawls. | The sampler moves independent standard Normals; the level is built afterwards. |
+| The sampler moves the 225 levels themselves, so every step is tied to $\sigma_{\text{level}}$: the funnel. | The sampler moves 225 standard Normals that never depend on $\sigma_{\text{level}}$: the column. The levels are computed afterwards. |
 
 ::: {.warningbox}
-**Same data, same 6,000 draws: ESS 274 $\to$ 2,376.** It is the standard fix [@MartinKumarLao2021, §4.6.1], and you will meet it again next week.
+**Same data, same priors, same 6,000 draws: ESS 274 $\to$ 2,376, $\hat{R}$ 1.022 $\to$ 1.002.** Sampling longer instead would take roughly 52,000 draws. It is the standard fix [@MartinKumarLao2021, §4.6.1], and you will meet it again next week.
 :::
 
-[Almost the same model. `GaussianRandomWalk` lets week 1's level start anywhere (its default start, $\mathcal{N}(0, 100)$, raises a warning the lab silences); the `cumsum` starts it near zero. That, not sampling, is why the trace heights differ.]{.neutral}
+---
+
+## Almost the Same Model: Read the Warning
+
+The two fits differ in one thing besides coordinates: where the walk starts.
+
+| | `GaussianRandomWalk` | `cumsum` of $z$ |
+|---|---|---|
+| Week 1's level | Anywhere: default start $\mathcal{N}(0, 100)$ on standardized sales | $z_1 \sigma_{\text{level}}$, near the series mean |
+| $\sigma_{\text{level}}$ (posterior mean) | about 450 units a week | about 520 units a week |
+
+PyMC warns about that default start, and the lab silences warnings. Pinned near the mean, the walk must fall fast in its first weeks, which raises $\sigma_{\text{level}}$. That is why the trace rows sit at different heights: a slightly different model, not a sampling failure.
+
+::: {.keybox}
+A default you did not choose is still a prior. Read a warning before you silence it.
+:::
 
 # Reading the Forecast
 

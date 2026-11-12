@@ -203,46 +203,85 @@
 
 % --- Slide: diagnostics failure --------------------------------------------------
 \begin{frame}{The First Fit Failed --- Here Is What That Looks Like}
-  Written the obvious way, with \texttt{pm.GaussianRandomWalk}, the model fails Lecture 10's checks
-  (want $\hat{R} < 1.01$, ESS $> 400$), even at \texttt{target\_accept=0.95}:
+  Written the obvious way, with \texttt{pm.GaussianRandomWalk}, the model failed Lecture 10's
+  checks. Each line is one chain: the $\sigma_{\text{level}}$ the sampler visited at each draw.
   \begin{center}
-    \includegraphics[height=4.3cm]{../Figures/Lecture11_Part1/traces.pdf}
+    \includegraphics[height=3.9cm]{../Figures/Lecture11_Part1/traces.pdf}
   \end{center}
-  \vspace{-0.2cm}
-  \textbf{Nothing crashed}, and the forecast looked reasonable. But the top chains wander: 6{,}000
-  draws, worth about 274 independent ones. Only the diagnostics objected.
+  \vspace{-0.25cm}
+  {\small Healthy chains look like the bottom row: four overlapping fuzzy bands. The top row wanders,
+  each draw mostly a copy of the last, so 6{,}000 draws are worth about 274 independent ones (ESS;
+  want $> 400$), and the chains disagree a little ($\hat{R}$ 1.022; want $< 1.01$).
+  \textbf{Nothing crashed}, and the forecast looked reasonable.}
+\end{frame}
 
-  \vspace{0.1cm}
-  \muted{\footnotesize The two rows also sit at different heights. The next slide says why.}
+% --- Slide: why it crawls ---------------------------------------------------------
+% Figure: scripts/figures/lecture11_part1_figures.py (funnel), drawn from the priors.
+\begin{frame}{Why the First Fit Crawls}
+  Centered, the sampler moves $\sigma_{\text{level}}$ and all 225 levels at once, and every weekly
+  step $\mu_t - \mu_{t-1}$ must be about $\sigma_{\text{level}}$ in size:
+  \begin{center}
+    \includegraphics[height=4.0cm]{../Figures/Lecture11_Part1/funnel.pdf}
+  \end{center}
+  \vspace{-0.3cm}
+  {\small To change $\sigma_{\text{level}}$, all 225 steps must widen or narrow with it, and the
+  sampler can only manage that in small moves: it crawls. Divide each step by
+  $\sigma_{\text{level}}$ and the funnel becomes a column, the same width at every height.}
+
+  \muted{\footnotesize Drawn from the priors. Next week's hierarchy shows the same shape in a posterior.}
 \end{frame}
 
 % --- Slide: the fix ----------------------------------------------------------------
 \begin{frame}{The Fix: Reparameterize, Do Not Sample More}
   \begin{center}
     {\small
-    \begin{tabular}{p{6.3cm}p{6.3cm}}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{6.1cm}>{\raggedright\arraybackslash}p{6.1cm}}
       \toprule
       \textbf{Centered} (the first fit) & \textbf{Non-centered} (the fix) \\
       \midrule
       {\scriptsize\texttt{level = pm.GaussianRandomWalk("level",}} &
       {\scriptsize\texttt{z = pm.Normal("z", 0, 1, shape=n)}} \\
       {\scriptsize\texttt{\mbox{}\ \ \ \ \ \ \ \ sigma=sigma\_level, shape=n)}} &
-      {\scriptsize\texttt{level = pm.math.cumsum(z * sigma\_level)}} \\[4pt]
-      Resize $\sigma_{\text{level}}$ and all 225 levels must move with it: the sampler crawls. &
-      The sampler moves independent standard Normals; the level is built afterwards. \\
+      {\scriptsize\texttt{level = pm.math.cumsum(z * sigma\_level)}} \\ \addlinespace[4pt]
+      The sampler moves the 225 levels themselves, so every step is tied to
+      $\sigma_{\text{level}}$: the funnel. &
+      The sampler moves 225 standard Normals that never depend on $\sigma_{\text{level}}$: the
+      column. The levels are computed afterwards. \\
       \bottomrule
     \end{tabular}
     }
   \end{center}
 
   \begin{warningbox}
-    \textbf{Same data, same 6{,}000 draws: ESS 274 $\to$ 2{,}376.} It is the standard fix
+    \textbf{Same data, same priors, same 6{,}000 draws: ESS 274 $\to$ 2{,}376, $\hat{R}$ 1.022
+    $\to$ 1.002.} Sampling longer instead would take roughly 52{,}000 draws. It is the standard fix
     \parencite[§4.6.1]{MartinKumarLao2021}, and you will meet it again next week.
   \end{warningbox}
+\end{frame}
 
-  \muted{\footnotesize Almost the same model. \texttt{GaussianRandomWalk} lets week 1's level start
-  anywhere (its default start, $\mathcal{N}(0, 100)$, raises a warning the lab silences); the
-  \texttt{cumsum} starts it near zero. That, not sampling, is why the trace heights differ.}
+% --- Slide: the start of the walk ------------------------------------------------
+\begin{frame}{Almost the Same Model: Read the Warning}
+  The two fits differ in one thing besides coordinates: where the walk starts.
+  \begin{center}
+    {\small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.5cm}}
+      \toprule
+      & \texttt{GaussianRandomWalk} & \texttt{cumsum} of $z$ \\
+      \midrule
+      Week 1's level & Anywhere: default start $\mathcal{N}(0, 100)$ on standardized sales &
+      $z_1 \sigma_{\text{level}}$, near the series mean \\ \addlinespace[4pt]
+      $\sigma_{\text{level}}$ (posterior mean) & about 450 units a week & about 520 units a week \\
+      \bottomrule
+    \end{tabular}
+    }
+  \end{center}
+  PyMC warns about that default start, and the lab silences warnings. Pinned near the mean, the
+  walk must fall fast in its first weeks, which raises $\sigma_{\text{level}}$. That is why the
+  trace rows sit at different heights: a slightly different model, not a sampling failure.
+
+  \begin{keybox}
+    A default you did not choose is still a prior. Read a warning before you silence it.
+  \end{keybox}
 \end{frame}
 
 % =============================================================================

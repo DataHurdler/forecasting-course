@@ -2,7 +2,7 @@
 
 **ECON 8310: Business Forecasting · Bayesian Statistics II — Time Series**
 
-Deck: `Slides/Lecture11_Part1_BayesianTS.pdf` (21 pages) · Measured runtime: see the timing guide
+Deck: `Slides/Lecture11_Part1_BayesianTS.pdf` (23 pages) · Measured runtime: see the timing guide
 
 ---
 
@@ -10,10 +10,10 @@ Deck: `Slides/Lecture11_Part1_BayesianTS.pdf` (21 pages) · Measured runtime: se
 
 - **`▶ SLIDE n — Title`** marks where to advance. The number is the PDF page.
 - *Italic parentheticals* are stage directions. **[pause]** means stop for a beat.
-- Slide 4 sets expectations low on purpose and slides 17–18 collect on it. The argument of this
+- Slide 4 sets expectations low on purpose and slides 19–20 collect on it. The argument of this
   lecture is that a **calibrated but useless** interval is still a better deliverable than a point
   forecast, because you can *establish* that it's useless. Do not soften that.
-- Slides 13–14 are the first of two sampler failures in this pair of lectures. Treat them as a
+- Slides 13–16 are the first of two sampler failures in this pair of lectures. Treat them as a
   rehearsal for Part 2.
 
 ---
@@ -258,7 +258,7 @@ fit the model in PyMC.
 
 There's one honest note to make about the blue line. Its first few weeks, falling steeply from about
 nineteen thousand, partly reflect where this version of the model makes the walk begin. We'll come
-back to that on slide fourteen.
+back to that on slide sixteen.
 
 And here's why the split matters in practice. **Each piece is something a business person can
 name**, and each one gets its own posterior.
@@ -463,16 +463,16 @@ statement about magnitudes. If you don't know the magnitudes, you don't know wha
 
 *(This is the honest-failure slide. Deliver it as a story, not a footnote.)*
 
-Now here's something worth your attention.
-
 The obvious way to write this model uses `pm.GaussianRandomWalk`, which is exactly what it sounds
 like and exactly what the equation says. We wrote it that way first. And it sampled **badly**, even
 with `target_accept` raised to zero point nine five.
 
 *(Point at the top row of the figure.)*
 
-This is sigma-level, the one parameter that misbehaved. There are four chains, one color each,
-showing the first three hundred draws of fifteen hundred. Look at the texture. Each chain drifts, up
+This is a trace plot, and it's worth learning to read one. Each colored line is one chain, one of
+four independent runs of the sampler. The horizontal axis counts the draws, and the vertical axis is
+the value of sigma-level the chain visited at that draw. We're showing the first three hundred draws
+of fifteen hundred, and sigma-level is the one parameter that misbehaved. Look at the texture. Each chain drifts, up
 for a stretch and then down for a stretch. A draw is mostly a copy of the one before it.
 
 The numbers, in red, say the same thing. R-hat is one point zero two two, against a threshold of one
@@ -502,66 +502,122 @@ and plausible intervals. If we hadn't run the diagnostics, we would have shipped
 That's precisely why Lecture 10, last week, made those three numbers non-negotiable. This is the
 failure mode they exist for.
 
-*(Point at the muted line.)*
+*(Point at the two rows.)*
 
-And yes, the two rows sit at different heights. Hold that thought for one slide.
+And yes, the two rows sit at different heights. Hold that thought. We'll come back to it in three
+slides, because it's a separate lesson.
 
 ---
 
-# ▶ SLIDE 14 — The Fix: Reparameterize, Do Not Sample More
+# ▶ SLIDE 14 — Why the First Fit Crawls
+
+So why did the obvious version crawl? Start with what the sampler is actually moving.
+
+In the centered form, its coordinates are sigma-level and all two hundred twenty-five levels, one per
+week. The model says each weekly step, this week's level minus last week's, is about sigma-level in
+size. So sigma-level and every one of those steps are tied together.
+
+*(Point at the left panel.)*
+
+The left panel shows that tie for a single step, drawn from the model's priors. Read it from the
+bottom up. Sigma-level is on the vertical axis, on a log scale. When sigma-level is small, near the
+bottom, the step has to be tiny, so the cloud is narrow. When sigma-level is large, the step can be
+big, so the cloud is wide. The shape is a funnel.
+
+Now think about what that means for the sampler. Suppose it wants to try a larger sigma-level. That
+isn't a move in one direction. To stay inside the funnel, all two hundred twenty-five steps have to
+widen together, in a coordinated way, at the same moment. A sampler that proposes moves can't find
+coordinated moves like that easily, so it settles for small ones. Small moves mean each draw lands
+right next to the last one, and that's the wandering you saw in the top row of the trace plot. It's
+why six thousand draws were worth only two hundred seventy-four.
+
+**[pause]**
+
+*(Point at the right panel.)*
+
+The right panel shows the same draws in different coordinates. Instead of the step itself, it plots
+z, which is the step divided by sigma-level. Now the spread is the same at every height. The funnel
+has become a column, and in a column, changing sigma-level doesn't require moving anything else. That
+change of coordinates is the whole fix, and it's on the next slide.
+
+*(Point at the gray note.)*
+
+One honest caveat. These clouds come from the priors, before any data, so they show the tie that the
+centered coordinates create rather than the exact posterior. Next week, in Lecture 11 Part 2, on
+hierarchical models, you'll see the same funnel in a real posterior, where it causes outright
+divergences.
+
+---
+
+# ▶ SLIDE 15 — The Fix: Reparameterize, Do Not Sample More
 
 *(Walk the table, left column, then right.)*
 
 The fix was **reparameterization**, not more samples. It wasn't a longer run, and it wasn't a smaller
 step size. It was a different way of writing the walk.
 
-On the left is the centered form. The sampler works directly on all two hundred twenty-five levels,
-and their plausible step size is sigma-level. So every time the sampler wants to try a different
-sigma-level, all two hundred twenty-five levels have to move with it. It can't do that in one step,
-so it crawls, and that's the drift you saw in the top row.
+On the left is the centered form, the one we just pictured. The sampler works directly on all two
+hundred twenty-five levels, so every step is tied to sigma-level. That's the funnel, and the sampler
+crawls through it.
 
-On the right is the non-centered form. The sampler works on z, which are independent standard
-Normals, and the level is built from them afterwards, as the cumulative sum of z times sigma-level.
-Now changing sigma-level doesn't require moving anything else. The geometry is round, and the
-sampler can navigate it.
+On the right is the non-centered form. The sampler works on z, two hundred twenty-five independent
+standard Normals that never depend on sigma-level. The levels are computed afterwards, as the
+cumulative sum of z times sigma-level. That's the column, and the sampler can move through it
+freely.
 
 *(Point at the warning box.)*
 
-It's the same data and the same six thousand draws, and the effective sample size went from two
-hundred seventy-four to two thousand three hundred seventy-six. This is the standard fix. Martin,
-Kumar and Lao work through it in section four point six point one of their book. Next week, we'll
-see the same fix applied to a hierarchy, where it will matter even more.
-
-**[pause]**
-
-*(Point at the muted line. This is the answer to the different heights. Don't skip it.)*
-
-Now for the honest footnote, because it's a lesson in its own right.
-
-The two versions are *almost* the same model, but not quite. `GaussianRandomWalk` needs to know
-where the walk starts, and if you don't tell it, it lets week one's level start anywhere. Its
-default start is a Normal with a standard deviation of one hundred, on a standardized series. PyMC
-prints a warning saying so, but the lab switches warnings off, so you never see it. The cumsum
-version starts the walk at z times sigma-level, which is close to zero, the series average.
-
-That one difference moves the answer. With the start pinned near the average, the walk has to fall
-fast in the first weeks, which you saw on the decomposition slide, and sigma-level comes out higher:
-about five hundred twenty units a week, against about four hundred fifty. That's the gap between the
-two rows. It's a slightly different model, not a sampling failure.
-
-So there are two lessons here, not one. First, change the coordinates when the sampler crawls.
-Second, read the warnings you were about to silence, because a default you didn't choose is still a
-prior.
+It's the same data, the same priors, and the same six thousand draws. The effective sample size went
+from two hundred seventy-four to two thousand three hundred seventy-six, and R-hat went from one point
+zero two two to one point zero zero two. To get that many effective draws by sampling longer instead,
+you'd need roughly fifty-two thousand draws. This is the standard fix. Martin, Kumar, and Lao work
+through it in section four point six point one of their book. Next week, we'll see the same fix
+applied to a hierarchy, where it will matter even more.
 
 ---
 
-# ▶ SLIDE 15 — Section divider: Reading the Forecast
+# ▶ SLIDE 16 — Almost the Same Model: Read the Warning
+
+*(This answers the different heights in the trace plot. Don't skip it.)*
+
+Now for the honest footnote, because it's a lesson in its own right.
+
+The two versions are *almost* the same model, but not quite. They differ in where the walk starts.
+
+*(Point at the first row of the table.)*
+
+`GaussianRandomWalk` needs to know where the walk starts, and if you don't tell it, it lets week one's
+level start almost anywhere. Its default start is a Normal with a standard deviation of one hundred,
+on a series we standardized to a standard deviation of one. The cumsum version starts the walk at z
+one times sigma-level, which is close to zero, and zero is the series average.
+
+*(Point at the second row.)*
+
+That one difference moves the answer. With the start pinned near the average, the walk has to fall
+fast in the first weeks, which you saw in the blue line on the decomposition slide, slide eight. To
+fall that fast, it needs bigger steps, so sigma-level comes out higher: about five hundred twenty units
+a week, against about four hundred fifty. That's the gap between the two rows of the trace plot. It's
+a slightly different model, not a sampling failure.
+
+**[pause]**
+
+PyMC actually prints a warning about that default start. But the lab switches warnings off, so you
+never see it.
+
+*(Point at the box.)*
+
+So there are two lessons here, not one. First, change the coordinates when the sampler crawls. Second,
+read the warnings you were about to silence, because a default you didn't choose is still a prior.
+
+---
+
+# ▶ SLIDE 17 — Section divider: Reading the Forecast
 
 The next section is about the point estimate, the interval, and whether either one is any use.
 
 ---
 
-# ▶ SLIDE 16 — Does It Work? The Point Forecast
+# ▶ SLIDE 18 — Does It Work? The Point Forecast
 
 This is CA_1 FOODS, with fifty-two weeks held out.
 
@@ -608,7 +664,7 @@ So the point forecast is not the reason to do this. That brings us to the slide 
 
 ---
 
-# ▶ SLIDE 17 — The Interval Is the Product
+# ▶ SLIDE 19 — The Interval Is the Product
 
 Every forecast comes with a ninety-four percent predictive interval. And there are **two** questions
 you can ask about it. They're different questions, and they're the heart of this lecture.
@@ -639,7 +695,7 @@ the data. It's honest at every horizon, and it's too wide to order against at al
 
 ---
 
-# ▶ SLIDE 18 — Honest, and Too Wide to Order Against
+# ▶ SLIDE 20 — Honest, and Too Wide to Order Against
 
 *(This is the sentence of the lecture.)*
 
@@ -693,13 +749,13 @@ you something true about how much you actually know. That's worth far more than 
 
 ---
 
-# ▶ SLIDE 19 — Section divider: Key Takeaways
+# ▶ SLIDE 21 — Section divider: Key Takeaways
 
 This last section pulls together what structural models are for.
 
 ---
 
-# ▶ SLIDE 20 — Lecture 11, Part 1: Key Takeaways
+# ▶ SLIDE 22 — Lecture 11, Part 1: Key Takeaways
 
 Here are the main points.
 
@@ -733,6 +789,6 @@ ten series and some of them barely have any data, and it starts with a question 
 
 ---
 
-# ▶ SLIDE 21 — References
+# ▶ SLIDE 23 — References
 
 *(Advance and close. No narration is needed.)*
