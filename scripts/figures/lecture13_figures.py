@@ -709,8 +709,61 @@ def skill_bars() -> None:
     save(fig, "skill_bars")
 
 
+# ================================================================== the October exploration
+EXPLORATION = ROOT / "explorations" / "transformer-features" / "output" / "validation_choice.csv"
+LAB7_FFN = 1084      # Lab 7's printed mean test RMSE, weight_decay 0 (docs/labs/Lecture07_lab.html)
+
+
+def exploration() -> None:
+    """The networks retrained: the labs' result, the same inputs retrained (shuffled batches,
+    epochs chosen on a validation block), and the feature set chosen on validation. The retrained
+    numbers are read from the exploration's own results file; the labs' RNN, LSTM and Transformer
+    are the scoreboard's, so the two slides cannot disagree. Same chart as the Canvas page built
+    from explorations/transformer-features/report.qmd.
+    """
+    m = measured()
+    b = m["board"]
+    labs = {"ffn": LAB7_FFN, "rnn": round(b["rnn"]), "lstm": round(b["lstm"]),
+            "transformer": round(b["transformer"])}
+    assert (labs["rnn"], labs["lstm"], labs["transformer"]) == (805, 998, 990), labs
+    lasso = round(b["lasso"])
+    choice = pd.read_csv(EXPLORATION)
+    names = {"ffn": "Feedforward", "rnn": "RNN", "lstm": "LSTM", "transformer": "Transformer"}
+    order = ["transformer", "lstm", "rnn", "ffn"]
+
+    fig, ax = plt.subplots(figsize=sz(14.5, 4.6))
+    for y, key in enumerate(order):
+        same = choice[(choice.model == key) & (choice.features == "A")].test_mean.item()
+        best = choice[(choice.model == key) & choice.chosen_on_validation].test_mean.item()
+        xs = [labs[key], same, best]
+        ax.plot([min(xs), max(xs)], [y, y], color="#A3A3A3", lw=2, zorder=1)
+        ax.scatter(labs[key], y, s=80, facecolor="white", edgecolor=GRAY, lw=2, zorder=3,
+                   label="the labs' result" if y == 0 else None)
+        ax.scatter(same, y, s=80, color=CRIMSON, zorder=3,
+                   label="same inputs, retrained" if y == 0 else None)
+        ax.scatter(best, y, s=80, color=BLUE, marker="D", zorder=4,
+                   label="extra features, chosen on validation" if y == 0 else None)
+        print(f"    {names[key]:12s} labs {labs[key]:,}  retrained {same:,.0f}  features {best:,.0f}")
+    ax.axvline(lasso, color=BLACK, ls=(0, (4, 3)), lw=1.2, zorder=2)
+    ax.text(lasso + 6, 3.42, f"LASSO {lasso}", fontsize=12, va="bottom", color=BLACK)
+    ax.set_yticks(range(4))
+    ax.set_yticklabels([names[k] for k in order], fontsize=12)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(700, 1100)
+    ax.set_ylim(-0.6, 3.85)
+    ax.set_xticks([700, 800, 900, 1000, 1100])
+    ax.set_xticklabels(["700", "800", "900", "1,000", "1,100"], fontsize=11)
+    ax.set_xlabel("test RMSE, weekly units (lower is better)", fontsize=11)
+    ax.grid(axis="x", color="#E4E4E7")
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=3, frameon=False, fontsize=11,
+              handletextpad=0.3, columnspacing=1.2)
+    save(fig, "exploration")
+
+
 FIGURES = {"scoreboard": scoreboard, "christmas_squares": christmas_squares,
-           "cv_splits": cv_splits, "skill_bars": skill_bars}
+           "cv_splits": cv_splits, "skill_bars": skill_bars, "exploration": exploration}
 
 
 if __name__ == "__main__":
