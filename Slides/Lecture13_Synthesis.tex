@@ -101,6 +101,29 @@
   fraction of their parameters, at the training budget each was measured at.
 \end{frame}
 
+% --- Slide: the networks retrained ------------------------------------------------
+% Figure: scripts/figures/lecture13_figures.py (exploration), from
+% explorations/transformer-features/output/; the Canvas page "Did the Networks Lose Fairly?".
+\begin{frame}{A Second Look: Did the Networks Lose Fairly?}
+  \vspace{-0.15cm}
+  \begin{center}
+    \includegraphics[height=3.5cm]{../Figures/Lecture13_Synthesis/exploration.pdf}
+  \end{center}
+  \vspace{-0.4cm}
+  {\small
+  \begin{itemize}\itemsep1pt
+    \item Retrained in October, with shuffled batches: all four improved, by 22 to 184.
+    \item The LSTM was undertrained: 975 at 30 epochs, 813 at the length validation chose.
+    \item The best network, an RNN with the LASSO's features, scored 743, a tie with the LASSO.
+      The CNN was not re-run.
+  \end{itemize}
+  }
+  \begin{keybox}
+    {\small For your project: split by time, then shuffle the training batches with a fixed seed,
+    and choose the number of epochs on a validation block.}
+  \end{keybox}
+\end{frame}
+
 % =============================================================================
 \section{What the Results Taught}
 % =============================================================================
@@ -132,14 +155,15 @@
   could name.
   \begin{center}
     {\small
-    \begin{tabular}{p{3.6cm}p{8.7cm}}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{9.0cm}}
       \toprule
-      \textbf{LSTM lost to a plain RNN} & At three windows, \emph{at a fixed 30-epoch budget}; at
-      26 weeks they tie by 100 epochs. Gating fixes forgetting, and with 91\% of the variance
-      between series there is little to forget. \\[3pt]
-      \textbf{Transformer lost to an RNN} & 67{,}329 parameters against roughly \textbf{100
-      effectively independent} 52-week blocks --- ours overlap 98\%. \\[3pt]
-      \textbf{CNNs lost to LASSO} & Their 26-week window held no annual lag; LASSO was handed one. \\[3pt]
+      \textbf{LSTM lost to a plain RNN} & At the labs' \emph{fixed 30 epochs}; trained longer, with
+      shuffled batches, they tie (773 against 779). Gating fixes forgetting, and with 91\% of the
+      variance between series there is little to forget. \\ \addlinespace[2pt]
+      \textbf{Transformer lost to an RNN} & Still lost when retrained (840 against 779). 67{,}329 parameters
+      against roughly \textbf{100 effectively independent} 52-week blocks. \\ \addlinespace[2pt]
+      \textbf{CNNs lost to LASSO} & Their 26-week window held no annual lag; LASSO was handed one.
+      Not retrained. \\ \addlinespace[2pt]
       \textbf{Tuning bought nothing measurable} & Nine fits and a 3-unit change, against a
       \textbf{seed spread of 20--90} at one fixed config. CV improved; test did not. \\
       \bottomrule
@@ -414,7 +438,7 @@
     {\small
     \begin{enumerate}\itemsep3pt
       \item \textbf{Compute the benchmark first.} It says whether the rest was worth doing.
-      \item \textbf{Match the method to the problem}: our most advanced finished fifth.
+      \item \textbf{Match the method to the problem}: our most advanced finished fifth, retrained or not.
       \item \textbf{One idea recurs:} fit against complexity, one parameter setting the rate.
       \item \textbf{Split by time, always.} Leakage does not crash; it flatters.
       \item \textbf{Diagnostics check the model, not the question.} Held-out data and a DAG caught our worst two.
@@ -425,7 +449,7 @@
   \end{keybox}
 
   \vspace{0.05cm}
-  \muted{\itshape The libraries will change. The habits are the transferable part.}
+  \muted{\itshape The libraries will change. The habits transfer.}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{References}

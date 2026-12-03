@@ -2,7 +2,7 @@
 
 **ECON 8310: Business Forecasting · Synthesis: What the Results Taught Us**
 
-Deck: `Slides/Lecture13_Synthesis.pdf` (22 pages) · Measured runtime: see the timing guide
+Deck: `Slides/Lecture13_Synthesis.pdf` (23 pages) · Measured runtime: see the timing guide
 
 ---
 
@@ -12,7 +12,7 @@ Deck: `Slides/Lecture13_Synthesis.pdf` (22 pages) · Measured runtime: see the t
 - *Italic parentheticals* are stage directions. **[pause]** means stop for a beat.
 - Week 15 on the syllabus. **Deliberately has no lab** — the session is this synthesis followed
   by project work time, so budget for questions about their projects.
-- Slides 14 and 15 are the heart of it. The split — bugs in the code versus a correct program
+- Slides 15 and 16 are the heart of it. The split — bugs in the code versus a correct program
   answering the wrong question — is the most durable thing in the hour.
 
 ---
@@ -134,16 +134,73 @@ reorganized an entire field. It means they're **mismatched to this problem**, an
 this lecture is about learning to see that mismatch in advance, rather than after nine hours of
 fitting.
 
+Before we draw lessons from that ranking, there's one more measurement to show you, because it
+changes part of the story for the networks.
+
 ---
 
-# ▶ SLIDE 6 — Section divider: What the Results Taught
+# ▶ SLIDE 6 — A Second Look: Did the Networks Lose Fairly?
+
+In October, after the networks had all finished behind the LASSO, we went back and asked whether
+they had lost fairly. The LASSO had been given carefully built features and a tuned penalty. The
+networks had been trained the way the labs train them, which is set up so that every run repeats
+exactly, not for the best possible score. So we retrained four of them, the feedforward network,
+the RNN, the LSTM, and the Transformer, and changed one thing at a time.
+
+*(Point at the chart.)*
+
+Each row is one network. The hollow circle is the lab's result, the number on the scoreboard. The
+red dot is the same network with the same inputs, retrained. The blue diamond adds the information
+the LASSO had, with the feature set chosen on a validation block. The dashed line is the LASSO, at
+seven forty-four.
+
+*(Point at the first bullet.)*
+
+The first change was the order of the training batches. The labs set shuffle to false, which
+serves the training windows one series at a time, and that's what keeps every run identical.
+Shuffling the batches after the time split is still safe, because every training window still ends
+before the test period. At the labs' own training lengths, it improved all four networks, by
+twenty-two to one hundred eighty-four.
+
+*(Point at the second bullet.)*
+
+The second finding is that the LSTM was undertrained. At the labs' thirty epochs it scored nine
+seventy-five. When a validation block, the last year of the training period, chose the number of
+epochs instead, it picked between one hundred thirty-nine and one hundred forty-eight, and the LSTM
+scored eight thirteen.
+
+*(Point at the third bullet.)*
+
+And the best network, an RNN given the same information the LASSO had, scored seven forty-three.
+The LASSO scored seven forty-four. That's a tie, not a win, and no network clearly beat the LASSO.
+The CNN from Lab 8, the CNN lab, wasn't part of this, so its number on the scoreboard stands as
+measured.
+
+**[pause]**
+
+So the scoreboard's numbers are correct for the way the labs trained the models. What changes is
+the lesson drawn from them. The networks trailed the LASSO largely because of how they were
+trained, and with fair training the best of them only ties a linear model with forty-six
+coefficients.
+
+*(Point at the box.)*
+
+That's why the box is about your project. If you use a network, split by time first, then shuffle
+the training batches with a fixed seed, and choose the number of epochs on a validation block taken
+from the training period, never on the test weeks.
+
+*(If you have posted the Canvas page "Did the Networks Lose Fairly?", point students to it here.)*
+
+---
+
+# ▶ SLIDE 7 — Section divider: What the Results Taught
 
 The next section covers three lessons, and each one came out of a measurement rather than out of
 anyone's opinion.
 
 ---
 
-# ▶ SLIDE 7 — Lesson 1: The Benchmark Is a Real Competitor
+# ▶ SLIDE 8 — Lesson 1: The Benchmark Is a Real Competitor
 
 Let's start with the lesson that should make you the most uncomfortable.
 
@@ -228,20 +285,22 @@ If you take one thing from fourteen weeks, take that.
 
 ---
 
-# ▶ SLIDE 8 — Lesson 2: More Sophisticated Did Not Mean Better
+# ▶ SLIDE 9 — Lesson 2: More Sophisticated Did Not Mean Better
 
 Four times in this course, the more advanced method failed to win. And each time, we could **name
 the reason**, which is the part that matters.
 
 *(Walk the table.)*
 
-The first time, the LSTM lost to a plain RNN. It lost at three window lengths, at a fixed
-thirty-epoch budget. At twenty-six weeks, given a hundred epochs, the two tie, so even the honest
-version of this result is "no gain," not "the LSTM is worse." Gating fixes long-range forgetting,
+The first time, the LSTM lost to a plain RNN, at the labs' fixed budget of thirty epochs. As slide
+six showed, much of that was the budget. Trained longer, with shuffled batches, it scored
+seven seventy-three against the RNN's seven seventy-nine, which is a tie. So the honest version of
+this result is "no gain," not "the LSTM is worse." Gating fixes long-range forgetting,
 and ninety-one percent of this panel's variance is between series, so there's very little to
 forget. The LSTM had four times the parameters, and they bought no gain.
 
-The second time, the Transformer lost to an RNN. It had sixty-seven thousand three hundred
+The second time, the Transformer lost to an RNN, and it still lost when we retrained both, eight
+forty against seven seventy-nine. It had sixty-seven thousand three hundred
 twenty-nine parameters, about fifteen times as many as the RNN. Its advantages are advantages
 **at scale**, and our data isn't scale. We trained on five thousand one hundred sixty windows, each
 fifty-two weeks long, but neighboring windows overlap by ninety-eight percent. Together they hold only about a
@@ -249,7 +308,8 @@ hundred effectively independent blocks of fifty-two weeks, which is roughly a hu
 data.
 
 The third time, the CNNs lost to the LASSO, because their twenty-six-week window held no annual
-lag, and the LASSO was handed one as a column.
+lag, and the LASSO was handed one as a column. The CNN wasn't part of the October retraining, so that
+result stands as measured.
 
 And the last time, tuning bought nothing measurable: nine fits produced a three-unit change.
 
@@ -277,7 +337,7 @@ on large corpora. Those are real capabilities, and they simply weren't needed he
 
 ---
 
-# ▶ SLIDE 9 — Lesson 2, Continued: A Problem This Data Does Not Have
+# ▶ SLIDE 10 — Lesson 2, Continued: A Problem This Data Does Not Have
 
 *(Two panels from Lecture 9 Part 1, with the same data and the same numbers.)*
 
@@ -314,7 +374,7 @@ didn't apply." That second statement is worth something. The first is just cynic
 
 ---
 
-# ▶ SLIDE 10 — Lesson 3: One Idea Appeared Six Times
+# ▶ SLIDE 11 — Lesson 3: One Idea Appeared Six Times
 
 *(This is the intellectual spine of the course. Deliver it slowly.)*
 
@@ -356,13 +416,13 @@ one of the first useful questions to ask is where its complexity penalty is, and
 
 ---
 
-# ▶ SLIDE 11 — Section divider: Choosing a Method
+# ▶ SLIDE 12 — Section divider: Choosing a Method
 
 Next comes a decision guide, built from what we actually measured.
 
 ---
 
-# ▶ SLIDE 12 — Which Method, When
+# ▶ SLIDE 13 — Which Method, When
 
 *(A practical slide. Walk it briskly; students will photograph it.)*
 
@@ -400,14 +460,14 @@ answer, which is what Lectures 10 through 12, the Bayesian part of the course, w
 
 ---
 
-# ▶ SLIDE 13 — Section divider: Doing It Honestly
+# ▶ SLIDE 14 — Section divider: Doing It Honestly
 
 This section is about doing the work honestly, because the errors in this field don't announce
 themselves.
 
 ---
 
-# ▶ SLIDE 14 — Errors That Fail Silently I: the Pipeline
+# ▶ SLIDE 15 — Errors That Fail Silently I: the Pipeline
 
 Every error on this slide produces a confident, plausible, **wrong** answer, with no error
 message. And every one of them is a bug in the code.
@@ -453,7 +513,7 @@ to break.
 
 ---
 
-# ▶ SLIDE 15 — Errors That Fail Silently II: the Code Was Fine
+# ▶ SLIDE 16 — Errors That Fail Silently II: the Code Was Fine
 
 *(This is the most important slide in the deck. Slow right down.)*
 
@@ -500,7 +560,7 @@ weeks of this course have been aimed at the second one.
 
 ---
 
-# ▶ SLIDE 16 — The Day Every Model in This Course Fails
+# ▶ SLIDE 17 — The Day Every Model in This Course Fails
 
 *(Figure up. This is the last new result of the course, so give it room.)*
 
@@ -576,7 +636,7 @@ Knowing where the whole toolkit stops working is part of knowing how to use it.
 
 ---
 
-# ▶ SLIDE 17 — What a Defensible Forecast Report Contains
+# ▶ SLIDE 18 — What a Defensible Forecast Report Contains
 
 So what does good work actually look like when you hand it to someone?
 
@@ -614,7 +674,7 @@ for getting the flattering number.
 
 ---
 
-# ▶ SLIDE 18 — Where You Do This Yourself
+# ▶ SLIDE 19 — Where You Do This Yourself
 
 That brings us to the final project, because it asks for exactly the report on the previous slide,
 on data of your choosing.
@@ -643,21 +703,21 @@ made it win. This is where the course is actually assessed.
 
 That last row isn't a formality, and it's where the grade actually lives.
 
-Every scoreboard in this course came with a **reason**. The LSTM lost because gating solves a
-problem this data doesn't have. The CNN lost because its twenty-six-week window held no annual
+Every scoreboard in this course came with a **reason**. The LSTM lost at the labs' budget because gating
+solves a problem this data doesn't have, and it tied once it was trained long enough. The CNN lost because its twenty-six-week window held no annual
 lag. The Transformer lost because its advantages are advantages at scale.
 
 A project that reports a ranking without a reason has done the computation, but not the work.
 
 ---
 
-# ▶ SLIDE 19 — Section divider: Where to Go Next
+# ▶ SLIDE 20 — Section divider: Where to Go Next
 
 To finish, here's what we left out, and what to read next.
 
 ---
 
-# ▶ SLIDE 20 — What This Course Did Not Cover
+# ▶ SLIDE 21 — What This Course Did Not Cover
 
 Here are some honest gaps, so that you know what you don't know.
 
@@ -707,7 +767,7 @@ Detecting that early is a field of its own, and it's worth knowing that the fiel
 
 ---
 
-# ▶ SLIDE 21 — Closing
+# ▶ SLIDE 22 — Closing
 
 *(Seven points, at a steady pace. This is the last thing they hear.)*
 
@@ -717,7 +777,8 @@ First, **compute the benchmark** before anything else. It's often close, and it'
 that tells you whether your work was worth doing.
 
 Second, **match the method to the problem**, not to the date the paper was published. The most
-advanced model on our data, the Transformer, finished fifth.
+advanced model on our data, the Transformer, finished fifth, and when we retrained the networks
+more carefully, it finished fifth again.
 
 Third, remember that **one idea recurs**: fit against complexity, with a parameter setting the
 rate. We saw it six times, under six names.
@@ -745,6 +806,6 @@ Thank you, and good luck with the project.
 
 ---
 
-# ▶ SLIDE 22 — References
+# ▶ SLIDE 23 — References
 
 *(Advance and close. No narration needed.)*

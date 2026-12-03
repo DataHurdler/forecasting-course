@@ -82,6 +82,23 @@ Every model in this course, on the M5 weekly panel — same 30 series, same held
 
 **Not the ordering anyone predicts in Week 1.** A 46-coefficient linear model is on top; the Transformer and the LSTM finished fifth and sixth of eight, behind a plain RNN with a fraction of their parameters, at the training budget each was measured at.
 
+---
+
+## A Second Look: Did the Networks Lose Fairly?
+
+<!-- Figure: scripts/figures/lecture13_figures.py (exploration), from explorations/transformer-features/output/; the Canvas page "Did the Networks Lose Fairly?". -->
+![](../Figures/Lecture13_Synthesis/exploration.svg){fig-align="center" height="245px"}
+
+::: {.smaller}
+- Retrained in October, with shuffled batches: all four improved, by 22 to 184.
+- The LSTM was undertrained: 975 at 30 epochs, 813 at the length validation chose.
+- The best network, an RNN with the LASSO's features, scored 743, a tie with the LASSO. The CNN was not re-run.
+:::
+
+::: {.keybox}
+For your project: split by time, then shuffle the training batches with a fixed seed, and choose the number of epochs on a validation block.
+:::
+
 # What the Results Taught
 
 Three lessons that came out of measurements, not out of anyone's opinion.
@@ -107,9 +124,9 @@ Four times this course, the more advanced method failed to win — and each time
 
 | | |
 |---|---|
-| **LSTM lost to a plain RNN** | At three windows, *at a fixed 30-epoch budget*; at 26 weeks they tie by 100 epochs. Gating fixes forgetting, and with 91% of the variance between series there is little to forget. |
-| **Transformer lost to an RNN** | 67,329 parameters against roughly **100 effectively independent** 52-week blocks — ours overlap 98%. |
-| **CNNs lost to LASSO** | Their 26-week window held no annual lag; LASSO was handed one. |
+| **LSTM lost to a plain RNN** | At the labs' *fixed 30 epochs*; trained longer, with shuffled batches, they tie (773 against 779). Gating fixes forgetting, and with 91% of the variance between series there is little to forget. |
+| **Transformer lost to an RNN** | Still lost when retrained (840 against 779). 67,329 parameters against roughly **100 effectively independent** 52-week blocks. |
+| **CNNs lost to LASSO** | Their 26-week window held no annual lag; LASSO was handed one. Not retrained. |
 | **Tuning bought nothing measurable** | Nine fits and a 3-unit change, against a **seed spread of 20–90** at one fixed config. CV improved; test did not. |
 
 **None of these means the losing method is bad** — each solves a problem this data does not have: long dependency chains, large corpora.
@@ -282,7 +299,7 @@ What we left out, and what to read.
 
 ::: {.keybox}
 1. **Compute the benchmark first.** It says whether the rest was worth doing.
-2. **Match the method to the problem**: our most advanced finished fifth.
+2. **Match the method to the problem**: our most advanced finished fifth, retrained or not.
 3. **One idea recurs:** fit against complexity, one parameter setting the rate.
 4. **Split by time, always.** Leakage does not crash; it flatters.
 5. **Diagnostics check the model, not the question.** Held-out data and a DAG caught our worst two.
@@ -290,7 +307,7 @@ What we left out, and what to read.
 7. **Know what the forecast is for.** Decisions need a distribution.
 :::
 
-[The libraries will change. The habits are the transferable part.]{.neutral}
+[The libraries will change. The habits transfer.]{.neutral}
 
 ---
 
