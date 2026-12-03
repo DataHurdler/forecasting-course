@@ -273,6 +273,10 @@ ranks the figures and algebra-to-geometry swaps for every deck and tracks which 
 (every deck has its first figure and the shared geometry pictures as of 2026-10-13, and every non-Low candidate as of 2026-10-18); slide text is kept to about 90 words a frame (`python3 scripts/slide_word_counts.py`). Figure generators live in `scripts/figures/lectureNN_figures.py`.
 **Site status:** `docs/` carries all 16 weeks (Week 15 is the synthesis, Week 16 the project presentations) — slides (HTML only -- PDFs are deliberately not published), 14 labs,
 11 homework submissions, and the syllabus, datasets guide and project rubric as HTML.
+**Owner decisions, 2026-12-03:** Lecture 12 stays as it is for now (the DAG frame keeps its place).
+Lecture 13 carries the October exploration (`explorations/transformer-features/`): its scoreboard
+keeps the labs' numbers, and a slide after it shows the networks retrained. The labs, Homework 5
+and its key, Lecture 9 Part 1, and the book preface keep the labs' conclusions until decided.
 **Note:** The pre-redesign lecture set (Lecture01_Intro through Lecture12_Capstone) was removed in the Fall 2026 cleanup; it remains recoverable from git history. Its QA reports were kept in `quality_reports/`. Its lab notebooks (`scripts/Lecture*.ipynb`) were **deleted 2026-08-31**: they had been kept as "the only worked Python outside Homework/", which stopped being true once the 14 executable labs landed, and their filenames collided with the current numbering (`Lecture10_NeuralNets.ipynb` beside a Lecture 10 that is Bayesian Foundations). They loaded `statsmodels` toy data, never the course datasets. Recoverable from git history.
 
 | Lecture | Beamer | Quarto | Key Content |
