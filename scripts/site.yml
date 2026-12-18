@@ -112,6 +112,10 @@ weeks:
     text: Slides
   - href: labs/Lecture07_lab.html
     text: Lab 7
+  assignment:
+    href: homework/HW05_Part1_FFN_CNN.html
+    text: Assignment 5 Part 1
+    dueon: due Week 9
   lecture: Lecture 7
 - label: Week 8
   title: CNN Architectures
@@ -121,10 +125,6 @@ weeks:
     text: Slides
   - href: labs/Lecture08_lab.html
     text: Lab 8
-  assignment:
-    href: homework/HW05_Part1_FFN_CNN.html
-    text: Assignment 5 Part 1
-    dueon: due Week 9
   lecture: Lecture 8
 - label: Week 9
   title: RNNs and LSTMs
@@ -139,6 +139,10 @@ weeks:
     text: Lab 9 &middot; Part 1
   notes:
   - Final project proposal due.
+  assignment:
+    href: homework/HW05_Part2_Sequence.html
+    text: Assignment 5 Part 2
+    dueon: due Week 11
   lecture: Lecture 9 Part 1
 - label: Week 10
   title: Transformers
@@ -148,10 +152,6 @@ weeks:
     text: Slides
   - href: labs/Lecture09_Part2_lab.html
     text: Lab 9 &middot; Part 2
-  assignment:
-    href: homework/HW05_Part2_Sequence.html
-    text: Assignment 5 Part 2
-    dueon: due Week 11
   lecture: Lecture 9 Part 2
 - label: Week 11
   title: Bayesian Statistics I &mdash; Foundations

@@ -324,6 +324,10 @@ Rossmann is **complete** — no Rossmann reference remains in `Homework/` or `La
 **Status:** All 11 submissions written and rendering. Each part's checklist states its own prompt
 budget, and the folder stem is also the commit-message prefix and the key in the student repo's
 `policy/homework_limits.json` (e.g. `hw06_part1`).
+An assignment is released in the week of the last lecture it covers (`scripts/site.yml`, whose
+`assignment:` entry also places its Canvas page). The exception is Assignment 5's first two parts.
+Part 1 goes out in Week 7 and Part 2 in Week 9, so students see each one a week early and have two
+weeks to finish it (owner, December 18, 2026).
 **Data prep:** Run each once from the repo root:
 `python scripts/prep_m5.py` → `data/processed/m5_weekly.csv`, `m5_daily.csv`
 `python scripts/prep_fred.py` → `fred_monthly.csv` (L02 Granger; no API key)
