@@ -218,7 +218,7 @@ Their own instruction files do not load in a session started here, so the rules 
 stated here.
 
 - **`../forecasting-instructor`** (**private**; this repo and the student repo are **public**).
-  It holds the 11 solution keys, their recording scripts, the Canvas page generators, and
+  It holds the 12 solution keys, their recording scripts, the Canvas page generators, and
   `grade_check.py`.
   - **A solution key never enters this repo or the student repo.** The copies under
     `Homework/solutions/` and `Narration/HW*_solutions_script.md` in this working tree are ignored
@@ -281,7 +281,7 @@ stated here.
 ranks the figures and algebra-to-geometry swaps for every deck and tracks which decks are built
 (every deck has its first figure and the shared geometry pictures as of 2026-10-13, and every non-Low candidate as of 2026-10-18); slide text is kept to about 90 words a frame (`python3 scripts/slide_word_counts.py`). Figure generators live in `scripts/figures/lectureNN_figures.py`.
 **Site status:** `docs/` carries all 16 weeks (Week 15 is the synthesis, Week 16 the project presentations) — slides (HTML only -- PDFs are deliberately not published), 14 labs,
-11 homework submissions, and the syllabus, datasets guide and project rubric as HTML.
+12 homework submissions, and the syllabus, datasets guide and project rubric as HTML.
 **Owner decisions, 2026-12-03:** Lecture 12 stays as it is for now (the DAG frame keeps its place).
 Lecture 13 carries the October exploration (`explorations/transformer-features/`): its scoreboard
 keeps the labs' numbers, and a slide after it shows the networks retrained. The labs, Homework 5
@@ -321,13 +321,17 @@ Christmas closures (units = 0 on 25 Dec, five years; `is_event` fires on 158 day
 are closures), which needs no second dataset. The migration off
 Rossmann is **complete** — no Rossmann reference remains in `Homework/` or `Labs/`.
 
-**Status:** All 11 submissions written and rendering. Each part's checklist states its own prompt
+**Status:** All 12 submissions written and rendering. Each part's checklist states its own prompt
 budget, and the folder stem is also the commit-message prefix and the key in the student repo's
 `policy/homework_limits.json` (e.g. `hw06_part1`).
 An assignment is released in the week of the last lecture it covers (`scripts/site.yml`, whose
 `assignment:` entry also places its Canvas page). The exception is Assignment 5's first two parts.
 Part 1 goes out in Week 7 and Part 2 in Week 9, so students see each one a week early and have two
-weeks to finish it (owner, December 18, 2026).
+weeks to finish it (owner, December 18, 2026). Assignment 3 is split in two, one part per lecture:
+Part 1, Decision Trees (Lecture 4, with a cost-complexity pruning question; budget 5), and Part 2,
+Random Forests (Lecture 5; budget 8), with a key, script, and walkthrough per part. That makes 12
+submissions at 50 points, the 600 homework points (owner, December 18, 2026;
+`quality_reports/plans/2026-12-18_split-assignment-3.md`).
 **Data prep:** Run each once from the repo root:
 `python scripts/prep_m5.py` → `data/processed/m5_weekly.csv`, `m5_daily.csv`
 `python scripts/prep_fred.py` → `fred_monthly.csv` (L02 Granger; no API key)
@@ -341,7 +345,8 @@ weeks to finish it (owner, December 18, 2026).
 | 1a | `HW01_Part1_ETS.qmd` ✓ | L01 | Weekly, Store 1 | 4 | ETS (SES/Holt/HW), held-out RMSE/MAE |
 | 1b | `HW01_Part2_ARIMA_VAR.qmd` ✓ | L02 | Weekly, CA_1 + CA_3 FOODS | 8 | ARIMA walk-forward CV, VAR, Granger causality, method comparison |
 | 2 | `HW02_GAMs.qmd` ✓ | L03 | **M5 daily, CA_1 FOODS** | 10 | Prophet components + SNAP/event regressors, pyGAM cyclic spline, seasonal-naive benchmark |
-| 3 | `HW03_Trees_RF.qmd` ✓ | L04 + L05 | **M5 weekly, 30 series** | 12 | Tree visualization, RF + OOB, MDI vs permutation with planted noise controls, walk-forward CV |
+| 3a | `HW03_Part1_Trees.qmd` ✓ | L04 | **M5 weekly, 30 series** | 5 | Tree visualization, depth trade-off, cost-complexity pruning chosen on time-ordered folds |
+| 3b | `HW03_Part2_Forests.qmd` ✓ | L05 | **M5 weekly, 30 series** | 8 | RF + OOB, MDI vs permutation with planted noise controls, walk-forward CV |
 | 4 | `HW04_XGBoost_Regularization.qmd` ✓ | L06 | **M5 weekly, 46 engineered features** | 12 | XGBoost tuning incl. `reg_lambda`, LASSO path, per-mix alpha tuning, cross-model CV |
 | 5a | `HW05_Part1_FFN_CNN.qmd` ✓ | L07 + L08 | M5 weekly, window 26 | 9 | Windowing Dataset, FFN, 1D CNN, receptive-field experiment |
 | 5b | `HW05_Part2_Sequence.qmd` ✓ | L09 | M5 weekly, window 52 | 10 | Vanilla RNN, LSTM, Transformer + positional-encoding ablation |

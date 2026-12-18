@@ -1,5 +1,5 @@
 ---
-title: "Homework 3: Decision Trees and Random Forests"
+title: "Homework 3, Part 1: Decision Trees"
 subtitle: "ECON 8310: Business Forecasting — University of Nebraska at Omaha"
 author: "Add your name here"
 format:
@@ -18,15 +18,17 @@ execute:
 
 # Overview
 
+Homework 3 comes in two parts. **Part 1 (this document)** covers decision trees and is due before class in Week 5. It uses only material from Lecture 4. **Part 2** covers random forests, feature importance, and walk-forward validation, and is due before class in Week 6, after Lecture 5.
+
+Each part has its own context prompt, its own prompt budget, and its own submission. Do not start Part 2 until Part 1 is submitted.
+
 This homework shifts from time series methods to machine learning approaches for forecasting. Decision trees and random forests reframe the problem as supervised learning: rather than modeling a single series through time, each store-category-week row becomes an independent training example, and lagged unit sales carry the temporal information that would otherwise live inside a model like ARIMA or ETS. These methods require no stationarity assumptions and discover nonlinear interactions automatically — for example, the effect of a SNAP benefit week may differ sharply between food and hobby categories, and a tree will split on both features without any manual interaction term.
 
-**Learning objectives.** By the end of this assignment you will be able to:
+**Learning objectives.** By the end of Part 1 you will be able to:
 
 - Engineer lag and calendar features to turn a time series problem into a supervised learning problem
 - Fit and visualize a decision tree, and connect the splitting structure to business intuition
-- Fit a Random Forest and interpret its out-of-bag (OOB) error estimate
-- Compare mean decrease in impurity (MDI) vs permutation feature importance and articulate when each is trustworthy
-- Implement a walk-forward cross-validation loop for tree-based models
+- Choose a tree's size by cost-complexity pruning, using time-ordered folds of the training weeks and never the test set
 
 ---
 
@@ -41,8 +43,6 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.tree import DecisionTreeRegressor, export_text, plot_tree
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.inspection import permutation_importance
 from sklearn.metrics import mean_squared_error
 import warnings
 warnings.filterwarnings('ignore')
@@ -127,39 +127,39 @@ worth more marks than quietly reporting a number you do not believe.
 Paste the block below as the very first message in your assistant session before sending any questions. This sets the context that all subsequent prompts build on and does **not** count against your prompt budget.
 
 ```
-I am working on Homework 3 for ECON 8310: Business Forecasting at the University of Nebraska at Omaha.
+I am working on Homework 3, Part 1 for ECON 8310: Business Forecasting at the University of Nebraska at Omaha.
 
 Dataset: M5/Walmart — weekly aggregated, 30 store-category series (10 stores across CA/TX/WI, 3 categories each), at `data/processed/m5_weekly.csv`. Columns: store_id, cat_id, state_id, week_start, units (target), avg_price, snap_days, event_days, and lagged units (units_lag1 through units_lag4, units_lag52).
 
-This homework covers Decision Trees and Random Forests for sales forecasting using scikit-learn. I will ask you questions one at a time. For each:
+Part 1 covers decision trees for sales forecasting using scikit-learn, including cost-complexity pruning. Part 2, which I will do later in a separate session, covers random forests. I will ask you questions one at a time. For each:
 1. Write clean, well-commented Python code that runs end-to-end
 2. Explain what the output means so that I understand it — but do NOT draft the written
    answers I submit. The interpretation and business-recommendation sections are mine to
    write, in my own words.
 
-My prompt budget is 12 (this context prompt is excluded). I will label each question before asking.
+My prompt budget for Part 1 is 5 (this context prompt is excluded). I will label each question before asking.
 
 
 Repository rules — these apply to every prompt in this thread:
 - If you cannot write files or run git — a browser chat cannot — then the file and commit
   rules below are mine to carry out, not yours. Tell me what to write and what to commit,
   and I will do it. Everything else in this list still applies to you.
-- My submission folder is `submissions/hw03_<my_name>/`. Put everything there.
+- My submission folder is `submissions/hw03_part1_<my_name>/`. Put everything there.
 - Keep a `PROMPT_LOG.md` in that folder. For every prompt I send, append a block:
       ### Prompt <n> — YYYY-MM-DD HH:MM
       <my prompt, verbatim>
   Numbered from 1, in order. Never edit or delete an earlier entry. If your tool cannot write
   files, I will paste them in myself.
 - After finishing the work for each prompt, make exactly one git commit:
-  `hw03 prompt <prompt_id>: <short summary>`
-- If a prompt would take me past my budget of 12, do not do the work. Reply exactly
+  `hw03_part1 prompt <prompt_id>: <short summary>`
+- If a prompt would take me past my budget of 5, do not do the work. Reply exactly
   PROMPT_LIMIT_REACHED, and still log that prompt.
 - Never modify `AGENTS.md`, anything in `assignments/`, or anything in `policy/`.
 
-Confirm by responding with: HW03_CONTEXT_ACK
+Confirm by responding with: HW03P1_CONTEXT_ACK
 ```
 
-Submit this text as **`INITIAL_PROMPT.md`** in your submission folder.
+Submit this text as **`INITIAL_PROMPT.md`** in your Part 1 submission folder.
 :::
 
 ---
@@ -199,7 +199,7 @@ cutoff = pd.Timestamp("2015-05-17")     # holds out the final ~53 weeks
 
 As a sanity check before modeling, compute the **seasonal-naive benchmark** on the test set:
 predict each store-category-week using `units_lag52` (the same week last year). Every model in
-this assignment should beat it. Report its RMSE and carry the number forward to Q5.
+this assignment should beat it. Report its RMSE and keep it: Q3 compares every tree against it.
 
 > **Your response:** Why must you use a temporal (not random) split for time series forecasting? What would go wrong with a random split?
 
@@ -232,139 +232,75 @@ The `FEATURES` and `TARGET` variables, and the train/test arrays from Q1, are al
 
 ---
 
-## Q3 — Random Forest
+## Q3 — Choosing the Tree's Size Without the Test Set
 
-*(Suggested prompts: 2)*
+*(Suggested prompts: 1)*
 
-A Random Forest grows many decision trees on bootstrap samples of the data and averages their predictions. By training each tree on a different random subset of rows — and considering only a random subset of features at each split — the ensemble reduces the variance that makes individual deep trees unreliable. One by-product of bootstrap sampling is that roughly one-third of the training rows are left out of each tree: these out-of-bag (OOB) samples can be used to produce an internal validation score without touching the held-out test set.
+Q2 compared two depths on the test set. That shows the trade-off, but it is not a way to choose.
+A size picked because it scored best on the test year has used the test year, and its test RMSE
+stops being an honest estimate of how the tree will do on the next one. Lecture 4's way to choose
+is cost-complexity pruning: grow the tree out fully, then charge a penalty $\alpha$ for every leaf
+and cut back the branches that do not pay for themselves. A larger $\alpha$ gives a smaller tree.
+In scikit-learn the penalty is `ccp_alpha`, and you choose it by cross-validation on the training
+weeks alone.
 
-Fit a `RandomForestRegressor` with `n_estimators=200`, `max_features="sqrt"`, `oob_score=True`, `random_state=42`, and `n_jobs=-1` (uses all cores; the fit takes a few seconds).
+The starter code builds five validation folds from the training weeks. Each fold trains on every
+week before a 13-week block and validates on that block. That is an expanding window, as in the
+walk-forward validation you ran for ARIMA in Homework 1, so no fold trains on a week later than the
+ones it is scored on. It also
+sets the grid of `ccp_alpha` values to try. The folds assume `X_train` holds the rows of `df` before
+the cutoff, in `df`'s order, which is how Q1 builds it.
 
-**(a)** The `oob_score_` attribute returns an R² value, not RMSE. Convert it to an approximate RMSE using the training target values, and report this OOB RMSE.
+**(a)** Compute the pruning path of a fully grown tree on the training set with
+`DecisionTreeRegressor(random_state=42).cost_complexity_pruning_path(X_train, y_train)`. Report how
+many leaves the fully grown tree has, and how many candidate values of `ccp_alpha` the path holds.
+The path holds thousands, most of them tiny, which is why the search in (b) uses a grid instead.
 
-**(b)** Report the test RMSE. Compare it to the depth-3 and depth-10 Decision Trees from Q2, and to the seasonal-naive benchmark from Q1.
+**(b)** Run `GridSearchCV` with `DecisionTreeRegressor(random_state=42)`, the grid `alphas`,
+`cv=folds`, and `scoring="neg_root_mean_squared_error"`. Plot the cross-validated RMSE against
+`ccp_alpha` on a log axis, and report the value it chooses.
 
-**(c)** Plot the MDI feature importances as a horizontal bar chart, sorted descending, showing all features.
-
-```{python}
-# Fit RandomForestRegressor with n_estimators=200, max_features="sqrt", oob_score=True
-# (a) Convert oob_score_ (R²) to OOB RMSE
-# (b) Compute and report test RMSE, compare to Q2
-# (c) Plot MDI feature importances, sorted descending
-```
-
-> **Your response:** The Random Forest's OOB RMSE is estimated without using a held-out test set. Explain in plain English how OOB estimation works and why it is a useful property.
-
----
-
-## Q4 — MDI vs Permutation Importance
-
-*(Suggested prompts: 2)*
-
-MDI importance measures how much each feature reduces impurity across all trees in the forest. It is fast to compute because it is a by-product of training, but it has a known bias: features with many distinct numeric values tend to receive inflated importance scores simply because they offer the splitter more places to cut, not because they carry more information.
-
-Permutation importance avoids this bias by directly measuring how much accuracy degrades when a single feature's values are randomly shuffled on the test set. A feature that matters will cause a large increase in RMSE when shuffled; a redundant or spurious one will cause almost none.
-
-**(a) Plant two controls.** Add two columns of pure noise to the modeling table — one continuous, one binary — and refit the forest with them included:
+**(c)** Report the chosen tree's number of leaves, its depth, and its test RMSE (`GridSearchCV`
+refits it on all the training weeks as `best_estimator_`). Then make one table of leaves and test
+RMSE for four models: the depth-3 tree, the depth-10 tree, the pruned tree, and the seasonal-naive
+benchmark.
 
 ```{python}
-rng = np.random.RandomState(RANDOM_STATE)
-df["noise_continuous"] = rng.rand(len(df))          # uniform on [0, 1)
-df["noise_binary"] = rng.randint(0, 2, len(df))     # 0 or 1
+from sklearn.model_selection import GridSearchCV
 
-FEATURES_WITH_NOISE = FEATURES + ["noise_continuous", "noise_binary"]
+# Five validation folds, by week. Each trains on every training week before a 13-week block and
+# validates on that block; the last block ends at the cutoff.
+train_week = df.loc[df["week_start"] < cutoff, "week_start"].to_numpy()
+fold_starts = [cutoff - pd.Timedelta(weeks=13 * k) for k in range(5, 0, -1)]
+folds = [(np.where(train_week < s)[0],
+          np.where((train_week >= s) & (train_week < s + pd.Timedelta(weeks=13)))[0])
+         for s in fold_starts]
+print("validation blocks start:", [str(s.date()) for s in fold_starts])
 
-# Refit the Random Forest (same settings as Q3) using FEATURES_WITH_NOISE
+alphas = np.geomspace(1e3, 1e7, 41)     # the ccp_alpha values to try, evenly spaced on a log scale
+
+# (a) Pruning path of the fully grown tree: its leaves, and how many alphas the path holds
+# (b) GridSearchCV over alphas with cv=folds; plot CV RMSE against ccp_alpha on a log axis
+# (c) The pruned tree's leaves, depth, and test RMSE; one table with Q2's trees and the benchmark
 ```
 
-Neither column carries any information about `units` — you generated them from a random number
-generator. Any importance either one receives is an artifact of the method, not a finding.
-
-**(b)** Compute permutation importance on the test set with `n_repeats=10`, `random_state=42`,
-and `scoring="neg_root_mean_squared_error"` so the result is in units rather than R².
-
-**(c)** Build a comparison table for the two noise columns and three real features of your choice,
-showing MDI and permutation importance side by side. Then report **where `noise_continuous`
-ranks by MDI** out of all features, and where `noise_binary` ranks.
-
-**(d)** Produce the side-by-side bar charts: top-10 features by MDI, and top-10 by permutation
-importance, in one figure.
-
-```{python}
-from sklearn.inspection import permutation_importance
-
-# (b) permutation importance on the test set, scored in RMSE units
-# (c) comparison table for noise_continuous, noise_binary, and three real features
-#     plus the MDI rank of each noise column
-# (d) side-by-side top-10 bar charts
-```
-
-> **Your response:** Both noise columns are equally useless by construction. Did MDI treat them equally? Report both MDI values and both ranks, and explain the gap in terms of how many distinct values each column has.
->
-> Then: did permutation importance treat them correctly? And state the practical rule — when is it safe to read an MDI ranking, and when must you compute permutation importance instead?
-
----
-
-## Q5 — Walk-Forward Cross-Validation
-
-*(Suggested prompts: 2)*
-
-A single train/test split gives one estimate of generalization error. Walk-forward cross-validation produces multiple estimates by repeatedly expanding the training window and forecasting the next block of weeks. This is the supervised-learning analogue of the rolling-origin evaluation you used for ARIMA in Homework 1, and it guards against the possibility that the single test period happens to be unusually easy or hard to forecast.
-
-The starter code below defines the sequence of cutoff dates. For each cutoff:
-
-1. Use all rows with `week_start < cutoff` as the training set
-2. Use rows with `cutoff <= week_start < cutoff + 13 weeks` as the forecast window
-3. Fit a `DecisionTreeRegressor(max_depth=5, random_state=42)` and a `RandomForestRegressor(n_estimators=100, random_state=42)` on the training set
-4. Compute RMSE for each model on the forecast window
-
-Report the mean RMSE across all CV rounds for each model, and plot the per-round RMSE for both models on a single figure. Add the seasonal-naive benchmark from Q1 as a horizontal reference line.
-
-```{python}
-cutoffs = pd.date_range("2014-01-05", "2015-05-17", freq="13W")   # 6 rounds
-print(f"{len(cutoffs)} CV rounds:", [str(c.date()) for c in cutoffs])
-
-# Walk-forward CV loop over cutoffs
-# At each cutoff: train on all rows before cutoff, test on next 13 weeks
-# Fit DecisionTreeRegressor(max_depth=5) and RandomForestRegressor(n_estimators=100)
-# Collect per-round RMSE for each model
-# Report mean RMSE and plot per-round RMSE
-```
-
-> **Your response:** Does walk-forward CV change your conclusion about which model is better? Why might test-set RMSE and CV RMSE differ — and note that each CV round trains on *less* data than the final model did, so what does that imply about which estimate is more pessimistic?
-
----
-
-## Q6 — Business Memo
-
-*(Suggested prompts: 0 — write yourself)*
-
-No code required for this question.
-
-You are presenting to a Walmart regional analytics team. They currently plan inventory with a single national uplift factor for SNAP weeks — every store receives the same expected lift, regardless of state, store, or product category. Your Random Forest was trained on all 30 store-category series and includes `snap_days` alongside store, state, and category identifiers.
-
-Write a short memo of 150–200 words addressing three points:
-
-1. What does your model say about the value of SNAP timing — is `snap_days` consistently among the most important drivers of weekly units, or does its importance depend on how you measure importance? Be specific about which measure you are quoting.
-2. How could the model help decide **which store-category combinations** to stock up for a given SNAP week, rather than applying one uplift nationwide?
-3. Identify one meaningful limitation the team should understand before relying on this model for inventory planning. The dominance of `units_lag1` is a reasonable place to start: what does a model that leans that heavily on last week's value do when next week is *not* like last week?
-
-> **Your response:**
+> **Your response:** The pruned tree was chosen without looking at the test year. How does its test RMSE compare with the two trees from Q2, and what does its number of leaves tell you about how much of the depth-10 tree was needed? Lab 4 chose its depth by looking at the test set. Explain why a test RMSE reported after choosing that way is too optimistic, and why the pruned tree's is not.
 
 ---
 
 # Submission Checklist
 
-Before submitting, confirm each item below is complete.
+Before submitting Part 1, confirm each item below.
 
 - [ ] All code cells run without errors from a clean kernel restart
 - [ ] Your name replaces the `author:` placeholder at the top of the document
-- [ ] Written responses are in your own words — none drafted by an AI assistant
-- [ ] `INITIAL_PROMPT.md` saved in your submission folder
-- [ ] `PROMPT_LOG.md` complete with 12 or fewer entries
+- [ ] Written responses are in your own words, none drafted by an AI assistant
+- [ ] `INITIAL_PROMPT.md` saved in your Part 1 submission folder
+- [ ] `PROMPT_LOG.md` complete with **5 or fewer** entries
 - [ ] Every file above uploaded to the **Canvas** assignment
 
-*Not graded, but worth doing:* commit locally once per prompt, `hw03 prompt <id>: <summary>`.
-Nobody sees these — they are your own record of which prompt produced what, and they make it
-far easier to retrace your steps when something breaks.
-- [ ] `REPORT.md` containing a plain-English business recommendation (one paragraph)
+*Not graded, but worth doing:* commit locally once per prompt, `hw03_part1 prompt <id>: <summary>`.
+Nobody sees these. They are your own record of which prompt produced what, and they make it far
+easier to retrace your steps when something breaks.
+
+*Part 2 is due before class in Week 6 and carries its own prompt budget. The business recommendation, `REPORT.md`, is submitted with Part 2.*

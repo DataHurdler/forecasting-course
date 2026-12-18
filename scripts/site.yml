@@ -70,9 +70,16 @@ weeks:
     text: Slides
   - href: labs/Lecture04_lab.html
     text: Lab 4
+  assignment:
+    href: homework/HW03_Part1_Trees.html
+    text: Assignment 3 Part 1
+    dueon: due Week 5
   lecture: Lecture 4
 - label: Week 5
   title: Tree Ensembles &mdash; Random Forests &amp; Boosted Trees
+  due:
+  - href: homework/HW03_Part1_Trees.html
+    text: Assignment 3 Part 1 due
   reading: ISLP §8.2; XGBoost &ldquo;Introduction to Boosted Trees&rdquo;; FPP §12.4 (Python ed.) /
     §12.5 (R ed.) for the bagging intuition
   links:
@@ -81,15 +88,15 @@ weeks:
   - href: labs/Lecture05_lab.html
     text: Lab 5
   assignment:
-    href: homework/HW03_Trees_RF.html
-    text: Assignment 3
+    href: homework/HW03_Part2_Forests.html
+    text: Assignment 3 Part 2
     dueon: due Week 6
   lecture: Lecture 5
 - label: Week 6
   title: Regularization &amp; Model Selection
   due:
-  - href: homework/HW03_Trees_RF.html
-    text: Assignment 3 due
+  - href: homework/HW03_Part2_Forests.html
+    text: Assignment 3 Part 2 due
   reading: ISLP Ch. 6; FPP §7.5
   links:
   - href: slides/Lecture06_Regularization.html
@@ -287,11 +294,16 @@ assignments:
   covers: Prophet, pyGAM, component decomposition
   due: Week 4
   prompts: 10
-- href: homework/HW03_Trees_RF.html
-  text: Assignment&nbsp;3
-  covers: Decision trees, random forests, feature importance
+- href: homework/HW03_Part1_Trees.html
+  text: Assignment&nbsp;3, Part&nbsp;1
+  covers: Decision trees, cost-complexity pruning
+  due: Week 5
+  prompts: 5
+- href: homework/HW03_Part2_Forests.html
+  text: Assignment&nbsp;3, Part&nbsp;2
+  covers: Random forests, feature importance, walk-forward CV
   due: Week 6
-  prompts: 12
+  prompts: 8
 - href: homework/HW04_XGBoost_Regularization.html
   text: Assignment&nbsp;4
   covers: XGBoost tuning, LASSO paths, Elastic Net

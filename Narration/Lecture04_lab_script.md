@@ -414,7 +414,7 @@ There's one last thing before you close the file. Look back at Step 2's table, a
 missing from this lab: we chose depth five by looking at the test set. Every number in that column
 was computed on the year we held out, and then we picked the winner from it. Lecture 1, on forecast
 evaluation, told you what that's worth. Fixing it properly needs walk-forward validation on the
-training data alone, and that's Homework 3's job.
+training data alone, and that's the job of Part 1 of Homework 3.
 
 Solutions for the coded parts go up on Canvas after class. Next week, we'll see what happens
 when you stop the twenty trees from all looking at day of week first.
