@@ -226,6 +226,15 @@ stated here.
     quote a key in a tracked file.
   - Its `canvas/` pages are generated: regenerate, do not edit, and ask first whether a page was
     edited in Canvas.
+  - The weekly pages follow the instructional designer's template (owner, December 2026): one
+    folder a week, `N.0 | Week N | Overview`, one `Read & Watch` page per video, the assignment's
+    description, and `N.m | Week N | Summary`. Owner's calls: headings start at `<h2>`; the
+    Overview keeps Materials and Readings and the To-Do List; the Module Outline leaves out the
+    lab; assignment items use the homework's own title; the Summary keeps our Before You Move
+    On; assignment pages use the designer's Green / Yellow / Red AI framework, and the owner
+    redoes their Canvas links by hand. Each video is one teachable unit: sections are combined
+    or split only where the content breaks that way (`canvas/readwatch.yml`), never just to make
+    a video shorter.
   - Numbers in the keys move with the decks: a correction here is not finished until the key
     and its script are checked.
 - **`../Forecasting-Env`** (public; the student homework environment). Assignments are authored
