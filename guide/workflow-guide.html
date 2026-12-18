@@ -2541,7 +2541,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 10, 2026</p>
+      <p class="date-modified">December 18, 2026</p>
     </div>
   </div>
     
@@ -3994,7 +3994,7 @@ Current Anthropic lineup (re-verified 2026-08-21; expiry-gated via the model SSo
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Fable</strong> (alias <code>fable</code>; the current version is named in <code>.claude/references/model-versions.md</code>) is the most capable Claude Code model — opt-in via <code>/model fable</code> or the <code>best</code> alias, built for tasks larger than a single sitting; it investigates before acting and verifies its own work more often than smaller models. It is <strong>not</strong> the default on any account type and may bill to usage credits. <strong>Opus</strong> is the high-judgment tier and what this template routes referees, editors, and verifiers to. <strong>Sonnet</strong> is the workhorse mid-tier; <strong>Haiku</strong> is the fast/mechanical tier.</p>
+<p><strong>Fable</strong> (alias <code>fable</code>; the current version is named in <code>.claude/references/model-versions.md</code>) is the most capable Claude Code model — opt-in via <code>/model fable</code> (since Claude Code v2.1.321 the <code>best</code> alias selects Opus, not Fable), built for tasks larger than a single sitting; it investigates before acting and verifies its own work more often than smaller models. It is <strong>not</strong> the default on any account type and may bill to usage credits. <strong>Opus</strong> is the high-judgment tier and what this template routes referees, editors, and verifiers to. <strong>Sonnet</strong> is the workhorse mid-tier; <strong>Haiku</strong> is the fast/mechanical tier.</p>
 <p>Alias resolution is <strong>provider-dependent</strong>, and point versions move faster than any guide can. The single source of truth is <a href="https://github.com/pedrohcgs/claude-code-my-workflow/blob/main/.claude/references/model-versions.md"><code>model-versions.md</code></a>, which carries the current versions, the per-provider alias table, and a <code>verified_on</code> date with an expiry — <code>scripts/check-staleness.py</code> fails the build when that expiry passes, and <code>scripts/check-model-versions.sh</code> catches any superseded version presented as current. <strong>Do not hard-code a point version here.</strong></p>
 <p><strong>Retired (2026-06-15):</strong> Sonnet 4 and the original Opus 4 are gone. If your environment still pins one (<code>ANTHROPIC_MODEL</code> env, hard-coded model strings), requests fail — migrate to the current tiers in the SSoT.</p>
 </div>
@@ -4149,7 +4149,7 @@ Cost Savings
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Haiku 4.5</strong></td>
+<td><strong>Haiku tier</strong></td>
 <td>~70%</td>
 <td>Mechanical work: TikZ extraction, citation reformatting, bib validation, proofread fixes, simple file lookups</td>
 </tr>
@@ -4166,7 +4166,7 @@ Cost Savings
 </tbody>
 </table>
 <p>Set per-agent via <code>model:</code> in <code>.claude/agents/&lt;name&gt;.md</code> frontmatter. Typical savings vs. all-Opus in our use: <strong>50–80% on routed skills</strong>, with no quality loss observed on the mechanical tier (heuristic, not a benchmark). The community-converged ratio is documented in <a href="https://augmentcode.com">Augment Code’s routing data</a> and aligns with Aider’s architect/editor split; we cite Anthropic’s <a href="https://www.anthropic.com/engineering">Apr 8 2026 “Decoupling brain from hands”</a> as the primary-source endorsement of the pattern.</p>
-<p><strong>3. Effort budgeting.</strong> The Effort Levels section earlier covered the <code>low | medium | high | xhigh | max</code> ladder. <strong>the current Opus tier defaults to <code>high</code></strong> — and its <code>high</code> does roughly what 4.7’s <code>xhigh</code> did, for fewer tokens. So: let <code>high</code> be the default; drop to <code>medium</code>/<code>low</code> to save cost on mechanical work; reach for <code>xhigh</code> only for extended exploration (deep search, big refactors, the hardest <code>/review-paper</code> runs); <code>ultracode</code> (xhigh + dynamic workflows) for repo-scale autonomous tasks.</p>
+<p><strong>3. Effort budgeting.</strong> The Effort Levels section earlier covered the <code>low | medium | high | xhigh | max</code> ladder. <strong>In Claude Code the current tiers default to <code>medium</code></strong> (per-model defaults are in <code>.claude/references/model-versions.md</code>), and Opus 5.5’s <code>medium</code> matches or exceeds the prior Opus generation at <code>high</code>. So: set <code>high</code> explicitly for review and judgment, as the fleet’s agents do; drop to <code>low</code> to save cost on mechanical work; reach for <code>xhigh</code> only for extended exploration (deep search, big refactors, the hardest <code>/review-paper</code> runs); <code>ultracode</code> (xhigh + dynamic workflows) for repo-scale autonomous tasks.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4480,7 +4480,7 @@ Plans Directory
 </section>
 <section id="sec-effort" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="sec-effort"><span class="header-section-number">4.7</span> Effort Levels — Cost vs. Thoroughness</h2>
-<p>Claude Code lets you control how deeply it reasons about each task. Higher effort means more “thinking tokens” and better results — but higher cost. On <strong>the current Opus tier the default is <code>high</code></strong> — its <code>high</code> reasoning now delivers what 4.7’s <code>xhigh</code> did, so you rarely need to bump up (see <a href="#sec-cost">Cost-Conscious Composition</a>).</p>
+<p>Claude Code lets you control how deeply it reasons about each task. Higher effort means more “thinking tokens” and better results — but higher cost. In Claude Code <strong>the current tiers default to <code>medium</code></strong> — and Opus 5.5’s <code>medium</code> matches or exceeds the prior Opus generation at <code>high</code>, so you rarely need to go above <code>high</code> (see <a href="#sec-cost">Cost-Conscious Composition</a>).</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -4506,14 +4506,14 @@ Plans Directory
 <tr class="even">
 <td><code>medium</code></td>
 <td>Standard</td>
-<td>Mechanical work; drop here from <code>high</code> to save cost</td>
+<td>Routine work; the Claude Code default on the current tiers</td>
 <td><span class="math display">\[ |
-| `high` | ~10k tokens | Complex derivations, paper reviews (**Opus-tier default**) | \]</span>$</td>
+| `high` | ~10k tokens | Complex derivations, paper reviews (set explicitly) | \]</span>$</td>
 </tr>
 <tr class="odd">
 <td><code>xhigh</code></td>
 <td>~20k tokens</td>
-<td>Extended exploration / hardest runs; <strong>the current Opus tier defaults to <code>high</code></strong>, so reserve <code>xhigh</code> for genuinely hard work (introduced Apr 2026 Week 16)</td>
+<td>Extended exploration / hardest runs; reserve it for genuinely hard work (introduced Apr 2026 Week 16)</td>
 <td>$<span class="math display">\[$ |
 | `max` / ultrathink | ~32k tokens | Deep proofs, multi-step analysis | \]</span>$$$</td>
 </tr>

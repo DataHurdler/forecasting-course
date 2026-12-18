@@ -54,7 +54,7 @@ Migration checklist:
 - **Check agent frontmatter:** `grep -rn "claude-sonnet-4\b\|claude-opus-4\b" .claude/agents/` — agents that pin to retired models will fall through to inherit, which is usually fine, but worth knowing.
 - **Check CI:** any GitHub Actions or other CI that calls `claude -p` with `--model`.
 
-Recommended replacements: `claude-sonnet-4-6` for Sonnet 4, `claude-opus-4-8` for original Opus 4 (the newest Opus, GA 2026-05-28, same $5/$25 pricing as 4.6/4.7). The 1M-context beta for Sonnet 4.5 / Sonnet 4 retired 2026-04-30 — migrate to Sonnet 4.6 for long-context workflows.
+Recommended replacements: `claude-sonnet-4-6` for Sonnet 4, `claude-opus-4-8` for original Opus 4 (GA 2026-05-28, same $5/$25 pricing as 4.6/4.7; the current Opus is named in `.claude/references/model-versions.md`). The 1M-context beta for Sonnet 4.5 / Sonnet 4 retired 2026-04-30 — migrate to Sonnet 4.6 for long-context workflows.
 
 ### `/coarse-review` and other `claude -p` skills may bill differently after 2026-06-15
 

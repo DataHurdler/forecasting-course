@@ -94,6 +94,21 @@ shipped.
 
 - **The `/propagate-correction` and `/narration` skills, 2026-11-10.** The first carries one correction through the deck, its mirror, narration, lab, the site, the student repo and the instructor repo, in order, with the check for each step. The second writes or revises a recording script, checks it with `house-style-checker`, and builds its video where the builder exists; the same text is installed in the ECON 8400 repo. Both were written from the record of how the work was done (the 2026-10-19 fix pass and the 2026-10-27 narration rewrite).
 
+### Changed — model refresh (2026-12-18)
+
+- **`model-versions.md`** re-verified against Anthropic's models overview, pricing, and effort pages
+  and Claude Code's model-config page. The check had expired on 2026-11-25, and three tiers had
+  moved: Fable 5.2 ($8/$40, Claude Code ≥ 2.1.321), Sonnet 5.5 ($2/$10, ≥ 2.1.284), and Haiku 5.5
+  ($0.10/$0.50 up to 100K-token prompts, ≥ 2.1.293); Opus 5.5 is unchanged. Recorded with them:
+  effort defaults differ by surface (on the API, `high` for Fable 5.2 and Sonnet 5.5 and `medium`
+  for Opus 5.5 and Haiku 5.5; in Claude Code, `medium` for all four), `best` resolves to Opus
+  since v2.1.321, and `haiku` resolves to Haiku 5.5 on the Anthropic API only. Expires 2027-02-16.
+- **Claims the version checker cannot see, corrected.** `model-routing.md`, the workflow guide,
+  and `agent-fleet.md` said the current Opus tier defaults to `high` or named Haiku 4.5 as the
+  mechanical tier; `TROUBLESHOOTING.md` called Opus 4.8 the newest Opus. The fleet's `effort:`
+  pins are unchanged. The one Haiku-tier agent, `promote-memory-council`, pins `effort: low`,
+  which Haiku 4.5 had no parameter for and Haiku 5.5 honors.
+
 **Inventory at release: 62 skills, 19 agents, 37 rules, 8 hooks, 13 gates**
 (was 60 / 18 / 37 / 8 / 10 at template v2.5.1).
 

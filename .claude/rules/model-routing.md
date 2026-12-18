@@ -31,9 +31,9 @@ Set per-skill via the same field in `SKILL.md` frontmatter. Inheritance is fine 
 
 Model tier is the second cost lever; **effort is the first.** Every model runs at an effort level (`low / medium / high / xhigh / max`), and lowering effort is cheaper than dropping a tier — reach for it first.
 
-- **Opus 4.8 defaults to `high`**, and its `high` does roughly what Opus 4.7's `xhigh` did, for fewer tokens. Do **not** reflexively set `xhigh`.
+- **The current tiers default to `medium` in Claude Code** (per-model defaults in [`model-versions.md`](../references/model-versions.md)), so an agent or skill with no `effort:` pin runs at `medium`. Do **not** reflexively set `xhigh`.
 - **Mechanical work** (Haiku tier) → `low` / `medium`.
-- **Review and judgment** (Sonnet / Opus) → `high` (the default).
+- **Review and judgment** (Sonnet / Opus) → `high`, set explicitly, since the default is `medium`.
 - **The hardest runs** (deep refactors, the toughest `/review-paper --peer`) → `xhigh`; `ultracode` (xhigh + dynamic workflows) for repo-scale autonomous tasks.
 - Reserve `max` for the rare case where you've verified `xhigh` was insufficient.
 
@@ -56,7 +56,7 @@ Cost reduction on routed skills is typically **50–80%** with no quality loss o
 
 ## Routing recipe per task type
 
-### Mechanical (Haiku 4.5)
+### Mechanical (Haiku tier)
 
 - **TikZ → SVG extraction** (`extract-tikz`'s execution agent).
 - **Bib formatting / citation rewrites** (`validate-bib`'s mechanical fix path).
