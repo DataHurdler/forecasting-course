@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -419,7 +425,7 @@ Two cells here are slow
 <section id="setup" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">8.2</span> Setup</h2>
 <p>Same windowing as Lab 7, with one change that matters.</p>
-<div id="50276e56" class="cell" data-execution_count="1">
+<div id="d2f12ec6" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -469,12 +475,13 @@ Two cells here are slow
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-The transpose that bites everyone
+Transpose, never reshape
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Your <code>DataLoader</code> naturally yields <code>(batch, time, channels)</code>. <code>Conv1d</code> demands <code>(batch, channels, time)</code>.</p>
-<p>Get it backwards and <strong>nothing crashes</strong>. The model convolves across the four channels instead of along time, learns something meaningless, and returns a number. Same failure mode as forgetting <code>zero_grad()</code> last week: no exception, just a wrong answer.</p>
+<p>Your windows naturally come out as <code>(batch, time, channels)</code>. <code>Conv1d</code> demands <code>(batch, channels, time)</code>.</p>
+<p>Pass the wrong order and PyTorch <strong>stops you</strong>: hand <code>Conv1d(4, …)</code> a <code>(batch, 26, 4)</code> tensor and it raises <em>“expected input … to have 4 channels, but got 26 channels instead”</em>. That mistake is loud.</p>
+<p>The quiet one is fixing the shape with <code>.reshape(n, 4, W)</code> (or <code>.view</code>) instead of a transpose. The shape comes out right, so <strong>nothing crashes</strong>, but the numbers are scrambled: the first “channel” now holds the first six and a half weeks of all four variables, interleaved. The model trains on it and returns an RMSE. Same failure mode as forgetting <code>zero_grad()</code> last week: no exception, just a wrong answer.</p>
 </div>
 </div>
 <hr>
@@ -491,11 +498,12 @@ Walkthrough
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre><code>shapes at W=26: torch.Size([5940, 4, 26]) (batch, channels, time)</code></pre>
-<p>Same windowing as Lab 7, wrapped in a <code>build()</code> function so we can rebuild it at three window lengths. Same panel, same cutoff, same train/test split, statistics from training rows only. One change matters, and it is in the last line of <code>build</code>.</p>
-<p><code>Conv1d</code> wants <strong>. Your natural windowing produces </strong>(batch, time, channels)**. So there is a transpose, and the comment calls it “the whole point.”</p>
-<p>Read this callout properly, because it is the same species of bug as last week’s missing <code>zero_grad()</code>.</p>
-<p>Get the transpose backwards and <strong>nothing crashes.</strong> The shapes are still valid — you have four of one thing and twenty-six of another, and <code>Conv1d</code> will happily convolve across the four channels as though <em>they</em> were the time axis. It will slide a filter over “units, SNAP days, event days, price” in that order, learn something with no meaning at all, and return a number that looks like an RMSE.</p>
-<p>That is the third time this course has shown you the same shape of failure: <code>shuffle=True</code> on a time series, a missing <code>zero_grad()</code>, and now a transposed axis. None of them raise. All of them return a plausible number. This is what makes deep learning code different from regression code — the language cannot tell you that your tensor means the wrong thing.</p>
+<p>This is the same windowing as Lab 7, wrapped in a <code>build()</code> function so we can rebuild it at three window lengths. It’s the same panel, the same cutoff and the same split between training and test, and the standardizing statistics come from the training rows only. One change matters, and it’s in the last line of <code>build</code>.</p>
+<p>Conv one-D wants its input as batch, then channels, then time. Your natural windowing produces batch, then time, then channels. So there’s a transpose, and the comment calls it “the whole point.”</p>
+<p>Read this callout properly, because half of it is the same species of bug as last week’s missing <code>zero_grad()</code>.</p>
+<p>The loud half first. If you skip the transpose and hand the network batch, then time, then channels, PyTorch stops you. The first layer expects four channels, it gets twenty-six, and the error message says exactly that. That mistake costs you a minute.</p>
+<p>The quiet half is the dangerous one. Suppose you fix the shape with <code>reshape</code> instead of a transpose. The shape comes out exactly right, four by twenty-six, so <strong>nothing crashes</strong>. But reshape doesn’t move the axes. It pours the numbers into the new shape in their old order, so the first “channel” now holds the first six and a half weeks of all four variables, interleaved: units, SNAP days, event days, price, then units again. The model trains on that and returns a number that looks like an RMSE.</p>
+<p>That’s the third time this course has shown you the same shape of failure. First came a random split made before the time split, then a missing <code>zero_grad()</code> in Lab 7, and now a reshape where a transpose belonged. None of them raises an error, and all of them return a plausible number. That’s what makes deep learning code different from regression code: the language can’t tell you that your tensor means the wrong thing.</p>
 </div>
 </div>
 </div>
@@ -508,7 +516,7 @@ Walkthrough
 <li>A neuron in <strong>layer 1</strong> sees <strong>5</strong> consecutive weeks.</li>
 <li>A neuron in <strong>layer 2</strong> sees 3 layer-1 neurons — which between them span <span class="math inline">\(3 + (5 - 1) = \mathbf{7}\)</span> weeks.</li>
 </ul>
-<div id="1d6da693" class="cell" data-execution_count="2">
+<div id="3b5f0852" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> receptive_field(kernels):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    rf <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">reversed</span>(kernels):</span>
@@ -519,7 +527,7 @@ Walkthrough
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"kernels (5, 3, 3)   -&gt; receptive field </span><span class="sc">{</span>receptive_field([<span class="dv">5</span>,<span class="dv">3</span>,<span class="dv">3</span>])<span class="sc">}</span><span class="ss"> weeks"</span>)</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"kernels (5, 3, 3, 3)-&gt; receptive field </span><span class="sc">{</span>receptive_field([<span class="dv">5</span>,<span class="dv">3</span>,<span class="dv">3</span>,<span class="dv">3</span>])<span class="sc">}</span><span class="ss"> weeks"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><strong>Seven weeks.</strong> Not 26 — seven. Hand this model a 52-week window and each output neuron still sees only seven consecutive weeks of it.</p>
+<p><strong>Seven weeks.</strong> Not 26 — seven. Hand this model a 52-week window and each convolution unit still sees only seven consecutive weeks of it.</p>
 <p><strong>Hold that fact.</strong> Step 4 tests what it costs.</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -534,22 +542,23 @@ Walkthrough
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Before we build anything, we do the arithmetic on paper. This is the calculation that decides whether the architecture can possibly work, and it takes ten seconds. Our network is <code>Conv1d(4, 32, kernel_size=5)</code> and then <code>Conv1d(32, 64, kernel_size=3)</code>.</p>
-<p>A neuron in the first layer sees <strong>five</strong> consecutive weeks — that is what kernel size 5 means.</p>
-<p>A neuron in the second layer sees three first-layer neurons. But those three overlap: each sees five weeks, shifted by one. So between them they span 3 + (5 − 1) = <strong>seven</strong> weeks.</p>
+<p>Before we build anything, we’ll do the arithmetic on paper. This is the calculation that decides whether the architecture can possibly work, and it takes ten seconds.</p>
+<p>Our network is a Conv one-D layer that takes the four channels to thirty-two filters with a kernel size of five, followed by a second Conv one-D layer that takes those thirty-two to sixty-four filters with a kernel size of three.</p>
+<p>A neuron in the first layer sees <strong>five</strong> consecutive weeks, because that’s what a kernel size of five means.</p>
+<p>A neuron in the second layer sees three first-layer neurons. But those three overlap, since each one sees five weeks, shifted by one. So between them they span three, plus five minus one, which comes to <strong>seven</strong> weeks.</p>
 <pre><code>kernels (5, 3)      -&gt; receptive field 7 weeks
 kernels (5, 3, 3)   -&gt; receptive field 9 weeks
 kernels (5, 3, 3, 3)-&gt; receptive field 11 weeks</code></pre>
-<p><strong>Seven weeks.</strong> Not twenty-six. Seven.</p>
-<p>And look at what stacking buys: each extra kernel-3 layer adds <strong>two</strong> weeks. Two. You go from seven to nine to eleven, one whole convolutional layer at a time.</p>
-<p>Hand this network a 52-week window and every output neuron still sees seven consecutive weeks of it. The annual cycle — the thing that actually drives a retail series — is not merely hard for this model to find. It is <strong>outside what any neuron in it can look at.</strong> Hold that. Step 4 measures what it costs.</p>
+<p>That’s <strong>seven weeks</strong>, not twenty-six.</p>
+<p>And look at what stacking buys. Each extra layer with a kernel of three adds just two weeks. You go from seven to nine to eleven, one whole convolutional layer at a time.</p>
+<p>Hand this network a fifty-two-week window, and every convolution unit still sees only seven consecutive weeks of it. The flatten layer after them gives each position its own weight, so the network as a whole does see all fifty-two weeks. But it has to learn the annual relationship one weight per position, with nothing shared across positions. Hold that, because Step 4 measures what it costs.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-2-build-the-cnn" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="step-2-build-the-cnn"><span class="header-section-number">8.4</span> Step 2 — Build the CNN</h2>
-<div id="b01d18a7" class="cell" data-execution_count="3">
+<div id="f8831965" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> conv_out_len(W):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> W <span class="op">-</span> <span class="dv">4</span> <span class="op">-</span> <span class="dv">2</span>          <span class="co"># kernel 5, then kernel 3, no padding</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -597,9 +606,10 @@ Walkthrough
 <div class="callout-body-container callout-body">
 <pre><code>parameters: 8,161
 test RMSE:  980</code></pre>
-<p>Two convolutional layers, then a head that flattens and maps to one output.</p>
-<p>Compare that parameter count with last week: <strong>8,161 against 21,761.</strong> The CNN is about a third the size of the feedforward network — because the filters are <em>shared</em> across all time positions instead of every input getting its own weight. And on this single seed it scores 980, against the FFN’s 1,109.</p>
-<p>Smaller model, better number. That is the convolutional bargain: weight sharing buys you efficiency, as long as the thing you are looking for is local. Which — per Step 1 — means seven weeks local. Keep that qualifier attached.</p>
+<p>This is two convolutional layers, then a head that flattens and maps to one output.</p>
+<p>Compare that parameter count with last week’s network. It’s <strong>eight thousand one hundred sixty-one, against twenty-one thousand seven hundred sixty-one</strong>. The CNN is about a third the size of the feedforward network, because its filters are <em>shared</em> across all the time positions, instead of every input getting its own weight. And on this single seed it scores nine eighty, against the feedforward network’s eleven-oh-nine.</p>
+<p>So it’s a smaller model with a better number. That’s the convolutional bargain: weight sharing buys you efficiency, as long as the thing you’re looking for is local.</p>
+<p>And after Step 1, you know that for these filters, local means seven weeks. Keep that qualifier attached.</p>
 </div>
 </div>
 </div>
@@ -608,7 +618,7 @@ test RMSE:  980</code></pre>
 <h2 data-number="8.5" class="anchored" data-anchor-id="step-3-does-pooling-belong-here"><span class="header-section-number">8.5</span> Step 3 — Does pooling belong here?</h2>
 <p>Lecture 8 argued that pooling buys <strong>translation invariance</strong> — an image classifier should not care where in the frame the cat is — and that a forecaster usually <em>should</em> care where the spike was.</p>
 <p>Test it. Three heads, three seeds each, because of last week.</p>
-<div id="d4690733" class="cell" data-execution_count="4">
+<div id="5c206924" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>head_runs <span class="op">=</span> {}</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> head <span class="kw">in</span> (<span class="st">"flatten"</span>, <span class="st">"maxpool"</span>, <span class="st">"avgpool"</span>):</span>
@@ -636,16 +646,15 @@ Walkthrough
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Lecture 8 argued that pooling buys <strong>translation invariance.</strong> An image classifier should not care <em>where</em> in the frame the cat is; pooling throws away position and keeps the presence of the pattern. That is exactly right for photographs.</p>
-<p>The claim was that a forecaster usually <em>should</em> care where the spike was. A demand spike three weeks ago and a demand spike twenty weeks ago are different facts about next week.</p>
-<p>Three heads, three seeds each.</p>
+<p>Lecture 8 argued that pooling buys <strong>translation invariance</strong>. An image classifier shouldn’t care <em>where</em> in the frame the cat is, so pooling throws away position and keeps the presence of the pattern. That’s exactly right for photographs.</p>
+<p>The claim was that a forecaster usually <em>should</em> care where the spike was. A demand spike three weeks ago and a demand spike twenty weeks ago are different facts about next week. So we’ll test three heads, with three seeds each.</p>
 <pre><code>   head  mean  sd               runs
 flatten  1032  80   [980, 1145, 972]
 maxpool  1418  47 [1433, 1354, 1467]
 avgpool  1534  81 [1643, 1448, 1509]</code></pre>
-<p><strong>Read the spread before you read the means</strong> — that is the habit last week was for.</p>
-<p>Run-to-run standard deviation is 47 to 81. The gap between <code>flatten</code> and <code>avgpool</code> is <strong>502</strong>. That is six to ten times the noise. Unlike last week’s weight decay comparison, this difference is unambiguously real, and you can say so with three runs precisely because you measured the spread.</p>
-<p>The mechanism is worth stating exactly. <code>Flatten</code> keeps all 64 channels at all 20 surviving time positions and hands the final layer 1,280 numbers — so the model knows <em>where</em> each pattern was found. <code>AdaptiveAvgPool1d(1)</code> collapses the time axis to a single average per channel: 64 numbers. It keeps “this pattern occurred” and discards “it occurred in week 22.”</p>
+<p>Now, <strong>read the spread</strong> before you read the means. That’s the habit last week’s lab was for.</p>
+<p>The run-to-run standard deviation is forty-seven to eighty-one. The gap between the flatten head and average pooling is <strong>five hundred two</strong>, which is six to ten times the noise. Unlike last week’s weight decay comparison, this difference is unambiguously real, and you can say so with three runs precisely because you measured the spread.</p>
+<p>The mechanism is worth stating exactly. The flatten head keeps all sixty-four channels at all twenty surviving time positions, and it hands the final layer one thousand two hundred eighty numbers, so the model knows <em>where</em> each pattern was found. The adaptive average pooling layer collapses the time axis to a single average for each channel, which leaves sixty-four numbers. It keeps “this pattern occurred” and discards “it occurred in week twenty-two.”</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -659,9 +668,9 @@ Try it
 
 </div>
 </div>
-<p>Pause and answer: why is averaging over position right for classifying photographs and wrong for forecasting demand?</p>
-<p>Because in a photograph, position is nuisance — the cat is a cat wherever it sits, and a model that has to learn “cat in the top left” and “cat in the middle” separately is wasting capacity. In a forecast, position <em>is</em> the signal. Recency is the single most informative thing about a lag, and average pooling deletes it.</p>
-<p>Note that max pooling is less bad than average pooling — 1,418 against 1,534 — which fits: max at least preserves the strongest response rather than diluting it across the window. Both are far behind keeping the positions.</p>
+<p>Pause the video and answer this: why is averaging over position right for classifying photographs, and wrong for forecasting demand?</p>
+<p>It’s because in a photograph, position is a nuisance. The cat is a cat wherever it sits, and a model that has to learn “cat in the top left” and “cat in the middle” separately is wasting capacity. In a forecast, position <em>is</em> the signal. Recency is the single most informative thing about a lag, and average pooling deletes it.</p>
+<p>Notice, too, that max pooling is less bad than average pooling, at fourteen eighteen against fifteen thirty-four. That fits, because max pooling at least preserves the strongest response rather than diluting it across the window. Both are far behind keeping the positions.</p>
 </div>
 </div>
 </div>
@@ -669,7 +678,7 @@ Try it
 <section id="step-4-a-longer-window-the-same-receptive-field" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="step-4-a-longer-window-the-same-receptive-field"><span class="header-section-number">8.6</span> Step 4 — A longer window, the same receptive field</h2>
 <p>Now the experiment Step 1 set up. Keep the architecture fixed and vary only the window.</p>
-<div id="93f07bc9" class="cell" data-execution_count="5">
+<div id="3629a9d2" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> W <span class="kw">in</span> (<span class="dv">13</span>, <span class="dv">26</span>, <span class="dv">52</span>):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># W=26 was already fitted in Step 3 -- reuse those three rather than paying twice</span></span>
@@ -692,12 +701,12 @@ The result runs the wrong way, and that is the lesson
 <div class="callout-body-container callout-body">
 <p>A longer window does not help. Read the <strong>ends</strong> of the table, not the middle.</p>
 <p>13 weeks and 26 weeks sit inside each other’s run-to-run spread — a 52-point gap against a standard deviation of 80. That is exactly the kind of difference Lab 7 taught you not to trust, and you should not trust it here either. But 52 weeks is <strong>123 RMSE worse than 13 weeks</strong>, a gap no seed accounts for: the worst 13-week run still beats the best 52-week run.</p>
-<p>The receptive field is stuck at seven weeks no matter how much history you supply. What a longer window <em>does</em> add is parameters — the flatten layer grows with <code>W</code>, from 7,329 to 9,825 — so you get more capacity to overfit and no additional context to justify it.</p>
-<p><strong>More data into the model is not more information out of it</strong>, unless the architecture can reach it.</p>
+<p>Each convolution unit still sees only seven weeks, but the flatten layer gives every position in the window its own weight, so the network as a whole <em>does</em> see the whole window. A longer window therefore adds context <strong>and</strong> parameters — the flatten layer grows with <code>W</code>, from 7,329 to 9,825 — learned from fewer training windows, because each one needs a longer history. Here the extra capacity cost more than the extra context bought.</p>
+<p><strong>More history into the model is not automatically better</strong>: the context has to be worth the weights it costs.</p>
 </div>
 </div>
 <p><strong>Your turn:</strong> using <code>receptive_field()</code>, find how many kernel-3 layers you would need to stack after the first kernel-5 layer to actually span 52 weeks.</p>
-<div id="1757dec8" class="cell" data-execution_count="6">
+<div id="96a650dd" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in ----</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># k = [5]</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># while receptive_field(k) &lt; 52:</span></span>
@@ -717,20 +726,20 @@ Walkthrough
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Now the experiment Step 1 set up, and it is the reason this lab exists.</p>
-<p>Keep the architecture completely fixed — same two layers, same kernels, same seven-week receptive field — and vary only how much history you hand it. Thirteen weeks, twenty-six, fifty-two. Three seeds each, and we reuse Step 3’s three <code>flatten</code> runs for the 26-week row rather than paying for them twice.</p>
+<p>Now comes the experiment Step 1 set up, and it’s the reason this lab exists.</p>
+<p>Keep the architecture completely fixed, with the same two layers, the same kernels and the same seven-week receptive field, and vary only how much history you hand it: thirteen weeks, twenty-six, or fifty-two. There are three seeds each, and we reuse Step 3’s three flatten runs for the twenty-six-week row, rather than paying for them twice.</p>
 <pre><code> window  receptive_field  parameters  mean_RMSE  sd               runs
      13                7        7329        980  42   [1039, 960, 943]
-     26                7        8161       1032  80    [980, 1145, 972]
-     52                7        9825       1103  26  [1111, 1068, 1131]</code></pre>
+     26                7        8161       1032  80   [980, 1145, 972]
+     52                7        9825       1103  26 [1111, 1068, 1131]</code></pre>
 <p>Quadrupling the window made the forecast <strong>worse</strong>.</p>
-<p>Now let me show you how to read this table honestly, because there are two different claims in it and only one of them is safe.</p>
-<p><strong>The middle comparison is not evidence.</strong> Thirteen weeks against twenty-six is 980 against 1,032 — a gap of 52, when the 26-week row’s own standard deviation is 80. Last week you decided that differences smaller than about 100 RMSE, from a handful of runs, are not findings. That rule applies to results you like as much as results you don’t. Those two windows are indistinguishable.</p>
-<p><strong>The ends are evidence.</strong> Thirteen weeks against fifty-two is 980 against 1,103 — <strong>123 RMSE</strong>, and the spreads do not touch: the <em>worst</em> 13-week run, 1,039, still beats the <em>best</em> 52-week run, 1,068. Three seeds each, no overlap. That one you can report.</p>
-<p>So the finding is: giving this architecture four times the history made it measurably worse, and giving it twice the history did nothing at all.</p>
-<p>Why? Look at the two columns either side of the RMSE. The receptive field is <strong>7</strong> on every row — it does not move, because nothing about the architecture changed. The parameter count goes 7,329, 8,161, 9,825 — because the flatten layer’s input grows with the window.</p>
-<p>So a longer window adds capacity and adds no reach. Every extra week you supply becomes more weights to fit and not one additional week that any neuron can actually look at. That is a recipe for overfitting, and the 52-week column is what it looks like.</p>
-<p><strong>More data into the model is not more information out of it, unless the architecture can reach it.</strong></p>
+<p>Now let me show you how to read this table honestly, because there are two different claims in it, and only one of them is safe.</p>
+<p>The middle comparison isn’t evidence. Thirteen weeks against twenty-six is nine eighty against one thousand thirty-two, a gap of fifty-two, when the twenty-six-week row’s own standard deviation is eighty. Last week you decided that differences smaller than about a hundred in RMSE, from a handful of runs, aren’t findings. That rule applies to results you like as much as to results you don’t. Those two windows are indistinguishable.</p>
+<p>The ends are evidence. Thirteen weeks against fifty-two is nine eighty against eleven-oh-three, a gap of <strong>one hundred twenty-three</strong>, and the spreads don’t touch. The <em>worst</em> thirteen-week run, one thousand thirty-nine, still beats the <em>best</em> fifty-two-week run, one thousand sixty-eight. That’s three seeds each with no overlap, and that’s a result you can report.</p>
+<p>So here’s the finding. Giving this architecture four times the history made it measurably worse, and giving it twice the history did nothing at all.</p>
+<p>Why? Look at the two columns on either side of the RMSE. The receptive field is <strong>seven</strong> on every row. It doesn’t move, because nothing about the architecture changed. The parameter count goes from seven thousand three hundred twenty-nine, to eight thousand one hundred sixty-one, to nine thousand eight hundred twenty-five, because the flatten layer’s input grows with the window.</p>
+<p>So a longer window adds reach and capacity together. The flatten head can now weigh last year’s same week, but every extra week also means more weights to fit, from fewer training windows. Here the capacity won, and the fifty-two-week row is what overfitting looks like.</p>
+<p>The lesson is that <strong>more history into the model isn’t automatically better</strong>. The context has to be worth the weights it costs.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -744,17 +753,17 @@ Try it
 
 </div>
 </div>
-<p>Fill in the blank in the next cell and find out how many kernel-3 layers you would have to stack after that first kernel-5 layer to span a full 52 weeks.</p>
-<p>The answer is <strong>24</strong> — twenty-five convolutional layers in total, for a receptive field of 53 weeks. Twenty-three is not enough; it reaches 51.</p>
-<p>Sit with that for a second. To let this architecture see one year, you would need a twenty-five-layer network — on 5,940 training examples that overlap almost completely. Nobody is going to do that, and if they did it would overfit spectacularly.</p>
-<p>That is the honest limit of a plain 1D CNN for this problem, and it is why the next lecture is about a different mechanism rather than a deeper stack of the same one. Real practitioners reach for dilated convolutions here — filters with gaps in them, so the receptive field grows multiplicatively instead of by two per layer. That is a genuine third option and worth knowing the name of.</p>
+<p>Now it’s your turn. Pause the video, fill in the blank in the next cell, and find out how many layers with a kernel of three you’d have to stack after that first layer, the one with a kernel of five, to span a full fifty-two weeks.</p>
+<p>The answer is <strong>twenty-four</strong>. That’s twenty-five convolutional layers in total, for a receptive field of fifty-three weeks. Twenty-three isn’t enough, because it only reaches fifty-one.</p>
+<p>Sit with that for a second. To let this architecture see one year, you’d need a twenty-five-layer network, trained on five thousand nine hundred forty examples that overlap almost completely. Nobody is going to do that, and if they did, it would overfit spectacularly.</p>
+<p>That’s the honest limit of a plain 1D CNN for this problem, and it’s why the next lecture is about a different mechanism rather than a deeper stack of the same one. Real practitioners reach for dilated convolutions here. Those are filters with gaps in them, so the receptive field grows multiplicatively instead of by two per layer. That’s a genuine third option, and it’s worth knowing the name of.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-5-where-does-it-land" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="step-5-where-does-it-land"><span class="header-section-number">8.7</span> Step 5 — Where does it land?</h2>
-<div id="95429dcd" class="cell" data-execution_count="7">
+<div id="b2e8aa54" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>board <span class="op">=</span> {</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LASSO, 46 features (HW4)"</span>: <span class="dv">744</span>,</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"XGBoost (HW4)"</span>: <span class="dv">781</span>,</span>
@@ -783,11 +792,11 @@ XGBoost (HW4)                     781
 1D CNN, flatten head (today)     1032
 FFN, flattened window (Lab 7)    1084
 Seasonal naive                   2152</code></pre>
-<p>Say the honest version of this table.</p>
-<p>The CNN at 1,032 and the FFN at 1,084 differ by <strong>52</strong> — and you measured the run-to-run spread at 80. So the correct statement is <em>not</em> “the CNN beat the feedforward network.” It is: <strong>the two are indistinguishable on this problem.</strong> One-third the parameters, a genuinely better inductive bias, ordering preserved — and it bought nothing measurable.</p>
-<p>Both are well behind a 46-coefficient LASSO at 744.</p>
-<p>That is not a failure of the lab and it is not a bad implementation. It is a result about the problem. The useful signal in weekly store sales sits at lags a seven-week filter cannot reach — last year’s same week, the annual shape — and no amount of care inside this architecture will recover something the receptive field excludes.</p>
-<p>Which is the honest reason to move on to Lecture 9, and not a reason to conclude that convolutions are bad.</p>
+<p>Let’s say the honest version of this table.</p>
+<p>The CNN at one thousand thirty-two and the feedforward network at one thousand eighty-four differ by <strong>fifty-two</strong>, and you measured the run-to-run spread at eighty. So the correct statement is <em>not</em> that the CNN beat the feedforward network. It’s that <strong>the two are indistinguishable on this problem</strong>. The CNN has about a third of the parameters and a genuinely better inductive bias, meaning a better built-in assumption about the data, and it preserves the ordering. All of that bought nothing measurable.</p>
+<p>Both are well behind a LASSO with forty-six coefficients, at seven forty-four.</p>
+<p>That isn’t a failure of the lab, and it isn’t a bad implementation. It’s a result about the problem. The useful signal in weekly store sales sits at long lags, like last year’s same week and the shape of the year, and this architecture reaches them only through the flatten layer, one weight per position. At twenty-six weeks, the window doesn’t reach a year at all. At fifty-two it does, and the extra weights cost more than the extra context bought.</p>
+<p>That’s the honest reason to move on to Lecture 9, next week, and it isn’t a reason to conclude that convolutions are bad.</p>
 </div>
 </div>
 </div>
@@ -826,11 +835,13 @@ Try it
 
 </div>
 </div>
-<p>Three questions for the board.</p>
-<p><strong>The architecture.</strong> You have now seen two distinct ways to waste a window. The FFN flattens it and loses the ordering entirely. The CNN preserves ordering but can only look at seven weeks at a time. Without naming an architecture, describe what a model would need in order to use a whole 52-week window properly.</p>
-<p><strong>The practice.</strong> Step 4’s result — longer window, no better or worse forecast — is the sort of thing a practitioner discovers after a week of tuning. What one calculation, done in Step 1 in ten seconds, would have predicted it?</p>
-<p><strong>For Homework 5.</strong> Part 1 Question 4 asks you to run this window experiment and explain the limit. You now have the answer. What it does <em>not</em> tell you is what to change. Name two architectural options and say which you would try first — and note that “stack more conv layers” is one of them, so work out how many you would need before you recommend it.</p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Next week: a model that carries state forward through the whole window.</p>
+<p>Here are three questions to work through on your own before you go.</p>
+<p>The first is about the architecture. You’ve now seen two distinct ways to waste a window. The feedforward network flattens it and loses the ordering entirely. The CNN preserves the ordering, but its filters can only look at seven weeks at a time. Without naming an architecture, describe what a model would need in order to use a whole fifty-two-week window properly.</p>
+<p>Whatever words you used, what you’re describing is either recurrence or attention. Recurrence comes next week, in Lecture 9 Part 1, and attention follows the week after, in Part 2.</p>
+<p>The second question is about practice. Step 4’s result, a longer window and a worse forecast, is the sort of thing a practitioner discovers after a week of tuning. What one calculation, done in ten seconds back in Step 1, would have predicted it?</p>
+<p>It’s the receptive field: seven weeks. However long the window gets, no filter sees more than seven weeks of it, so a longer window can’t show any filter a longer pattern. The only part of the network that reaches the extra weeks is the flatten head, and it does that by giving every new position its own weights, from seven thousand three hundred twenty-nine parameters at thirteen weeks to nine thousand eight hundred twenty-five at fifty-two, learned from fewer training windows. That one number told you the extra history would have to pay for those weights, and here it didn’t.</p>
+<p>The third question looks ahead to Homework 5. Question 4 in Part 1 of that homework asks you to run this window experiment and explain the limit, and you now have the answer. What it does <em>not</em> tell you is what to change. Name two architectural options, and say which you’d try first. Note that “stack more convolutional layers” is one of them, so work out how many you’d need before you recommend it.</p>
+<p>Solutions go up on Canvas after class. Next week, we’ll build a model that carries state forward through the whole window.</p>
 </div>
 </div>
 </div>

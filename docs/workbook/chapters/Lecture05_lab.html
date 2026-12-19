@@ -272,50 +272,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -376,7 +382,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="setup" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">5.2</span> Setup</h2>
-<div id="e557ad00" class="cell" data-execution_count="1">
+<div id="4da6c4e9" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -439,22 +445,21 @@ Walkthrough
 <pre><code>Benchmark (same day last year)          625
 Single tree (Lab 4)                     324
 20 trees averaged by hand (Lab 4)       266</code></pre>
-<p>The scoreboard carries forward. 625 is the benchmark we have used since Lecture 1. 324 was a single tree. 266 was your hand-built bagging, and those two numbers are hard-coded here deliberately — they are last week’s measured results, not refitted.</p>
-<p>Everything today gets added to this list, and at the end you will read it as one table.</p>
+<p>The scoreboard carries forward. Six twenty-five is the benchmark, which predicts each day with the same day last year, the kind of benchmark we’ve used since Lecture 1. Three twenty-four was a single tree, and two sixty-six was your hand-built bagging. Those last two numbers are hard-coded here on purpose. They’re last week’s measured results, not refitted ones. Everything today gets added to this list, and at the end you’ll read it as one table.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-1-the-real-thing" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="step-1-the-real-thing"><span class="header-section-number">5.3</span> Step 1 — The real thing</h2>
-<div id="293a9e1f" class="cell" data-execution_count="2">
+<div id="63591286" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>rf <span class="op">=</span> RandomForestRegressor(n_estimators<span class="op">=</span><span class="dv">300</span>, random_state<span class="op">=</span>RANDOM_STATE, n_jobs<span class="op">=-</span><span class="dv">1</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>rf.fit(X_train, y_train)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>scoreboard[<span class="st">"Random Forest (300 trees)"</span>] <span class="op">=</span> rmse(y_test, rf.predict(X_test))</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Random Forest: </span><span class="sc">{</span>scoreboard[<span class="st">'Random Forest (300 trees)'</span>]<span class="sc">:,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Better than your hand-built version, and much better than one tree. Two differences account for it: more trees, and a second source of randomness we are about to meet.</p>
+<p>Better than your hand-built version, and much better than one tree. Two differences account for it: more trees (300 against 20), and deeper ones (Lab 4’s trees stopped at depth 5). Note what is <em>not</em> different yet: scikit-learn’s regression forest defaults to <code>max_features=1.0</code>, every feature at every split, so strictly this is still bagging. The second source of randomness, the one that makes it a random forest, comes in Step 3.</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -469,10 +474,11 @@ Walkthrough
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre><code>Random Forest: 248</code></pre>
-<p>Three hundred trees, no tuning, two lines of code.</p>
-<p>248 against your hand-built 266, and against 324 for a single tree. So the library version buys about 7% over what you built yourself in three lines last week.</p>
-<p>Sit with how small that is for a moment. <strong>Most of the gain was already yours.</strong> The idea — resample, refit, average — is where the improvement came from; the professional implementation adds a useful but modest amount on top. Two things account for that remainder: three hundred trees instead of twenty, and a second source of randomness we meet in Step 3.</p>
-<p>That is worth saying because the reverse impression is common — that the value is in the library. It isn’t. It’s in the idea, and you already had it.</p>
+<p>That’s three hundred trees, with no tuning, in two lines of code.</p>
+<p>It scores two forty-eight, against your hand-built two sixty-six, and three twenty-four for a single tree. So the library version buys about seven percent over what you built yourself, in three lines, last week.</p>
+<p>Sit with how small that is for a moment. <strong>Most of the gain was already yours.</strong> The idea of resampling, refitting and averaging is where the improvement came from, and the professional implementation adds a useful but modest amount on top. Two things account for that remainder: three hundred trees instead of twenty, and deeper trees, since last week’s stopped at depth five.</p>
+<p>Notice what does <em>not</em> account for it. Scikit-learn’s regression forest considers every feature at every split unless you tell it otherwise, so this “random forest” is, strictly speaking, still bagging. The second source of randomness, the one that makes it a forest, gets switched on in Step 3.</p>
+<p>That’s worth saying, because the reverse impression is common, that the value lives in the library. It doesn’t. It’s in the idea, and you already had it.</p>
 </div>
 </div>
 </div>
@@ -480,7 +486,7 @@ Walkthrough
 <section id="step-2-how-many-trees-is-enough" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="step-2-how-many-trees-is-enough"><span class="header-section-number">5.4</span> Step 2 — How many trees is enough?</h2>
 <p>The usual worry about a big model is overfitting. Adding trees to a forest is the rare knob where that worry does not apply — but it does stop paying.</p>
-<div id="71dd7364" class="cell" data-execution_count="3">
+<div id="b7f9f81a" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> [<span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">300</span>, <span class="dv">600</span>]</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>curve <span class="op">=</span> []</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> counts:</span>
@@ -528,10 +534,10 @@ Try it
 
 </div>
 </div>
-<p>Pause and describe this curve in one sentence, then say what it implies for a compute budget.</p>
-<p>It drops hard to about fifty trees, and then it is flat. Fifty trees gets you 251; six hundred gets you 248. You paid twelve times the compute for three units of RMSE — on a series where a typical day is around 2,900 units.</p>
-<p>Now the property that makes this curve unusual, and please notice it, because Step 6 breaks it: <strong>the curve never turns up.</strong> More trees never made the forest worse. That is not the normal behavior of a model knob. Usually “more” eventually means overfitting, and here it simply does not, because each tree is fitted independently and averaging more independent things cannot make the average worse.</p>
-<p>So <code>n_estimators</code> in a forest is not really a tuning parameter — it is a budget question. Pick the point where the curve goes flat, spend nothing beyond it, and never worry that you have chosen badly. Hold that thought for twenty minutes.</p>
+<p>Pause the video, and describe this curve in one sentence. Then say what it implies for a compute budget.</p>
+<p>It drops hard up to about fifty trees, and then it’s flat. Fifty trees get you two fifty-one, and six hundred get you two forty-eight. So you paid twelve times the compute for three units of RMSE, on a series where a typical day is around two thousand nine hundred units.</p>
+<p>Now here’s the property that makes this curve unusual, and please notice it, because Step 6 breaks it: the curve <strong>never turns up</strong>. More trees never made the forest worse. That isn’t the normal behavior of a model knob. Usually “more” eventually means overfitting, and here it simply doesn’t, because each tree is fitted independently, and averaging more independent things can’t make the average worse.</p>
+<p>So <code>n_estimators</code> in a forest isn’t really a tuning parameter. It’s a budget question. Pick the point where the curve goes flat, spend nothing beyond it, and never worry that you’ve chosen badly. Hold on to that thought for about twenty minutes.</p>
 </div>
 </div>
 </div>
@@ -540,7 +546,7 @@ Try it
 <h2 data-number="5.5" class="anchored" data-anchor-id="step-3-the-random-in-random-forest"><span class="header-section-number">5.5</span> Step 3 — The “random” in Random Forest</h2>
 <p>Bagging alone gives every tree a different sample of <em>rows</em>. A Random Forest also gives each split a different random subset of <em>columns</em> — <code>max_features</code>. Lecture 5 argued this decorrelates the trees, so their errors cancel more completely when averaged.</p>
 <p>Test it.</p>
-<div id="958defd2" class="cell" data-execution_count="4">
+<div id="69181a93" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> mf <span class="kw">in</span> [<span class="va">None</span>, <span class="fl">0.6</span>, <span class="st">"sqrt"</span>, <span class="fl">0.2</span>]:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> RandomForestRegressor(n_estimators<span class="op">=</span><span class="dv">300</span>, max_features<span class="op">=</span>mf,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                              random_state<span class="op">=</span>RANDOM_STATE, n_jobs<span class="op">=-</span><span class="dv">1</span>).fit(X_train, y_train)</span>
@@ -559,7 +565,7 @@ The textbook rule does not win here, and you should know why
 <div class="callout-body-container callout-body">
 <p><code>max_features="sqrt"</code> is the standard recommendation, and on this dataset it is <strong>worse</strong> than using every feature. That is not a bug — it is the rule meeting its own boundary condition.</p>
 <p>You have 10 features, and one of them (<code>dow</code>) carries most of the signal. <code>sqrt(10)</code> is about 3, so at any given split most trees are not even allowed to <em>look</em> at day-of-week. Decorrelation is only a bargain when you have enough redundant, correlated features that losing a few at each split costs you little.</p>
-<p>In Homework 3 you will run a forest on 27 features with no single dominant one. Check whether the ranking flips there. <strong>The lesson is the condition, not the default.</strong></p>
+<p>Do not expect Homework 3 to restore the textbook answer: its forest has 27 features, but <code>units_lag1</code> dominates there the way <code>dow</code> dominates here, and <code>sqrt</code> loses there too. <strong>The lesson is the condition, not the default.</strong></p>
 </div>
 </div>
 <hr>
@@ -575,18 +581,18 @@ Walkthrough
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Here is the second randomness. Bagging gives every tree a different sample of <strong>rows</strong>. A random forest also gives every <em>split</em> a different random subset of <strong>columns</strong>. That is the entire difference between the two algorithms — and it is why what you built last week was bagging and not a forest.</p>
-<p>The argument from Lecture 5: if one feature is strongly predictive, every bagged tree splits on it first, so the trees are near-copies and their errors do not cancel. Deny each split most of the columns and the trees are forced to be different.</p>
-<p>You have already seen that failure mode. Last week, twenty out of twenty bootstrap trees found <code>dow</code> at the root.</p>
+<p>Here’s the second kind of randomness. Bagging gives every tree a different sample of <strong>rows</strong>. A random forest also gives every <em>split</em> a different random subset of <strong>columns</strong>. That’s the entire difference between the two algorithms, and it’s why what you built last week was bagging and not a forest. Strictly speaking, so was Step 1’s default, and the “all features” row below is the same two forty-eight.</p>
+<p>The argument from Lecture 5, this week’s lecture, goes like this. If one feature is strongly predictive, every bagged tree splits on it first, so the trees are near-copies, and their errors don’t cancel. Deny each split most of the columns, and the trees are forced to be different.</p>
+<p>You’ve already seen that failure mode. Last week, all twenty of your bootstrap trees found the day of the week at the root.</p>
 <pre><code>  max_features=all features  test RMSE 248
   max_features=0.6           test RMSE 247
   max_features=sqrt          test RMSE 254
   max_features=0.2           test RMSE 257</code></pre>
-<p><code>max_features="sqrt"</code> is the textbook default. It is the third-best of four here, six units worse than simply using every column. And 0.2 — aggressive decorrelation — is worse still.</p>
-<p>This is not a bug and it is not a bad dataset. It is the rule meeting its own boundary condition, and the condition is stated in the callout: you have <strong>ten</strong> features, one of which carries most of the signal. The square root of ten is about three, so at a typical split most trees are not allowed to <em>look at</em> day-of-week — and day-of-week, as you measured last week, is roughly two thirds of the variance in this series.</p>
-<p>Decorrelation is a trade. You give up some accuracy per tree to gain independence between trees. That trade is a bargain when you have many partly-redundant features and no single dominant one. It is a bad trade when you have ten features and one of them is the answer.</p>
-<p>Notice the honest middle of the table: <code>0.6</code> is the best row, at 247. Mild subsampling helps by a hair. So the finding is not “decorrelation is wrong here,” it is “the standard <em>dose</em> is too strong for this feature set.”</p>
-<p>In Homework 3 you run a forest on twenty-seven features with no single dominant one. Check whether this ranking flips. It should — and that difference between the lab and the homework is the actual lesson. <strong>What you are learning is the condition, not the default.</strong></p>
+<p>The square-root setting is the textbook default. Here it’s the third best of four, six units worse than simply using every column. And zero point two, which is aggressive decorrelation, is worse still.</p>
+<p>This isn’t a bug, and it isn’t a bad data set. It’s the rule meeting its own boundary condition, and the callout states the condition. You have <strong>ten</strong> features, and one of them carries most of the signal. The square root of ten is about three, so at a typical split, most trees aren’t allowed to <em>look at</em> the day of the week. And the day of the week, as you measured last week, accounts for roughly two thirds of the variance in this series.</p>
+<p>Decorrelation is a trade. You give up some accuracy in each tree to gain independence between the trees. That trade is a bargain when you have many partly redundant features and no single dominant one. It’s a bad trade when you have ten features and one of them is the answer.</p>
+<p>Notice the honest middle of the table. Zero point six is the best row, at two forty-seven, so mild subsampling helps, by a hair. The finding isn’t that decorrelation is wrong here. It’s that the standard <em>dose</em> is too strong for this set of features.</p>
+<p>And don’t expect Homework 3 to flip this ranking. Its forest has twenty-seven features, but last week’s sales, <code>units_lag1</code>, dominate there the way the day of the week dominates here, and the square-root setting loses there too. <strong>What you’re learning is the condition, not the default.</strong></p>
 </div>
 </div>
 </div>
@@ -594,7 +600,7 @@ Walkthrough
 <section id="step-4-validation-for-free" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="step-4-validation-for-free"><span class="header-section-number">5.6</span> Step 4 — Validation for free</h2>
 <p>Each bootstrap sample leaves out about a third of the rows. Those out-of-bag rows never trained that tree, so they can score it — a validation estimate with no holdout set.</p>
-<div id="51ed8f9f" class="cell" data-execution_count="5">
+<div id="9292caa1" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rf_oob <span class="op">=</span> RandomForestRegressor(n_estimators<span class="op">=</span><span class="dv">300</span>, oob_score<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                               random_state<span class="op">=</span>RANDOM_STATE, n_jobs<span class="op">=-</span><span class="dv">1</span>).fit(X_train, y_train)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -617,7 +623,7 @@ Walkthrough
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A bootstrap sample of n rows drawn with replacement leaves out about a third of them. Those rows never trained that tree, so they can score it — for free, with no holdout.</p>
+<p>A bootstrap sample of n rows, drawn with replacement, leaves out about a third of them. Those rows never trained that tree, so they can score it, for free, with no holdout.</p>
 <pre><code>OOB R²   : 0.809
 OOB RMSE : 297
 test RMSE: 248</code></pre>
@@ -634,18 +640,17 @@ Try it
 
 </div>
 </div>
-<p>Pause. The OOB estimate is 297 and the test RMSE is 248, so OOB is <em>pessimistic</em> by about 20%. Work out why before I tell you, and then decide which of the two you would quote to someone asking how this model will do next month.</p>
-<p>Two reasons, and they pull in the same direction.</p>
-<p>First, an OOB prediction for a given row comes from only the third of trees that did not see it — about a hundred trees rather than three hundred. Step 2 told you exactly what a smaller forest costs. So OOB is scoring a systematically <em>smaller</em> forest than the one you are going to ship.</p>
-<p>Second, the rows are different. OOB rows are scattered across 2012 to 2015, the whole training period, including the earlier, noisier stretch. The test set is one solid block of the final year.</p>
-<p>So which do you quote? Neither, uncritically. OOB is the cheap sanity check you can compute without giving up any data — genuinely valuable when data is scarce. But it is scoring the wrong model on the wrong period for a forecasting question, and it is not a walk-forward estimate. If someone asks how this does next month, the only honest answer comes from evaluating on time you held out, in order — which is what the test column is, and what Homework 3 makes you do properly.</p>
+<p>Pause the video here. The O-O-B estimate is two ninety-seven, and the test RMSE is two forty-eight, so O-O-B is <em>pessimistic</em>, by about twenty percent. Work out why before I tell you. Then decide which of the two you’d quote to someone who asks how this model will do next month.</p>
+<p>The obvious suspect is the wrong one. An O-O-B prediction for a given row comes from only the third of the trees that didn’t see it, which is about a hundred trees rather than three hundred. But Step 2 told you what a smaller forest costs: a hundred trees score two forty-nine, against two forty-eight. One unit can’t explain a gap of forty-nine.</p>
+<p>The gap comes from the rows. O-O-B rows are scattered across twenty twelve to twenty fifteen, the whole training period. Year by year, the O-O-B error runs three eleven, three nineteen, two eighty-three and two thirty-nine, so the earlier years are noisier. And the training period holds three Christmas days when the store sold nothing. Drop those three days, and O-O-B falls to two seventy-five. The test set, by contrast, is one solid block of the final year.</p>
+<p>So which number do you quote? Neither one, uncritically. O-O-B is the cheap sanity check you can compute without giving up any data, and it’s genuinely valuable when data is scarce. But it’s scoring the wrong period for a forecasting question, and it isn’t a walk-forward estimate. If someone asks how this model will do next month, the only honest answer comes from evaluating on time you held out, in order. That’s what the test column is, and it’s what Homework 3 makes you do properly.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-5-two-importances-two-different-answers" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="step-5-two-importances-two-different-answers"><span class="header-section-number">5.7</span> Step 5 — Two importances, two different answers</h2>
-<div id="14636247" class="cell" data-execution_count="6">
+<div id="461ba067" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mdi <span class="op">=</span> pd.Series(rf.feature_importances_, index<span class="op">=</span>FEATURES)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>perm <span class="op">=</span> permutation_importance(rf, X_test, y_test, n_repeats<span class="op">=</span><span class="dv">10</span>,</span>
@@ -666,8 +671,8 @@ Try it
 <li><code>avg_price</code> against <code>is_event</code>: MDI ranks the price column <em>above</em> the event flag, while permutation scores price at exactly zero and the event flag at 22 units of RMSE</li>
 </ul>
 <p><strong>Your turn:</strong> plot the two rankings side by side as horizontal bar charts so the disagreements are visible at a glance.</p>
-<div id="11b24349" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in the two blanks ----</span></span>
+<div id="f7cfd624" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in the blank ----</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># fig, axes = plt.subplots(1, 2, figsize=(11, 3.5))</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># mdi.sort_values().plot.barh(ax=axes[0], title="MDI (impurity)")</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ___.sort_values().plot.barh(ax=axes[1], title="Permutation (ΔRMSE)")   # &lt;- which Series?</span></span>
@@ -697,7 +702,7 @@ units_lag14   0.031                7.7         7          9
 snap          0.027               40.4         8          3
 avg_price     0.017                0.0         9         10
 is_event      0.012               22.3        10          6</code></pre>
-<p>First, the units, because they change what the numbers mean. MDI is a share of impurity reduction — it sums to one and it is computed on the <strong>training</strong> data by the fitting process. Permutation importance is measured in <strong>RMSE</strong>: shuffle that column in the <strong>test</strong> set and see how much worse the forecast gets. So <code>dow</code> at 284 means “destroy day-of-week and you lose 284 units of accuracy.” You can say that sentence to a manager. You cannot say “0.583” to anyone.</p>
+<p>Let’s start with the units, because they change what the numbers mean. M-D-I is a share of the impurity reduction. It sums to one, and it’s computed on the <strong>training</strong> data, by the fitting process. Permutation importance is measured in RMSE: you shuffle that column in the <strong>test</strong> set and see how much worse the forecast gets. So the day of the week at two eighty-four means, “Destroy the day of the week, and you lose two hundred eighty-four units of accuracy.” You can say that sentence to a manager. You can’t say “zero point five eight three” to anyone.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -711,12 +716,12 @@ Try it
 
 </div>
 </div>
-<p>Pause and find the three disagreements before I name them.</p>
-<p><strong>One.</strong> <code>units_lag28</code> is second on MDI and fourth on permutation, at 36.8 — while <code>units_lag1</code>, which MDI ranks <em>below</em> it, is worth 116.9. Three times as much. MDI counts how often a feature was <em>used</em> for splitting; permutation measures what happens when you take it away. A feature used constantly for small refinements can lose to one used rarely for large ones.</p>
-<p><strong>Two, and this is the one that matters commercially.</strong> <code>snap</code> is <strong>eighth</strong> on MDI and <strong>third</strong> on permutation, worth 40 units of RMSE. SNAP benefits land on fixed days of the month and this is a food aisle: SNAP days average 3,201 units against 2,839 otherwise, about 13% higher, on 400 of 1,211 training days. MDI nearly buried a real, actionable effect.</p>
-<p><strong>Three.</strong> Look at <code>avg_price</code> against <code>is_event</code>. MDI ranks price <em>above</em> the event flag — 0.017 to 0.012. Permutation says price is worth <strong>exactly zero</strong> and the event flag is worth 22.</p>
-<p>That inversion has a known mechanism, and Lecture 4’s footnote named it: <strong>MDI is biased toward high-cardinality features.</strong> <code>avg_price</code> takes 173 distinct values in the training set, so it offers 172 candidate split points, and with that many chances some will reduce impurity by luck alone. <code>is_event</code> is binary — one possible split, no opportunity to get lucky. MDI rewards opportunity; permutation rewards contribution.</p>
-<p>The practical rule: <strong>MDI is free and permutation is honest.</strong> MDI comes out of the fit at no cost and is fine for a quick screen. Anything you are going to act on — or say out loud to a category manager — gets checked with permutation, on held-out data.</p>
+<p>Pause the video, and find the three disagreements before I name them.</p>
+<p>The first is the twenty-eight-day lag, <code>units_lag28</code>. It’s second on M-D-I but fourth on permutation, at thirty-six point eight. Meanwhile yesterday’s sales, <code>units_lag1</code>, which M-D-I ranks <em>below</em> it, are worth one hundred sixteen point nine. That’s about three times as much. M-D-I counts how often a feature was <em>used</em> for splitting, while permutation measures what happens when you take it away. A feature used constantly for small refinements can lose to one used rarely for large ones.</p>
+<p>The second disagreement is the one that matters commercially. The SNAP flag is <strong>eighth</strong> on M-D-I and third on permutation, worth forty units of RMSE. SNAP benefits land on fixed days of the month, and this is a food aisle. SNAP days average three thousand two hundred one units, against two thousand eight hundred thirty-nine on other days. That’s about thirteen percent higher, on four hundred of the one thousand two hundred eleven training days. M-D-I nearly buried a real, actionable effect.</p>
+<p>The third is price against the event flag. M-D-I ranks <code>avg_price</code> <em>above</em> <code>is_event</code>, zero point zero one seven to zero point zero one two. Permutation says price is worth <strong>exactly zero</strong>, and the event flag is worth twenty-two.</p>
+<p>That inversion has a known mechanism, and the footnote in Lecture 4, last week, named it: M-D-I is biased toward features with many split points. The price column takes one hundred seventy-three distinct values in the training set, so it offers one hundred seventy-two candidate split points, and with that many chances, some of them will reduce impurity by luck alone. The event flag is binary. It has one possible split, and no opportunity to get lucky. So M-D-I rewards opportunity, and permutation rewards contribution.</p>
+<p>The practical rule is that M-D-I is free and permutation is <strong>honest</strong>. M-D-I comes out of the fit at no cost, and it’s fine for a quick screen. Anything you’re going to act on, or say out loud to a category manager, gets checked with permutation, on held-out data.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -727,9 +732,10 @@ Try it
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>— fill in the one blank and plot the two rankings side by side. The blank is the permutation series. Come back when you can see the <code>snap</code> bar jump.</p>
+
 </div>
 </div>
+<p>Now it’s your turn. Pause the video, fill in the one blank, and plot the two rankings side by side. The blank is the permutation series. Come back when you can see the SNAP bar jump.</p>
 </div>
 </div>
 </div>
@@ -738,7 +744,7 @@ Try it
 <h2 data-number="5.8" class="anchored" data-anchor-id="step-6-stop-averaging.-start-correcting."><span class="header-section-number">5.8</span> Step 6 — Stop averaging. Start correcting.</h2>
 <p>A forest builds many trees <strong>in parallel</strong> and averages them. Boosting builds them <strong>in sequence</strong>, each one fitted to what the previous ones got wrong.</p>
 <p>The first four rows hold the learning rate fixed and add rounds — the same experiment you ran on the forest in Step 2. The last two change the rate instead.</p>
-<div id="c75073e3" class="cell" data-execution_count="8">
+<div id="245dae61" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lr, n <span class="kw">in</span> [(<span class="fl">0.1</span>, <span class="dv">100</span>), (<span class="fl">0.1</span>, <span class="dv">300</span>), (<span class="fl">0.1</span>, <span class="dv">1000</span>), (<span class="fl">0.1</span>, <span class="dv">3000</span>),</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.3</span>, <span class="dv">100</span>), (<span class="fl">0.05</span>, <span class="dv">1000</span>)]:</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> xgb.XGBRegressor(n_estimators<span class="op">=</span>n, learning_rate<span class="op">=</span>lr, max_depth<span class="op">=</span><span class="dv">4</span>,</span>
@@ -747,7 +753,7 @@ Try it
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  lr=</span><span class="sc">{</span>lr<span class="sc">:&lt;5}</span><span class="ss"> n=</span><span class="sc">{</span>n<span class="sc">:&lt;5}</span><span class="ss"> train </span><span class="sc">{</span>rmse(y_train, m.predict(X_train))<span class="sc">:5,.0f}</span><span class="ss">"</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"   test </span><span class="sc">{</span>rmse(y_test, m.predict(X_test))<span class="sc">:5,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="f5d12e04" class="cell" data-execution_count="9">
+<div id="2f5e027b" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> xgb.XGBRegressor(n_estimators<span class="op">=</span><span class="dv">100</span>, learning_rate<span class="op">=</span><span class="fl">0.1</span>, max_depth<span class="op">=</span><span class="dv">4</span>,</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                        subsample<span class="op">=</span><span class="fl">0.8</span>, colsample_bytree<span class="op">=</span><span class="fl">0.8</span>,</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                        random_state<span class="op">=</span>RANDOM_STATE).fit(X_train, y_train)</span>
@@ -772,26 +778,26 @@ Walkthrough
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Everything so far today has been the same idea: build many trees independently, average them. Boosting is a different idea. Trees are built <strong>in sequence</strong>, and each new one is fitted to what the ensemble so far got <strong>wrong</strong>. Nothing is averaged. Every tree is a correction.</p>
+<p>Everything so far today has been the same idea: build many trees independently, and average them. Boosting is a different idea. The trees are built <strong>in sequence</strong>, and each new one is fitted to what the ensemble so far got wrong. Nothing is averaged. Every tree is a correction.</p>
 <pre><code>  lr=0.1   n=100   train   171   test   244
   lr=0.1   n=300   train    95   test   243
   lr=0.1   n=1000  train    19   test   250
   lr=0.1   n=3000  train     0   test   253
   lr=0.3   n=100   train    95   test   238
   lr=0.05  n=1000  train    54   test   239</code></pre>
-<p>Read the first four rows as a curve — the learning rate is fixed, only the number of rounds changes. That is the identical experiment you ran in Step 2 on the forest.</p>
-<p>Training error goes 171, 95, 19, <strong>zero</strong>. Test error goes 244, 243, 250, 253. It bottoms out around three hundred rounds and then <strong>turns up</strong>.</p>
+<p>Read the first four rows as a curve. The learning rate is fixed, and only the number of rounds changes, so it’s the identical experiment you ran on the forest in Step 2.</p>
+<p>Training error goes from one seventy-one, to ninety-five, to nineteen, to <strong>zero</strong>. Test error goes from two forty-four, to two forty-three, to two fifty, to two fifty-three. It bottoms out around three hundred rounds, and then it <strong>turns up</strong>.</p>
 <p>Now put that next to Step 2, where you took a forest from five trees to six hundred and it never got worse once.</p>
-<p>Same data, same features, same family of base learner. Opposite behavior on the same knob. The reason is structural, and it is worth stating carefully: a forest’s trees are fitted independently of one another, so an extra one only adds to an average and cannot corrupt what is already there. A boosted tree is fitted to the <em>residuals</em> of everything before it — so once the real signal is used up, the next tree fits noise, and it is added to the ensemble anyway, with nothing to average it away.</p>
-<p>So: <code>n_estimators</code> in a forest is a budget. <code>n_estimators</code> in boosting is a tuning parameter, and getting it wrong costs you accuracy in a way no amount of forest-tuning ever will. That is also why boosting <em>has</em> a learning rate — it is the knob that decides how much damage each additional tree is allowed to do.</p>
-<p>The last two rows are the complement. A big rate with few rounds (238) and a small rate with many (239) end up in much the same place: roughly, the product sets the budget. What you cannot do is fix a rate and let the rounds run.</p>
+<p>It’s the same data, the same features and the same family of base learner, with opposite behavior on the same knob. The reason is structural, and it’s worth stating carefully. A forest’s trees are fitted independently of one another, so an extra tree only adds to an average, and it can’t corrupt what’s already there. A boosted tree is fitted to the <em>residuals</em> of everything before it. So once the real signal is used up, the next tree fits noise, and it gets added to the ensemble anyway, with nothing to average it away.</p>
+<p>So <code>n_estimators</code> in a forest is a budget, while <code>n_estimators</code> in boosting is a tuning parameter, and getting it wrong costs you accuracy in a way no amount of forest tuning ever will. That’s also why boosting <em>has</em> a learning rate. It’s the knob that decides how much damage each additional tree is allowed to do.</p>
+<p>The last two rows are the complement. A big rate with few rounds scores two thirty-eight, and a small rate with many rounds scores two thirty-nine, so they end up in much the same place. Roughly speaking, it’s the product of the two that sets the budget. What you can’t do is fix a rate and let the rounds run.</p>
 <pre><code>Benchmark (same day last year)       625
 Single tree (Lab 4)                  324
 20 trees averaged by hand (Lab 4)    266
 Random Forest (300 trees)            248
 XGBoost (lr=0.1, 100 trees)          244</code></pre>
-<p>Now, look at which XGBoost row we put on that scoreboard. <code>lr=0.1, n=100</code> — 244. Not the <code>lr=0.3</code> row at 238, which was the best number in the grid.</p>
-<p>That is deliberate, and it is not modesty. <strong>Every test-RMSE number in the grid above was computed on the year we held out.</strong> If I pick the winner out of that column and then report it as my result, I have used the test set to choose the model and I no longer have an honest estimate of anything. Lecture 1 said this about forecast evaluation and it does not stop being true because the grid has only six rows. So the scoreboard gets the conventional default, and the way to actually choose here is walk-forward validation inside the training period — Homework 4.</p>
+<p>Now, look at which XGBoost row we put on that scoreboard. It’s the learning rate of zero point one with a hundred trees, at two forty-four. It isn’t the zero point three row at two thirty-eight, which was the best number in the grid.</p>
+<p>That’s deliberate, and it isn’t modesty. <strong>Every</strong> test RMSE in the grid above was computed on the year we held out. If I pick the winner out of that column and then report it as my result, I’ve used the test set to choose the model, and I no longer have an honest estimate of anything. Lecture 1, in the first week, said this about forecast evaluation, and it doesn’t stop being true just because the grid has only six rows. So the scoreboard gets the conventional default. The way to actually choose here is walk-forward validation inside the training period, and that’s what you’ll do in Homework 4.</p>
 </div>
 </div>
 </div>
@@ -818,7 +824,7 @@ Walkthrough
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Read the scoreboard as one object. 625 to 244 — a 61% reduction against the benchmark, on one series, with the same ten features throughout. Almost all of it arrived in two jumps: a single tree over the benchmark, and averaging over the single tree. The last two steps, the forest and boosting, bought 22 units between them.</p>
+<p>Read the scoreboard as one object. It runs from six twenty-five down to two forty-four, a sixty-one percent reduction against the benchmark, on one series, with the same ten features throughout. Almost all of it arrived in two jumps: a single tree over the benchmark, and then averaging over the single tree. The last two steps, the forest and boosting, bought twenty-two units between them.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -832,13 +838,14 @@ Try it
 
 </div>
 </div>
-<p>Three questions on the discussion board.</p>
-<p><strong>The ranking.</strong> Boosting won, 244 to 248 — by about one and a half percent. Name one property of <em>this</em> dataset that favours it. Then name a situation where you would still reach for the forest first, thinking about two things specifically: how much tuning each one needed today, and what happens to each when nobody retunes it for a year. was fire-and-forget, and boosting’s best setting is a live decision that can go stale.*</p>
-<p><strong>The importances.</strong> You have two tables that disagree about <code>snap</code> — eighth on one, third on the other. A category manager asks whether SNAP timing matters for stocking. Which table do you show them, what exactly do you say, and what would you check before committing to an answer? Be concrete about that last part.</p>
-<p><strong>The arc.</strong> Across Labs 4 and 5 the error fell from 324 to 244 on the same series with the same features. What was purchased with that, and what was given up? Be specific about the thing you could do in Step 1 of Lab 4 that you cannot do now.</p>
-<p>I’ll say the shape of that last answer, because it is the through-line of the whole course and I do not want it to be missed. In Lab 4, Step 1, you printed a tree and read a path out loud — <em>weekday, four weeks ago was busy, yesterday was busy, predict 2,950.</em> You cannot do that now. There is no path to read. Three hundred trees, or a hundred sequential corrections, and the best account you can give of the model is a permutation importance table.</p>
-<p>You bought 25% accuracy with the entire explanation. Sometimes that is obviously right. Sometimes you are standing in front of a category manager and it is obviously wrong. Knowing which is which is the actual skill.</p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Next week: regularization, and what to do when you have far more features than this.</p>
+<p>Here are three questions to work through on the discussion board.</p>
+<p>The first is about the ranking. Boosting won, two forty-four to two forty-eight, by about one and a half percent. Name one property of <em>this</em> data set that favors it. Then name a situation where you’d still reach for the forest first, and think about two things in particular: how much tuning each model needed today, and what happens to each one when nobody retunes it for a year.</p>
+<p>The answer to that second half is in Steps 2 and 6, and it’s worth finding there yourself. The forest was fire-and-forget, while boosting’s best setting is a live decision, and a live decision can go stale.</p>
+<p>The second question is about the importances. You have two tables that disagree about SNAP, eighth on one and third on the other. A category manager asks whether SNAP timing matters for stocking. Which table do you show them, what exactly do you say, and what would you check before committing to an answer? Be concrete about that last part.</p>
+<p>The third question is about the arc. Across Labs 4 and 5, the error fell from three twenty-four to two forty-four, on the same series with the same features. What was purchased with that, and what was given up? Be specific about the thing you could do in Step 1 of Lab 4 that you can’t do now.</p>
+<p>I’ll give you the shape of that last answer, because it’s the thread that runs through the whole course, and I don’t want it to be missed. In Lab 4, Step 1, you printed a tree and read a path out loud: <em>it’s a weekday, four weeks ago was busy, yesterday was busy, so predict two thousand nine hundred fifty.</em> You can’t do that now. There’s no path to read. With three hundred trees, or a hundred sequential corrections, the best account you can give of the model is a permutation importance table.</p>
+<p>You bought about twenty-five percent in accuracy, and you paid for it with the entire explanation. Sometimes that’s obviously the right trade. Sometimes you’re standing in front of a category manager, and it’s obviously wrong. Knowing which is which is the actual skill.</p>
+<p>Solutions for the coded parts go up on Canvas after class. Next week, in Lecture 6, we turn to regularization, and to what you do when you have far more features than this.</p>
 </div>
 </div>
 </div>

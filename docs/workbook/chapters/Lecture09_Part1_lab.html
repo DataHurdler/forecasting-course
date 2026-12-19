@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -404,7 +410,7 @@ window.Quarto = {
 </section>
 <section id="setup" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">9.2</span> Setup</h2>
-<div id="44c30bc1" class="cell" data-execution_count="1">
+<div id="1a2b6821" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -474,10 +480,10 @@ Walkthrough
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Same <code>build()</code> function as Lab 8, same panel, same cutoff, same standardization from training rows only. Three window lengths again — 13, 26, 52. One line is different from last week, and it is the one the callout is about.</p>
-<p><strong>The layout flips back.</strong> <code>Conv1d</code> wanted (batch, channels, time). <code>nn.RNN</code> and <code>nn.LSTM</code> with <code>batch_first=True</code> want (batch, <strong>time</strong>, channels) — so the transpose you carefully added last week has to come out again this week.</p>
-<p>And as always: neither library complains. Feed an RNN the Conv1d layout and it will read your four channels as a four-step sequence, treat the 26 weeks as features, train to convergence, and hand you a number.</p>
-<p>That is now the fourth instance of the same failure mode in this course — <code>shuffle=True</code>, missing <code>zero_grad()</code>, transposed axes for the convolution, and now transposed back for the recurrence. None of them raise. I keep pointing at it because it is the single biggest practical difference between this material and the regression you did in Lecture 6, where a shape error is an error.</p>
+<p>It’s the same <code>build()</code> function as Lab 8, with the same panel, the same cutoff date, and the same standardization, computed from the training rows only. And there are three window lengths again: thirteen, twenty-six and fifty-two weeks. One line is different from last week, and it’s the one the callout is about.</p>
+<p>The layout flips back. <code>Conv1d</code> wanted the batch first, then the channels, then time. But <code>nn.RNN</code> and <code>nn.LSTM</code>, with <code>batch_first=True</code>, want the batch, then <strong>time</strong>, then the channels. So the transpose you carefully added in Lab 8 has to come out again this week.</p>
+<p>And as always, neither library complains. Feed an RNN the <code>Conv1d</code> layout, and it’ll read your four channels as a four-step sequence, treat the twenty-six weeks as features, train to convergence, and hand you a number.</p>
+<p>That’s now the fourth instance of the same failure mode in this course. First came shuffling the rows before the time split, then a missing <code>zero_grad()</code> in Lab 7, then the axes transposed for the convolution in Lab 8, and now the axes transposed back for the recurrence. None of them raises an error. I keep pointing at this because it’s the single biggest practical difference between this material and the regression you did in Lecture 6, on regularization, where a shape error really is an error.</p>
 </div>
 </div>
 </div>
@@ -485,7 +491,7 @@ Walkthrough
 <section id="step-1-a-plain-rnn" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="step-1-a-plain-rnn"><span class="header-section-number">9.3</span> Step 1 — A plain RNN</h2>
 <p>One recurrent layer, then a linear layer on the <strong>final</strong> hidden state — the summary after reading the whole window.</p>
-<div id="6d381836" class="cell" data-execution_count="2">
+<div id="ae7699d3" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Recurrent(nn.Module):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, kind, n_channels<span class="op">=</span><span class="dv">4</span>, hidden<span class="op">=</span><span class="dv">64</span>):</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
@@ -533,10 +539,10 @@ Walkthrough
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>One recurrent layer, then a linear layer on the <strong>final</strong> hidden state — the summary after the model has read the whole window.</p>
+<p>There’s one recurrent layer, and then a linear layer on the <strong>final</strong> hidden state, which is the summary after the model has read the whole window.</p>
 <pre><code>vanilla RNN — 4,545 parameters, test RMSE 860</code></pre>
-<p><strong>Four and a half thousand parameters.</strong> Hold that against Lab 7’s feedforward network, which had 21,761, and Lab 8’s CNN at 8,161. This is the smallest model in the entire neural section, and on this seed it is already the best.</p>
-<p>One line deserves a word. <strong><code>clip_grad_norm_</code> is not decoration.</strong> Backpropagating through 26 steps multiplies gradients together 26 times, and that product can explode as easily as it can vanish. Clipping caps the size of the update. It costs nothing, and recurrent models are exactly where you need it.</p>
+<p>That’s <strong>four thousand five hundred forty-five</strong> parameters. Hold that against Lab 7’s feedforward network, which had twenty-one thousand seven hundred sixty-one, and Lab 8’s CNN, at eight thousand one hundred sixty-one. This is the smallest model in the whole neural section of the course, and on this seed, with a test RMSE of eight sixty, it’s already the best.</p>
+<p>One line deserves a word, because <code>clip_grad_norm_</code> isn’t decoration. Backpropagating through twenty-six steps multiplies the gradients together twenty-six times, and that product can explode as easily as it can vanish. Clipping caps the size of the update. It costs nothing, and recurrent models are exactly where you need it.</p>
 </div>
 </div>
 </div>
@@ -544,7 +550,7 @@ Walkthrough
 <section id="step-2-an-lstm" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="step-2-an-lstm"><span class="header-section-number">9.4</span> Step 2 — An LSTM</h2>
 <p>Identical code, one word changed.</p>
-<div id="152e3b55" class="cell" data-execution_count="3">
+<div id="ef4187c6" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>score_lstm, n_par_lstm <span class="op">=</span> train(<span class="st">"lstm"</span>, <span class="dv">26</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"LSTM        — </span><span class="sc">{</span>n_par_lstm<span class="sc">:,}</span><span class="ss"> parameters, test RMSE </span><span class="sc">{</span>score_lstm<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">parameter ratio: </span><span class="sc">{</span>n_par_lstm <span class="op">/</span> n_par<span class="sc">:.1f}</span><span class="ss">x the RNN"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -563,11 +569,12 @@ Walkthrough
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Identical code. One word changed — <code>nn.RNN</code> becomes <code>nn.LSTM</code>.</p>
+<p>The code is identical, with one word changed: <code>nn.RNN</code> becomes <code>nn.LSTM</code>.</p>
 <pre><code>LSTM        — 17,985 parameters, test RMSE 1,004
 
 parameter ratio: 4.0x the RNN</code></pre>
-<p>Account for the ratio before you look at the RMSE, because it is the whole economics of the comparison. An LSTM has a forget gate, an input gate, an output gate, and a candidate — four sets of weights where the plain RNN has one. Same hidden size, four times the parameters. <strong>Exactly</strong> four, as the printout shows. And on this seed it scores 1,004 against the RNN’s 860.</p>
+<p>Account for the ratio before you look at the RMSE, because it’s the whole economics of the comparison. An LSTM has a forget gate, an input gate, an output gate and a candidate, which makes four sets of weights where the plain RNN has one. So at the same hidden size, it has almost exactly four times the parameters. The recurrent layer is exactly four times as big, and the linear head the two models share at the end pulls the total ratio down to three point nine six, which the printout rounds to four point oh.</p>
+<p>And on this seed, the LSTM scores one thousand four, against the RNN’s eight sixty.</p>
 </div>
 </div>
 </div>
@@ -575,7 +582,7 @@ parameter ratio: 4.0x the RNN</code></pre>
 <section id="step-3-which-wins-and-does-it-hold" class="level2" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="step-3-which-wins-and-does-it-hold"><span class="header-section-number">9.5</span> Step 3 — Which wins, and does it hold?</h2>
 <p>One comparison at one window is not evidence. Vary the window and use two seeds.</p>
-<div id="5179f583" class="cell" data-execution_count="4">
+<div id="5bda3e33" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> W <span class="kw">in</span> (<span class="dv">13</span>, <span class="dv">26</span>, <span class="dv">52</span>):</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> [train(<span class="st">"rnn"</span>,  W, s)[<span class="dv">0</span>] <span class="cf">for</span> s <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>)]</span>
@@ -602,7 +609,7 @@ Read the columns in this order
 </div>
 </div>
 <p><strong>Your turn:</strong> compute the gap at each window and say whether it is closing or widening.</p>
-<div id="781148af" class="cell" data-execution_count="5">
+<div id="22b736d0" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in ----</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># df = pd.DataFrame(rows)</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># df["gap"] = ___ - ___          # &lt;- which two columns?</span></span>
@@ -621,16 +628,16 @@ Walkthrough
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>One comparison at one window is not evidence. Three windows, two seeds each.</p>
+<p>One comparison at one window isn’t evidence. So we use three windows, with two seeds each.</p>
 <pre><code> window  RNN  RNN_sd  LSTM  LSTM_sd winner
      13  878      33   990       21    RNN
      26  842      19   987       17    RNN
      52  805       5   998        3    RNN</code></pre>
-<p>The RNN wins at all three. And unlike Lab 8’s window experiment, the seed question is settled cleanly here: the spreads are 3 to 33 against gaps of 112 to 193. Three to sixty times the noise. This is not a seed artifact.</p>
-<p>Now read the callout carefully, because it does something the earlier version of this lab did not.</p>
-<p><strong>First</strong>, it bounds the claim: <em>at this training budget, on this panel.</em> Three windows rules out a fluke of one window. It does not rule out much else — all three rows are the same thirty series, the same split, the same recency structure. <strong>One finding measured three ways, not three independent tests.</strong></p>
-<p><strong>Second</strong>, the parameter count: the model that lost has four times as many as the model that won.</p>
-<p><strong>Third — and this is the new part — be suspicious.</strong> Both models trained for exactly 30 epochs, because that is what <code>train()</code> defaults to. Nothing in this table establishes that 30 epochs is enough for <em>both</em> of them, and one of them has four times the parameters to fit.</p>
+<p>The RNN wins at all three. And unlike the window experiment in Lab 8, the seed question is settled cleanly here. The spreads run from three to thirty-three, against gaps of one hundred twelve to one hundred ninety-three, so the gaps are roughly three to sixty times the noise. This isn’t a seed artifact.</p>
+<p>Now read the callout carefully, because it does something the earlier version of this lab didn’t. It tells you to read the columns in a particular order.</p>
+<p>Start with the winner column, and notice how the callout bounds the claim: at this training budget, on this panel, the plain RNN wins at every window length. Three windows rule out a fluke of one window, but they don’t rule out much else. All three rows use the same thirty series, the same split, and the same pull from the most recent weeks. So it’s <strong>one finding measured three ways</strong>, not three independent tests.</p>
+<p>Then look at the parameter count. The model that lost has four times as many parameters as the model that won.</p>
+<p>And then, and this is the new part, be suspicious. Both models trained for exactly thirty epochs, because that’s what <code>train()</code> uses by default. Nothing in this table establishes that thirty epochs is enough for <em>both</em> of them, and one of them has four times the parameters to fit.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -644,7 +651,8 @@ Try it
 
 </div>
 </div>
-<p>Before you go on: compute the gap at each window and say whether it is closing or widening. Then predict what Step 4 will find.</p>
+<p>Before you go on, pause the video. Compute the gap at each window, and say whether it’s closing or widening. Then predict what Step 4 will find.</p>
+<p>The gaps are one hundred twelve at thirteen weeks, one hundred forty-five at twenty-six, and one hundred ninety-three at fifty-two, so the gap widens as the window grows. The table shows why: the RNN keeps improving as the window gets longer, while the LSTM barely moves. Hold on to your prediction for Step 4.</p>
 </div>
 </div>
 </div>
@@ -653,7 +661,7 @@ Try it
 <h2 data-number="9.6" class="anchored" data-anchor-id="step-4-was-that-a-fair-fight"><span class="header-section-number">9.6</span> Step 4 — Was that a fair fight?</h2>
 <p>Step 3 compared two models at <strong>one</strong> training budget. Lab 7 taught you not to trust a comparison run at one seed; this is the same objection one level up. An LSTM has four times the parameters, and bigger models generally take longer to converge.</p>
 <p>So train both to 100 epochs, and record the test RMSE along the way instead of only at the end.</p>
-<div id="24ae7e12" class="cell" data-execution_count="6">
+<div id="f1c8b672" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>CKPT <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">45</span>, <span class="dv">60</span>, <span class="dv">80</span>, <span class="dv">100</span>]</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> curve(kind, W, seed):</span>
@@ -688,7 +696,7 @@ Try it
 <span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>table[<span class="st">"gap"</span>] <span class="op">=</span> table.LSTM <span class="op">-</span> table.RNN</span>
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(table.to_string(index<span class="op">=</span><span class="va">False</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="f0d206c4" class="cell" data-execution_count="7">
+<div id="3a2182d4" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.4</span>))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ax.plot(CKPT, paths[<span class="st">"rnn"</span>],  marker<span class="op">=</span><span class="st">"o"</span>, label<span class="op">=</span><span class="st">"vanilla RNN"</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ax.plot(CKPT, paths[<span class="st">"lstm"</span>], marker<span class="op">=</span><span class="st">"o"</span>, label<span class="op">=</span><span class="st">"LSTM"</span>)</span>
@@ -719,7 +727,7 @@ The gap is largest at exactly the budget we used
 </div>
 </div>
 <p><strong>Your turn:</strong> the run-to-run spread in Step 3 was roughly 20 RMSE. From which checkpoint on is the gap smaller than that?</p>
-<div id="71f77a03" class="cell" data-execution_count="8">
+<div id="d91213c8" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in ----</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># noise = ___                       # &lt;- the seed spread from Step 3</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print(table[table.gap.abs() &lt; noise].epochs.tolist())</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -738,7 +746,7 @@ Walkthrough
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>This is the step the lab is really about, and I want to be honest that it was added after the fact. The first version of this lab stopped at Step 3.</p>
-<p>Lab 7 taught you not to trust a comparison run at one seed. This is the same objection one level up: <strong>not one seed, one budget.</strong> So train both models to 100 epochs and record the test RMSE at seven checkpoints along the way, instead of only at the end.</p>
+<p>Lab 7 taught you not to trust a comparison run with one seed. This is the same objection, one level up: not one seed, but one <strong>budget</strong>. So we train both models to a hundred epochs, and we record the test RMSE at seven checkpoints along the way, instead of only at the end.</p>
 <pre><code> epochs  RNN  LSTM  gap
      10 1099  1002  -97
      20  922  1033  111
@@ -747,12 +755,12 @@ Walkthrough
      60  828   926   98
      80  833   885   52
     100  830   821   -9</code></pre>
-<p>Read the gap column down. At ten epochs it is <strong>negative</strong> — the LSTM is ahead. At thirty it is <strong>plus one forty-five</strong>. Then 119, 98, 52, and at a hundred epochs it is <strong>minus nine</strong>.</p>
-<p><strong>The gap is largest at exactly the budget we used in Step 3.</strong> Not near the largest — the largest anywhere in the range.</p>
-<p>And look at the shapes, because they are different. The RNN goes 834, 828, 833, 830 from epoch 45 onward. Flat. Finished. The LSTM goes 953, 926, 885, 821 — still falling at epoch 100, and its curve has not turned over. <strong>We ran out of patience, not the model.</strong></p>
-<p>So the honest verdict is not “the LSTM loses.” It is three separate statements, and you need all three.</p>
-<p>At a fixed 30-epoch budget, the RNN wins by a wide margin — that is true and it is what Step 3 measured. Given enough epochs, the two <strong>tie</strong>. And the RNN reaches its best score roughly three times faster on a quarter of the parameters.</p>
-<p>That third one is a real advantage and worth having. Convergence speed matters when you are tuning, when you are retraining nightly, when compute is billed. But it is an <strong>optimization</strong> advantage, not a verdict on gating — and those are different claims that the Step 3 table cannot tell apart.</p>
+<p>Read the gap column from top to bottom. At ten epochs it’s <strong>negative</strong>, minus ninety-seven, so the LSTM is ahead. At thirty it’s <strong>plus one hundred forty-five</strong>. Then it falls to one hundred nineteen, ninety-eight and fifty-two, and at a hundred epochs it’s <strong>minus nine</strong>.</p>
+<p>The gap is <strong>largest at exactly the budget</strong> we used in Step 3. It isn’t merely near the largest. It’s the largest anywhere in the range.</p>
+<p>Now look at the shapes, because they’re different. From epoch forty-five on, the RNN goes eight thirty-four, eight twenty-eight, eight thirty-three, eight thirty. It’s flat, and it’s finished. Over the same checkpoints the LSTM goes nine fifty-three, nine twenty-six, eight eighty-five, eight twenty-one. It’s still falling at epoch one hundred, and its curve hasn’t turned over. <strong>We ran out of patience, not the model.</strong></p>
+<p>So the honest verdict isn’t that the LSTM loses. It’s three separate statements, and you need all three.</p>
+<p>First, at a fixed budget of thirty epochs, the RNN wins by a wide margin. That’s true, and it’s what Step 3 measured. Second, given enough epochs, the two <strong>tie</strong>. And third, the RNN reaches its best score roughly three times faster, on a quarter of the parameters.</p>
+<p>That third one is a real advantage, and it’s worth having. Convergence speed matters when you’re tuning, when you’re retraining every night, and when compute is billed. But it’s an advantage in <strong>optimization</strong>, not a verdict on gating, and the Step 3 table can’t tell those two claims apart.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -766,8 +774,10 @@ Try it
 
 </div>
 </div>
-<p>The run-to-run spread in Step 3 was about 20. From which checkpoint on is the gap smaller than that? Fill the blank in and find out.</p>
-<p>One more thing before we move on, and it is the transferable part. Nobody thinks of the epoch count as part of an experiment. It is boilerplate — you set it once, you copy it between projects, you stop seeing it. That is precisely what made it dangerous here: a number that felt like configuration turned out to be the thing determining the answer. Seeds in Lab 7. Windows in Lab 8. Budget here. Same mistake, three costumes.</p>
+<p>The run-to-run spread in Step 3 was about twenty. From which checkpoint on is the gap smaller than that? Pause the video, fill in the blank, and find out.</p>
+<p>Only the last checkpoint makes it. At a hundred epochs the gap is minus nine, inside the noise, and at every earlier checkpoint it’s fifty-two or more, in one direction or the other.</p>
+<p>One more thing before we move on, and it’s the part that transfers. Nobody thinks of the epoch count as part of an experiment. It’s boilerplate. You set it once, you copy it between projects, and you stop seeing it. That’s exactly what made it dangerous here: a number that felt like configuration turned out to be the thing that decided the answer.</p>
+<p>It was seeds in Lab 7, windows in Lab 8, and the budget here. It’s the same mistake in three costumes.</p>
 </div>
 </div>
 </div>
@@ -775,7 +785,7 @@ Try it
 <section id="step-5-why-the-gates-buy-nothing-here" class="level2" data-number="9.7">
 <h2 data-number="9.7" class="anchored" data-anchor-id="step-5-why-the-gates-buy-nothing-here"><span class="header-section-number">9.7</span> Step 5 — Why the gates buy nothing here</h2>
 <p>The LSTM’s gates exist to solve one problem: in a plain RNN, gradients shrink as they propagate backward, so signal from far in the past never reaches the weights. Put a number on it.</p>
-<div id="a3dd6cac" class="cell" data-execution_count="9">
+<div id="7c7c324a" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> factor <span class="kw">in</span> (<span class="fl">0.7</span>, <span class="fl">0.9</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"gradient shrink factor </span><span class="sc">{</span>factor<span class="sc">}</span><span class="ss"> per step:"</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> steps <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">26</span>, <span class="dv">52</span>):</span>
@@ -785,7 +795,7 @@ Try it
 <p>At 0.7 per step the signal is essentially gone by 26 steps. <strong>That is the problem gating fixes.</strong></p>
 <p>Two things about that table before we go on. At a shrink factor of 0.7 the signal is gone by 26 steps. At <strong>0.9</strong> it is still 0.065 at 26 steps and 0.004 at 52 — small, but not zero. Vanishing gradients are a matter of degree and of <em>sequence length</em>, and 26 weeks is short.</p>
 <p>Now stop asserting and go measure whether this dataset has the problem gating solves. Three questions, three numbers.</p>
-<div id="54507261" class="cell" data-execution_count="10">
+<div id="d95a06b0" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> weekly.assign(series<span class="op">=</span>weekly.store_id <span class="op">+</span> <span class="st">"_"</span> <span class="op">+</span> weekly.cat_id)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>w[<span class="st">"level"</span>] <span class="op">=</span> w.groupby(<span class="st">"series"</span>).units.transform(<span class="st">"mean"</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>w[<span class="st">"dev"</span>]   <span class="op">=</span> w.units <span class="op">-</span> w.level</span>
@@ -819,8 +829,8 @@ Three reasons the gates have nothing to do
 <div class="callout-body-container callout-body">
 <p><strong>1. Most of the variance is not sequential at all.</strong> About <strong>91%</strong> of the variation in weekly units is <em>between</em> series — which store, which category — and only 9% is within a series over time. The single biggest thing a model must get right is the level of the series in front of it, and that is readable from the most recent few weeks. No memory mechanism is needed for it.</p>
 <p><strong>2. The series are smooth, which is the opposite of needing memory.</strong> Within-series autocorrelation is <strong>0.83 at lag 1</strong> and still <strong>0.43 at lag 52</strong>. That looks like long memory and is in fact the reason long memory is unnecessary: because neighboring weeks are nearly the same number, <em>the recent past is a sufficient statistic for the distant past.</em> Nothing has to be carried across the gap, because the gap has been filled in continuously along the way. Gating pays off when a value must survive many steps that would otherwise <strong>overwrite</strong> it — and here nothing overwrites anything.</p>
-<p><strong>3. Nothing in the inputs arrives early.</strong> <code>snap_days</code> correlates <strong>+0.14</strong> with units in the same week and essentially zero at every lead; <code>event_days</code> is flat at every horizon including zero. There is no <em>announcement</em> structure in this data — nothing shows up at time <span class="math inline">\(t\)</span> that must be stored until <span class="math inline">\(t+k\)</span>. That is the canonical use for a forget gate and an input gate, and this panel does not contain one instance of it.</p>
-<p><strong>So the gates solve something real, on data that does not have it.</strong> They charge four times the parameters and — as Step 4 showed — roughly three times the epochs for the service, and at convergence they return a tie.</p>
+<p><strong>3. Nothing in the inputs arrives early.</strong> <code>snap_days</code> correlates <strong>+0.14</strong> with units in the same week. The −0.13 at <code>t+2</code> and +0.12 at <code>t+4</code> are not advance notice: SNAP days fall on the same dates every month, so this week’s <code>snap_days</code> predicts the count two and four weeks out (correlations of −0.84 and +0.82), and those weeks carry their own same-week effect. The lead correlations are the same-week +0.14 echoed by the calendar. <code>event_days</code> is flat at every horizon including zero. There is no <em>announcement</em> structure in this data — nothing shows up at time <span class="math inline">\(t\)</span> that must be stored until <span class="math inline">\(t+k\)</span>. That is the canonical use for a forget gate and an input gate, and this panel does not contain one instance of it.</p>
+<p><strong>So the gates solve something real, on data that does not have it.</strong> They charge four times the parameters and — as Step 4 showed — roughly three times the epochs for the service, and by 100 epochs they return a tie.</p>
 </div>
 </div>
 <p><strong>The transferable part</strong> is the three questions, not the answer. Before reaching for a gated or attention-based model on your own series, ask: how much of my variance is cross-sectional rather than sequential? Is my series smooth enough that recent values already summarize old ones? Does anything in my inputs <em>lead</em> the target? If the answers look like this panel’s, the extra machinery has nothing to do.</p>
@@ -837,13 +847,13 @@ Walkthrough
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Step 4 told us the RNN’s <em>margin</em> was mostly a budget artifact. It did not tell us why the LSTM never pulls <strong>ahead</strong> — and for that you have to look at the data.</p>
-<p>Start with the problem gating exists to solve. In a plain RNN, gradients shrink as they propagate backward, so signal from far in the past never reaches the weights.</p>
+<p>Step 4 told us that the RNN’s <em>margin</em> was mostly an artifact of the budget. It didn’t tell us why, given enough epochs, the LSTM only ties instead of pulling <strong>ahead</strong>, and for that you have to look at the data.</p>
+<p>Start with the problem gating exists to solve. In a plain RNN, gradients shrink as they propagate backward, so the signal from far in the past never reaches the weights.</p>
 <pre><code>gradient shrink factor 0.7 per step:      26 steps back -&gt; 0.000094
 gradient shrink factor 0.9 per step:      26 steps back -&gt; 0.064611
                                           52 steps back -&gt; 0.004175</code></pre>
-<p>Notice this is a matter of degree and of <strong>length</strong>. At a shrink factor of 0.7 the signal is gone by 26 steps — that is the catastrophe the textbooks draw. At 0.9 it is 0.065 at 26 steps. Small, but not zero. And 26 weeks is a short sequence. Vanishing gradients are a real phenomenon that bites hard at hundreds of steps and only bites softly here.</p>
-<p>Now stop asserting and measure whether this dataset has the problem at all. Three questions.</p>
+<p>Notice that this is a matter of degree, and of <strong>length</strong>. At a shrink factor of zero point seven, the signal is gone by twenty-six steps, and that’s the catastrophe the textbooks draw. At zero point nine, it’s still zero point zero six five at twenty-six steps, and zero point zero zero four at fifty-two. That’s small, but it isn’t zero. And twenty-six weeks is a short sequence. Vanishing gradients are a real phenomenon that bites hard at hundreds of steps and only bites softly here.</p>
+<p>Now let’s stop asserting, and measure whether this dataset has the problem at all. There are three questions.</p>
 <pre><code>1. between-series share of total variance : 91.0%
 
 2. within-series autocorrelation of units
@@ -854,13 +864,13 @@ gradient shrink factor 0.9 per step:      26 steps back -&gt; 0.064611
 3. does a flag at t predict units at t+k?
       snap_days   t+0: +0.143   t+1: +0.030   t+2: -0.128   t+4: +0.116
       event_days  t+0: +0.004   t+1: +0.023   t+2: -0.009   t+4: -0.009</code></pre>
-<p><strong>One. Ninety-one percent of the variance is not sequential at all.</strong> It is <em>between</em> series — which store, which category. Only nine percent is within a series over time. So the single biggest thing any model here must get right is the <strong>level</strong> of the series in front of it, and that is readable off the most recent few weeks. No memory mechanism is involved in it.</p>
-<p><strong>Two, and this one is counter-intuitive, so slow down.</strong> The autocorrelation is 0.83 at lag 1 and still 0.43 at lag 52. That <em>looks</em> like long memory — like exactly the case for an LSTM.</p>
-<p>It is the opposite. Because neighboring weeks are nearly the same number, <strong>the recent past is a sufficient statistic for the distant past.</strong> Week 51 already tells you most of what week 40 knew. Gating earns its keep when a value must survive many steps that would otherwise <strong>overwrite</strong> it — and here nothing overwrites anything, because the series was filled in continuously the whole way along.</p>
-<p><strong>Three. Nothing in the inputs arrives early.</strong> SNAP correlates 0.14 with units in the same week and essentially zero at every lead. Events are flat everywhere, including at zero. There is no <strong>announcement</strong> in this data — nothing shows up at time <em>t</em> that must be held until <em>t + k</em>.</p>
-<p>That is the textbook use for a forget gate and an input gate, and this panel does not contain a single instance of it.</p>
-<p>And now the part to carry out of the lab, which is not the answer — it is the three questions. Before you reach for a gated model, or an attention model, on a series of your own: how much of my variance is cross-sectional rather than sequential? Is my series smooth enough that recent values already summarize the old ones? Does anything in my inputs <strong>lead</strong> the target?</p>
-<p>If the answers look like this panel’s, the extra machinery has nothing to do. If they don’t, it might be exactly what you need — and you will know which, before you spend a week finding out.</p>
+<p>The first answer is that <strong>ninety-one percent</strong> of the variance isn’t sequential at all. It’s <em>between</em> series, meaning which store and which category. Only nine percent is within a series over time. So the single biggest thing any model here has to get right is the <strong>level</strong> of the series in front of it, and you can read that off the most recent few weeks. No memory mechanism is involved.</p>
+<p>The second answer is counterintuitive, so slow down for it. The autocorrelation is zero point eight three at lag one, and still zero point four three at lag fifty-two. That <em>looks</em> like long memory, which would be exactly the case for an LSTM.</p>
+<p>It’s actually the opposite. Because neighboring weeks are nearly the same number, <strong>the recent past is a sufficient statistic for the distant past</strong>. Week fifty-one already tells you most of what week forty knew. Gating earns its keep when a value has to survive many steps that would otherwise <strong>overwrite</strong> it. Here nothing overwrites anything, because the series was filled in continuously the whole way along.</p>
+<p>The third answer is that nothing in the inputs arrives early. SNAP days correlate zero point one four with units in the same week. The printout shows minus zero point one three two weeks ahead and plus zero point one two four weeks ahead, and that’s the calendar, not a warning. SNAP days fall on the same dates every month, so this week’s count predicts the count two and four weeks out, and those weeks carry their own same-week effect. It’s the same zero point one four, echoed. Events are flat everywhere, including in the same week. There’s no <strong>announcement</strong> in this data, nothing that shows up at time t and has to be held until time t plus k.</p>
+<p>That’s the textbook use for a forget gate and an input gate, and this panel doesn’t contain a single instance of it.</p>
+<p>Now here’s the part to carry out of the lab. It isn’t the answer. It’s the three questions. Before you reach for a gated model, or an attention model, on a series of your own, ask these. How much of my variance is cross-sectional rather than sequential? Is my series smooth enough that recent values already summarize the old ones? And does anything in my inputs <strong>lead</strong> the target?</p>
+<p>If the answers look like this panel’s, the extra machinery has nothing to do. If they don’t, it might be exactly what you need, and you’ll know which before you spend a week finding out.</p>
 </div>
 </div>
 </div>
@@ -900,12 +910,13 @@ Try it
 
 </div>
 </div>
-<p>Three questions for the board.</p>
-<p><strong>The result.</strong> Your table says the simpler model wins. Describe a forecasting problem where you would expect the LSTM to win instead, and be specific about the property of the data that changes the answer — not “more data,” but what <em>kind</em> of dependence.</p>
-<p>forward through many irrelevant steps. A promotion announced twelve weeks before it takes effect. A contract signed in January that governs deliveries in November. That is what gating is for.*</p>
-<p><strong>The practice.</strong> Suppose you had run only <code>W=26</code>, one seed, and the LSTM had come out ahead. Given Lab 7, what would you have needed to do before reporting that an LSTM beats an RNN on this data?</p>
-<p><strong>For Homework 5.</strong> Part 2 asks you to fit an RNN, an LSTM, and a Transformer, and to explain where the extra LSTM parameters go and whether they bought anything. You now have two thirds of that answer. What is your prediction for the Transformer — and, more usefully, what result would make you wrong?</p>
-<p>Next session you build the Transformer and find out. I will not spoil it, except to say that the argument you just made about the LSTM is the argument you should try on attention as well, and that you should check whether it survives.</p>
+<p>Here are four questions to work through on your own before you go.</p>
+<p>The first is about the result. Using the three diagnostics from Step 5, describe a forecasting problem where you’d expect the LSTM to beat the RNN outright. Be specific. What would the between-series share look like? What would the autocorrelation look like? And what would have to be true of the exogenous inputs?</p>
+<p>Here’s the heart of the answer. You want a series where something far in the past has to be carried forward through many irrelevant steps. Think of a promotion announced twelve weeks before it takes effect, or a contract signed in January that governs deliveries in November. In the language of the third diagnostic, that’s an input that leads the target, and carrying it forward is exactly what gating is for.</p>
+<p>The second question is about the budget. Step 3 and Step 4 support different claims, from the same two models on the same data. State the strongest claim you’d be willing to publish, in one sentence. Then say what a reader would need to be told alongside it for that sentence to be honest.</p>
+<p>The third question is about practice. You’ve now been caught twice, once by seeds in Lab 7 and once by the training budget here. Both times, a comparison looked settled and wasn’t. What’s the general form of that mistake, and what would you check the next time you see two models compared in a table?</p>
+<p>The fourth question looks ahead to Homework 5. Part 2 of that homework asks you to fit an RNN, an LSTM and a Transformer, and to explain where the extra LSTM parameters go and whether they bought anything. You now have the RNN and LSTM part of that answer. What’s your prediction for the Transformer, and, more usefully, what result would make you wrong?</p>
+<p>Next week, in Lab 9, Part 2, you’ll build the Transformer and find out. I won’t spoil it, except to say that the argument you just made about the LSTM is the argument you should try on attention as well, and that you should check whether it survives.</p>
 </div>
 </div>
 </div>
@@ -936,7 +947,7 @@ Try it
 </tr>
 <tr class="odd">
 <td>LSTM</td>
-<td><strong>17,985</strong> parameters · seed 1 → 1,004 · ratio exactly <strong>4.0×</strong></td>
+<td><strong>17,985</strong> parameters · seed 1 → 1,004 · ratio <strong>4.0×</strong> as printed (3.96; the recurrent layer alone is exactly 4×)</td>
 </tr>
 <tr class="even">
 <td>Window table — RNN</td>

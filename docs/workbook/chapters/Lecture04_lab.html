@@ -272,50 +272,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -374,7 +380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="setup" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">4.2</span> Setup</h2>
-<div id="47222c5e" class="cell" data-execution_count="1">
+<div id="675e4226" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -433,11 +439,11 @@ Walkthrough
 <div class="callout-body-container callout-body">
 <pre><code>1576 usable days — train 1211, test 365
 benchmark (same day last year): RMSE 625</code></pre>
-<p>Just over four years of daily data, holding out the final year — May 2015 through May 2016.</p>
-<p>The benchmark is the same one you have used since Lecture 1: predict today with the same day last year. <strong>625 units.</strong> Write it down. Every number today gets measured against it.</p>
+<p>That’s just over four years of daily data, holding out the final year, which runs from May twenty fifteen through May twenty sixteen.</p>
+<p>The benchmark is the same one you’ve used since Lecture 1: predict today with the same day last year. It scores <strong>six hundred twenty-five</strong> units. Write that down, because every number today gets measured against it.</p>
 <p>Now look at what we handed the model, because this is the important part of the setup.</p>
-<p>Ten columns: five lags, a SNAP flag, an event flag, day of week, day of year, and price. And <strong>no date index.</strong> There is no time in <code>X_train</code> at all. Every row is an independent example, and everything the model knows about <em>when</em> it is, is sitting in those columns because we put it there.</p>
-<p>That reframing — a time series flattened into an ordinary table — is what lets everything from here to Lecture 9 be applied to forecasting at all. Trees, forests, boosting, neural networks: none of them know what a time series is. They all consume this table.</p>
+<p>There are ten columns: five lags, a SNAP flag, an event flag, the day of the week, the day of the year, and the price. And there’s <strong>no date index</strong>. There’s no time in <code>X_train</code> at all. Every row is an independent example, and everything the model knows about <em>when</em> it is, it knows because we put it in those columns.</p>
+<p>That reframing, a time series flattened into an ordinary table, is what lets everything from here to Lecture 9 be applied to forecasting at all. Trees, forests, boosting and neural networks: none of them know what a time series is. They all consume this table.</p>
 </div>
 </div>
 </div>
@@ -445,13 +451,13 @@ benchmark (same day last year): RMSE 625</code></pre>
 <section id="step-1-fit-a-tree-and-read-it-out-loud" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="step-1-fit-a-tree-and-read-it-out-loud"><span class="header-section-number">4.3</span> Step 1 — Fit a tree and read it out loud</h2>
 <p>Start deliberately shallow, because a depth-3 tree is small enough to read.</p>
-<div id="153162e9" class="cell" data-execution_count="2">
+<div id="a098ee29" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tree3 <span class="op">=</span> DecisionTreeRegressor(max_depth<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span>RANDOM_STATE).fit(X_train, y_train)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(export_text(tree3, feature_names<span class="op">=</span>FEATURES, decimals<span class="op">=</span><span class="dv">0</span>))</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">test RMSE: </span><span class="sc">{</span>rmse(y_test, tree3.predict(X_test))<span class="sc">:,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="ded23555" class="cell" data-execution_count="3">
+<div id="bcea23ca" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>plot_tree(tree3, feature_names<span class="op">=</span>FEATURES, filled<span class="op">=</span><span class="va">True</span>, rounded<span class="op">=</span><span class="va">True</span>, fontsize<span class="op">=</span><span class="dv">7</span>, ax<span class="op">=</span>ax)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -463,7 +469,7 @@ benchmark (same day last year): RMSE 625</code></pre>
 # I expect the higher-sales side to be dow &lt;= 4.50 / dow &gt; 4.50, because ____</code></pre>
 <p>Then read the two node values off the tree plot above and see whether you were right. A guess you wrote down and checked teaches you more than a split you merely read.</p>
 <p>Then look at the importances:</p>
-<div id="6dfa45b6" class="cell" data-execution_count="4">
+<div id="9ee7f73a" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>imp <span class="op">=</span> pd.Series(tree3.feature_importances_, index<span class="op">=</span>FEATURES).sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(imp[imp <span class="op">&gt;</span> <span class="dv">0</span>].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -494,7 +500,7 @@ Walkthrough
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Depth 3, deliberately. Eight leaves is small enough to read in full, and you should read it in full, because being able to do that is most of what a tree is for.</p>
+<p>We’re using depth three, and that’s deliberate. Eight leaves is small enough to read in full, and you should read it in full, because being able to do that is most of what a tree is for.</p>
 <pre><code>|--- dow &lt;= 4
 |   |--- units_lag28 &lt;= 2596
 ...
@@ -503,7 +509,7 @@ Walkthrough
 ...
 
 test RMSE: 337</code></pre>
-<p>The root split is <code>dow &lt;= 4</code>. That is Monday-through-Friday on one side, Saturday and Sunday on the other — and the tree found it without being told that a week has a weekend in it.</p>
+<p>The root split is <code>dow &lt;= 4</code>. That puts Monday through Friday on one side and Saturday and Sunday on the other, and the tree found it without being told that a week has a weekend in it.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -517,16 +523,17 @@ Try it
 
 </div>
 </div>
-<p>Pause here and say the whole path out loud, in business language rather than in inequalities. Not “<code>dow</code> less than or equal to 4.5, then <code>units_lag28</code> above 2596.” Something closer to: <em>it’s a weekday, and four weeks ago was already busy, and last week was busy too, so predict about 2,950.</em></p>
-<p>If you can do that for one leaf, you can do it for a store manager, and that is a thing no model in Lectures 1 through 3 could offer you.</p>
-<p>One branch worth reading before we move on. On the weekend side, on days when yesterday was already very busy, the tree splits on <code>is_event</code> — and it predicts <strong>4,041</strong> when there is no event and <strong>3,583</strong> when there is. The event lowers the forecast by about 450 units. Events in M5 include days like Christmas, when the store is shut or nearly so. The tree has no idea what Christmas is. It found the hole in the data anyway.</p>
-<p>And the accuracy: <strong>337 against a benchmark of 625.</strong> Roughly a 46% improvement, from eight leaves you can print on a slide.</p>
+<p>Pause here and say the whole path out loud, in business language rather than in inequalities. Don’t say “<code>dow</code> less than or equal to four point five, then <code>units_lag28</code> above two thousand five hundred ninety-six.” Say something closer to this: <em>it’s a weekday, four weeks ago was already busy, and the same day last week was busy too, so predict about two thousand nine hundred fifty.</em> If you’re on your own, write that sentence as a comment, the way the lab suggests, and add a guess about which side of the root sells more. Then check your guess against the two node values on the tree plot.</p>
+<p>If you can do that for one leaf, you can do it for a store manager, and that’s something no model in Lectures 1 through 3 could offer you.</p>
+<p>If you guessed that the weekend side sells more, you were right, and we’ll put numbers on that gap in a moment.</p>
+<p>There’s one branch worth reading before we move on. On the weekend side, on days when yesterday was already very busy, the tree splits on <code>is_event</code>. It predicts <strong>four thousand forty-one</strong> when there’s no event and <strong>three thousand five hundred eighty-three</strong> when there is, so the event lowers the forecast by more than four hundred fifty units. Events in M5 include days like Christmas, when the store is shut or nearly so. The tree has no idea what Christmas is, and it found the hole in the data anyway.</p>
+<p>And the accuracy is <strong>three hundred thirty-seven</strong>, against a benchmark of six hundred twenty-five. That’s roughly a forty-six percent improvement, from eight leaves you could print on a slide.</p>
 <pre><code>dow            0.789
 units_lag28    0.106
 units_lag1     0.064
 units_lag7     0.030
 is_event       0.011</code></pre>
-<p>Day of week takes seventy-nine percent of the importance. On its own, day-of-week means explain about <strong>66%</strong> of the variance in training units — weekday average 2,632, weekend average 3,773, a gap of 43%. There is no mystery about why the tree grabbed it first.</p>
+<p>Day of week takes seventy-nine percent of the importance. On its own, the day-of-week averages explain about sixty-six percent of the variance in training units. The weekday average is two thousand six hundred thirty-two and the weekend average is three thousand seven hundred seventy-three, a gap of forty-three percent. There’s no mystery about why the tree grabbed it first.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -540,17 +547,18 @@ Try it
 
 </div>
 </div>
-<p>Lecture 4’s importance table, on the <strong>weekly</strong> version of this same store and aisle, had <code>units_lag4</code> at 0.62 and day-of-week nowhere — it isn’t in the table at all. Here, on <strong>daily</strong> data, <code>dow</code> wins outright with 0.79 and the four-week lag drops to 0.11. Same store. Same product. Opposite answer. Pause and work out why before I say it.</p>
-<p>Because weekly data has no day-of-week variation left in it. Aggregating to a week averages the weekend and the weekdays together and destroys the largest single signal in the series. It was never that the four-week lag mattered more; it was that the thing that mattered most had already been summed away.</p>
-<p>That is worth more than it looks. <strong>Feature importance is a statement about the table you built, not about the business.</strong> Change the frequency and the ranking inverts.</p>
+<p>This week’s lecture, Lecture 4, had an importance table on the <strong>weekly</strong> version of this same store and aisle. There, <code>units_lag4</code> was at zero point six two, and day of week was nowhere. It isn’t in the table at all. Here, on <strong>daily</strong> data, <code>dow</code> wins outright with zero point seven nine, and the four-week lag drops to zero point one one.</p>
+<p>It’s the same store and the same product, with the opposite answer. Pause and work out why before I say it.</p>
+<p>It’s because weekly data has no day-of-week variation left in it. Aggregating to a week averages the weekend and the weekdays together, and that destroys the largest single signal in the series. It was never that the four-week lag mattered more. The thing that mattered most had already been summed away.</p>
+<p>That’s worth more than it looks. <strong>Feature importance is a statement about the table you built, not about the business.</strong> Change the frequency, and the ranking inverts.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-2-watch-the-biasvariance-tradeoff-happen" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="step-2-watch-the-biasvariance-tradeoff-happen"><span class="header-section-number">4.4</span> Step 2 — Watch the bias–variance tradeoff happen</h2>
-<p>Lecture 4 drew this as a curve. Now produce it.</p>
-<div id="d9d52616" class="cell" data-execution_count="5">
+<p>Lecture 4 drew this as a curve for the weekly series. Now measure it on your own daily data and draw the same curve.</p>
+<div id="36c149e4" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> depth <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="va">None</span>]:</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> DecisionTreeRegressor(max_depth<span class="op">=</span>depth, random_state<span class="op">=</span>RANDOM_STATE).fit(X_train, y_train)</span>
@@ -562,7 +570,7 @@ Try it
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>sweep <span class="op">=</span> pd.DataFrame(rows)</span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sweep.to_string(index<span class="op">=</span><span class="va">False</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="8b77b172" class="cell" data-execution_count="6">
+<div id="ad992d63" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ax.plot(<span class="bu">range</span>(<span class="bu">len</span>(sweep)), sweep.train_RMSE, marker<span class="op">=</span><span class="st">"o"</span>, label<span class="op">=</span><span class="st">"train"</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ax.plot(<span class="bu">range</span>(<span class="bu">len</span>(sweep)), sweep.test_RMSE,  marker<span class="op">=</span><span class="st">"o"</span>, label<span class="op">=</span><span class="st">"test"</span>)</span>
@@ -585,7 +593,7 @@ Walkthrough
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Lecture 4 drew this as a curve on a slide. Here it is as an actual table on your own data.</p>
+<p>Lecture 4, this week’s lecture, drew this curve for the weekly series. Here it is measured on your own daily data, and the next cell draws the same curve.</p>
 <pre><code>depth  leaves  train_RMSE  test_RMSE
     1       2         443        413
     2       4         388        369
@@ -595,12 +603,11 @@ Walkthrough
    12     698          84        385
  None    1200           0        406</code></pre>
 <p>Read the two columns separately.</p>
-<p><strong>Training error</strong> falls the whole way down and ends at <strong>zero</strong>. Not near zero — zero. Look at the leaf count on that row: <strong>1,200 leaves for 1,211 training days.</strong> The tree has given almost every single day its own leaf and memorized the answer. A model that has memorized the training set has a training error of zero by construction, and that number tells you nothing whatsoever.</p>
-<p><strong>Test error</strong> does something else. It falls to <strong>303 at depth 5</strong>, and then turns around and climbs back to <strong>406</strong> — worse than the depth-2 tree with four leaves.</p>
-<p>The gap between the two columns is overfitting, drawn to scale. At depth 5 it’s 284 against 303, almost nothing. At full depth it’s 0 against 406.</p>
-<p>Two things to carry out of this table.</p>
-<p>First, the model that fits the training data best is the <em>worst</em> model in the table on data it has not seen. That is not a subtlety, that is the whole lesson, and it will repeat in every lecture for the rest of the course.</p>
-<p>Second — and this is the practical one — the depth-5 tree beats the fully grown tree, and the only thing separating them is one keyword argument. Nothing about the data changed. <code>max_depth</code> is the entire difference between 303 and 406.</p>
+<p>The training error falls the whole way down and ends at <strong>zero</strong>. Not near zero, but zero. Look at the leaf count on that row: one thousand two hundred leaves for one thousand two hundred eleven training days. The tree has given almost every single day its own leaf and memorized the answer. A model that has memorized the training set has a training error of zero by construction, and that number tells you nothing whatsoever.</p>
+<p>The test error does something else. It falls to <strong>three hundred three</strong> at depth five, and then it turns around and climbs back to <strong>four hundred six</strong>, which is worse than the depth-two tree with four leaves.</p>
+<p>The gap between the two columns is overfitting, drawn to scale. At depth five it’s two hundred eighty-four against three hundred three, which is almost nothing. At full depth it’s zero against four hundred six. There are two things to carry out of this table.</p>
+<p>First, the model that fits the training data best is worse on data it hasn’t seen than every tree from depth two to depth twelve. That isn’t a subtlety. That’s the whole lesson, and it will repeat in every lecture for the rest of the course.</p>
+<p>Second, and this is the practical one, the depth-five tree beats the fully grown tree, and the only thing separating them is one keyword argument. Nothing about the data changed. <code>max_depth</code> is the entire difference between three hundred three and four hundred six.</p>
 </div>
 </div>
 </div>
@@ -608,7 +615,7 @@ Walkthrough
 <section id="step-3-why-one-tree-is-not-enough" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="step-3-why-one-tree-is-not-enough"><span class="header-section-number">4.5</span> Step 3 — Why one tree is not enough</h2>
 <p>Lecture 4 claimed a tree is unstable: change the data slightly and the structure changes. Test it properly, using bootstrap resamples — draw a sample of the same size <em>with replacement</em>, refit, and repeat.</p>
-<div id="21728d77" class="cell" data-execution_count="7">
+<div id="e6d0f63b" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.RandomState(RANDOM_STATE)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>roots, preds <span class="op">=</span> {}, []</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -629,7 +636,7 @@ Walkthrough
 </div>
 <p>The root may well be stable — one feature can be dominant enough that every resample finds it first. <strong>That is not the same as the tree being stable.</strong> Look at the spread of predictions: on a typical day the twenty trees disagree by a meaningful margin, and on the worst day they disagree enormously. All that disagreement lives <em>below</em> the root.</p>
 <p>Now the payoff, and it is one line:</p>
-<div id="a69da3be" class="cell" data-execution_count="8">
+<div id="dcea5d06" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>single <span class="op">=</span> np.mean([rmse(y_test, p) <span class="cf">for</span> p <span class="kw">in</span> P])</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>averaged <span class="op">=</span> rmse(y_test, P.mean(<span class="dv">0</span>))</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -651,23 +658,23 @@ Walkthrough
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Lecture 4 claimed a tree is unstable — nudge the data and the structure changes. Let’s test that properly rather than take it on faith.</p>
-<p>Twenty bootstrap resamples: draw 1,211 rows <em>with replacement</em>, refit a depth-5 tree, record what it split on first, and keep its test predictions.</p>
+<p>This week’s lecture claimed that a tree is unstable: nudge the data, and the structure changes. Let’s test that properly, rather than take it on faith.</p>
+<p>We draw twenty bootstrap resamples. Each one draws one thousand two hundred eleven rows <em>with replacement</em>, refits a depth-five tree, records what it split on first, and keeps its test predictions.</p>
 <pre><code>root splits across 20 bootstrap trees:
   20 x  |--- dow &lt;= 4.50
 
 per-day spread of predictions across the 20 trees:
   average sd 160 units   worst day 1,137 units</code></pre>
-<p>Now, that first result looks like it refutes the lecture. Twenty out of twenty found the same root. The root is perfectly stable.</p>
-<p>It is stable because day-of-week is <em>overwhelming</em> — a 43% gap survives any resample you can draw. <strong>A stable root is not a stable tree.</strong> Look at the second number: on a typical test day the twenty trees disagree by 160 units, and on the worst day they are spread over <strong>1,137 units</strong> — about a third of an average day’s sales. Every bit of that disagreement lives below the root, in the splits you cannot see from this printout.</p>
-<p>That is the instability the lecture was talking about, and you can only see it by looking at predictions, not at structure.</p>
+<p>Now, that first result looks like it refutes the lecture. Twenty out of twenty found the same root, so the root is perfectly stable.</p>
+<p>It’s stable because day of week is <em>overwhelming</em>, and a forty-three percent gap survives any resample you can draw. But <strong>a stable root is not a stable tree.</strong> Look at the second number. On a typical test day, the twenty trees disagree by a hundred sixty units, and on the worst day they’re spread over one thousand one hundred thirty-seven units, which is more than a third of an average day’s sales. Every bit of that disagreement lives below the root, in the splits you can’t see from this printout.</p>
+<p>That’s the instability the lecture was talking about, and you can only see it by looking at predictions, not at structure.</p>
 <pre><code>average RMSE of a single bootstrap tree : 324
 RMSE of the 20 trees averaged together  : 266
 improvement: 18%</code></pre>
-<p>Eighteen percent. No tuning, no new features, no extra data — the twenty trees saw <em>less</em> data than the original fit, since a bootstrap sample leaves out about a third of the rows each time.</p>
-<p>And note where 266 sits against Step 2’s table: the best single tree you found by sweeping depth was <strong>303</strong>. Averaging twenty individually <em>worse</em> trees — 324 on average — produced something better than the best one of them and better than the best tree in the whole sweep.</p>
-<p>That is the result the next lecture is built on, and it is worth being precise about the mechanism. Nothing here reduced any individual tree’s bias. What fell was the <em>variance</em> you measured two cells ago: the disagreement averages out, the signal does not.</p>
-<p>What you have built is called <strong>bagging</strong> — bootstrap aggregating. It is not yet a random forest. A forest adds one more idea, which is to stop the trees from all looking at day-of-week first, and you can already see why that might matter: twenty trees that agree perfectly on their root are twenty trees making correlated mistakes. That is Lecture 5, and it is one keyword argument.</p>
+<p>That’s an eighteen percent improvement, with no tuning, no new features and no extra data. In fact, the twenty trees saw <em>less</em> of the data than the original fit, since a bootstrap sample leaves out about a third of the rows each time.</p>
+<p>And notice where two hundred sixty-six sits against Step 2’s table. The best single tree you found by sweeping depth scored <strong>three hundred three</strong>. Averaging twenty trees that are individually <em>worse</em>, at three hundred twenty-four on average, produced something better than the best one of them, and better than the best tree in the whole sweep.</p>
+<p>That’s the result the next lecture is built on, and it’s worth being precise about the mechanism. Nothing here reduced any individual tree’s bias. What fell was the <em>variance</em> you measured two cells ago. The disagreement averages out, and the signal doesn’t.</p>
+<p>What you’ve built is called <strong>bagging</strong>, which is short for bootstrap aggregating. It isn’t yet a random forest. A forest adds one more idea, which is to stop the trees from all looking at day of week first, and you can already see why that might matter. Twenty trees that agree perfectly on their root are twenty trees making correlated mistakes. That’s Lecture 5, next week, and it’s one keyword argument.</p>
 </div>
 </div>
 </div>
@@ -675,15 +682,15 @@ improvement: 18%</code></pre>
 <section id="step-4-where-trees-reliably-fail" class="level2" data-number="4.6">
 <h2 data-number="4.6" class="anchored" data-anchor-id="step-4-where-trees-reliably-fail"><span class="header-section-number">4.6</span> Step 4 — Where trees reliably fail</h2>
 <p>A tree predicts the <strong>mean of the training rows in a leaf</strong>. So every prediction it can ever make is an average of values it has already seen.</p>
-<div id="2487e412" class="cell" data-execution_count="9">
+<div id="1453e819" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>full <span class="op">=</span> DecisionTreeRegressor(random_state<span class="op">=</span>RANDOM_STATE).fit(X_train, y_train)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> full.predict(X_test)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"training target range : [</span><span class="sc">{</span>y_train<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:,.0f}</span><span class="ss">, </span><span class="sc">{</span>y_train<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:,.0f}</span><span class="ss">]"</span>)</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"prediction range      : [</span><span class="sc">{</span>p<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:,.0f}</span><span class="ss">, </span><span class="sc">{</span>p<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:,.0f}</span><span class="ss">]"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>The predictions cannot leave the training range — not “usually do not,” <em>cannot</em>. Now watch what that does at the extremes.</p>
-<div id="edf56b05" class="cell" data-execution_count="10">
+<p>The predictions cannot leave the training range — not “usually do not,” <em>cannot</em>. That is the one place trees reliably fail: a series that grows past its history. This test year does not, so the ceiling never binds here. Keep that in mind before you blame the next result on it.</p>
+<div id="fa068150" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>hi <span class="op">=</span> y_test <span class="op">&gt;</span> np.percentile(y_test, <span class="dv">90</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>lo <span class="op">=</span> y_test <span class="op">&lt;</span> np.percentile(y_test, <span class="dv">10</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -692,8 +699,9 @@ improvement: 18%</code></pre>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"quietest 10% of test days (n=</span><span class="sc">{</span>lo<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">): actual </span><span class="sc">{</span>y_test[lo]<span class="sc">.</span>mean()<span class="sc">:,.0f}</span><span class="ss">"</span></span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"   predicted </span><span class="sc">{</span>p[lo]<span class="sc">.</span>mean()<span class="sc">:,.0f}</span><span class="ss">   over by  </span><span class="sc">{</span>p[lo]<span class="sc">.</span>mean()<span class="op">-</span>y_test[lo]<span class="sc">.</span>mean()<span class="sc">:,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><strong>Your turn:</strong> the two errors above point in opposite directions. Plot predicted against actual for the test set, add the 45-degree line, and see the shape this produces.</p>
-<div id="2da1f54a" class="cell" data-execution_count="11">
+<p>The two errors point in opposite directions. Before you blame the tree, look at how we picked these days: by their <em>actual</em> sales. Picked that way, <strong>any</strong> imperfect forecaster errs in exactly this pattern. It is called <strong>regression to the mean</strong>, and a linear regression on the same features (day of week as dummies), which can extrapolate, pulls toward the middle even harder.</p>
+<p><strong>Your turn:</strong> plot predicted against actual for the test set, add the 45-degree line, and see the shape this produces.</p>
+<div id="1f6ce25b" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in the two blanks ----</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># fig, ax = plt.subplots(figsize=(4.5, 4.5))</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ax.scatter(___, ___, s=6, alpha=0.4)          # &lt;- actual on x, predicted on y</span></span>
@@ -715,14 +723,15 @@ Walkthrough
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Every lecture in this course should end by telling you where the method breaks. Here is where a tree breaks, and it follows from one sentence: <strong>a tree predicts the mean of the training rows in a leaf.</strong> Every prediction it will ever make is an average of values it has already seen.</p>
+<p>Every lecture in this course should end by telling you where the method breaks. Here’s where a tree breaks, and it follows from one sentence: <strong>a tree predicts the mean of the training rows in a leaf.</strong> Every prediction it will ever make is an average of values it has already seen.</p>
 <pre><code>training target range : [0, 5,016]
 prediction range      : [0, 4,527]</code></pre>
-<p>The prediction range sits inside the training range, and it <em>has</em> to — not “usually does,” cannot. A tree can never forecast a value above the largest one in its training data, because there is no arithmetic in it that could produce one. No trend term, no extrapolation, nothing. If this store grows 20% next year, the tree will predict last year’s ceiling forever.</p>
+<p>The prediction range sits inside the training range, and it <em>has</em> to. It isn’t that it usually does. It cannot do anything else. A tree can never forecast a value above the largest one in its training data, because there’s no arithmetic in it that could produce one. There’s no trend term, no extrapolation, nothing. If this store grows twenty percent next year, the tree will predict last year’s ceiling forever.</p>
 <pre><code>busiest 10% of test days  (n=37): actual 4,115   predicted 3,929   under by 186
 quietest 10% of test days (n=37): actual 2,030   predicted 2,237   over by  207</code></pre>
-<p>Both ends are wrong, and — this is the point — <strong>they are wrong in opposite directions</strong>. The busy days are under-forecast by 186 units. The quiet days are over-forecast by 207. The model is pulling everything toward the middle.</p>
-<p>Be precise about what this is and is not. The hard ceiling did not bite this year: the busiest test day was 4,717 units and the training set had a 5,016-unit day, so nothing was clipped. What you are seeing is the softer, more common version — leaf averaging shrinks the extremes inward. It is not a large effect in absolute terms next to a full tree’s RMSE of 406. It is a <em>systematic</em> one, which is worse, because it will not average out over the year and it is exactly the days you care most about.</p>
+<p>Both ends are wrong, and <strong>they’re wrong in opposite directions</strong>. The busy days are under-forecast by a hundred eighty-six units, and the quiet days are over-forecast by two hundred seven.</p>
+<p>Now let’s be precise about what this is, because it isn’t what it looks like. First, the hard ceiling didn’t bite this year. The busiest test day was four thousand seven hundred seventeen units, and the training set had a day of five thousand sixteen, so nothing was clipped.</p>
+<p>Second, look at how we chose these days: by their <em>actual</em> sales. Part of what made a day one of the busiest was luck, a bigger crowd than its features suggested, and no forecast sees luck coming. So any imperfect forecaster under-predicts the days that turned out busiest and over-predicts the days that turned out quietest. That’s called <strong>regression to the mean</strong>, and it isn’t a tree failure. A linear regression on the same features, with day of week entered as dummies, <em>can</em> extrapolate, and it pulls toward the middle even harder: two hundred fifty-five under at the top, and two hundred sixty-nine over at the bottom. And if you choose the busiest days by the tree’s <em>prediction</em> instead, the sign flips. Those days actually sold three thousand eight hundred twenty, against a forecast of four thousand one hundred thirty-seven.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -736,17 +745,17 @@ Try it
 
 </div>
 </div>
-<p>Uncomment the scatter block and fill in the two blanks — actual on x, predicted on y, with the 45-degree line. Pause the video, run it, and come back when you can describe the shape.</p>
-<p>You should be looking at a cloud that is flatter than the 45-degree line. Below the line on the right, above it on the left, hinged in the middle. Once you have seen that shape you will recognize it everywhere, in every method that predicts by averaging.</p>
+<p>Uncomment the scatter block and fill in the two blanks, with actual on the x-axis, predicted on the y-axis, and the forty-five-degree line drawn in. Pause the video, run it, and come back when you can describe the shape.</p>
+<p>You should be looking at a cloud that’s flatter than the forty-five-degree line. It sits below the line on the right and above it on the left, hinged in the middle. Once you’ve seen that shape, you’ll recognize it everywhere. With the actual values on the x-axis, every imperfect forecast looks like this, however good it is, because none of them can predict the luck.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="before-you-leave" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="before-you-leave"><span class="header-section-number">4.7</span> Before you leave</h2>
-<p>You should have found that the tree systematically under-predicts the busiest days and over-predicts the quietest ones, and that averaging twenty unstable trees beat any one of them.</p>
+<p>You should have found that a tree can never predict outside its training range, that the pull toward the middle at both ends is regression to the mean rather than a tree failure, and that averaging twenty unstable trees beat any one of them.</p>
 <blockquote class="blockquote">
-<p><strong>Discuss (the failure):</strong> A tree pulls its predictions toward the middle at both ends. Give the mechanical reason — think about what a leaf prediction actually is.</p>
+<p><strong>Discuss (the pull to the middle):</strong> The busiest test days were under-forecast and the quietest over-forecast. Why does <em>any</em> imperfect forecaster show this when days are chosen by their actual sales? What would you expect if you chose the busiest days by the tree’s <em>prediction</em> instead?</p>
 <p>Then the operational version: this store is planning inventory. Which of those two errors costs more, and does your answer change if the product is milk rather than canned goods?</p>
 <p><strong>Discuss (the comparison):</strong> You forecast this exact series with a GAM last week. Which method would you rather hand to a store manager, and what specifically would each one let you say that the other would not?</p>
 </blockquote>
@@ -764,6 +773,7 @@ Walkthrough
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>By now you should have found three things. A tree can never predict outside its training range. The pull toward the middle at both ends is regression to the mean, not a tree failure. And averaging twenty unstable trees beat any one of them.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -777,13 +787,13 @@ Try it
 
 </div>
 </div>
-<p>Two questions on the discussion board before the next session.</p>
-<p><strong>First, the failure.</strong> You have just seen a tree pull its predictions toward the middle at both ends. Give me the <em>mechanical</em> reason — and I mean mechanical, in terms of what a leaf prediction literally is, not “the model is conservative.”</p>
-<p>Then the operational half. This store is planning inventory. One of those two errors costs more than the other: under-forecasting a busy day means an empty shelf and a lost sale; over-forecasting a quiet day means stock sitting in the back. Which is worse — and does your answer change if the product is milk rather than canned goods?</p>
-<p><strong>Second, the comparison.</strong> You fitted a GAM to this exact series in Homework 2, and a tree to it today. Which one would you actually hand to a store manager, and what specifically would each let you say that the other would not?</p>
-<p>Be concrete. The GAM gives you a smooth curve per feature and a partial-dependence plot you can show someone. The tree gives you a path — <em>weekday, four weeks ago was busy, yesterday was busy, predict 2,950</em> — that a manager can follow and argue with. Those are genuinely different kinds of explanation, and one of them will suit an audience better than the other.</p>
-<p>One last thing before you close the file. Look back at Step 2’s table and notice what is <em>not</em> in this lab: we chose depth 5 by looking at the test set. Every number in that column was computed on the year we held out, and then we picked the winner from it. Lecture 1 told you what that is worth. Fixing it properly needs walk-forward validation on the training data alone, and that is Homework 3’s job.</p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Next week: what happens when you stop the twenty trees from all looking at day-of-week first.</p>
+<p>There are two questions for the discussion board before the next session.</p>
+<p>The first is about the pull to the middle. You’ve just seen the busiest days under-forecast and the quietest over-forecast. Explain why <em>any</em> imperfect forecaster shows that pattern when the days are picked by their actual sales, and what you’d expect if they were picked by the forecast instead.</p>
+<p>Then there’s the operational half. This store is planning inventory, and one of those two errors costs more than the other. Under-forecasting a busy day means an empty shelf and a lost sale, while over-forecasting a quiet day means stock sitting in the back. Which is worse? And does your answer change if the product is milk rather than canned goods?</p>
+<p>The second question is about the comparison. You fitted a GAM to this exact series in Homework 2, and a tree to it today. Which one would you actually hand to a store manager, and what specifically would each one let you say that the other wouldn’t?</p>
+<p>Be concrete. The GAM gives you a smooth curve for each feature, and a partial-dependence plot you can show someone. The tree gives you a path that a manager can follow and argue with: <em>it’s a weekday, four weeks ago was busy, a week ago was busy, so predict two thousand nine hundred fifty.</em> Those are genuinely different kinds of explanation, and one of them will suit an audience better than the other.</p>
+<p>There’s one last thing before you close the file. Look back at Step 2’s table, and notice what’s missing from this lab: we chose depth five by looking at the test set. Every number in that column was computed on the year we held out, and then we picked the winner from it. Lecture 1, on forecast evaluation, told you what that’s worth. Fixing it properly needs walk-forward validation on the training data alone, and that’s the job of Part 1 of Homework 3.</p>
+<p>Solutions for the coded parts go up on Canvas after class. Next week, we’ll see what happens when you stop the twenty trees from all looking at day of week first.</p>
 </div>
 </div>
 </div>

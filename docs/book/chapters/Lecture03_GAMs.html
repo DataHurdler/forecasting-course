@@ -253,19 +253,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Transformers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I — Foundations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Time Series</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -277,13 +277,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III — Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis — What the Semester Measured</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
   </div>
 </li>
     </ul>
@@ -308,12 +308,13 @@ window.Quarto = {
   <li><a href="#what-the-generalized-actually-means" id="toc-what-the-generalized-actually-means" class="nav-link" data-scroll-target="#what-the-generalized-actually-means"><span class="header-section-number">3.3.2</span> What the “Generalized” Actually Means</a></li>
   <li><a href="#controlling-smoothness-the-penalty-term" id="toc-controlling-smoothness-the-penalty-term" class="nav-link" data-scroll-target="#controlling-smoothness-the-penalty-term"><span class="header-section-number">3.3.3</span> Controlling Smoothness: The Penalty Term</a></li>
   </ul></li>
-  <li><a href="#prophet-for-time-series-gams" id="toc-prophet-for-time-series-gams" class="nav-link" data-scroll-target="#prophet-for-time-series-gams"><span class="header-section-number">3.4</span> Prophet for Time Series GAMs</a>
+  <li><a href="#prophet-for-time-series-gams" id="toc-prophet-for-time-series-gams" class="nav-link" data-scroll-target="#prophet-for-time-series-gams"><span class="header-section-number">3.4</span> Prophet for Time-Series GAMs</a>
   <ul class="collapse">
   <li><a href="#prophet-forecasting-at-scale" id="toc-prophet-forecasting-at-scale" class="nav-link" data-scroll-target="#prophet-forecasting-at-scale"><span class="header-section-number">3.4.1</span> Prophet: Forecasting at Scale</a></li>
-  <li><a href="#prophet-code-and-workflow" id="toc-prophet-code-and-workflow" class="nav-link" data-scroll-target="#prophet-code-and-workflow"><span class="header-section-number">3.4.2</span> Prophet: Code and Workflow</a></li>
+  <li><a href="#prophets-seasonality-how-many-waves" id="toc-prophets-seasonality-how-many-waves" class="nav-link" data-scroll-target="#prophets-seasonality-how-many-waves"><span class="header-section-number">3.4.2</span> Prophet’s Seasonality: How Many Waves?</a></li>
+  <li><a href="#prophet-code-and-workflow" id="toc-prophet-code-and-workflow" class="nav-link" data-scroll-target="#prophet-code-and-workflow"><span class="header-section-number">3.4.3</span> Prophet: Code and Workflow</a></li>
   </ul></li>
-  <li><a href="#pygam-for-general-additive-modeling" id="toc-pygam-for-general-additive-modeling" class="nav-link" data-scroll-target="#pygam-for-general-additive-modeling"><span class="header-section-number">3.5</span> pyGAM for General Additive Modeling</a>
+  <li><a href="#pygam-for-generalized-additive-modeling" id="toc-pygam-for-generalized-additive-modeling" class="nav-link" data-scroll-target="#pygam-for-generalized-additive-modeling"><span class="header-section-number">3.5</span> pyGAM for Generalized Additive Modeling</a>
   <ul class="collapse">
   <li><a href="#pygam-flexible-additive-modeling" id="toc-pygam-flexible-additive-modeling" class="nav-link" data-scroll-target="#pygam-flexible-additive-modeling"><span class="header-section-number">3.5.1</span> pyGAM: Flexible Additive Modeling</a></li>
   <li><a href="#interpreting-gam-results-partial-dependence-plots" id="toc-interpreting-gam-results-partial-dependence-plots" class="nav-link" data-scroll-target="#interpreting-gam-results-partial-dependence-plots"><span class="header-section-number">3.5.2</span> Interpreting GAM Results: Partial Dependence Plots</a></li>
@@ -356,16 +357,16 @@ window.Quarto = {
 <ol type="1">
 <li>Motivation: Beyond Linear, Without Black Boxes</li>
 <li>GAM Structure and Smoothing</li>
-<li>Prophet for Time Series GAMs</li>
-<li>pyGAM for General Additive Modeling</li>
-<li>Key Takeaways</li>
+<li>Prophet for Time-Series GAMs</li>
+<li>pyGAM for Generalized Additive Modeling</li>
+<li>Key Takeaways and Roadmap</li>
 </ol>
-<p>Five parts. The motivation — why we want something between linear and black-box. Then the structure of a GAM and how smoothing is controlled. Then Prophet, which is a GAM built specifically for time series. Then pyGAM, for the general case. And the takeaways.</p>
+<p>We’ll take this in five parts. First, the motivation, which is why we’d want something between a linear model and a black box. Second, the structure of a GAM and how its smoothness is controlled. Third, Prophet, which is a GAM built specifically for time series. Fourth, pyGAM, for the general case. And we’ll finish with the takeaways.</p>
 </section>
 <section id="motivation-beyond-linear-without-black-boxes" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="motivation-beyond-linear-without-black-boxes"><span class="header-section-number">3.2</span> Motivation: Beyond Linear, Without Black Boxes</h2>
 <p>We want flexibility to capture nonlinear relationships while still being able to <em>explain</em> what the model is doing.</p>
-<p>Part one. Why we want flexibility without giving up the ability to explain what the model is doing.</p>
+<p>This first section is about why we want flexibility without giving up the ability to explain what the model is doing.</p>
 <section id="the-flexibilityinterpretability-tradeoff" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="the-flexibilityinterpretability-tradeoff"><span class="header-section-number">3.2.1</span> The Flexibility–Interpretability Tradeoff</h3>
 <div class="columns">
@@ -373,53 +374,54 @@ window.Quarto = {
 <p><strong>Linear models (ARIMA, regression):</strong></p>
 <ul>
 <li><span class="positive">✓</span> Each coefficient has a clear meaning</li>
-<li><span class="positive">✓</span> Stable, well-understood properties</li>
-<li><span class="negative">✗</span> Assume a constant slope everywhere</li>
-<li><span class="negative">✗</span> Miss curvature and threshold effects</li>
+<li><span class="positive">✓</span> Stable, well understood</li>
+<li><span class="negative">✗</span> One constant slope everywhere</li>
+<li><span class="negative">✗</span> Miss curves and thresholds</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <p><strong>Fully nonlinear models (trees, neural nets):</strong></p>
 <ul>
 <li><span class="positive">✓</span> Capture almost any pattern</li>
-<li><span class="positive">✓</span> High accuracy on complex data</li>
-<li><span class="negative">✗</span> Hard to explain any single prediction</li>
-<li><span class="negative">✗</span> Interactions entangle all variables</li>
+<li><span class="positive">✓</span> Accurate on complex data</li>
+<li><span class="negative">✗</span> Hard to explain one prediction</li>
+<li><span class="negative">✗</span> Interactions entangle variables</li>
 </ul>
 </div>
 </div>
-<p><strong>GAMs sit between the two.</strong> They allow a nonlinear, flexible relationship for each variable, but keep the model <strong>additive</strong> — so each variable’s effect can still be plotted and explained on its own. That is the whole bargain, and the rest of this lecture is about what it costs.</p>
-<p>Two columns, and this is one of the few genuine side-by-side comparisons in the course.</p>
-<p>On the left, <strong>linear models</strong> — regression, ARIMA. Each coefficient has a clear meaning. You can say “a one-point rise in unemployment lowers sales by four hundred units,” and everyone in the room knows what you mean. The properties are stable and well understood.</p>
-<p>But they assume a constant slope everywhere. The effect of unemployment going from 4% to 5% is assumed identical to it going from 9% to 10%. That’s an assumption, and it’s usually false. They miss curvature and threshold effects entirely.</p>
-<p>On the right, <strong>fully nonlinear models</strong> — trees, neural networks. They capture almost any pattern, and on complex data they’re accurate.</p>
-<p>But ask why a specific prediction came out the way it did, and you’ll struggle. And because interactions entangle the variables, you can’t cleanly separate what any single variable contributes.</p>
-<p><strong>GAMs sit between the two.</strong> Each variable gets a flexible, nonlinear relationship. But the model stays <strong>additive</strong> — the effects are added together, not multiplied or entangled — so each one can still be plotted and explained on its own.</p>
-<p>That is the whole bargain. And the rest of this lecture is about what it costs, because it does cost something.</p>
+<p><strong>GAMs sit between:</strong> a flexible curve per variable, <strong>added</strong> together, so each effect still plots on its own.</p>
+<p>This slide has two columns, and it’s one of the few genuine side-by-side comparisons in the course.</p>
+<p>On the left are the <strong>linear models</strong>, like regression and ARIMA. Each coefficient has a clear meaning. You can say, “A one-point rise in unemployment lowers sales by four hundred units,” and everyone in the room knows what you mean. Their properties are stable and well understood.</p>
+<p>But they assume one constant slope everywhere. The effect of unemployment going from four percent to five percent is assumed to be identical to the effect of it going from nine percent to ten percent. That’s an assumption, and it’s usually false. So linear models miss curves and threshold effects entirely.</p>
+<p>On the right are the <strong>fully nonlinear models</strong>, like trees and neural networks. They capture almost any pattern, and on complex data they’re accurate.</p>
+<p>But ask why one specific prediction came out the way it did, and you’ll struggle. And because interactions entangle the variables, you can’t cleanly separate what any single variable contributes.</p>
+<p>So GAMs sit <strong>between the two</strong>. Each variable gets its own flexible, nonlinear curve. But the model stays additive, meaning the effects are added together rather than multiplied or entangled, so each one can still be plotted and explained on its own.</p>
+<p>That’s the whole bargain. The rest of this lecture is about what it costs, because it does cost something.</p>
 </section>
 <section id="why-additivity-matters-for-interpretation" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="why-additivity-matters-for-interpretation"><span class="header-section-number">3.2.2</span> Why Additivity Matters for Interpretation</h3>
-<p>In a non-additive model the effect of one variable depends on the value of another, so you cannot describe them separately.</p>
-<p><strong>Concretely.</strong> Suppose the truth is <span class="math inline">\(y = x_1^2 x_2^2 + \varepsilon\)</span>. Then <span class="math inline">\(\partial y / \partial x_1 = 2x_1 x_2^{2}\)</span> — it depends on <em>both</em> variables. There is no answer to “what does <span class="math inline">\(x_1\)</span> do to <span class="math inline">\(y\)</span>?” that does not begin with “it depends on <span class="math inline">\(x_2\)</span>.”</p>
-<div class="examplebox">
-<div class="examplebox-title">
-<p>GAM Marginal Effects Are Simple</p>
+<p>In an additive model, each variable’s effect is the same whatever the others are doing. Lab 3’s daily electricity load (PJM East), by month:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/additivity_gap.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
 </div>
-<p>In a GAM, <span class="math inline">\(y = f_1(x_1) + f_2(x_2) + \varepsilon\)</span>, so the marginal effect of <span class="math inline">\(x_1\)</span> is just <span class="math inline">\(f_1'(x_1)\)</span> — a function of <span class="math inline">\(x_1\)</span> alone, whatever <span class="math inline">\(x_2\)</span> happens to be.</p>
-<p><strong>That is why you can plot each variable’s effect separately and hand the plot to a stakeholder.</strong></p>
-</div>
-<p>Let me make the additivity point precise, because it’s easy to nod along without seeing what’s at stake.</p>
-<p>In a non-additive model, the effect of one variable depends on the value of another. You cannot describe them separately. Concretely. Suppose the truth is <span class="math inline">\(y\)</span> equals <span class="math inline">\(x_1\)</span> squared times <span class="math inline">\(x_2\)</span> squared, plus noise. Take the derivative with respect to <span class="math inline">\(x_1\)</span>: you get two <span class="math inline">\(x_1\)</span> <span class="math inline">\(x_2\)</span>-squared. That expression contains <em>both</em> variables.</p>
-<p>So there is no answer to “what does <span class="math inline">\(x_1\)</span> do to <span class="math inline">\(y\)</span>?” that doesn’t begin with “it depends on <span class="math inline">\(x_2\)</span>.” Not because we haven’t worked hard enough — because the question has no variable-by-variable answer. The model doesn’t decompose.</p>
-<p>Now the GAM. <span class="math inline">\(y\)</span> equals <span class="math inline">\(f_1\)</span> of <span class="math inline">\(x_1\)</span>, plus <span class="math inline">\(f_2\)</span> of <span class="math inline">\(x_2\)</span>, plus noise.</p>
-<p>The marginal effect of <span class="math inline">\(x_1\)</span> is just <span class="math inline">\(f_1\)</span>-prime of <span class="math inline">\(x_1\)</span>. A function of <span class="math inline">\(x_1\)</span> alone. Whatever <span class="math inline">\(x_2\)</span> happens to be doing, the answer is the same.</p>
-<p><strong>That is why you can plot each variable’s effect separately and hand the plot to a stakeholder.</strong> One curve per variable, each one true on its own terms.</p>
-<p>And that is also precisely what GAMs give up. If the effect of price genuinely does depend on whether it’s a holiday week, a GAM cannot represent that. We’ll come back to it at the end.</p>
+<p><span class="smaller">An additive model, month <span class="math inline">\(+\)</span> weekend, can only draw parallel curves: one weekend effect for every month. The real gap is twice as big in July as in December. Parallel is the price, and also the gift: each effect becomes one curve you can hand to a stakeholder.</span></p>
+<p>Let me make the additivity point concrete, because it’s easy to nod along without seeing what’s at stake.</p>
+<p>In an additive model, each variable’s effect is the same whatever the other variables are doing. In a model that isn’t additive, that’s no longer true, and then you can’t describe the variables separately.</p>
+<p>This is Lab 3’s daily electricity load for P-J-M East, the data you’ll use in the lab, averaged month by month. The red line is weekdays, and the blue line is weekends. Weekends are lower in every month, because offices and factories are closed.</p>
+<p>But look at the size of the gap. In July, weekdays run about four thousand and sixty megawatts above weekends. In December, the gap is about two thousand. So the weekend effect is twice as big in summer as in winter. Here’s the likely reason, although the data alone can’t prove it. Office and shop air conditioning runs on weekdays and stops at the weekend, while much of the winter load is home heating, and homes are occupied every day.</p>
+<p>So the question “what does the weekend do to demand?” has no single answer. The answer begins with “it depends on the month.”</p>
+<p>Now fit an additive model, a month effect plus a weekend effect, and here’s everything it can draw: two curves, exactly parallel. There’s one weekend effect, about two thousand nine hundred and sixty megawatts, in every month of the year. That’s too big in December and too small in July.</p>
+<p>You can’t blame that bad fit on the estimator. It comes from the structure. In an additive model, the effect of one variable can’t depend on another, so the curves have to be parallel.</p>
+<p>And that’s the trade, both halves of it. The price is that an additive model can’t represent a gap that changes with the month. The gift is that, because the effects don’t depend on each other, each one is a single curve: one curve for the month, and one number for the weekend. You can plot each one on its own and hand it to a stakeholder, and every plot is true whatever the other variable is doing.</p>
+<p>If you want the calculus version, here it is. In a GAM, the marginal effect of x-one is f-one prime of x-one, which is a function of x-one alone. In a model with x-one times x-two in it, the derivative contains x-two. It’s the same idea as the parallel curves.</p>
+<p>We’ll come back to the price at the end of the lecture, and next week, in Lecture 4, trees pay it for us.</p>
 </section>
 </section>
 <section id="gam-structure-and-smoothing" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="gam-structure-and-smoothing"><span class="header-section-number">3.3</span> GAM Structure and Smoothing</h2>
 <p>Additive nonlinear functions, penalized for wiggliness.</p>
-<p>Part two. The structure — additive nonlinear functions, penalized for wiggliness.</p>
+<p>The second section covers the structure of a GAM, which is a set of additive nonlinear functions, penalized for wiggliness.</p>
 <section id="what-is-a-gam" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="what-is-a-gam"><span class="header-section-number">3.3.1</span> What Is a GAM?</h3>
 <div class="definitionbox">
@@ -429,19 +431,20 @@ window.Quarto = {
 <p><span class="math display">\[y = \alpha + f_1(x_1) + f_2(x_2) + \cdots + f_k(x_k) + \varepsilon\]</span></p>
 <p>where each <span class="math inline">\(f_j(\cdot)\)</span> is a <strong>smooth, nonlinear function</strong> estimated from the data <span class="citation" data-cites="Wood2017">[@Wood2017]</span>.</p>
 </div>
-<p>Each <span class="math inline">\(f_j\)</span> is free to be linear, curved, U-shaped, or threshold-like — the data decides. Because the terms are <em>added</em> rather than multiplied, the effects stay independent and each one can be visualized on its own. Every function is fitted to minimize prediction error subject to a smoothness penalty, which is the next slide.</p>
-<p><strong>A retail example.</strong> Model weekly sales as <span class="math inline">\(f_1(\text{time})\)</span> for the long-run trend, plus <span class="math inline">\(f_2(\text{week of year})\)</span> for seasonality, plus <span class="math inline">\(f_3(\text{unemployment})\)</span> for economic sensitivity. Three curves, each plotted and interpreted separately — and none of them requiring you to hold the others fixed to make sense of it.</p>
-<p>Here’s the definition. <span class="math inline">\(y\)</span> equals a constant, plus <span class="math inline">\(f_1\)</span> of <span class="math inline">\(x_1\)</span>, plus <span class="math inline">\(f_2\)</span> of <span class="math inline">\(x_2\)</span>, and so on — where each <span class="math inline">\(f\)</span> is a smooth nonlinear function estimated from the data.</p>
-<p>Compare that to linear regression, where each term is beta-<span class="math inline">\(j\)</span> <em>times</em> <span class="math inline">\(x_j\)</span>. We’ve replaced a coefficient with a function. That’s the entire generalization.</p>
-<p>Each <span class="math inline">\(f_j\)</span> is free to be linear, curved, U-shaped, or threshold-like. You don’t specify the shape. The data decides.</p>
-<p>Because the terms are <em>added</em> rather than multiplied, the effects stay independent and each can be visualized on its own. And every function is fitted to minimize prediction error subject to a smoothness penalty — which is the next slide, and is what stops the curves from chasing noise. A retail example, to make it concrete.</p>
-<p>Model weekly sales as <span class="math inline">\(f_1\)</span> of time, capturing the long-run trend. Plus <span class="math inline">\(f_2\)</span> of week-of-year, capturing seasonality. Plus <span class="math inline">\(f_3\)</span> of unemployment, capturing economic sensitivity.</p>
-<p>Three curves. Each plotted and interpreted separately. And none of them requiring you to hold the others fixed to make sense of it.</p>
-<p>Notice this is doing the same decomposition Prophet will do in twenty minutes — trend, seasonality, external effects. Prophet is a GAM with the time series structure built in.</p>
+<p>Each <span class="math inline">\(f_j\)</span> is free to be linear, curved, U-shaped, or threshold-like — the data decides. Because the terms are <em>added</em>, each one can be plotted on its own. A smoothness penalty, two slides on, keeps them from chasing noise.</p>
+<p><strong>A retail example.</strong> Weekly sales as <span class="math inline">\(f_1(\text{time})\)</span> for the trend, plus <span class="math inline">\(f_2(\text{week of year})\)</span> for seasonality, plus <span class="math inline">\(f_3(\text{unemployment})\)</span> for economic sensitivity: three curves, each read on its own.</p>
+<p>Here’s the definition: y equals a constant, alpha, plus f-one of x-one, plus f-two of x-two, and so on, plus an error term. Each f is a smooth nonlinear function estimated from the data.</p>
+<p>Compare that with linear regression, where each term is beta-j <em>times</em> x-j. We’ve replaced a coefficient with a function, and that’s the entire generalization.</p>
+<p>Each f-j is free to be linear, curved, U-shaped, or threshold-like. You don’t specify the shape. The data decides.</p>
+<p>Because the terms are <em>added</em> rather than multiplied, the effects stay independent, and each one can be plotted on its own. And every function is fitted to minimize prediction error, subject to a smoothness penalty. That penalty is two slides from now, and it’s what stops the curves from chasing noise.</p>
+<p>Here’s a retail example, to make it concrete.</p>
+<p>Model weekly sales as f-one of time, which captures the long-run trend, plus f-two of week of year, which captures seasonality, plus f-three of unemployment, which captures economic sensitivity.</p>
+<p>That gives you three curves, and you plot and interpret each one separately. None of them needs you to hold the others fixed to make sense of it.</p>
+<p>Notice that this is the same decomposition Prophet will do later in this lecture: trend, seasonality and external effects. Prophet is a GAM with the time series structure built in.</p>
 </section>
 <section id="what-the-generalized-actually-means" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="what-the-generalized-actually-means"><span class="header-section-number">3.3.2</span> What the “Generalized” Actually Means</h3>
-<p>So far every <span class="math inline">\(y\)</span> we have modelled has been continuous and roughly symmetric — sales in dollars, demand in units. For that case an <em>additive</em> model is enough. The <strong>G</strong> in GAM is what happens when <span class="math inline">\(y\)</span> is not that kind of variable.</p>
+<p>So far every <span class="math inline">\(y\)</span> we have modeled has been continuous and roughly symmetric — sales in dollars, demand in units. For that case an <em>additive</em> model is enough. The <strong>G</strong> in GAM is what happens when <span class="math inline">\(y\)</span> is not that kind of variable.</p>
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>Generalized Additive Model, in full</p>
@@ -481,91 +484,117 @@ window.Quarto = {
 </tbody>
 </table>
 <p><span class="neutral smaller">In <code>pyGAM</code> this is the difference between <code>LinearGAM</code>, <code>PoissonGAM</code>, and <code>LogisticGAM</code> — same additive structure, different link. Everything else in this lecture is unchanged.</span></p>
-<p>Someone should have asked this two slides ago, so let me answer it before we go on.</p>
-<p>The method is called a <strong>Generalized</strong> Additive Model. So far I’ve shown you an <em>additive</em> model. Where is the “generalized”?</p>
-<p>Everything we’ve modelled has been continuous and roughly symmetric — sales in dollars, demand in units. For that kind of outcome, adding smooth functions together works directly.</p>
-<p>But suppose your outcome is a <strong>count</strong>. Units sold at a small store: zero, one, two, seven. An additive model can happily predict <em>minus three units</em>, which is not a thing.</p>
-<p>Or suppose it’s <strong>binary</strong>. Did this customer churn? Did we stock out? The answer is a probability, between zero and one, and again an additive model will cheerfully predict one point four.</p>
-<p>The fix is on the slide. Instead of modeling the mean directly, we model a <strong>transformation</strong> of the mean — <span class="math inline">\(g\)</span> of the expected value of <span class="math inline">\(y\)</span> equals the additive predictor. That <span class="math inline">\(g\)</span> is called the <strong>link function</strong>, and it’s the entire “generalized.”</p>
-<p>Look at the table. For continuous symmetric data, the link is the <strong>identity</strong> — do nothing, which is the case we’ve been in all along. For counts, the link is the <strong>log</strong>, which means you model the log of the mean and exponentiate to get back, so the forecast can never go negative. For binary outcomes, the link is the <strong>logit</strong>, which maps the whole real line into zero-to-one, so the probability is bounded by construction.</p>
-<p>In pyGAM this is one word: <code>LinearGAM</code>, <code>PoissonGAM</code>, <code>LogisticGAM</code>. Same additive structure, same splines, same smoothing penalty. Only the link changes.</p>
-<p>And if this sounds familiar from a regression course — it should. It’s exactly the same idea as a generalized <em>linear</em> model. A GAM is a GLM where the linear terms have been replaced by smooth functions. That’s the whole family tree in one sentence.</p>
+<p>Someone should have asked this as soon as the definition went up, so let me answer it before we go on.</p>
+<p>The method is called a <strong>generalized</strong> additive model, but so far I’ve only shown you an additive model. So where does the “generalized” come in?</p>
+<p>Everything we’ve modeled so far has been continuous and roughly symmetric, like sales in dollars or demand in units. For that kind of outcome, adding smooth functions together works directly.</p>
+<p>But suppose your outcome is a <strong>count</strong>, like units sold at a small store: zero, one, two, seven. An additive model can happily predict minus three units, which isn’t a thing.</p>
+<p>Or suppose it’s <strong>binary</strong>. Did this customer churn? Did we stock out? The answer is a probability between zero and one, and again an additive model will cheerfully predict one point four.</p>
+<p>The fix is on the slide. Instead of modeling the mean directly, we model a <strong>transformation</strong> of the mean: g of the expected value of y equals the additive predictor. That g is called the link function, and it’s the entire “generalized.”</p>
+<p>Now look at the table. For continuous, symmetric data, the distribution is Gaussian and the link is the identity, which means do nothing. That’s the case we’ve been in all along. For counts, the distribution is Poisson and the link is the log. You model the log of the mean and exponentiate to get back, so the forecast can never go negative. For binary outcomes, the distribution is binomial and the link is the logit, which maps the whole real line into the range from zero to one, so the probability stays inside that range by construction.</p>
+<p>In pyGAM, this is one word: <code>LinearGAM</code>, <code>PoissonGAM</code> or <code>LogisticGAM</code>. The additive structure, the splines and the smoothing penalty are all the same. Only the link changes, and everything else in this lecture is unchanged.</p>
+<p>And if this sounds familiar from a regression course, it should. It’s exactly the same idea as a generalized <em>linear</em> model. A GAM is a G-L-M where the linear terms have been replaced by smooth functions. That’s the whole family tree in one sentence.</p>
 </section>
 <section id="controlling-smoothness-the-penalty-term" class="level3" data-number="3.3.3">
 <h3 data-number="3.3.3" class="anchored" data-anchor-id="controlling-smoothness-the-penalty-term"><span class="header-section-number">3.3.3</span> Controlling Smoothness: The Penalty Term</h3>
 <p>A GAM minimizes a <strong>penalized</strong> sum of squared errors:</p>
 <p><span class="math display">\[\text{PSSE} = \underbrace{\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}_{\text{fit}} + \underbrace{\lambda \int (f''(x))^2\,dx}_{\text{smoothness penalty}}\]</span></p>
-<p>The second derivative <span class="math inline">\(f''(x)\)</span> measures how fast the slope is changing, so a wiggly function accumulates a large integral and a smooth one accumulates a small one. The penalty therefore charges the model for wiggliness, and <span class="math inline">\(\lambda\)</span> sets the price.</p>
-<p>The two extremes are worth holding in mind. As <strong><span class="math inline">\(\lambda \to 0\)</span></strong> the penalty vanishes and the curve is free to chase every point — overfitting. As <strong><span class="math inline">\(\lambda \to \infty\)</span></strong> every <span class="math inline">\(f_j\)</span> is forced straight and the GAM collapses back into ordinary least squares. Everything useful happens in between, and <span class="math inline">\(\lambda\)</span> is chosen by <strong>cross-validation</strong> or GCV rather than by eye.</p>
-<p><span class="neutral smaller"><strong>Splines</strong> are how <span class="math inline">\(f(x)\)</span> is represented: piecewise polynomials joined smoothly at <strong>knot</strong> points.</span></p>
-<p>If each <span class="math inline">\(f\)</span> can be any shape, what stops it from being a squiggle that passes through every data point? This slide.</p>
-<p>A GAM minimizes a <strong>penalized</strong> sum of squared errors. Two terms. The first is the ordinary fit term — squared errors, exactly as in OLS. The second is the penalty.</p>
-<p>Look at what’s being penalized: the integral of the <em>squared second derivative</em>.</p>
-<p>The second derivative measures how fast the slope is changing. A straight line has a second derivative of zero everywhere. A wiggly function has a large second derivative, wiggling in both directions, and squaring it before integrating means all that wiggle accumulates. So the penalty charges the model for wiggliness. And lambda sets the price. The two extremes are worth holding in mind.</p>
-<p>As <strong>lambda goes to zero</strong>, the penalty vanishes. The curve is free to chase every point. That’s overfitting — a model that memorizes your sample.</p>
-<p>As <strong>lambda goes to infinity</strong>, the penalty dominates. Any curvature is infinitely expensive, so every <span class="math inline">\(f\)</span> is forced straight, and the GAM collapses back into ordinary least squares.</p>
-<p>So OLS isn’t a different method from a GAM. It’s a GAM with the smoothness dial turned all the way up. Everything useful happens in between.</p>
-<p>And lambda is chosen by <strong>cross-validation</strong> or GCV — not by eye. You’ll hear that refrain all semester: the tuning parameter is selected against held-out error, never by what looks nice.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/smoothing_penalty.svg" class="quarto-figure quarto-figure-center figure-img" height="285"></p>
+</figure>
+</div>
+<p><span class="smaller"><span class="math inline">\(f''\)</span> measures bending, so the penalty is the shaded area: zero only for a straight line. Same data, same 100 splines (cubic pieces joined at knots); only <span class="math inline">\(\lambda\)</span> changes, and GCV chooses it, not your eye.</span></p>
+<p>If each f can be any shape, what stops it from being a squiggle that passes through every data point? That’s what this slide answers.</p>
+<p>A GAM minimizes a <strong>penalized</strong> sum of squared errors, and it has two terms. The first is the ordinary fit term, the squared errors, exactly as in O-L-S. The second is the penalty: lambda times the integral of the <em>squared second derivative</em>.</p>
+<p>The second derivative measures bending, meaning how fast the slope is changing. A straight line has a second derivative of zero everywhere.</p>
+<p>Now look at the thin strips under each panel. Each one shades the squared bending of the curve above it, along the year, and the shaded area <em>is</em> the penalty. So you can read the penalty as an area rather than a formula. Strictly speaking, pyGAM charges a discrete version of this integral, the squared differences between neighboring spline coefficients, but both versions are zero for exactly the same curves, which are straight lines.</p>
+<p>Now for the three panels. Every one shows the same data, a year of daily electricity demand from twenty fourteen, against day of year. Every one uses the same family of curves, a hundred splines, which are cubic pieces joined at knots. The only thing that changes is lambda, the price of bending.</p>
+<p>On the left, lambda is near zero. Bending is free, so the curve chases every wiggle: every cold snap, every heat wave and every weekend dip. It uses about a hundred effective degrees of freedom. That’s the e-dof number above each panel, and it counts the parameters the curve really uses. Here, that’s basically all of them. Its strip is off the scale, with eighty times the area of the middle one.</p>
+<p>On the right, lambda is huge. Any bending at all is infinitely expensive, so the curve can’t bend, and what’s left is a straight line. And it isn’t just any line. It’s exactly the ordinary least squares line. Its strip is empty, because a straight line never bends. So O-L-S isn’t a different method from a GAM. It’s a GAM with the smoothness dial turned all the way up.</p>
+<p>There’s one technical aside here. This only works because I used an ordinary spline basis for this picture. The lab uses a <em>cyclic</em> spline, which forces December thirty-first to meet January first. A straight line can’t do that unless it’s flat, so with a cyclic spline the limit is a flat line, not the O-L-S line.</p>
+<p>In the middle, lambda is chosen by G-C-V, which stands for generalized cross-validation, and not by eye. You’ll hear that refrain all semester: the tuning parameter is selected by an estimate of out-of-sample error, never by what looks nice. G-C-V computes that estimate from the fit itself. It’s a shortcut to leave-one-out error, with nothing actually held out. This curve uses forty-three effective degrees of freedom. It keeps the two humps, heating and cooling, and drops most of the noise.</p>
+<p>The proof is in the panel titles, where each curve is scored on the <em>next</em> year, twenty fifteen. The wiggly fit misses by thirty-nine forty-six. The straight line misses by forty-six twenty. And the G-C-V fit misses by thirty-six twenty-one, the best of the three. The noise the left panel memorized doesn’t come back the next year.</p>
+<p>To be fair to the picture, G-C-V still keeps some week-long cold snaps that won’t repeat. That’s because it treats neighboring days as independent, and they aren’t. I checked every year from twenty ten to twenty sixteen the same way. The G-C-V fit beat the lambda-near-zero fit in seven years out of seven, and the straight line lost to it in six out of seven.</p>
 <p>Let me say a little more about splines, because “piecewise polynomials joined at knots” is one of those phrases that sounds like an answer without being one.</p>
-<p>Here’s the picture. Take the range of your predictor and put down a handful of points along it — those are the <strong>knots</strong>. Between each pair of knots, fit a low-order polynomial, usually a cubic. Then require that where two pieces meet, they join up: same value, same slope, same curvature. That’s what makes it look like one smooth curve rather than a chain of segments.</p>
-<p>The number of knots controls how much wiggle is <em>available</em>. Few knots, and the curve can only bend gently. Many knots, and it can bend almost anywhere.</p>
-<p>Now, you might expect that choosing the number of knots is the crucial modeling decision. It mostly isn’t — and this is the elegant part of the penalized approach. You give the model plenty of knots, more than you think you need, and then let <strong>lambda</strong> control how much of that available flexibility actually gets used.</p>
-<p>So the knots set the ceiling, and lambda sets where under the ceiling you land. That’s why you tune lambda by cross-validation and generally leave the knot count alone. One tuning decision instead of two — and the one that’s easier to make honestly.</p>
+<p>Here’s the picture. Take the range of your predictor, and put down a handful of points along it. Those are the knots. Between each pair of knots, fit a low-order polynomial, usually a cubic. Then require that, where two pieces meet, they join up, with the same value, the same slope and the same curvature. That’s what makes the result look like one smooth curve rather than a chain of segments.</p>
+<p>The number of knots controls how much wiggle is <em>available</em>. With few knots, the curve can only bend gently. With many knots, it can bend almost anywhere.</p>
+<p>Now, you might expect that choosing the number of knots is the crucial modeling decision. It mostly isn’t, and this is the elegant part of the penalized approach. You give the model plenty of knots, more than you think you need, and then you let <strong>lambda</strong> control how much of that available flexibility actually gets used.</p>
+<p>So the knots set the ceiling, and lambda sets where you land under the ceiling. That’s why you tune lambda, by G-C-V or cross-validation, and generally leave the knot count alone. It’s one tuning decision instead of two, and it’s the one that’s easier to make honestly.</p>
 </section>
 </section>
 <section id="prophet-for-time-series-gams" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="prophet-for-time-series-gams"><span class="header-section-number">3.4</span> Prophet for Time Series GAMs</h2>
+<h2 data-number="3.4" class="anchored" data-anchor-id="prophet-for-time-series-gams"><span class="header-section-number">3.4</span> Prophet for Time-Series GAMs</h2>
 <p>Facebook’s Prophet decomposes a time series into trend, seasonality, and holiday effects using a GAM.</p>
-<p>Part three. Prophet — a GAM built specifically for business time series.</p>
+<p>The third section is about Prophet, a GAM built specifically for business time series.</p>
 <section id="prophet-forecasting-at-scale" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="prophet-forecasting-at-scale"><span class="header-section-number">3.4.1</span> Prophet: Forecasting at Scale</h3>
-<p><span class="citation" data-cites="TaylorLetham2018">@TaylorLetham2018</span> built Prophet for large-scale forecasting at Meta. It is a GAM in time-series clothing — the series is decomposed additively:</p>
+<p><span class="citation" data-cites="TaylorLetham2018">@TaylorLetham2018</span> built Prophet for large-scale forecasting at Facebook (now Meta). It is a GAM in time-series clothing — the series is decomposed additively:</p>
 <p><span class="math display">\[y(t) = \underbrace{g(t)}_{\text{trend}} + \underbrace{s(t)}_{\text{seasonality}} + \underbrace{h(t)}_{\text{holidays}} + \varepsilon_t\]</span></p>
-<p><strong>Trend <span class="math inline">\(g(t)\)</span></strong> is piecewise linear or logistic, with <em>changepoints</em> where the slope is allowed to shift. <strong>Seasonality <span class="math inline">\(s(t)\)</span></strong> is a Fourier series, which is how Prophet handles weekly and yearly cycles simultaneously. <strong>Holidays <span class="math inline">\(h(t)\)</span></strong> are irregular events you supply yourself — Black Friday, a product launch, a lockdown.</p>
-<p>The design goals were practical rather than statistical: one fit-and-forecast call, robust to missing data and outliers, and interpretable because every component can be plotted on its own. That is why it spread so quickly among analysts who are not statisticians.</p>
-<p><span class="neutral smaller"><code>changepoint_prior_scale</code> controls trend flexibility: high adapts quickly and risks overfitting; low keeps the trend stable.</span></p>
-<p>Taylor and Letham built Prophet at Meta for large-scale forecasting. And it is a GAM in time-series clothing — look at the decomposition.</p>
-<p><span class="math inline">\(y\)</span> at time <span class="math inline">\(t\)</span> equals trend, plus seasonality, plus holidays, plus noise. Three additive components. That is the GAM structure from two slides ago, with the terms chosen for what business time series actually contain.</p>
-<p><strong>Trend</strong> is piecewise linear or logistic, with <em>changepoints</em> — specific dates where the slope is allowed to shift. That’s important, because real business series do change direction: a new competitor arrives, a store is renovated, a pandemic starts.</p>
-<p><strong>Seasonality</strong> is a Fourier series. That’s how Prophet handles weekly and yearly cycles simultaneously — something none of our Lecture 1 or 2 methods could do.</p>
-<p><strong>Holidays</strong> are irregular events you supply yourself. Black Friday. A product launch. A lockdown. These aren’t periodic, so no seasonal term captures them, and you tell Prophet the dates directly.</p>
-<p>Now — the design goals were practical rather than statistical. One fit-and-forecast call. Robust to missing data and outliers. Interpretable, because every component plots on its own. That’s why it spread so quickly among analysts who aren’t statisticians.</p>
+<p><strong>Trend <span class="math inline">\(g(t)\)</span></strong>: piecewise linear or logistic, with <em>changepoints</em> where the slope may shift. <strong>Seasonality <span class="math inline">\(s(t)\)</span></strong>: a sum of sine waves (a Fourier series), so weekly and yearly cycles fit at once. <strong>Holidays <span class="math inline">\(h(t)\)</span></strong>: irregular events you supply — Black Friday, a launch, a lockdown.</p>
+<p>Built for analysts, not statisticians: one fit-and-forecast call, robust to gaps and outliers, and every component plots on its own.</p>
+<p>Taylor and Letham built Prophet at Facebook, which is now Meta, for forecasting at large scale. It’s a GAM in time series clothing, and you can see that in the decomposition.</p>
+<p>Written out, y at time t equals a trend, plus seasonality, plus holidays, plus noise. That’s three additive components. It’s the GAM structure from a few slides ago, with the terms chosen for what business time series actually contain.</p>
+<p>The first component is the <strong>trend</strong>, which is piecewise linear or logistic, with changepoints. Those are specific dates where the slope is allowed to shift. That matters, because real business series do change direction: a new competitor arrives, a store is renovated, or a pandemic starts.</p>
+<p>The second component is the seasonality, which is a Fourier series, meaning a sum of sine waves. That’s how Prophet handles weekly and yearly cycles at the same time, which none of our methods from Lecture 1, on exponential smoothing, or Lecture 2, on ARIMA, could do. I’ll say more about how many waves in a moment.</p>
+<p>The third component is the holidays, which are irregular events you supply yourself, like Black Friday, a product launch, or a lockdown. These aren’t periodic, so no seasonal term captures them, and you tell Prophet the dates directly.</p>
+<p>The design goals were practical rather than statistical. Prophet takes one fit-and-forecast call, it’s robust to missing data and outliers, and it’s interpretable, because every component plots on its own. In other words, it was built for analysts rather than statisticians, which is why it spread so quickly among analysts who aren’t statisticians themselves.</p>
 <p>Now let me be honest about its track record, because you’ll hear Prophet talked about as if it were state of the art, and it isn’t.</p>
-<p>In head-to-head comparisons, Prophet frequently <strong>loses</strong> to a well-tuned ARIMA or ETS on forecast error. Our own textbook says so directly — the authors note that Prophet rarely gives better accuracy than the alternatives. It did not win the M-competitions. It doesn’t top benchmark leaderboards. So why is it in this course, and why is it everywhere in industry?</p>
-<p>Because accuracy is not the only thing being optimized. Consider what Prophet actually gives an analyst: a defensible forecast in twenty minutes, from a series with gaps and outliers, with a component plot you can put in front of a manager who will ask what drove it.</p>
-<p>Getting an ARIMA to that same point takes stationarity testing, order identification, residual checking, and someone who knows what a PACF is. If you have that person, use ARIMA and get the better number. If you’re one analyst covering four hundred product lines, you do not have that person four hundred times.</p>
-<p>That’s the real lesson, and it goes wider than Prophet. <strong>The best model in a paper and the best model in an organization are frequently different models</strong>, and the gap between them is usually maintenance cost and explainability, not accuracy. Part of your job is knowing which one you’re being asked for.</p>
-<p>One knob to know: <code>changepoint_prior_scale</code>. High means the trend adapts quickly and risks overfitting. Low means a stable trend. It’s the main thing you’ll tune.</p>
+<p>In head-to-head comparisons, Prophet frequently <strong>loses</strong> to a well-tuned ARIMA or ETS on forecast error. Our own textbook says so directly. The authors note that Prophet rarely gives better accuracy than the alternatives. It didn’t win the M-competitions, and it doesn’t top benchmark leaderboards. So why is it in this course, and why is it everywhere in industry?</p>
+<p>It’s because accuracy isn’t the only thing being optimized. Consider what Prophet actually gives an analyst. It’s a defensible forecast in twenty minutes, from a series with gaps and outliers, with a component plot you can put in front of a manager who will ask what drove it.</p>
+<p>Getting an ARIMA to that same point takes stationarity testing, order identification, residual checking, and someone who can read a P-A-C-F, the partial autocorrelation plot from Lecture 2. If you have that person, use ARIMA and get the better number. But if you’re one analyst covering four hundred product lines, you don’t have that person four hundred times.</p>
+<p>That’s the real lesson, and it goes wider than Prophet. The best model in a paper and the best model in an organization are <strong>frequently different models</strong>, and the gap between them is usually maintenance cost and explainability, not accuracy. Part of your job is knowing which one you’re being asked for.</p>
+<p>There’s one knob to know about, <code>changepoint_prior_scale</code>. A high value means the trend adapts quickly and risks overfitting. A low value means a stable trend. It’s the main thing you’ll tune.</p>
 </section>
-<section id="prophet-code-and-workflow" class="level3" data-number="3.4.2">
-<h3 data-number="3.4.2" class="anchored" data-anchor-id="prophet-code-and-workflow"><span class="header-section-number">3.4.2</span> Prophet: Code and Workflow</h3>
+<section id="prophets-seasonality-how-many-waves" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="prophets-seasonality-how-many-waves"><span class="header-section-number">3.4.2</span> Prophet’s Seasonality: How Many Waves?</h3>
+<p><span class="math inline">\(s(t)\)</span> is a sum of sine waves. Lab 3’s average load for each day of the year, fitted with one wave and then with two:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/fourier_order.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><span class="smaller">A 365-day wave has one peak a year. Heating in January and cooling in July need the 182.5-day wave too, and adding it cuts the error by a factor of 2.5. Prophet’s yearly term uses 10 such pairs by default.</span></p>
+<p>So what does “a sum of sine waves” actually buy you? Here it is on the lab’s electricity data.</p>
+<p>Each dot is the average load on one day of the year, over the lab’s five and a half years. Look at the shape, because it isn’t a wave. There’s a winter hump in January, from heating. There’s a trough in April, when nobody heats or cools. There’s a bigger peak in July, from air conditioning. And there’s a second trough in October.</p>
+<p>The blue line is the best single wave, one sine curve with a period of one year. One wave has one peak a year, so it has to choose. It can’t be high in January <em>and</em> high in July. So it ends up nearly flat, and its error is about three thousand four hundred megawatts.</p>
+<p>The red line adds a second wave with half the period, a hundred and eighty-two and a half days, so it repeats twice a year. Now there are two peaks and two troughs, and the fit follows the dots. The error falls to about thirteen hundred and fifty, which is a factor of two and a half.</p>
+<p>The strip underneath shows the two waves separately. The solid black one is the slow yearly wave. The dashed red one is the fast half-year wave, and it does most of the work. Add them to the average, and you get the red curve on top.</p>
+<p>That’s all Prophet’s yearly seasonality is: a sum of these sine-and-cosine pairs. The number of pairs is called the Fourier order, and Prophet’s default for the yearly term is ten. More pairs allow more wiggles. In the lab, you’ll force the order down to one and see what happens on the test year.</p>
+</section>
+<section id="prophet-code-and-workflow" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="prophet-code-and-workflow"><span class="header-section-number">3.4.3</span> Prophet: Code and Workflow</h3>
 <div class="examplebox">
 <div class="examplebox-title">
-<p>Prophet on Retail Sales</p>
+<p>Prophet on Lab 3’s Electricity Data</p>
 </div>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> prophet <span class="im">import</span> Prophet</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({<span class="st">'ds'</span>: dates, <span class="st">'y'</span>: sales})</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Prophet(changepoint_prior_scale<span class="op">=</span><span class="fl">0.05</span>, yearly_seasonality<span class="op">=</span><span class="va">True</span>).fit(df)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>future <span class="op">=</span> m.make_future_dataframe(periods<span class="op">=</span><span class="dv">12</span>, freq<span class="op">=</span><span class="st">'M'</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>forecast <span class="op">=</span> m.predict(future)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>m.plot_components(forecast)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Prophet(yearly_seasonality<span class="op">=</span><span class="va">True</span>, weekly_seasonality<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>            daily_seasonality<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m.fit(train)    <span class="co"># a DataFrame with columns ds and y</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fc <span class="op">=</span> m.predict(test)<span class="op">;</span>  m.plot_components(fc)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><code>plot_components</code> is the call that matters here: it draws the trend with its changepoints, the yearly wave, and the day-of-week pattern as separate panels — the additive structure made visible.</p>
-<p><strong>Reach for Prophet</strong> on seasonal series with known holiday effects, especially when someone will ask you to explain the forecast. <strong>Reach for pyGAM</strong> when you have many correlated external predictors instead.</p>
-<p>The code is genuinely this short.</p>
-<p>Build a dataframe with two columns — <code>ds</code> for dates and <code>y</code> for values. Prophet insists on those names. Instantiate, set the changepoint scale and turn on yearly seasonality, and fit. Then <code>make_future_dataframe</code> to extend the index forward, <code>predict</code>, and you have a forecast. But the call that matters for this course is the last one: <strong><code>plot_components</code></strong>.</p>
-<p>That draws the trend with its changepoints, the yearly seasonal wave, and the day-of-week pattern as three separate panels. It’s the additive structure made visible — you’re literally looking at the terms of the equation, one at a time.</p>
-<p>That plot is what you put in front of a manager. Not the forecast line — the components. It lets them check your model against their own knowledge of the business. “Yes, December looks right. No, that changepoint in March is wrong, that was the fire.” That conversation is worth more than a small RMSE improvement.</p>
-<p><strong>Reach for Prophet</strong> on seasonal series with known holiday effects, especially when someone will ask you to explain the forecast.</p>
-<p><strong>Reach for pyGAM</strong> when you have many correlated external predictors instead — which is where we’re going next.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/prophet_components.svg" class="quarto-figure quarto-figure-center figure-img" height="205"></p>
+</figure>
+</div>
+<p><span class="smaller"><code>plot_components</code> draws one panel per additive term. <strong>Reach for Prophet</strong> when someone will ask you to explain the forecast; <strong>reach for pyGAM</strong> to see the shape of a few non-calendar drivers.</span></p>
+<p>The code really is this short, and it’s exactly what you’ll run in the lab.</p>
+<p>Prophet wants a data frame with two columns, <code>ds</code> for the dates and <code>y</code> for the values, and it insists on those names. You create the model, say which cycles you want, and fit it. Here yearly and weekly are on, and daily is off, because we have one row per day. Then you call <code>predict</code> on the test dates, and you have a forecast. But the call that matters for this course is the last one, <code>plot_components</code>.</p>
+<p>This is what it shows for the lab’s model: three panels, one for each additive term.</p>
+<p>On the left is the trend, a piecewise straight line that bends at the changepoints. The shaded strip at the right is the lab’s test year.</p>
+<p>In the middle is the weekly part of the seasonality. Weekdays sit a little above zero, Saturday is about eighteen hundred megawatts below, and Sunday is about twenty-five hundred below.</p>
+<p>On the right is the yearly part: the winter hump, the April trough, the big summer peak, and the October trough. It’s the same double-peaked shape you saw on the previous slide. Nobody told Prophet about heating and cooling. The ten waves had enough room to find it.</p>
+<p>Add the three panels together, and you have the forecast. It’s the additive structure made visible, because you’re literally looking at the terms of the equation, one at a time.</p>
+<p>That plot is what you put in front of a manager, not the forecast line. The components let them check your model against their own knowledge of the business. They might say, “Yes, the summer peak looks right. No, that changepoint in March is wrong, because that was the fire.” That conversation is worth more than a small RMSE improvement.</p>
+<p>So when should you use which tool? Reach for Prophet on seasonal series with known holiday effects, especially when someone will ask you to explain the forecast.</p>
+<p>Reach for pyGAM instead when you want to see the shape of a few non-calendar drivers, which is where we’re going next. I mean a few drivers, not many correlated ones. That’s the case where GAM curves stop being trustworthy, as you’ll see in a minute.</p>
 </section>
 </section>
-<section id="pygam-for-general-additive-modeling" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="pygam-for-general-additive-modeling"><span class="header-section-number">3.5</span> pyGAM for General Additive Modeling</h2>
+<section id="pygam-for-generalized-additive-modeling" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="pygam-for-generalized-additive-modeling"><span class="header-section-number">3.5</span> pyGAM for Generalized Additive Modeling</h2>
 <p>When you have multiple predictors and want flexible nonlinear effects for each.</p>
-<p>Part four. pyGAM, for when you have several predictors and want a flexible effect for each.</p>
+<p>The fourth section is about pyGAM, for when you have several predictors and want a flexible effect for each one.</p>
 <section id="pygam-flexible-additive-modeling" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="pygam-flexible-additive-modeling"><span class="header-section-number">3.5.1</span> pyGAM: Flexible Additive Modeling</h3>
 <p><code>pyGAM</code> fits a GAM with a smooth function you specify per predictor:</p>
@@ -582,44 +611,47 @@ window.Quarto = {
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>y_hat <span class="op">=</span> gam.predict(X_new)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The three term types are the whole vocabulary: <code>s(j)</code> is a smooth spline of feature <span class="math inline">\(j\)</span> — the flexible nonlinear effect; <code>l(j)</code> forces a straight line, which is worth using when theory says the effect should be linear; and <code>f(j)</code> handles a binary or categorical feature.</p>
-<p><code>gridsearch</code> then tunes <span class="math inline">\(\lambda\)</span> by cross-validation — though you should still look at the resulting curves and ask whether they are plausible.</p>
-<p>Prophet is specialized for time structure. pyGAM is the general case: you specify a smooth function per predictor and it fits the whole additive model.</p>
-<p>The code shows the pattern. Import, then build the model by <em>adding terms together</em> — which is a rather nice piece of API design, because the code mirrors the equation.</p>
-<p>Three term types, and that’s the whole vocabulary.</p>
-<p><strong><code>s(j)</code></strong> is a smooth spline of feature <span class="math inline">\(j\)</span>. The flexible nonlinear effect. This is the default and the reason you’re using a GAM.</p>
-<p><strong><code>l(j)</code></strong> forces a straight line. Worth using deliberately when theory says the effect should be linear — don’t spend flexibility where you don’t need it. <strong><code>f(j)</code></strong> handles a binary or categorical feature — a factor. Then <code>gridsearch</code> tunes lambda by cross-validation, so you don’t pick it yourself.</p>
-<p>One habit I’d ask you to build: after <code>gridsearch</code> returns, <strong>look at the curves</strong>. The search optimizes held-out error, and it will happily give you a curve that’s statistically optimal and economically absurd — sales rising as unemployment rises, say. When that happens the model isn’t broken; it’s telling you something is confounded. But you only find out if you look.</p>
-<p>And there’s a specific failure worth naming, because it has a name and it will bite you: <strong>concurvity</strong>.</p>
-<p>You know multicollinearity from regression — two predictors so correlated that the model can’t tell which one is doing the work, so the coefficients go unstable and flip sign between samples.</p>
-<p>Concurvity is the same disease in a GAM, but worse, because the terms are <em>smooth functions</em> rather than straight lines. One smooth term can mimic another even when the raw variables aren’t strongly correlated at all. A smooth function of time and a smooth function of a trending economic indicator can trace nearly the same shape — and the model has no principled way to allocate credit between them.</p>
-<p>The symptom is a partial dependence plot that looks wrong or wildly uncertain, and that changes a lot when you drop an apparently unrelated variable.</p>
-<p>The reason it matters more here than in ordinary regression is that GAMs are sold on interpretability. Under concurvity, the individual curves become unreliable <em>even when the overall forecast is fine</em>. So you get a model that predicts well and explains badly — which is precisely the thing you chose a GAM to avoid. pyGAM won’t warn you. Check by dropping terms and seeing whether the remaining curves hold their shape.</p>
+<p><code>gridsearch</code> then tunes <span class="math inline">\(\lambda\)</span> by GCV (generalized cross-validation), an in-sample shortcut to leave-one-out error — but still look at the curves and ask whether they are plausible.</p>
+<p>Prophet is specialized for time structure. pyGAM is the general case: you specify a smooth function for each predictor, and it fits the whole additive model.</p>
+<p>The code shows the pattern. You import, and then you build the model by <em>adding terms together</em>, which is a rather nice piece of design, because the code mirrors the equation. There are three term types, and they’re the whole vocabulary.</p>
+<p>The first, s of j, is a smooth spline of feature j. It’s the flexible nonlinear effect, it’s the default, and it’s the reason you’re using a GAM.</p>
+<p>The second, l of j, forces a straight line. It’s worth using deliberately when theory says the effect should be linear, so that you don’t spend flexibility where you don’t need it. The third, f of j, handles a binary or categorical feature, which is called a factor.</p>
+<p>Then <code>gridsearch</code> tunes lambda by G-C-V, the same in-sample shortcut to leave-one-out error you saw on the penalty slide, so you don’t pick it yourself. The last two lines pull out the partial dependence for the first term, with a ninety-five percent band, and make predictions on new data.</p>
+<p>There’s one habit I’d ask you to build. After <code>gridsearch</code> returns, <strong>look at the curves</strong>. The search optimizes an estimate of held-out error, and it will happily give you a curve that’s statistically optimal and economically absurd, such as sales rising as unemployment rises. When that happens, the model isn’t broken. It’s telling you that something is confounded. But you only find out if you look.</p>
+<p>There’s also a specific failure worth naming, because it has a name and it will bite you. It’s called <strong>concurvity</strong>.</p>
+<p>You know multicollinearity from regression. Two predictors are so correlated that the model can’t tell which one is doing the work, so the coefficients go unstable and flip sign between samples.</p>
+<p>Concurvity is the same disease in a GAM, but worse, because the terms are <em>smooth functions</em> rather than straight lines. One smooth term can mimic another, even when the raw variables aren’t strongly correlated at all. A smooth function of time and a smooth function of a trending economic indicator can trace nearly the same shape, and the model has no principled way to split the credit between them.</p>
+<p>The symptom is a partial dependence plot that looks wrong or wildly uncertain, and that changes a lot when you drop a variable that seems unrelated.</p>
+<p>The reason it matters more here than in ordinary regression is that GAMs are sold on interpretability. Under concurvity, the individual curves become unreliable, <em>even when the overall forecast is fine</em>. So you get a model that predicts well and explains badly, which is precisely the thing you chose a GAM to avoid. pyGAM won’t warn you. To check, drop terms, and see whether the remaining curves hold their shape.</p>
 </section>
 <section id="interpreting-gam-results-partial-dependence-plots" class="level3" data-number="3.5.2">
 <h3 data-number="3.5.2" class="anchored" data-anchor-id="interpreting-gam-results-partial-dependence-plots"><span class="header-section-number">3.5.2</span> Interpreting GAM Results: Partial Dependence Plots</h3>
-<p>A partial dependence plot shows <span class="math inline">\(\hat{f}_j(x_j)\)</span> across the observed range, with confidence bands. Reading the shape is most of the interpretation.</p>
-<div style="text-align:center">
-<svg viewbox="0 0 340 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;height:auto" role="img" aria-label="Three partial dependence shapes: flat, rising, U-shaped">
-<text x="55.0" y="10" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">Flat</text><polygon points="13.0,17.5 15.1,18.6 17.2,19.7 19.3,20.7 21.4,21.7 23.5,22.6 25.6,23.5 27.7,24.3 29.8,25.0 31.9,25.7 34.0,26.3 36.1,26.8 38.2,27.3 40.3,27.8 42.4,28.2 44.5,28.5 46.6,28.7 48.7,29.0 50.8,29.1 52.9,29.2 55.0,29.2 57.1,29.2 59.2,29.1 61.3,29.0 63.4,28.7 65.5,28.5 67.6,28.2 69.7,27.8 71.8,27.3 73.9,26.8 76.0,26.3 78.1,25.7 80.2,25.0 82.3,24.3 84.4,23.5 86.5,22.6 88.6,21.7 90.7,20.7 92.8,19.7 94.9,18.6 97.0,17.5 97.0,48.5 94.9,47.4 92.8,46.3 90.7,45.3 88.6,44.3 86.5,43.4 84.4,42.5 82.3,41.7 80.2,41.0 78.1,40.3 76.0,39.7 73.9,39.2 71.8,38.7 69.7,38.2 67.6,37.8 65.5,37.5 63.4,37.3 61.3,37.0 59.2,36.9 57.1,36.8 55.0,36.8 52.9,36.8 50.8,36.9 48.7,37.0 46.6,37.3 44.5,37.5 42.4,37.8 40.3,38.2 38.2,38.7 36.1,39.2 34.0,39.7 31.9,40.3 29.8,41.0 27.7,41.7 25.6,42.5 23.5,43.4 21.4,44.3 19.3,45.3 17.2,46.3 15.1,47.4 13.0,48.5" fill="#D71920" fill-opacity=".13"></polygon><polyline points="13.0,33.0 15.1,33.0 17.2,33.0 19.3,33.0 21.4,33.0 23.5,33.0 25.6,33.0 27.7,33.0 29.8,33.0 31.9,33.0 34.0,33.0 36.1,33.0 38.2,33.0 40.3,33.0 42.4,33.0 44.5,33.0 46.6,33.0 48.7,33.0 50.8,33.0 52.9,33.0 55.0,33.0 57.1,33.0 59.2,33.0 61.3,33.0 63.4,33.0 65.5,33.0 67.6,33.0 69.7,33.0 71.8,33.0 73.9,33.0 76.0,33.0 78.1,33.0 80.2,33.0 82.3,33.0 84.4,33.0 86.5,33.0 88.6,33.0 90.7,33.0 92.8,33.0 94.9,33.0 97.0,33.0" fill="none" stroke="#D71920" stroke-width="2.2"></polyline><line x1="13" y1="56" x2="101" y2="56" stroke="currentColor" stroke-opacity=".55"></line><line x1="13" y1="14" x2="13" y2="56" stroke="currentColor" stroke-opacity=".55"></line><text x="55.0" y="74" font-size="9" text-anchor="middle" fill="currentColor" opacity=".75">no effect at all</text> <text x="165.0" y="10" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">Rising</text><polygon points="123.0,33.4 125.1,29.8 127.2,28.7 129.3,28.0 131.4,27.5 133.5,27.1 135.6,26.7 137.7,26.4 139.8,26.0 141.9,25.7 144.0,25.4 146.1,25.0 148.2,24.7 150.3,24.3 152.4,23.8 154.5,23.4 156.6,22.9 158.7,22.4 160.8,21.8 162.9,21.2 165.0,20.5 167.1,19.8 169.2,19.1 171.3,18.3 173.4,17.4 175.5,16.6 177.6,15.6 179.7,14.6 181.8,13.6 183.9,12.5 186.0,11.4 188.1,10.2 190.2,9.0 192.3,7.7 194.4,6.4 196.5,5.0 198.6,3.6 200.7,2.1 202.8,0.5 204.9,-1.1 207.0,-2.7 207.0,28.4 204.9,27.7 202.8,27.2 200.7,26.6 198.6,26.2 196.5,25.8 194.4,25.5 192.3,25.2 190.2,25.0 188.1,24.9 186.0,24.8 183.9,24.9 181.8,24.9 179.7,25.1 177.6,25.3 175.5,25.6 173.4,25.9 171.3,26.4 169.2,26.9 167.1,27.4 165.0,28.1 162.9,28.8 160.8,29.6 158.7,30.4 156.6,31.4 154.5,32.4 152.4,33.5 150.3,34.7 148.2,36.0 146.1,37.4 144.0,38.8 141.9,40.4 139.8,42.1 137.7,43.9 135.6,45.8 133.5,47.8 131.4,50.1 129.3,52.5 127.2,55.3 125.1,58.6 123.0,64.5" fill="#D71920" fill-opacity=".13"></polygon><polyline points="123.0,49.0 125.1,44.2 127.2,42.0 129.3,40.3 131.4,38.8 133.5,37.5 135.6,36.2 137.7,35.1 139.8,34.1 141.9,33.1 144.0,32.1 146.1,31.2 148.2,30.3 150.3,29.5 152.4,28.7 154.5,27.9 156.6,27.1 158.7,26.4 160.8,25.7 162.9,25.0 165.0,24.3 167.1,23.6 169.2,23.0 171.3,22.3 173.4,21.7 175.5,21.1 177.6,20.5 179.7,19.9 181.8,19.3 183.9,18.7 186.0,18.1 188.1,17.6 190.2,17.0 192.3,16.5 194.4,15.9 196.5,15.4 198.6,14.9 200.7,14.4 202.8,13.8 204.9,13.3 207.0,12.8" fill="none" stroke="#D71920" stroke-width="2.2"></polyline><line x1="123" y1="56" x2="211" y2="56" stroke="currentColor" stroke-opacity=".55"></line><line x1="123" y1="14" x2="123" y2="56" stroke="currentColor" stroke-opacity=".55"></line><text x="165.0" y="74" font-size="9" text-anchor="middle" fill="currentColor" opacity=".75">positive, changing rate</text> <text x="275.0" y="10" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">U-shaped</text><polygon points="233.0,-0.3 235.1,3.6 237.2,7.3 239.3,10.9 241.4,14.2 243.5,17.3 245.6,20.3 247.7,23.0 249.8,25.6 251.9,27.9 254.0,30.1 256.1,32.0 258.2,33.8 260.3,35.4 262.4,36.8 264.5,37.9 266.6,38.9 268.7,39.7 270.8,40.3 272.9,40.7 275.0,40.9 277.1,40.9 279.2,40.8 281.3,40.4 283.4,39.8 285.5,39.0 287.6,38.1 289.7,36.9 291.8,35.6 293.9,34.0 296.0,32.3 298.1,30.3 300.2,28.2 302.3,25.9 304.4,23.3 306.5,20.6 308.6,17.7 310.7,14.6 312.8,11.3 314.9,7.8 317.0,4.1 317.0,35.1 314.9,36.5 312.8,37.9 310.7,39.1 308.6,40.3 306.5,41.4 304.4,42.4 302.3,43.4 300.2,44.2 298.1,45.0 296.0,45.7 293.9,46.3 291.8,46.9 289.7,47.4 287.6,47.8 285.5,48.1 283.4,48.3 281.3,48.5 279.2,48.6 277.1,48.6 275.0,48.5 272.9,48.3 270.8,48.1 268.7,47.8 266.6,47.4 264.5,47.0 262.4,46.4 260.3,45.8 258.2,45.1 256.1,44.4 254.0,43.5 251.9,42.6 249.8,41.6 247.7,40.5 245.6,39.4 243.5,38.1 241.4,36.8 239.3,35.4 237.2,33.9 235.1,32.4 233.0,30.8" fill="#D71920" fill-opacity=".13"></polygon><polyline points="233.0,15.2 235.1,18.0 237.2,20.6 239.3,23.1 241.4,25.5 243.5,27.7 245.6,29.8 247.7,31.8 249.8,33.6 251.9,35.3 254.0,36.8 256.1,38.2 258.2,39.5 260.3,40.6 262.4,41.6 264.5,42.5 266.6,43.2 268.7,43.8 270.8,44.2 272.9,44.5 275.0,44.7 277.1,44.8 279.2,44.7 281.3,44.4 283.4,44.1 285.5,43.6 287.6,42.9 289.7,42.1 291.8,41.2 293.9,40.2 296.0,39.0 298.1,37.7 300.2,36.2 302.3,34.6 304.4,32.9 306.5,31.0 308.6,29.0 310.7,26.8 312.8,24.6 314.9,22.2 317.0,19.6" fill="none" stroke="#D71920" stroke-width="2.2"></polyline><line x1="233" y1="56" x2="321" y2="56" stroke="currentColor" stroke-opacity=".55"></line><line x1="233" y1="14" x2="233" y2="56" stroke="currentColor" stroke-opacity=".55"></line><text x="275.0" y="74" font-size="9" text-anchor="middle" fill="currentColor" opacity=".75">an optimal level exists</text>
-</svg>
+<p>Each panel is one <span class="math inline">\(\hat{f}_j(x_j)\)</span> with its confidence band, from Lab 3’s electricity model:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/partial_dependence.svg" class="quarto-figure quarto-figure-center figure-img" height="280"></p>
+</figure>
 </div>
-<p>Watch the <strong>bands</strong> as much as the curve — they widen where the data thin out, which is exactly where a reader is tempted to extrapolate.</p>
+<p><span class="smaller">Read the band too. Every day of the year appears four or five times, so it barely changes width; where data thin out it fans, just where readers want to extrapolate.</span></p>
 <div class="keybox">
-<p>The output is a sentence someone can act on: <em>“as unemployment rises from 5% to 10%, predicted sales fall by <span class="math inline">\(X\)</span>% — and the decline steepens past 8%.”</em> No linear model could tell them that second clause.</p>
+<p>A sentence someone can act on: <em>“plan for mid-July demand about 11,400 MW above the late-April trough, a winter peak about 8,500 above it, and weekends about 3,000 below weekdays.”</em> No straight line in day of year has two peaks.</p>
 </div>
-<p>This is the payoff slide — the thing you actually deliver.</p>
-<p>A partial dependence plot shows the estimated function <span class="math inline">\(f\)</span>-hat-<span class="math inline">\(j\)</span> across the range of values actually observed, with confidence bands around it. Reading the shape is most of the interpretation.</p>
-<p>A <strong>flat line</strong> means the variable does nothing for <span class="math inline">\(y\)</span>. And notice — in a linear model that variable might still have had a significant coefficient. Here you see immediately that it isn’t buying you anything.</p>
-<p>A <strong>rising curve</strong> means a positive effect, but not at a constant rate. That’s the case a linear model would report as a single number and get wrong at both ends.</p>
-<p>A <strong>U-shape</strong> means there’s an optimal level, and both too little and too much are worse. Inventory works like this. So does advertising spend. A linear model finds a slope near zero here and concludes the variable doesn’t matter — which is exactly backwards.</p>
-<p>Watch the bands as well as the curve. They widen wherever the data thin out, which is usually at the extremes — exactly where a reader is most tempted to extrapolate. If the band is wide, the curve there is a guess. Say so.</p>
-<p>And this is what makes a GAM worth its accuracy cost. The output isn’t a number. It’s a sentence someone can act on: <em>“as unemployment rises from 5% to 10%, predicted sales fall by X percent — and the decline steepens past 8%.”</em> That second clause is the part no linear model could ever have told them.</p>
+<p>This is the payoff slide, because it’s the thing you actually deliver.</p>
+<p>A partial dependence plot shows one estimated function, f-hat-j, across the range of values you observed, with a confidence band around it. Reading the shape is most of the interpretation. And this is a real one. It’s Lab 3’s model of daily electricity demand, with a smooth term in day of year plus a factor for day of week, and you’ll fit it yourself.</p>
+<p>The left panel is day of year. Demand is high in January, falls to a trough in late April, climbs to the annual peak in mid-July, and drops again in the fall. So there are two peaks, heating in winter and air conditioning in summer. Nobody told the model that. It bent its way there.</p>
+<p>Now think back to the right-hand panel on the penalty slide, the straight line. A linear term in day of year would have reported a gentle slope and concluded that the calendar hardly matters, which is exactly backwards. A flat line, a rising curve, a U-shape and a double hump are all shapes you’ll meet, and a linear term can only ever show you a straight line, whether it’s rising, falling or flat.</p>
+<p>The right panel is day of week. The weekdays sit together, and Saturday and Sunday drop. The bars are each day’s band.</p>
+<p>Watch the band as well as the curve. Here it’s about the same width all year, and that’s worth noticing, because it isn’t the usual picture. Every day of the year appears four or five times in the training data, and a cyclic spline has no ends, so the model is roughly equally sure everywhere. On a predictor whose extremes are rare, such as unemployment above ten percent, the band fans out exactly where the data thin, which is where a reader is most tempted to extrapolate. If the band is wide, the curve there is a guess, so say so.</p>
+<p>And this is what makes a GAM worth its cost in accuracy. The output isn’t a number. It’s a sentence someone can act on.</p>
+<p>“Plan for mid-July demand about eleven thousand four hundred megawatts above the late-April trough, a winter peak about eighty-five hundred above it, and weekends about three thousand below weekdays.”</p>
+<p>Notice that the sentence talks in <em>gaps</em>, peak above trough, and the brackets on the plot draw those gaps. That’s deliberate. The zero line of a smooth term is a bookkeeping choice, so the differences are what mean something.</p>
+<p>And the last clause on the slide is the point: no straight line in day of year has two peaks.</p>
 </section>
 </section>
 <section id="key-takeaways-and-roadmap" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="key-takeaways-and-roadmap"><span class="header-section-number">3.6</span> Key Takeaways and Roadmap</h2>
 <p>GAMs: flexible, interpretable, and underutilized in business forecasting.</p>
-<p>Let’s pull it together — and set up where the course goes next.</p>
+<p>Let’s pull it all together, and set up where the course goes next. The line on this divider says it in brief: GAMs are flexible, interpretable, and underutilized in business forecasting.</p>
 <section id="gams-vs.-other-methods-when-to-choose-each" class="level3" data-number="3.6.1">
 <h3 data-number="3.6.1" class="anchored" data-anchor-id="gams-vs.-other-methods-when-to-choose-each"><span class="header-section-number">3.6.1</span> GAMs vs.&nbsp;Other Methods: When to Choose Each</h3>
 <table class="caption-top table">
@@ -650,7 +682,7 @@ window.Quarto = {
 <tr class="odd">
 <td><strong>GAM</strong></td>
 <td>Yes</td>
-<td>No</td>
+<td>Manual</td>
 <td>High</td>
 <td>Few predictors, explain effects</td>
 </tr>
@@ -666,45 +698,48 @@ window.Quarto = {
 <td>Yes</td>
 <td>Yes</td>
 <td>Low</td>
-<td>Best accuracy, tabular</td>
+<td>Many predictors, accuracy first</td>
 </tr>
 </tbody>
 </table>
-<p>The column that decides it is usually <strong>Interactions</strong>. A GAM is additive by construction, so if the effect of price genuinely depends on whether it is a holiday week, a GAM cannot represent that and a tree can.</p>
-<p><strong>Choose a GAM when</strong> you must explain each predictor’s effect, when those effects are curved rather than straight, when a time series has complex trend and seasonality (reach for Prophet), and when interpretability matters more than the last few points of accuracy. That last clause is the honest one — on tabular data, XGBoost will usually win on RMSE, and Lecture 6 is where we take that seriously.</p>
-<p>This table is the honest summary of the whole course so far, and it’s worth reading down the columns rather than across.</p>
-<p>ARIMA and ETS: not nonlinear, no interactions, highly interpretable, univariate time series. Linear regression: same, with manual interactions if you build them. GAM: <strong>nonlinear, yes. Interactions, no. Interpretable, high.</strong> Random Forest: nonlinear and interactions, medium interpretability. XGBoost: same, but low. The column that decides it is usually <strong>Interactions</strong>.</p>
-<p>A GAM is additive by construction. That’s the source of its interpretability, and it’s also a hard limit. If the effect of price genuinely depends on whether it’s a holiday week, a GAM cannot represent that. A tree can — that’s exactly what a tree does, and it’s why the next three lectures exist.</p>
-<p>So the additivity is a bargain, not a free lunch. You buy explainability with the ability to model interactions.</p>
-<p><strong>Choose a GAM when</strong> you must explain each predictor’s effect. When those effects are curved rather than straight. When a time series has complex trend and seasonality — reach for Prophet. And when interpretability matters more than the last few points of accuracy.</p>
-<p>That last clause is the honest one. On tabular data, XGBoost will usually win on RMSE. Lecture 6 is where we take that seriously and stop pretending otherwise.</p>
+<p>The deciding column is usually <strong>Interactions</strong>. A GAM is additive by construction, so if the effect of price depends on whether it is a holiday week, you must add that interaction yourself (<code>te()</code>); a tree finds it unprompted.</p>
+<p><strong>Choose a GAM when</strong> you must explain each predictor’s effect, the effects are curved, or a series has complex trend and seasonality (Prophet), and interpretability matters more than the last few points of accuracy. Whether a flexible model buys those points is an empirical question; Lectures 4–6 test it.</p>
+<p>This table is the honest summary of the course so far, and it’s worth reading down the columns rather than across.</p>
+<p>ARIMA and ETS aren’t nonlinear, don’t handle interactions, are highly interpretable, and are built for univariate time series. Linear regression is the same, except that it handles interactions manually, if you build them yourself, and it’s for a few predictors.</p>
+<p>The GAM row reads like this. Nonlinear, <strong>yes</strong>. Interactions, only the ones you specify. Interpretable, high. And it’s for a few predictors, when you need to explain their effects.</p>
+<p>Random forest is nonlinear and finds interactions, with medium interpretability, and it’s for many predictors in tabular data. XGBoost is the same, but with low interpretability, and it’s for many predictors when accuracy comes first. The column that usually decides it is <strong>Interactions</strong>.</p>
+<p>A GAM is additive by construction. That’s the source of its interpretability, and it’s also a real limit, though not an absolute one. If the effect of price genuinely depends on whether it’s a holiday week, a GAM can represent that only if you add the interaction term yourself. That could be a tensor-product smooth, which pyGAM calls t-e, or a smooth of price fitted separately for holiday and non-holiday weeks. Either way, you have to suspect the interaction first. A tree finds it on its own. That’s exactly what a tree does, and it’s why the next two lectures, on decision trees and tree ensembles, exist.</p>
+<p>So the additivity is a bargain, not a free lunch. You buy explainability with the ability to find interactions automatically.</p>
+<p>So choose a GAM when you must explain each predictor’s effect, and when those effects are curved rather than straight. Choose one when a time series has complex trend and seasonality, and in that case, reach for Prophet. And choose one when interpretability matters more than the last few points of accuracy.</p>
+<p>That last condition is the honest one. Whether a more flexible model actually buys those last few points is an empirical question, and Lectures 4 through 6 test it on our data. The answer isn’t always the one the reputation predicts.</p>
 </section>
 <section id="lecture-3-key-takeaways" class="level3" data-number="3.6.2">
 <h3 data-number="3.6.2" class="anchored" data-anchor-id="lecture-3-key-takeaways"><span class="header-section-number">3.6.2</span> Lecture 3: Key Takeaways</h3>
 <div class="keybox">
 <ol type="1">
-<li><p><strong>GAMs</strong> offer nonlinear flexibility while maintaining interpretability: <span class="math inline">\(y = \alpha + f_1(x_1) + f_2(x_2) + \cdots + f_k(x_k) + \varepsilon\)</span>. Because the model is additive, each variable’s effect can be visualized and explained independently.</p></li>
-<li><p><strong>Smoothness penalty</strong> (PSSE) prevents overfitting. The penalty <span class="math inline">\(\lambda\)</span> controls the trade-off between fit and smoothness. It is chosen by cross-validation.</p></li>
-<li><p><strong>Prophet</strong> decomposes a time series into trend, seasonality, and holiday effects using a GAM. Ideal for business time series with seasonal patterns and known irregular events.</p></li>
-<li><p><strong>pyGAM</strong> fits a general GAM with any combination of predictors. Use <code>s()</code> for smooth effects, <code>l()</code> for linear, <code>f()</code> for categorical. <code>gridsearch</code> tunes <span class="math inline">\(\lambda\)</span> automatically.</p></li>
-<li><p>Partial dependence plots make results <strong>actionable for stakeholders</strong>: show clearly how each variable affects the forecast.</p></li>
+<li><p><strong>GAMs</strong>, <span class="math inline">\(y = \alpha + f_1(x_1) + \cdots + f_k(x_k) + \varepsilon\)</span>: nonlinear, yet additive, so each effect plots on its own.</p></li>
+<li><p>The <strong>smoothness penalty</strong> prices bending; <span class="math inline">\(\lambda\)</span>, chosen by GCV or cross-validation, trades fit against smoothness.</p></li>
+<li><p><strong>Prophet</strong> is a GAM for time series: trend + seasonality + holidays.</p></li>
+<li><p><strong>pyGAM</strong>: <code>s()</code> smooth, <code>l()</code> linear, <code>f()</code> categorical; <code>gridsearch</code> tunes <span class="math inline">\(\lambda\)</span>.</p></li>
+<li><p><strong>Partial dependence plots</strong> turn the model into sentences a stakeholder can act on.</p></li>
 </ol>
 </div>
 <p><em>Next: Decision Trees — moving to tree-based methods that capture interactions automatically.</em></p>
-<p>Five things.</p>
-<p><strong>One.</strong> GAMs give nonlinear flexibility while keeping interpretability, because the model is additive. Each variable’s effect can be visualized and explained independently.</p>
-<p><strong>Two.</strong> The smoothness penalty prevents overfitting. Lambda trades fit against smoothness, and it’s chosen by cross-validation — never by eye.</p>
-<p><strong>Three.</strong> Prophet decomposes a series into trend, seasonality, and holidays using a GAM. Ideal for business series with seasonal patterns and known irregular events.</p>
-<p><strong>Four.</strong> pyGAM handles the general case. <code>s()</code> for smooth, <code>l()</code> for linear, <code>f()</code> for categorical, and <code>gridsearch</code> for lambda. <strong>Five.</strong> Partial dependence plots are what make results actionable. They’re what you deliver.</p>
-<p>And the meta-point, which matters more than any of the five: this is the last method in the course that is both genuinely nonlinear and genuinely explainable. From next week, every increase in flexibility costs you something in interpretability, and part of your job as a forecaster is deciding when that trade is worth making.</p>
+<p>Here are the five takeaways.</p>
+<p>First, GAMs give you nonlinear flexibility while keeping interpretability, because the model is additive. The model says that y equals alpha plus a sum of smooth functions, so each variable’s effect can be plotted and explained on its own.</p>
+<p>Second, the smoothness penalty prices bending, and that’s what prevents overfitting. Lambda trades fit against smoothness, and it’s chosen by G-C-V or cross-validation, never by eye.</p>
+<p>Third, Prophet is a GAM for time series. It decomposes a series into trend, seasonality and holidays, which makes it ideal for business series with seasonal patterns and known irregular events.</p>
+<p>Fourth, pyGAM handles the general case, with s for smooth terms, l for linear terms, f for categorical terms, and <code>gridsearch</code> to tune lambda.</p>
+<p>The last one is that partial dependence plots are what make the results actionable. They turn the model into sentences a stakeholder can act on, and they’re what you deliver.</p>
+<p>And there’s a bigger point, which matters more than any of the five. This is the last method in the course that is both genuinely nonlinear and genuinely explainable. From next week, every increase in flexibility costs you something in interpretability, and part of your job as a forecaster is deciding when that trade is worth making.</p>
 </section>
 <section id="references" class="level3" data-number="3.6.3">
 <h3 data-number="3.6.3" class="anchored" data-anchor-id="references"><span class="header-section-number">3.6.3</span> References</h3>
 <div id="refs" role="list" style="display: none">
 
 </div>
-<p>Readings are in the syllabus — section 7.7 for regression splines, and 12.1 and 12.2 for complex seasonality and Prophet.</p>
-<p>Next week: Decision Trees. We move to tree-based methods, and the first thing we gain is exactly what we gave up today — interactions, captured automatically. See you then.</p>
+<p>The two works on this slide are Simon Wood’s book on generalized additive models, and Taylor and Letham’s paper introducing Prophet, called Forecasting at Scale. Your readings are in the syllabus. In the textbook, they’re sections seven point four and seven point seven, for useful predictors and regression splines, and sections twelve point one and twelve point two, for complex seasonality and Prophet.</p>
+<p>Next week is Lecture 4, on decision trees. We move to tree-based methods, and the first thing we gain is exactly what we gave up today: interactions, captured automatically. See you then.</p>
 </section>
 </section>
 <section id="timing-guide" class="level2" data-number="3.7">
@@ -730,22 +765,22 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>Prophet</td>
-<td>10–12</td>
-<td style="text-align: right;">~9 min</td>
+<td>10–13</td>
+<td style="text-align: right;">~10 min</td>
 </tr>
 <tr class="even">
 <td>pyGAM &amp; interpretation</td>
-<td>13–15</td>
+<td>14–16</td>
 <td style="text-align: right;">~9 min</td>
 </tr>
 <tr class="odd">
 <td>Close</td>
-<td>16–19</td>
+<td>17–20</td>
 <td style="text-align: right;">~5 min</td>
 </tr>
 </tbody>
 </table>
-<p>If you need to compress, slide 13’s term-type list survives trimming. Do <strong>not</strong> compress slides 5, 14, or 16 — the additivity argument, the partial dependence plot, and the interactions tradeoff are the three ideas this lecture exists to deliver.</p>
+<p>If you need to compress, slide 15’s term-type list survives trimming. Do <strong>not</strong> compress slides 5, 16, or 18 — the additivity argument, the partial dependence plot, and the interactions tradeoff are the three ideas this lecture exists to deliver.</p>
 
 
 </section>

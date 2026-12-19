@@ -253,19 +253,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Transformers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I — Foundations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Time Series</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -277,13 +277,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III — Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis — What the Semester Measured</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
   </div>
 </li>
     </ul>
@@ -304,7 +304,8 @@ window.Quarto = {
   <li><a href="#bagging-bootstrap-aggregating" id="toc-bagging-bootstrap-aggregating" class="nav-link" data-scroll-target="#bagging-bootstrap-aggregating"><span class="header-section-number">5.3</span> Bagging: Bootstrap Aggregating</a>
   <ul class="collapse">
   <li><a href="#bagging-the-big-idea" id="toc-bagging-the-big-idea" class="nav-link" data-scroll-target="#bagging-the-big-idea"><span class="header-section-number">5.3.1</span> Bagging: The Big Idea</a></li>
-  <li><a href="#out-of-bag-oob-error-free-cross-validation" id="toc-out-of-bag-oob-error-free-cross-validation" class="nav-link" data-scroll-target="#out-of-bag-oob-error-free-cross-validation"><span class="header-section-number">5.3.2</span> Out-of-Bag (OOB) Error: Free Cross-Validation</a></li>
+  <li><a href="#more-trees-or-less-alike-trees" id="toc-more-trees-or-less-alike-trees" class="nav-link" data-scroll-target="#more-trees-or-less-alike-trees"><span class="header-section-number">5.3.2</span> More Trees, or Less Alike Trees</a></li>
+  <li><a href="#out-of-bag-oob-error-free-cross-validation" id="toc-out-of-bag-oob-error-free-cross-validation" class="nav-link" data-scroll-target="#out-of-bag-oob-error-free-cross-validation"><span class="header-section-number">5.3.3</span> Out-of-Bag (OOB) Error: Free Cross-Validation</a></li>
   </ul></li>
   <li><a href="#random-forests-decorrelating-the-trees" id="toc-random-forests-decorrelating-the-trees" class="nav-link" data-scroll-target="#random-forests-decorrelating-the-trees"><span class="header-section-number">5.4</span> Random Forests: Decorrelating the Trees</a>
   <ul class="collapse">
@@ -320,6 +321,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#boosting-vs.-bagging-the-core-difference" id="toc-boosting-vs.-bagging-the-core-difference" class="nav-link" data-scroll-target="#boosting-vs.-bagging-the-core-difference"><span class="header-section-number">5.6.1</span> Boosting vs.&nbsp;Bagging: The Core Difference</a></li>
   <li><a href="#the-gradient-boosting-algorithm" id="toc-the-gradient-boosting-algorithm" class="nav-link" data-scroll-target="#the-gradient-boosting-algorithm"><span class="header-section-number">5.6.2</span> The Gradient Boosting Algorithm</a></li>
+  <li><a href="#boosting-tree-by-tree" id="toc-boosting-tree-by-tree" class="nav-link" data-scroll-target="#boosting-tree-by-tree"><span class="header-section-number">5.6.3</span> Boosting, Tree by Tree</a></li>
   </ul></li>
   <li><a href="#xgboost" id="toc-xgboost" class="nav-link" data-scroll-target="#xgboost"><span class="header-section-number">5.7</span> XGBoost</a>
   <ul class="collapse">
@@ -330,8 +332,9 @@ window.Quarto = {
   <li><a href="#key-takeaways-and-roadmap" id="toc-key-takeaways-and-roadmap" class="nav-link" data-scroll-target="#key-takeaways-and-roadmap"><span class="header-section-number">5.8</span> Key Takeaways and Roadmap</a>
   <ul class="collapse">
   <li><a href="#tree-methods-which-one-when" id="toc-tree-methods-which-one-when" class="nav-link" data-scroll-target="#tree-methods-which-one-when"><span class="header-section-number">5.8.1</span> Tree Methods: Which One When</a></li>
-  <li><a href="#lecture-5-key-takeaways" id="toc-lecture-5-key-takeaways" class="nav-link" data-scroll-target="#lecture-5-key-takeaways"><span class="header-section-number">5.8.2</span> Lecture 5: Key Takeaways</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">5.8.3</span> References</a></li>
+  <li><a href="#why-no-tree-can-extrapolate" id="toc-why-no-tree-can-extrapolate" class="nav-link" data-scroll-target="#why-no-tree-can-extrapolate"><span class="header-section-number">5.8.2</span> Why No Tree Can Extrapolate</a></li>
+  <li><a href="#lecture-5-key-takeaways" id="toc-lecture-5-key-takeaways" class="nav-link" data-scroll-target="#lecture-5-key-takeaways"><span class="header-section-number">5.8.3</span> Lecture 5: Key Takeaways</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">5.8.4</span> References</a></li>
   </ul></li>
   <li><a href="#timing-guide" id="toc-timing-guide" class="nav-link" data-scroll-target="#timing-guide"><span class="header-section-number">5.9</span> Timing guide</a></li>
   </ul>
@@ -369,14 +372,14 @@ window.Quarto = {
 <li>Feature Importance and Interpretation</li>
 <li>Gradient Boosting</li>
 <li>XGBoost</li>
-<li>Key Takeaways</li>
+<li>Key Takeaways and Roadmap</li>
 </ol>
-<p>Five parts. From single trees to ensembles. Bagging. Random forests. Feature importance. Then gradient boosting and XGBoost.</p>
+<p>We’ll take this in five parts. First, the step from a single tree to an ensemble. Second, bagging, and third, random forests. Fourth, feature importance. And fifth, gradient boosting and XGBoost. The last section on the outline pulls it all together.</p>
 </section>
 <section id="from-single-trees-to-ensembles" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="from-single-trees-to-ensembles"><span class="header-section-number">5.2</span> From Single Trees to Ensembles</h2>
 <p>Averaging many imperfect models can outperform any single model.</p>
-<p>Part one, and it starts with an observation that has nothing to do with statistics.</p>
+<p>Part one starts with an observation that has nothing to do with statistics: averaging many imperfect models can do better than any one of them.</p>
 <section id="the-wisdom-of-crowds" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="the-wisdom-of-crowds"><span class="header-section-number">5.2.1</span> The Wisdom of Crowds</h3>
 <p>A single expert can be wrong. Average many <em>independent</em> estimates and the errors tend to cancel.</p>
@@ -384,81 +387,107 @@ window.Quarto = {
 <div class="examplebox-title">
 <p>Classic Example: Guessing the Ox’s Weight</p>
 </div>
-<p>At a 1907 county fair, 800 people guessed the weight of an ox. No individual was very accurate — but the <strong>average of all 800 guesses</strong> came within one pound of the true weight.</p>
+<p>At a 1906 county fair, 800 people guessed the weight of an ox. No individual was very accurate — but the <strong>average of all 800 guesses</strong> came within one pound of the true weight.</p>
 </div>
-<p>The same principle transfers directly to models. A single decision tree is unstable and noisy — that was Lecture 4’s closing complaint. Train many trees on different versions of the data and average them, and the noise largely cancels while the signal survives.</p>
-<p><strong>Ensembles work because independent errors cancel.</strong> And that word is doing real work: the <em>more independent</em> the individual predictions, the more variance averaging removes. Hold onto it — the entire difference between bagging and random forests turns on it.</p>
-<p>In 1907, at a county fair, eight hundred people guessed the weight of an ox.</p>
-<p>Francis Galton collected the guesses expecting to show that the crowd was foolish. Individually they were — almost nobody was close. But the <strong>average of all eight hundred guesses</strong> came within one pound of the true weight.</p>
-<p>Why does that work? Because the errors were <em>independent</em>. Some people guessed high, some low, for unrelated reasons, and averaging cancelled them.</p>
-<p>Now transfer that to models. A single decision tree is noisy — it splits somewhere slightly arbitrary and everything downstream inherits that arbitrariness. But if you train many trees on different versions of the data, each is noisy in a <em>different</em> way. Average them and the noise largely cancels while the signal, which they agree on, survives. I want you to notice the word doing all the work: <strong>independent</strong>.</p>
-<p>Galton’s crowd worked because the guesses were unrelated. If eight hundred people had all overheard the same wrong estimate, averaging would have gained nothing.</p>
-<p>Hold onto that. The entire difference between bagging and random forests — the whole reason random forests exist — turns on that one word.</p>
+<p>Models work the same way. One tree is unstable, Lecture 4’s closing complaint. Average many trees fitted to different versions of the data and the noise largely cancels while the signal survives.</p>
+<p><strong>Ensembles work because independent errors cancel.</strong> The more independent the trees, the more averaging removes: the difference between bagging and random forests turns on that word.</p>
+<p>In nineteen oh-six, at a county fair, eight hundred people guessed the weight of an ox.</p>
+<p>Francis Galton collected the guesses, expecting to show that the crowd was foolish. Individually, they were. Almost nobody was close. But the <strong>average</strong> of all eight hundred guesses came within one pound of the true weight.</p>
+<p>Why does that work? Because the errors were <em>independent</em>. Some people guessed high and some guessed low, for unrelated reasons, and averaging canceled them out.</p>
+<p>Now carry that over to models. A single decision tree is noisy. It splits somewhere slightly arbitrary, and everything further down the tree inherits that arbitrariness. But if you train many trees on different versions of the data, each one is noisy in a <em>different</em> way. Average them, and the noise largely cancels, while the signal, which they all agree on, survives. I want you to notice the word that’s doing all the work here, and it’s <strong>independent</strong>.</p>
+<p>Galton’s crowd worked because the guesses were unrelated. If all eight hundred people had overheard the same wrong estimate, averaging would have gained nothing.</p>
+<p>Hold on to that. The entire difference between bagging and random forests, the whole reason random forests exist, turns on that one word.</p>
 </section>
 </section>
 <section id="bagging-bootstrap-aggregating" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="bagging-bootstrap-aggregating"><span class="header-section-number">5.3</span> Bagging: Bootstrap Aggregating</h2>
 <p>Train many trees on bootstrap samples; average their predictions.</p>
-<p>Part two. Bootstrap aggregating.</p>
+<p>Part two is bagging, which is short for bootstrap aggregating.</p>
 <section id="bagging-the-big-idea" class="level3" data-number="5.3.1">
 <h3 data-number="5.3.1" class="anchored" data-anchor-id="bagging-the-big-idea"><span class="header-section-number">5.3.1</span> Bagging: The Big Idea</h3>
-<p><strong>Problem from Lecture 4:</strong> a single decision tree has very high variance — change a few training points and you get a completely different tree.</p>
-<p><strong>Bagging solution <span class="citation" data-cites="Breiman1996">[@Breiman1996]</span>:</strong></p>
+<p><strong>Problem from Lecture 4:</strong> one tree has high variance. <strong>Bagging</strong> <span class="citation" data-cites="Breiman1996">[@Breiman1996]</span> averages it away:</p>
 <ol type="1">
-<li>Draw <span class="math inline">\(B\)</span> <strong>bootstrap samples</strong> (with replacement, same size as the original)</li>
-<li>Fit one deep decision tree on each</li>
-<li><strong>Average</strong> all <span class="math inline">\(B\)</span> predictions: <span class="math inline">\(\hat{y}_{\text{bag}} = \tfrac{1}{B}\sum_{b=1}^{B} \hat{f}^{(b)}(\mathbf{x})\)</span></li>
+<li>Draw <span class="math inline">\(B\)</span> <strong>bootstrap samples</strong> (with replacement, the same size as the data)</li>
+<li>Fit one deep decision tree to each</li>
+<li><strong>Average</strong> the <span class="math inline">\(B\)</span> predictions: <span class="math inline">\(\hat{y}_{\text{bag}} = \tfrac{1}{B}\sum_{b=1}^{B} \hat{f}^{(b)}(\mathbf{x})\)</span></li>
 </ol>
-<p><strong>Why it works.</strong> The variance of the averaged forecast is</p>
-<p><span class="math display">\[\mathrm{Var}(\bar{f}) = \rho\sigma^2 + \tfrac{1-\rho}{B}\sigma^2,\]</span></p>
-<p>where <span class="math inline">\(\rho\)</span> is the pairwise correlation between tree predictions. The second term shrinks as <span class="math inline">\(B\)</span> grows — so more trees never hurts. But the first term does not move at all.</p>
-<p><strong>That leaves a floor at <span class="math inline">\(\rho\sigma^2\)</span></strong>, set by how alike the trees are rather than by how many you grow. Averaging a thousand nearly identical trees buys you almost nothing, and that is the problem the next section solves.</p>
-<p>Three steps.</p>
-<p>Draw <strong>B bootstrap samples</strong> — sample your training data with replacement, same size as the original. Because it’s with replacement, each sample gets some observations twice and misses others entirely. That’s the point: each sample is a slightly different view of the data.</p>
-<p>Fit one deep tree on each. Deep — we’re not pruning. We <em>want</em> each tree to be low-bias and high-variance, because averaging is about to handle the variance. Then average all B predictions.</p>
-<p>Now the equation, which is the most important thing on this slide. The variance of the averaged forecast is <strong>rho sigma squared, plus one-minus-rho over B, sigma squared</strong>. Two terms. Look at what happens as B — the number of trees — grows.</p>
-<p>The second term has B in the denominator, so it shrinks toward zero. That’s why more trees never hurts. The first term has no B in it at all. It does not move.</p>
-<p>So you have a <strong>floor at rho sigma squared</strong>, where rho is the pairwise correlation between the trees’ predictions.</p>
-<p>Read what that says. If your trees are highly correlated — rho near one — the floor is near sigma squared, and averaging a thousand of them buys you essentially nothing. You have grown a thousand trees and reproduced one. That’s Galton’s crowd overhearing each other. And it’s exactly the problem the next section solves.</p>
+<p><strong>Why it works, and where it stops.</strong> With <span class="math inline">\(\sigma^2\)</span> one tree’s variance and <span class="math inline">\(\rho\)</span> the correlation between two trees’ predictions,</p>
+<p><span class="math display">\[\mathrm{Var}(\bar{f}) = \rho\sigma^2 + \tfrac{1-\rho}{B}\sigma^2 .\]</span></p>
+<p>More trees shrink the second term; the first never moves.</p>
+<p>Bagging comes from Leo Breiman, in nineteen ninety-six, and it’s aimed squarely at the problem Lecture 4 left us with: one tree has high variance. It takes three steps.</p>
+<p>First, draw <strong>B bootstrap samples</strong>. That means sampling your training data with replacement, with each sample the same size as the original. Because it’s with replacement, each sample gets some observations twice and misses others entirely. That’s the point. Each sample is a slightly different view of the data.</p>
+<p>Second, fit one deep tree to each sample. I do mean deep: we’re not pruning. We <em>want</em> each tree to have low bias and high variance, because averaging is about to take care of the variance. Third, average all B predictions.</p>
+<p>Now for the equation, which is the most important thing on this slide.</p>
+<p>Call one tree’s variance sigma squared, and call the correlation between two trees’ predictions rho. Then the variance of the averaged forecast is rho times sigma squared, plus one minus rho, over B, times sigma squared.</p>
+<p>There are two terms. Look at what happens to each one as B, the number of trees, grows.</p>
+<p>The second term has B in the denominator, so it shrinks toward zero. That’s why more trees never hurt. The first term has no B in it at all. It doesn’t move.</p>
 </section>
-<section id="out-of-bag-oob-error-free-cross-validation" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="out-of-bag-oob-error-free-cross-validation"><span class="header-section-number">5.3.2</span> Out-of-Bag (OOB) Error: Free Cross-Validation</h3>
-<p>Each bootstrap sample draws <span class="math inline">\(n\)</span> observations <em>with replacement</em>, so it contains about <strong>63%</strong> of the distinct training points. The remaining 37% are <strong>out-of-bag</strong> for that tree — a free test set, different for every tree:</p>
-<ol type="1">
-<li>For each observation <span class="math inline">\(i\)</span>, collect predictions only from the trees where <span class="math inline">\(i\)</span> was out-of-bag</li>
-<li>Average them to get <span class="math inline">\(\hat{y}_i^{\text{OOB}}\)</span></li>
-<li>Compute the RMSE across all observations</li>
-</ol>
-<p>Every one of those predictions came from a tree that never saw the observation — so the OOB RMSE is an honest out-of-sample estimate, and it lands close to 5-fold CV without refitting anything. In <code>sklearn</code> it is one argument: <code>RandomForestRegressor(oob_score=True)</code>.</p>
-<div class="warningbox">
-<p>Below about 1,000 observations the OOB estimate gets noisy, because each observation is out-of-bag for too few trees. On a weekly business series — a few hundred rows — use proper walk-forward CV instead.</p>
+<section id="more-trees-or-less-alike-trees" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="more-trees-or-less-alike-trees"><span class="header-section-number">5.3.2</span> More Trees, or Less Alike Trees</h3>
+<p>Divide by <span class="math inline">\(\sigma^2\)</span> and each <span class="math inline">\(\rho\)</span> draws its own curve, flattening onto a floor at <span class="math inline">\(\rho\)</span>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture05_TreeEnsembles/bagging_floor.svg" class="quarto-figure quarto-figure-center figure-img" height="350"></p>
+</figure>
 </div>
-<p>A pleasant side effect of bootstrapping.</p>
-<p>Each bootstrap sample draws n observations with replacement, so some get picked more than once and some not at all. Work through the probability and you find each sample contains about <strong>sixty-three percent</strong> of the distinct training points. Which means roughly <strong>thirty-seven percent are left out</strong> of any given tree. Those are the out-of-bag observations.</p>
-<p>Here’s the trick. For observation <em>i</em>, collect predictions only from the trees where <em>i</em> was out-of-bag. Average those. Compute the RMSE across all observations.</p>
-<p>Every one of those predictions came from a tree that <strong>never saw that observation</strong>. So the OOB error is an honest out-of-sample estimate — and you got it without setting aside a validation set or refitting anything. It falls out of the bootstrapping you were doing anyway. In sklearn it’s one argument: <code>oob_score=True</code>. One caution, and it’s the one that matters for this course.</p>
-<p>Below about a thousand observations, OOB gets noisy — each observation is out-of-bag for too few trees, so its OOB prediction is an average over a small, unstable set.</p>
-<p>Our weekly series have two hundred seventy-seven observations. That is well under a thousand. So on this data, use proper walk-forward cross-validation. OOB is a genuine convenience on large datasets and a trap on small ones, and business time series are almost always small.</p>
+<p><span class="smaller">Growing more trees only slides you along a curve. <strong>The floor is set by how alike the trees are</strong>, not by how many you grow: to get below it, make them less alike.</span></p>
+<p>Here’s that equation, drawn. I’ve divided through by sigma squared, so one tree sits at one on the vertical axis.</p>
+<p>Across the bottom is the number of trees you average, on a log scale, from one to five hundred. Up the side is the variance of the average.</p>
+<p>This is a schematic, and nothing in it is measured. Rho is a property of how the trees vary across all the training sets you might have drawn, and one forest can’t measure its own rho. So I picked three values to show the shape.</p>
+<p>Each value of rho draws its own curve. Take rho of one half, the orange one. Every curve starts at one, because one tree is one tree. As you add trees, you slide along the curve, following the black arrow. You move fast at first, and then the curve flattens onto the dashed line at one half. That dashed line is the <strong>floor</strong>, rho times sigma squared. Past a hundred trees or so, you’re buying almost nothing.</p>
+<p>Now look at the gray curve, where rho is zero point nine. These trees are highly correlated, and their floor is at zero point nine. Average a thousand of them, and you’ve barely improved on one. You’ve grown a thousand trees and reproduced one. That’s Galton’s crowd, overhearing each other.</p>
+<p>The red arrow is the only way down. Make the trees <strong>less alike</strong>, and you drop to a lower curve with a lower floor. The blue curve, with rho of zero point one, ends near a tenth of one tree’s variance.</p>
+<p>So there are two dials, and they do different things. More trees move you along a curve. Decorrelation moves you to a different curve. And it’s exactly that second dial that the next section turns.</p>
+</section>
+<section id="out-of-bag-oob-error-free-cross-validation" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="out-of-bag-oob-error-free-cross-validation"><span class="header-section-number">5.3.3</span> Out-of-Bag (OOB) Error: Free Cross-Validation</h3>
+<p>A bootstrap sample holds about <strong>63%</strong> of the distinct rows. Score each row with only the trees that never saw it (<code>oob_score=True</code>): no refitting. But look at who scores it:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture05_TreeEnsembles/oob_grid.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+<p><span class="neutral smaller">Weekly CA_1 FOODS forest. Gray: in that tree’s bootstrap sample; white: out of bag.</span></p>
+<div class="warningbox">
+<p><strong>On a time series it is not a forecast test.</strong> The trees that score a week still trained on about 63% of the weeks after it: OOB fills gaps. Use walk-forward CV.</p>
+</div>
+<p>Bootstrapping has a pleasant side effect.</p>
+<p>Each bootstrap sample draws n observations with replacement, so some get picked more than once and some aren’t picked at all. If you work through the probability, you find that each sample contains about <strong>sixty-three percent</strong> of the distinct training points.</p>
+<p>That means roughly thirty-seven percent are left out of any given tree. Those are the out-of-bag observations, or O-O-B for short.</p>
+<p>Here’s the trick. For observation i, collect predictions only from the trees where i was out of bag, and average those. Then compute the RMSE across all the observations.</p>
+<p>Every one of those predictions came from a tree that <strong>never saw</strong> that observation. So the O-O-B error is an honest out-of-sample estimate, and you got it without setting aside a validation set or refitting anything. It falls out of the bootstrapping you were doing anyway. In scikit-learn, it’s one argument: <code>oob_score=True</code>.</p>
+<p>There’s a caution, though. In fact there are two, and the second is the one that matters for this course.</p>
+<p>The first is about size. You may hear that O-O-B is unreliable on small data because each row is out of bag for too few trees. That’s not the reason. Each row sits out about thirty-seven percent of the trees, whatever the sample size is. With five hundred trees, that’s about a hundred eighty of them. What a small sample lacks is <em>rows</em>. The O-O-B error is an average over n rows, and a forest on CA_1 food sales trains on a hundred seventy-three weeks. A hundred seventy-three errors make a noisy average, but that part is ordinary sampling noise.</p>
+<p>The second caution is the one that bites. Look at who does the scoring.</p>
+<p>This is the real forest from later in the lecture, the weekly CA_1 forest with five hundred trees, and these are its actual bootstrap draws. Each row is one tree, and I’m showing twenty-four of them. Each column is one training week, in date order, from early twenty twelve to May twenty fifteen. Gray means that week was in the tree’s bootstrap sample, and white means it was out of bag.</p>
+<p>Pick one week, the boxed column, which is the week of the thirtieth of December, twenty thirteen. Eight of these twenty-four trees left it out, and they’re the ones marked with red triangles. Those eight trees are the ones that score it.</p>
+<p>Now look to the right of the box, along those eight rows. Everything in red is a week <em>after</em> the thirtieth of December that the scoring tree trained on. Across the whole forest, the trees that score a week still trained on about sixty-three percent of the weeks that came after it. That’s the same share as any bootstrap sample, because leaving one week out says nothing about the others.</p>
+<p>So O-O-B is answering the question, “How well can the model fill in a missing week inside the years it has already seen?” It isn’t answering, “How well will it forecast next month?” Those are different questions, and only the second one is your job.</p>
+<p>So on this data, use proper walk-forward cross-validation. Lab 5 shows you the two numbers side by side, and asks you to account for the gap.</p>
 </section>
 </section>
 <section id="random-forests-decorrelating-the-trees" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="random-forests-decorrelating-the-trees"><span class="header-section-number">5.4</span> Random Forests: Decorrelating the Trees</h2>
 <p>Restrict each split to a random subset of features so trees are less alike.</p>
-<p>Part three. Decorrelating the trees.</p>
+<p>Part three is about decorrelating the trees, by restricting each split to a random subset of the features.</p>
 <section id="the-problem-bagging-does-not-fully-solve" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="the-problem-bagging-does-not-fully-solve"><span class="header-section-number">5.4.1</span> The Problem Bagging Does Not Fully Solve</h3>
-<p>Recall the variance of the averaged forecast: <span class="math inline">\(\mathrm{Var}(\bar{f}) = \rho\sigma^2 + \tfrac{1-\rho}{B}\sigma^2\)</span>. More trees shrink the second term to nothing. The first term never moves.</p>
-<div class="warningbox">
-<p><strong>The correlation problem.</strong> If one feature dominates — and in forecasting it always does, because last year’s value is the best single predictor — then nearly every tree splits on it at the root. The trees end up near-identical, <span class="math inline">\(\rho\)</span> stays large, and bagging buys you very little.</p>
+<p>If one feature dominates (<code>dow</code> daily, the four-week lag weekly), nearly every bagged tree splits on it first and <span class="math inline">\(\rho\)</span> stays high. <strong>The random forest fix</strong> <span class="citation" data-cites="Breiman2001">[@Breiman2001]</span>: at each split, consider only a random <span class="math inline">\(m &lt; p\)</span> of the features.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture05_TreeEnsembles/root_splits.svg" class="quarto-figure quarto-figure-center figure-img" height="340"></p>
+</figure>
 </div>
-<p><strong>The Random Forest fix <span class="citation" data-cites="Breiman2001">[@Breiman2001]</span></strong> is almost absurdly simple: at each split, consider only a random subset of <span class="math inline">\(m &lt; p\)</span> features, and take the best split among <em>those</em>.</p>
-<p>Sometimes the dominant feature is not in the candidate set, so the tree is forced to find its second-best story. Across hundreds of trees that produces genuinely different structures — <span class="math inline">\(\rho\)</span> falls, and the floor falls with it. You deliberately make each individual tree <em>worse</em> in order to make the ensemble better.</p>
-<p>Back to the floor.</p>
-<p>Why would trees end up correlated? Because of the greedy algorithm from last week. At the root, CART picks the single best split. If one feature is clearly the strongest predictor, then <em>every</em> tree picks it, and every tree starts the same way.</p>
-<p>And in forecasting, one feature is essentially always dominant — last year’s value, or last week’s. So this isn’t an edge case. It’s the normal situation. The trees end up near-identical. Rho stays large. Bagging buys you very little. The Random Forest fix, from Breiman in 2001, is almost absurdly simple.</p>
-<p>At each split, don’t consider all p features. Consider a random subset of <strong>m</strong>, and take the best split among <em>those</em>. That’s it. That’s the whole method.</p>
-<p>Think about what it does. Sometimes the dominant feature simply isn’t in the candidate set. The tree is forced to find its second-best story — and then a third tree finds a different one. Across hundreds of trees you get genuinely different structures. Rho falls, and the floor falls with it.</p>
-<p>And here’s the part I find genuinely elegant: <strong>you are deliberately making each individual tree worse in order to make the ensemble better.</strong> Any single random forest tree is a poorer model than a single bagged tree. It was handicapped. But the ensemble beats it, because the handicap bought independence. That is one of the more counterintuitive ideas in applied statistics, and it works.</p>
+<p><span class="smaller">Lab 5 (daily CA_1 FOODS), 300 trees each. The fix spreads the roots, and its trees average better (417 to 254, against 398 to 248), but they start worse: with one dominant feature among ten, <code>sqrt</code> loses.</span></p>
+<p>Let’s go back to the floor.</p>
+<p>Why would trees end up correlated? Because of the greedy algorithm from Lecture 4, last week. At the root, CART picks the single best split. If one feature is clearly the strongest predictor, then <em>every</em> tree picks it, and every tree starts the same way.</p>
+<p>And in forecasting, one feature is often dominant. On our weekly data it’s the four-week lag, which was the root of last week’s tree. On the daily data in Lab 5, it’s the day of the week.</p>
+<p>The random forest fix, from Leo Breiman in two thousand one, is almost absurdly simple. At each split, don’t consider all p features. Consider a random subset of <strong>m</strong> of them, and take the best split among <em>those</em>. That’s the whole method.</p>
+<p>Here’s what that does, measured on Lab 5’s data. The left panel is three hundred bagged trees, with every feature available at every split. For each tree, I asked one question: what did it split on first? Two hundred ninety-eight of the three hundred chose the day of the week, and the other two chose the four-week lag. That’s three hundred trees with one opening move.</p>
+<p>The right panel is a random forest, with three of the ten features offered at each split. Now the day of the week opens only seventy-seven trees. The four-week lag opens seventy-two, last week’s sales open fifty-six, and so on down. The structures genuinely differ, and that’s the decorrelation, made visible.</p>
+<p>Now for the honest part, so read the numbers in the corners.</p>
+<p>The random forest’s trees are individually <em>worse</em>: four hundred seventeen RMSE on average, against three hundred ninety-eight for the bagged trees. That’s the price, because many of them weren’t allowed to look at the day of the week first. And averaging does help them more. It takes them from four seventeen down to two fifty-four, against three ninety-eight down to two forty-eight. But it doesn’t help enough. The bagged ensemble wins, two forty-eight to two fifty-four.</p>
+<p>That isn’t a failure of the idea. It’s the idea’s boundary condition. You deliberately make each tree worse in order to make the ensemble better, and that trade pays when you have many partly redundant features and no single dominant one. With ten features, and one of them carrying most of the signal, the handicap costs more than the independence buys. And don’t expect Homework 3 to rescue the textbook rule. Its forest has twenty-seven features, but last week’s sales dominate there the way the day of the week dominates here, and the square-root setting loses there too.</p>
 </section>
 <section id="random-forest-hyperparameters" class="level3" data-number="5.4.2">
 <h3 data-number="5.4.2" class="anchored" data-anchor-id="random-forest-hyperparameters"><span class="header-section-number">5.4.2</span> Random Forest Hyperparameters</h3>
@@ -487,13 +516,13 @@ window.Quarto = {
 <tr class="even">
 <td>Max features/split</td>
 <td><code>max_features</code></td>
-<td><code>'sqrt'</code></td>
+<td><code>1.0</code> (all)</td>
 <td>Lower = more decorrelated</td>
 </tr>
 <tr class="odd">
 <td>Max depth</td>
 <td><code>max_depth</code></td>
-<td>None</td>
+<td><code>None</code></td>
 <td>Limit only to reduce memory</td>
 </tr>
 <tr class="even">
@@ -505,32 +534,36 @@ window.Quarto = {
 <tr class="odd">
 <td>OOB score</td>
 <td><code>oob_score</code></td>
-<td>False</td>
+<td><code>False</code></td>
 <td><code>True</code> gives a free CV estimate</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Start with</strong> <code>n_estimators=500</code>, <code>max_features='sqrt'</code>, <code>min_samples_leaf=5</code>, <code>oob_score=True</code>. Note how few genuinely need tuning — <code>max_features</code> is the dial controlling <span class="math inline">\(\rho\)</span>, and the rest is close to fire-and-forget. That is most of why random forests make a good default.</p>
+<p><strong>The default is plain bagging.</strong> scikit-learn’s regressor considers every feature at every split; <code>'sqrt'</code> is the classifier’s default. So set <code>max_features</code> yourself: it is the dial for <span class="math inline">\(\rho\)</span>, and the only one that really needs tuning. Start with <code>n_estimators=500</code>, <code>min_samples_leaf=5</code>.</p>
 <p><span class="neutral smaller">Set <code>random_state=42</code>: a forest is random twice over, in the bootstrap samples and in the feature subsets.</span></p>
-<p>Five parameters, and the striking thing is how few need attention.</p>
-<p><code>n_estimators</code> — number of trees. More is better and plateaus around five hundred. There is no overfitting risk from adding trees; that’s the first term of the variance equation, which doesn’t care.</p>
-<p><code>max_features</code> — <strong>this is the one that matters.</strong> It’s m from the previous slide. It is the dial controlling rho, and therefore the dial controlling the floor. Lower means more decorrelated trees. The <code>'sqrt'</code> default is a reasonable starting guess, not a law. <code>max_depth</code> — leave it at None. We want deep trees. <code>min_samples_leaf</code> — raise it to about five for smoother predictions. <code>oob_score</code> — set True if your dataset is large enough for it to mean anything.</p>
-<p>Start with five hundred trees, <code>sqrt</code> features, <code>min_samples_leaf</code> of five.</p>
-<p>And note the practical consequence: essentially one parameter needs real tuning. Compare that to what’s coming with XGBoost, where you’ll be juggling six. A large part of why random forests are the right default is that they are very hard to misconfigure.</p>
-<p>Set <code>random_state=42</code>. A forest is random twice over — in the bootstrap samples <em>and</em> in the feature subsets — so without a seed your results move between runs and you’ll waste an hour wondering why.</p>
+<p>This table has five parameters, and the striking thing is how few of them need attention.</p>
+<p>The first is <code>n_estimators</code>, the number of trees, with a default of a hundred. More is better, and the gain levels off at around five hundred. Adding trees carries no risk of overfitting, because more trees only shrink the second term of the variance equation.</p>
+<p>The second is <code>max_features</code>, and <strong>this is the one that matters</strong>. It’s the m from the previous slide. It’s the dial that controls rho, and so it’s the dial that controls the floor. A lower value means more decorrelated trees.</p>
+<p>And here’s a trap. For a <em>regression</em> forest, scikit-learn’s default is one point zero, which means every feature at every split. That’s plain bagging, not a random forest. The <code>sqrt</code> setting you’ll see in textbooks and tutorials is the <em>classifier’s</em> default. So if you never set <code>max_features</code>, the “random forest” you fit has no feature randomness at all. Set it yourself, and tune it.</p>
+<p>The third is <code>max_depth</code>. Leave it at None, because we want deep trees. The only reason to limit it is to save memory.</p>
+<p>The fourth is <code>min_samples_leaf</code>. Its default is one, and raising it to about five gives you smoother predictions.</p>
+<p>The last is <code>oob_score</code>. Setting it to True gives you the free estimate from slide eight, and it’s worth turning on if your data set is large enough for it to mean anything.</p>
+<p>So start with five hundred trees and a <code>min_samples_leaf</code> of five, and try a few values of <code>max_features</code>, such as the square root and a larger fraction like zero point six, by walk-forward cross-validation.</p>
+<p>And notice the practical consequence: only one parameter needs real tuning. Compare that with what’s coming in XGBoost, where you’ll be juggling six. A large part of why random forests are the right default is that they’re very hard to misconfigure.</p>
+<p>Finally, set <code>random_state=42</code>. A forest is random twice over, in the bootstrap samples <em>and</em> in the feature subsets, so without a seed your results move between runs, and you’ll waste an hour wondering why.</p>
 </section>
 </section>
 <section id="feature-importance-and-interpretation" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="feature-importance-and-interpretation"><span class="header-section-number">5.5</span> Feature Importance and Interpretation</h2>
 <p>Which predictors matter most? RF gives a data-driven answer.</p>
-<p>Part four. Which predictors matter?</p>
+<p>Part four asks which predictors matter most, and a random forest gives a data-driven answer.</p>
 <section id="random-forest-feature-importance-molnar2022" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="random-forest-feature-importance-molnar2022"><span class="header-section-number">5.5.1</span> Random Forest Feature Importance <span class="citation" data-cites="Molnar2022">[@Molnar2022]</span></h3>
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>Mean Decrease in Impurity (MDI)</p>
 </div>
-<p>For each feature <span class="math inline">\(j\)</span>, average the total reduction in node impurity across every split on <span class="math inline">\(j\)</span>, weighted by the fraction of observations reaching that node. Normalize to sum to 1.</p>
+<p>For each feature <span class="math inline">\(j\)</span>, sum the impurity reduction over every split on <span class="math inline">\(j\)</span>, weighted by the fraction of observations reaching that node. Average over trees; normalize to sum to 1.</p>
 </div>
 <table class="caption-top table">
 <thead>
@@ -542,37 +575,38 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><code>units_lag4</code></td>
-<td>0.45</td>
+<td>0.28</td>
 </tr>
 <tr class="even">
 <td><code>units_lag1</code></td>
-<td>0.18</td>
+<td>0.21</td>
 </tr>
 <tr class="odd">
-<td><code>units_lag52</code></td>
-<td>0.11</td>
+<td><code>snap_days</code></td>
+<td>0.17</td>
 </tr>
 <tr class="even">
-<td><code>snap_days</code></td>
-<td>0.08</td>
+<td><code>units_lag52</code></td>
+<td>0.15</td>
 </tr>
 <tr class="odd">
 <td><code>units_lag2</code></td>
-<td>0.04</td>
+<td>0.09</td>
 </tr>
 <tr class="even">
-<td><code>avg_price</code></td>
-<td>0.04</td>
+<td><code>units_lag3</code></td>
+<td>0.06</td>
 </tr>
 </tbody>
 </table>
-<p>Read it as a screening device, not an explanation. <strong>MDI is biased</strong> toward features with many split points. <code>permutation_importance</code> — shuffle a column, see how much accuracy falls — is the honest alternative.</p>
-<p>Mean decrease in impurity. For each feature, sum the variance reduction across every split where it was used, weighted by how many observations passed through that node. Normalize to one.</p>
-<p>On our CA_1 food sales the ranking comes out: <strong>four-week lag at zero point four five</strong>, last week at zero point one eight, same week last year at zero point one one, and <strong>SNAP benefit days at zero point zero eight</strong> — ahead of price.</p>
-<p>That SNAP result is worth pausing on. Nobody told the model that food sales spike when benefits are disbursed. It found it, and ranked it above price. That is a real business finding, and no linear specification would have surfaced it unless someone already suspected it. But read this as a screening device, not an explanation, because <strong>MDI is biased</strong>.</p>
-<p>The bias is toward features with many possible split points. A continuous variable like price offers hundreds of thresholds to try. A binary flag offers one. The continuous variable gets more chances to look useful — not because it carries more signal, but because it had more opportunities.</p>
-<p><code>permutation_importance</code> is the honest alternative: shuffle one column and measure how much accuracy falls. If shuffling it doesn’t hurt, it wasn’t doing anything. That’s a direct measurement rather than an accounting artifact.</p>
-<p>Use MDI to narrow forty candidates to eight. Use permutation importance before you put a ranking in front of anyone who’ll act on it.</p>
+<p>From the next slide’s forest; Lecture 4’s single tree gave the four-week lag 0.62. A screening device only: <strong>MDI is biased</strong> toward features with many split points. <code>permutation_importance</code> (shuffle a column, measure the damage) is the honest alternative.</p>
+<p>The standard measure is called mean decrease in impurity, or M-D-I. For each feature, you add up the impurity reduction, which for a regression tree is the drop in variance, across every split where that feature was used, weighted by how many observations passed through that node. You do that in every tree, average across the trees, and normalize so that the importances add up to one.</p>
+<p>This is the forest from the next slide, on our weekly CA_1 food sales. The ranking comes out with the <strong>four-week lag</strong> at zero point two eight, last week at zero point two one, SNAP benefit days at zero point one seven, and the same week last year at zero point one five. The two-week and three-week lags follow at zero point zero nine and zero point zero six, and price is further down, below everything on the table.</p>
+<p>Compare that with Lecture 4’s single tree, last week, which gave the four-week lag zero point six two. The forest spreads the credit around. Partly that’s because it averages many trees, and partly it’s because each split was only allowed to see two of the eight features, so other features got their turn.</p>
+<p>That SNAP result is worth pausing on. Nobody told the model that food sales spike when benefits are paid out. It found that on its own, and ranked it above last year’s sales and well above price. That’s a real business finding, and no linear specification would have surfaced it unless someone already suspected it. But read this table as a screening device, not an explanation, because <strong>M-D-I is biased</strong>.</p>
+<p>The bias is toward features with many possible split points. A continuous variable like price offers hundreds of thresholds to try, while a binary flag offers one. The continuous variable gets more chances to look useful, not because it carries more signal, but because it had more opportunities.</p>
+<p>Permutation importance is the honest alternative. You shuffle one column and measure how much the accuracy falls. If shuffling it doesn’t hurt, the feature wasn’t doing anything. That’s a direct measurement, rather than an accounting artifact.</p>
+<p>So use M-D-I to narrow forty candidates down to eight. Then use permutation importance before you put a ranking in front of anyone who’ll act on it.</p>
 </section>
 <section id="random-forest-in-python" class="level3" data-number="5.5.2">
 <h3 data-number="5.5.2" class="anchored" data-anchor-id="random-forest-in-python"><span class="header-section-number">5.5.2</span> Random Forest in Python</h3>
@@ -597,61 +631,62 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Seasonal naïve</td>
+<td>Seasonal naive</td>
 <td>1,660</td>
 </tr>
 <tr class="even">
 <td>Single deep tree</td>
-<td>1,415</td>
+<td>1,456</td>
 </tr>
 <tr class="odd">
 <td><strong>Random Forest</strong></td>
-<td><strong>1,020</strong></td>
+<td><strong>1,115</strong></td>
 </tr>
 </tbody>
 </table>
-<p>The forest cuts RMSE roughly <strong>28%</strong> against a single deep tree, and is the first method in this course to beat the seasonal naive benchmark on this series.</p>
-<p><span class="neutral smaller">What changed is not a better model of the series but a richer feature set — lags, price, and SNAP days are information ETS and ARIMA never had.</span></p>
-<p>The code is four lines, and the results table is the interesting part.</p>
-<p>On CA_1 food sales, fifty-two week test: seasonal naive at <strong>1,660</strong>. A single deep tree at <strong>1,415</strong>. The random forest at <strong>1,020</strong>.</p>
-<p>Two things.</p>
-<p>The forest cuts RMSE about <strong>twenty-eight percent</strong> against the single tree. That’s the variance reduction, bought purely by averaging — same algorithm, same features, five hundred of them instead of one.</p>
-<p>And it is the <strong>first method in this course to beat the seasonal naive benchmark on this series.</strong> In Homework 1 you found that exponential smoothing couldn’t. ARIMA couldn’t either. This does, comfortably.</p>
-<p>Now — be careful about the conclusion you draw, because the obvious one is wrong.</p>
-<p>What changed is not that random forests model time series better than ARIMA. It’s that we gave this model <strong>information the others never had</strong>: lags, price, SNAP days, event flags. ETS and ARIMA only ever saw the series’ own history.</p>
-<p>That’s the real lesson of the second half of this course. The gains from here are coming substantially from feature engineering, not from model sophistication. A random forest with one lag feature would lose to ARIMA. A random forest with a well-built feature set wins.</p>
+<p>The forest cuts RMSE by <strong>23%</strong> against a single deep tree. Both beat seasonal naive, but they forecast only <strong>one week ahead</strong>; Lectures 1–2 forecast a whole year.</p>
+<p><span class="neutral smaller">One week ahead, SES and ARIMA beat 1,660 too, and a forest on the series’ lags alone scores 1,231: most of the gain is last week’s actual sales, not price or SNAP.</span></p>
+<p>The code takes four lines, and the results table is the interesting part.</p>
+<p>On CA_1 food sales, with a fifty-two-week test, seasonal naive scores <strong>sixteen sixty</strong>. A single deep tree scores fourteen fifty-six. And the random forest scores <strong>eleven fifteen</strong>. That’s the template on this slide: five hundred trees, square-root features, and at least five weeks in each leaf.</p>
+<p>Two things stand out. The first is that the forest cuts RMSE by about twenty-three percent against the single tree. That’s the variance reduction, bought by averaging. It’s the same algorithm and the same features, with five hundred trees instead of one.</p>
+<p>The second is that both tree models beat the seasonal naive benchmark on this series. In Homework 1, back in the first two weeks, exponential smoothing and ARIMA couldn’t. But before you give the trees the credit, check what each one was asked to do.</p>
+<p>The forest forecasts <strong>one week ahead</strong>. Every test week, it’s handed last week’s actual sales, and the three weeks before that. The ETS and ARIMA numbers from Lectures 1 and 2 forecast the whole test year from the end of training, without seeing a single actual from the test year. Those are different jobs.</p>
+<p>Give the classical methods the same one-week job, and they beat sixteen sixty too. Simple exponential smoothing scores about thirteen hundred, and an ARIMA scores about twelve sixty. And a forest that’s handed only the series’ own lags, with no price, no SNAP and no events, scores twelve thirty-one.</p>
+<p>So of the five hundred forty-five units the forest gains over seasonal naive, about four hundred thirty come from seeing last week’s actual sales, before any price or SNAP column. The features add the last hundred or so. And the algorithm on its own adds little: at the same horizon, on the same history, the forest and the ARIMA are within a few percent of each other.</p>
+<p>That’s the real lesson of the second half of this course. Ask what information a model was given, and how far ahead it was forecasting, before you ask how clever it is.</p>
 </section>
 </section>
 <section id="gradient-boosting" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="gradient-boosting"><span class="header-section-number">5.6</span> Gradient Boosting</h2>
 <p>Instead of averaging independent trees, fit each new tree to the errors of all previous trees.</p>
-<p>Part five, and we change direction entirely.</p>
+<p>Part five changes direction entirely. Instead of averaging independent trees, we fit each new tree to the errors of all the trees before it.</p>
 <section id="boosting-vs.-bagging-the-core-difference" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="boosting-vs.-bagging-the-core-difference"><span class="header-section-number">5.6.1</span> Boosting vs.&nbsp;Bagging: The Core Difference</h3>
 <div class="columns">
 <div class="column" style="width:48%;">
 <p><strong>Bagging (Random Forest):</strong></p>
 <ul>
-<li>Trees built <strong>in parallel</strong>, independently</li>
-<li>Each tree predicts <span class="math inline">\(y\)</span> directly</li>
-<li>Averaging reduces <em>variance</em></li>
-<li>More trees never reduces bias</li>
+<li>Trees built <strong>in parallel</strong></li>
+<li>Each tree predicts <span class="math inline">\(y\)</span></li>
+<li>Averaging cuts <em>variance</em></li>
+<li>More trees never cut bias</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <p><strong>Boosting:</strong></p>
 <ul>
-<li>Trees built <strong>sequentially</strong></li>
-<li>Each fits the <em>errors</em> of the ensemble so far</li>
-<li>Reduces <em>bias</em> as well as variance</li>
-<li>Will overfit if trees are too deep or too many</li>
+<li>Trees built <strong>in sequence</strong></li>
+<li>Each fits the <em>errors</em> so far</li>
+<li>Cuts <em>bias</em> as well</li>
+<li>Overfits if trees are too deep or too many</li>
 </ul>
 </div>
 </div>
-<p><strong>The intuition.</strong> Forecast 1 says $50,000; actual is $60,000, so the error is +$10,000. Forecast 2 does not predict sales at all — it predicts <em>that error</em>, and says “the first model was short by $10,000.” Add them: $60,000. Each stage corrects what remains, which is why boosting can fix a systematic bias that averaging never touches.</p>
-<p>Bagging builds trees <strong>in parallel</strong> and independently. Each tries to predict y directly. Averaging reduces variance. And critically — adding more trees never reduces bias. If your trees are systematically wrong in the same direction, averaging preserves that exactly.</p>
-<p>Boosting builds trees <strong>sequentially</strong>. Each new tree fits the <em>errors</em> of everything built so far. That reduces bias as well as variance — and it can overfit, which bagging essentially cannot. The intuition on the slide is the clearest version I know. Forecast one says fifty thousand dollars. The actual is sixty thousand. The error is plus ten thousand.</p>
-<p>Now, forecast two does not try to predict sales at all. It tries to predict <strong>that error</strong>. It says: “the first model was short by about ten thousand.” Add them together: fifty plus ten is sixty.</p>
-<p>Each stage corrects what remains. And notice this fixes something averaging cannot touch — if every bagged tree under-predicts December by the same amount, the average under-predicts December. Boosting sees that residual pattern and builds a tree specifically for it. Bagging attacks variance. Boosting attacks bias. That sentence is the whole slide.</p>
+<p><strong>The intuition.</strong> Forecast 1 says $50,000 against an actual $60,000; forecast 2 predicts the <em>error</em>, +$10,000, and the sum is right. Averaging never fixes a bias like that.</p>
+<p>Bagging builds its trees <strong>in parallel</strong>, independently of one another, and each tree tries to predict y directly. Averaging reduces variance. And critically, adding more trees never reduces bias. If your trees are systematically wrong in the same direction, averaging preserves that error exactly.</p>
+<p>Boosting builds its trees <strong>in sequence</strong>. Each new tree fits the <em>errors</em> of everything built so far. That reduces bias as well as variance, and it also means boosting can overfit, if its trees are too deep or there are too many of them. That’s something bagging essentially can’t do. The intuition on the slide is the clearest version of this I know.</p>
+<p>Forecast one says fifty thousand dollars. The actual is sixty thousand, so the error is plus ten thousand.</p>
+<p>Now, forecast two doesn’t try to predict sales at all. It tries to predict <strong>that error</strong>. It says, “The first model was short by about ten thousand.” Add them together, and fifty plus ten is sixty.</p>
+<p>Each stage corrects what remains. And notice that this fixes something averaging never touches. If every bagged tree under-predicts December by the same amount, the average under-predicts December. Boosting sees that pattern in the residuals and builds a tree specifically for it. So bagging attacks variance, and boosting attacks bias. That one sentence is the whole slide.</p>
 </section>
 <section id="the-gradient-boosting-algorithm" class="level3" data-number="5.6.2">
 <h3 data-number="5.6.2" class="anchored" data-anchor-id="the-gradient-boosting-algorithm"><span class="header-section-number">5.6.2</span> The Gradient Boosting Algorithm</h3>
@@ -667,38 +702,57 @@ window.Quarto = {
 </ol>
 <p>Final prediction: <span class="math inline">\(\hat{y} = F_B(\mathbf{x})\)</span></p>
 </div>
-<p>The trees are deliberately <strong>shallow</strong> — depth 3 to 6 — because each one only has to capture a small piece of the remaining error. The ensemble converges slowly and on purpose.</p>
-<p><strong>The learning rate <span class="math inline">\(\eta\)</span> is the main dial.</strong> Small values (0.01–0.1) take a tiny step per tree: slower, needs more trees, far more robust. Large values (<span class="math inline">\(&gt; 0.3\)</span>) move fast and risk overshooting. The reliable recipe is a small <span class="math inline">\(\eta\)</span>, many trees, and <strong>early stopping</strong> — without which boosting will happily fit your noise.</p>
-<p>Formally, three steps in a loop.</p>
-<p>Start with the mean. Then repeatedly: compute the residuals, fit a shallow tree to those residuals, and add a fraction of that tree to the running prediction.</p>
-<p>Two design choices worth understanding.</p>
-<p><strong>The trees are deliberately shallow</strong> — depth three to six. That’s the opposite of bagging, where we grew them deep. Here each tree only needs to capture a small piece of the remaining error, so a small tree is enough. A deep tree would fit the residual noise, and the next iteration would be trying to correct noise.</p>
-<p><strong>The learning rate eta is the main dial.</strong> After fitting a tree to the residuals, you don’t add the whole thing — you add eta times it, where eta might be zero point zero five. Which means you deliberately under-correct at every step. Why on earth would you do that?</p>
-<p>Because each tree is fitted to the residuals of one particular sample, so part of what it sees is noise. Take the full correction and you bake that noise in. Take five percent of it, five hundred times, and the noise averages out while the signal accumulates.</p>
-<p>The reliable recipe is: small eta, many trees, and <strong>early stopping</strong>. Without early stopping, boosting will keep reducing training error until it has fitted your noise perfectly. Unlike bagging, this method genuinely can overfit — and it will if you let it.</p>
+<p>Trees are <strong>shallow</strong> (depth 3 to 6): each captures a little of what remains.</p>
+<p><strong>The learning rate <span class="math inline">\(\eta\)</span> is the main dial:</strong> 0.01–0.1 is slow and robust, above 0.3 risks overshooting. Use a small <span class="math inline">\(\eta\)</span>, many trees and <strong>early stopping</strong>, or boosting fits your noise.</p>
+<p>Formally, the algorithm is three steps in a loop.</p>
+<p>You start with the mean. Then, over and over, you compute the residuals, fit a shallow tree to those residuals, and add a fraction of that tree to the running prediction.</p>
+<p>Two design choices here are worth understanding.</p>
+<p>The first is that the trees are <strong>deliberately shallow</strong>, somewhere between depth three and depth six. That’s the opposite of bagging, where we grew them deep. Here each tree only needs to capture a small piece of the remaining error, so a small tree is enough. A deep tree would fit the noise in the residuals, and then the next iteration would be trying to correct noise.</p>
+<p>The second is that the learning rate, eta, is the main dial. After fitting a tree to the residuals, you don’t add the whole thing. You add eta times it, where eta might be zero point zero five. The slide gives the range: somewhere between zero point zero one and zero point one is slow and robust, and above zero point three you risk overshooting. That means you deliberately under-correct at every step.</p>
+<p>Why on earth would you do that?</p>
+<p>Because each tree is fitted to the residuals of one particular sample, so part of what it sees is noise. Take the full correction, and you bake that noise in. Take five percent of it, five hundred times over, and the noise averages out while the signal accumulates.</p>
+<p>The reliable recipe is a small eta, many trees, and <strong>early stopping</strong>. Without early stopping, boosting will keep reducing the training error until it has fitted your noise perfectly. Unlike bagging, this method genuinely can overfit, and it will if you let it.</p>
+</section>
+<section id="boosting-tree-by-tree" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="boosting-tree-by-tree"><span class="header-section-number">5.6.3</span> Boosting, Tree by Tree</h3>
+<p>The algorithm on one feature, so the fit can be drawn: weekday electricity load against day of the year (Lecture 3’s data). Depth-3 trees, <span class="math inline">\(\eta = 0.3\)</span>, starting from the mean (dashed):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture05_TreeEnsembles/boosting_stages.svg" class="quarto-figure quarto-figure-center figure-img" height="270"></p>
+</figure>
+</div>
+<p><span class="smaller">Each tree fits what the curve still misses, so the year’s W emerges a piece at a time. By 50 trees the training RMSE is 2.89 GW, against 2.86 for the best any day-of-year curve can do: what remains is noise this feature cannot explain.</span></p>
+<p>Here’s that loop running, on data where you can see every step.</p>
+<p>To draw a fit, you need a single feature, so I’ve borrowed the electricity data from Lecture 3, on generalized additive models. It’s weekday load in the eastern US, plotted against the day of the year. Every gray dot is one weekday between two thousand two and twenty eighteen. The shape is the one you met in Lecture 3, a W. Load is high in winter, dips in spring, climbs to the big summer peak from air conditioning, and dips again in the fall.</p>
+<p>The dashed line is where boosting starts, at the mean, F-zero.</p>
+<p>This is after <strong>one tree</strong>. It’s a depth-three tree fitted to the residuals from the mean, and we add zero point three of it. The red curve has barely left the dashed line. There’s a step up for summer, and a step down for spring and fall. The training RMSE is three point nine gigawatts.</p>
+<p>This is after <strong>two trees</strong>. The second tree was fitted to what the first one left over, the residuals. The summer step got taller, and the dips got deeper. The RMSE is now three point five three. After <strong>five</strong> trees, you can see the W, and the RMSE is three point oh seven.</p>
+<p>After <strong>fifty</strong>, the curve follows the data closely, and it has started to wiggle. The RMSE is two point eight nine.</p>
+<p>Here’s how to read that last number. The best that <em>any</em> curve in the day of the year could do on these data, which is the average load on each calendar day, has an RMSE of two point eight six. Fifty trees are within three hundredths of that. Everything that’s left is variation the day of the year can’t explain: weather, holidays, and one year being hotter than another. If you keep adding trees, boosting starts fitting that noise, and those wiggles near July are the beginning of it.</p>
+<p>One honest note. I used a learning rate of zero point three, right at the edge of the previous slide’s warning about overshooting, so that four panels would show visible progress. At zero point zero five, the same picture takes about six times as many trees.</p>
 </section>
 </section>
 <section id="xgboost" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="xgboost"><span class="header-section-number">5.7</span> XGBoost</h2>
 <p>Three improvements over vanilla boosting: second-order optimization, explicit regularization, and column subsampling.</p>
-<p>The version that won everything.</p>
+<p>Next comes XGBoost, the version of boosting that won everything. It makes three improvements on plain gradient boosting: a second-order step, explicit regularization, and column subsampling.</p>
 <section id="xgboost-three-advances-chen2016" class="level3" data-number="5.7.1">
 <h3 data-number="5.7.1" class="anchored" data-anchor-id="xgboost-three-advances-chen2016"><span class="header-section-number">5.7.1</span> XGBoost: Three Advances <span class="citation" data-cites="Chen2016">[@Chen2016]</span></h3>
 <ol type="1">
-<li><strong>Newton step (second-order optimization).</strong> Uses the gradient <em>and</em> the curvature of the loss to choose each tree’s direction, so it converges in fewer trees than first-order boosting.</li>
-<li><strong>Explicit regularization.</strong> Penalizes the number of leaves (<span class="math inline">\(\gamma\)</span>) and the magnitude of leaf weights (<span class="math inline">\(\lambda\)</span>) directly in the objective — so overfitting is controlled by the loss function rather than only by early stopping.</li>
-<li><strong>Column subsampling.</strong> Borrowed straight from random forests: sample features per tree and per split, decorrelating the ensemble.</li>
+<li><strong>Newton step.</strong> Uses the loss’s curvature as well as its slope. For squared error the curvature is constant, so this is the ordinary residual fit; it matters for log-loss or Poisson.</li>
+<li><strong>Explicit regularization.</strong> Penalties on leaf count and leaf size, inside the objective.</li>
+<li><strong>Column subsampling</strong>, borrowed from random forests.</li>
 </ol>
-<p>Notice that the second advance is <em>exactly</em> the Ridge and LASSO idea from next week, applied to leaf weights instead of regression coefficients. <code>reg_lambda</code> is an <span class="math inline">\(\ell_2\)</span> penalty; <code>gamma</code> penalizes complexity the way <span class="math inline">\(\ell_1\)</span> does.</p>
-<p><span class="neutral smaller">XGBoost dominated Kaggle tabular competitions from 2014–2018. <code>LightGBM</code> is faster on large data; <code>CatBoost</code> handles categoricals natively.</span></p>
-<p>Three improvements over vanilla gradient boosting.</p>
-<p><strong>The Newton step.</strong> Vanilla boosting uses the gradient — the direction of steepest descent. XGBoost also uses the second derivative, the curvature. Knowing how sharply the loss is bending lets you take a better-sized step, so it converges in fewer trees.</p>
-<p><strong>Explicit regularization.</strong> This is the important one. XGBoost puts penalties directly in the objective — gamma on the number of leaves, lambda on the magnitude of the leaf weights. So overfitting is controlled by the loss function itself, not only by stopping early.</p>
-<p><strong>Column subsampling.</strong> Borrowed straight from random forests: sample features per tree and per split. The decorrelation idea from slide nine, imported into boosting.</p>
+<p><code>reg_lambda</code> is Ridge and <code>reg_alpha</code> is LASSO, on leaf weights (next week). <code>gamma</code> is a price per leaf, like Lecture 4’s <code>ccp_alpha</code>.</p>
+<p><span class="neutral smaller">XGBoost dominated Kaggle tabular competitions in 2014–2018.</span></p>
+<p>The first is the <strong>Newton step</strong>. Plain boosting uses the gradient, which is the direction of steepest descent. XGBoost also uses the second derivative, the curvature, to size the value in each leaf. Be precise about when that matters. For squared error, which is what we use and is XGBoost’s default for regression, the curvature is the same everywhere. So the Newton step is just the ordinary fit to the residuals, and nothing changes. It earns its keep on losses that bend unevenly, like log-loss for classification, or a Poisson loss for counts.</p>
+<p>The second is <strong>explicit regularization</strong>, and this is the important one. XGBoost puts penalties directly into the objective: gamma on the number of leaves, and lambda on the size of the leaf weights. So overfitting is controlled by the loss function itself, not only by stopping early.</p>
+<p>The third is <strong>column subsampling</strong>, borrowed straight from random forests. It samples features for each tree and for each split. That’s the decorrelation idea from slide ten, imported into boosting.</p>
 <p>Notice what that second advance actually is.</p>
-<p><code>reg_lambda</code> penalizes the sum of squared leaf weights. That is an <strong>L2 penalty</strong> — it is Ridge regression, applied to leaf weights instead of regression coefficients. And <code>gamma</code> penalizes the count of leaves, which is what LASSO does to nonzero coefficients. You are seeing next week’s lecture, one week early, wearing different clothes.</p>
-<p>That’s not a coincidence. Regularization is not a linear-model topic. It is how <em>every</em> flexible model is kept honest, and you’ll meet it a fourth time in Lecture 7 as weight decay and dropout.</p>
-<p>XGBoost dominated Kaggle tabular competitions from 2014 to 2018. LightGBM is faster on large data; CatBoost handles categorical features natively. The ideas are the same.</p>
+<p>The parameter <code>reg_lambda</code> penalizes the sum of the squared leaf weights. That’s an L-two penalty. It’s Ridge regression, applied to leaf weights instead of regression coefficients. The parameter <code>reg_alpha</code> penalizes their absolute values, and that’s the L-one penalty, LASSO. And <code>gamma</code> is different from both. It charges a fixed price for every leaf, however small that leaf’s weight is. That’s a penalty on the count, and it’s exactly Lecture 4’s <code>ccp_alpha</code>, the price per leaf in cost-complexity pruning.</p>
+<p>So you’re seeing next week’s lecture, Lecture 6, one week early, wearing different clothes.</p>
+<p>That’s not a coincidence. Regularization isn’t a topic for linear models alone. It’s how <em>every</em> flexible model is kept honest, and you’ll meet it again in Lecture 7, on neural networks, as weight decay and dropout.</p>
+<p>XGBoost dominated the tabular competitions on Kaggle from twenty fourteen to twenty eighteen. LightGBM is faster on large data, and CatBoost handles categorical features natively, but the ideas are the same.</p>
 </section>
 <section id="xgboost-key-hyperparameters" class="level3" data-number="5.7.2">
 <h3 data-number="5.7.2" class="anchored" data-anchor-id="xgboost-key-hyperparameters"><span class="header-section-number">5.7.2</span> XGBoost: Key Hyperparameters</h3>
@@ -722,19 +776,19 @@ window.Quarto = {
 <td>Number of trees</td>
 <td><code>n_estimators</code></td>
 <td>500–2000</td>
-<td>More + small <span class="math inline">\(\eta\)</span> = better</td>
+<td>More + small <span class="math inline">\(\eta\)</span> = better (use early stopping)</td>
 </tr>
 <tr class="even">
 <td>Learning rate</td>
 <td><code>learning_rate</code></td>
 <td>0.01–0.1</td>
-<td>Smaller = more robust</td>
+<td>Smaller = more robust; needs more trees</td>
 </tr>
 <tr class="odd">
 <td>Tree depth</td>
 <td><code>max_depth</code></td>
 <td>3–6</td>
-<td>Shallow preferred</td>
+<td>Shallow preferred; depth &gt;6 risks overfit</td>
 </tr>
 <tr class="even">
 <td>Row subsample</td>
@@ -746,23 +800,23 @@ window.Quarto = {
 <td>Col. subsample</td>
 <td><code>colsample_bytree</code></td>
 <td>0.7–0.9</td>
-<td>Feature fraction per tree</td>
+<td>Feature fraction per tree (like RF)</td>
 </tr>
 <tr class="even">
 <td>L2 leaf penalty</td>
 <td><code>reg_lambda</code></td>
 <td>1</td>
-<td>Ridge on leaf weights</td>
+<td>Ridge on leaf weights; stabilizes</td>
 </tr>
 </tbody>
 </table>
 <div class="keybox">
 <p><strong>Practical starting point:</strong> <code>learning_rate=0.05</code>, <code>max_depth=4</code>, <code>n_estimators=1000</code> with early stopping on validation RMSE. Tune <code>max_depth</code> and <code>subsample</code> via <code>TimeSeriesSplit</code>.</p>
 </div>
-<p>Six parameters, against the random forest’s one that mattered. This is the cost of the extra accuracy.</p>
-<p>Number of trees, five hundred to two thousand — high, because you’re pairing it with early stopping. Learning rate zero point zero one to zero point one. Depth three to six, shallow. Row subsample and column subsample around zero point eight. And <code>reg_lambda</code>, the Ridge penalty on leaf weights.</p>
-<p>The two that interact most are <code>learning_rate</code> and <code>n_estimators</code>, and they trade off directly. Halve the learning rate and you need roughly twice the trees. Small eta with many trees is almost always better than large eta with few — you’re just paying for it in compute.</p>
-<p>Practical starting point: learning rate zero point zero five, depth four, a thousand trees with early stopping on validation RMSE. Then tune depth and subsample by <code>TimeSeriesSplit</code>.</p>
+<p>This table has six parameters, against the random forest’s one that mattered. That’s the cost of the extra accuracy.</p>
+<p>The number of trees runs from five hundred to two thousand. That’s high, because you’re pairing it with early stopping. The learning rate runs from zero point zero one to zero point one. The depth runs from three to six, which is shallow. The row subsample and the column subsample both sit between zero point seven and zero point nine. And <code>reg_lambda</code>, the Ridge penalty on the leaf weights, is typically left at one.</p>
+<p>The two that interact most are <code>learning_rate</code> and <code>n_estimators</code>, and they trade off directly. Halve the learning rate, and you need roughly twice the trees. A small eta with many trees is almost always better than a large eta with few. You just pay for it in compute.</p>
+<p>A practical starting point is a learning rate of zero point zero five, a depth of four, and a thousand trees with early stopping on validation RMSE. Then tune the depth and the subsample with <code>TimeSeriesSplit</code>.</p>
 </section>
 <section id="xgboost-in-python" class="level3" data-number="5.7.3">
 <h3 data-number="5.7.3" class="anchored" data-anchor-id="xgboost-in-python"><span class="header-section-number">5.7.3</span> XGBoost in Python</h3>
@@ -778,17 +832,17 @@ window.Quarto = {
 <p><code>eval_set</code> is what makes <code>early_stopping_rounds</code> work: XGBoost watches validation RMSE and halts when it stops improving, which is how you get away with setting <code>n_estimators</code> far higher than you need.</p>
 <p><strong>The validation set must respect time.</strong> Build it with <code>TimeSeriesSplit</code> and hold out the final stretch as a true test set.</p>
 <p><span class="neutral smaller">On macOS <code>xgboost</code> also needs OpenMP: <code>brew install libomp</code>, or the import fails.</span></p>
-<p>The code, and one argument that matters more than it looks.</p>
-<p><code>eval_set</code> is what makes <code>early_stopping_rounds</code> work. XGBoost watches RMSE on that set and halts when it stops improving. That’s how you get away with setting a thousand trees — you’re not committing to a thousand, you’re setting a ceiling and letting the data decide.</p>
+<p>Here’s the code, and one argument in it matters more than it looks.</p>
+<p>It’s <code>eval_set</code>, and it’s what makes <code>early_stopping_rounds</code> work. XGBoost watches RMSE on that validation set and halts when it stops improving, here after fifty rounds without a gain. That’s how you get away with setting a thousand trees. You’re not committing to a thousand. You’re setting a ceiling and letting the data decide.</p>
 <p>And the validation set has to respect time. Build it with <code>TimeSeriesSplit</code>, hold out the final stretch as a true test set, and never let a random split choose which weeks the model sees.</p>
 <p>If you use a random split here, early stopping will pick the iteration that best predicts weeks the model has effectively already seen. You’ll stop too late, ship an overfitted model, and your diagnostics will look excellent.</p>
-<p>One practical note that will save you an evening. On macOS, <code>xgboost</code> needs the OpenMP runtime. If you get an error about <code>libomp.dylib</code> not loading, run <code>brew install libomp</code>. The Python package installs fine and then fails at import, which makes it look like a code problem when it’s a system library problem.</p>
+<p>One practical note will save you an evening. On macOS, <code>xgboost</code> needs the OpenMP runtime. If you get an error saying that <code>libomp.dylib</code> won’t load, run <code>brew install libomp</code>. The Python package installs fine and then fails when you import it, which makes it look like a problem in your code when it’s really a problem with a system library.</p>
 </section>
 </section>
 <section id="key-takeaways-and-roadmap" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="key-takeaways-and-roadmap"><span class="header-section-number">5.8</span> Key Takeaways and Roadmap</h2>
 <p>Bagging reduces variance; boosting reduces bias. Together they cover most of what tabular forecasting needs.</p>
-<p>Let’s pull it together.</p>
+<p>Let’s pull it together. Bagging reduces variance, boosting reduces bias, and between them they cover most of what tabular forecasting needs.</p>
 <section id="tree-methods-which-one-when" class="level3" data-number="5.8.1">
 <h3 data-number="5.8.1" class="anchored" data-anchor-id="tree-methods-which-one-when"><span class="header-section-number">5.8.1</span> Tree Methods: Which One When</h3>
 <table class="caption-top table">
@@ -826,42 +880,58 @@ window.Quarto = {
 </tbody>
 </table>
 <p><strong>Random Forest is the better default</strong>: robust, almost no tuning, OOB error for free. <strong>Move to XGBoost</strong> when you can afford to tune and need the last few points — and budget for that tuning, because an untuned XGBoost often loses to a default forest.</p>
-<div class="warningbox">
-<p>Neither can <strong>extrapolate</strong> beyond the training range. A tree predicts the mean of a leaf, and no leaf contains values it never saw. On a trending series, both will flatten out exactly when you need them to keep climbing.</p>
-</div>
-<p>Three rows.</p>
-<p>Decision tree — single tree, highly interpretable, minimal tuning, baseline accuracy. Random forest — parallel, medium interpretability, low tuning, good accuracy. XGBoost — sequential, low interpretability, higher tuning, best accuracy.</p>
-<p>My advice is that <strong>random forest is the better default</strong>, and I want to be clear about why, because “XGBoost is best” is what the accuracy column says.</p>
-<p>A random forest is robust, needs almost no tuning, and hands you OOB error for free. It is genuinely hard to make one catastrophically wrong.</p>
-<p>Move to XGBoost when you can afford to tune and you need the last few points. And budget for that tuning honestly — an untuned XGBoost frequently loses to a default random forest. The accuracy in that column is the accuracy of a <em>well-tuned</em> XGBoost, and that word is carrying weight. And the warning box applies to every row.</p>
-<p>Neither can <strong>extrapolate</strong>. A tree predicts the mean of a leaf, and no leaf contains values it never saw. On a trending series, both flatten out exactly when you need them to keep climbing.</p>
-<p>We put a number on that last week: CA_1 food sales grew twenty-nine percent over five years. Train on the first four, and the highest number a tree can output is a leaf mean from the older, lower range.</p>
-<p>So the classical methods did not become obsolete today. If your series trends and you need to forecast beyond its historical range, an ARIMA with drift will do something a forest simply cannot.</p>
+<p>The table has three rows.</p>
+<p>A decision tree is a single tree. It’s highly interpretable and needs little tuning, and its accuracy is the baseline. A random forest trains in parallel, with medium interpretability, little tuning and good accuracy. XGBoost trains in sequence, with low interpretability, more tuning, and the best accuracy of the three.</p>
+<p>My advice is that the <strong>random forest</strong> is the better default, and I want to be clear about why, because the accuracy column says XGBoost is best.</p>
+<p>A random forest is robust, it needs almost no tuning, and it hands you O-O-B error for free. It’s genuinely hard to make one catastrophically wrong.</p>
+<p>Move to XGBoost when you can afford to tune and you need the last few points. And budget for that tuning honestly, because an untuned XGBoost often loses to a default random forest. The accuracy in that column is the accuracy of a <em>well-tuned</em> XGBoost, and that word is carrying a lot of weight.</p>
 </section>
-<section id="lecture-5-key-takeaways" class="level3" data-number="5.8.2">
-<h3 data-number="5.8.2" class="anchored" data-anchor-id="lecture-5-key-takeaways"><span class="header-section-number">5.8.2</span> Lecture 5: Key Takeaways</h3>
+<section id="why-no-tree-can-extrapolate" class="level3" data-number="5.8.2">
+<h3 data-number="5.8.2" class="anchored" data-anchor-id="why-no-tree-can-extrapolate"><span class="header-section-number">5.8.2</span> Why No Tree Can Extrapolate</h3>
+<p>A forest’s prediction is a weighted average of training targets, so it can never leave [training min, training max]. A forest trained on US retail sales through 2019, then given each later month’s true lags:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture05_TreeEnsembles/extrapolation.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><span class="smaller">It never forecasts above $450bn; by mid-2026 sales are $665bn. Boosted trees go flat beyond their last split too. On a trending series, keep a model that can extrapolate.</span></p>
+<p>There’s one limit that applies to every row of that table, and it deserves its own picture.</p>
+<p>A forest’s prediction is a weighted average of the training targets. Every leaf is an average of training values, and the forest averages the leaves. A weighted average can never leave the range of the things it averages. So a forest can never predict above the highest value it was trained on, or below the lowest. It isn’t that it rarely does. It can’t.</p>
+<p>This is US retail sales, monthly. I trained a forest on nineteen ninety-three through twenty nineteen, which is the shaded part. Then I asked it for every month since, one month ahead, <em>giving it the true values</em> for last month and the month before. That’s the most generous setup there is.</p>
+<p>The highest month in its training data was about four hundred fifty billion dollars, and that’s the dashed line. Sales went through it in twenty twenty and kept going, to six hundred sixty-five billion by the middle of twenty twenty-six. Ninety-four percent of the months since have been above the line. The forest’s forecast, the red line, never crosses it.</p>
+<p>Boosted trees fail the same way, for a slightly different reason. Each tree is flat beyond its last split, so the sum is flat too.</p>
+<p>So the classical methods didn’t become obsolete today. If your series trends, and you need to forecast beyond its historical range, an ARIMA with drift will do something a forest simply can’t. Or you can model the <em>change</em> instead of the level, so that the target stays inside its range.</p>
+</section>
+<section id="lecture-5-key-takeaways" class="level3" data-number="5.8.3">
+<h3 data-number="5.8.3" class="anchored" data-anchor-id="lecture-5-key-takeaways"><span class="header-section-number">5.8.3</span> Lecture 5: Key Takeaways</h3>
 <div class="keybox">
 <ol type="1">
-<li><p><strong>Ensembles</strong> work because independent errors cancel. Averaging many imperfect models beats any single model.</p></li>
-<li><p><strong>Bagging</strong> averages <span class="math inline">\(B\)</span> trees fit to bootstrap samples; variance falls as <span class="math inline">\(B\)</span> grows but floors at <span class="math inline">\(\rho\sigma^2\)</span>. <strong>Random Forests</strong> subsample features at each split to cut <span class="math inline">\(\rho\)</span> — the key gain over plain bagging.</p></li>
-<li><p><strong>OOB error</strong> is free cross-validation: each observation sits out ~37% of trees, giving an unbiased generalization estimate.</p></li>
-<li><p><strong>Boosting</strong> inverts the idea — trees are built sequentially, each fitting the ensemble’s remaining errors. Bagging attacks variance; boosting attacks bias. <strong>XGBoost</strong> adds a Newton step, penalties on leaf count and weights, and column subsampling.</p></li>
-<li><p>Tune by cross-validation, always with <code>TimeSeriesSplit</code> — a random split leaks the future into the past — and pair boosting with <strong>early stopping</strong>.</p></li>
+<li><strong>Ensembles</strong> work because independent errors cancel.</li>
+<li><strong>Bagging</strong> averages bootstrap trees; variance floors at <span class="math inline">\(\rho\sigma^2\)</span>.</li>
+<li><strong>Random forests</strong> cut <span class="math inline">\(\rho\)</span> by sampling features at each split — when no single feature dominates.</li>
+<li><strong>OOB error</strong> is free, but on a time series it scores gaps, not forecasts.</li>
+<li><strong>Boosting</strong> fits each tree to the errors so far: it attacks bias.</li>
+<li>No tree can <strong>extrapolate</strong> beyond the training range.</li>
+<li>Tune with <code>TimeSeriesSplit</code>; pair boosting with <strong>early stopping</strong>.</li>
+<li>The forest beat naive on its <strong>inputs</strong>, not its algorithm.</li>
 </ol>
 </div>
-<p><em>Next: Regularization &amp; Model Selection — choosing among many predictors by shrinking coefficients rather than counting them.</em></p>
-<p>Five things. <strong>One.</strong> Ensembles work because independent errors cancel. The word independent is load-bearing.</p>
-<p><strong>Two.</strong> Bagging averages B trees on bootstrap samples. Variance falls as B grows but floors at rho sigma squared. Random forests subsample features at each split to cut rho — the key gain over plain bagging. <strong>Three.</strong> OOB error is free cross-validation — but it needs a large dataset, and ours is not.</p>
-<p><strong>Four.</strong> Boosting inverts the idea. Trees built sequentially, each fitting what remains. Bagging attacks variance; boosting attacks bias. XGBoost adds a Newton step, explicit penalties, and column subsampling. <strong>Five.</strong> Tune by cross-validation, always with <code>TimeSeriesSplit</code>, and pair boosting with early stopping.</p>
-<p>And one thing that isn’t on the slide. The jump from ARIMA to random forest on our data was large — sixteen sixty down to ten twenty. Most of that came from the feature set, not the algorithm. Remember that when you’re tempted to reach for a more complicated model instead of a better predictor.</p>
+<p><em>Next: Regularization &amp; Model Selection.</em></p>
+<p>There are eight takeaways, and each one fits in a sentence or two. First, ensembles work because independent errors cancel, and the word “independent” is carrying the load.</p>
+<p>Second, bagging averages B trees grown on bootstrap samples. The variance falls as B grows, but it hits a floor at rho times sigma squared.</p>
+<p>Third, random forests cut rho by sampling features at each split. That trade pays when no single feature dominates, and in Lab 5, where one feature did dominate, it didn’t pay.</p>
+<p>The fourth is that O-O-B error is free, but on a time series it scores how well you fill gaps, not how well you forecast.</p>
+<p>Fifth, boosting turns the idea around. Its trees are built in sequence, and each one fits what remains. Bagging attacks variance, and boosting attacks bias. Sixth, no tree can extrapolate beyond its training range. Seventh, tune by cross-validation, always with <code>TimeSeriesSplit</code>, and pair boosting with early stopping.</p>
+<p>And the last one is that the forest beat naive because of its inputs, not its algorithm. The jump from the seasonal naive benchmark to the random forest was large, from sixteen sixty down to eleven fifteen, and most of it came from being handed last week’s actual sales, one week ahead. Remember that when you’re tempted to reach for a more complicated model instead of a better predictor.</p>
 </section>
-<section id="references" class="level3" data-number="5.8.3">
-<h3 data-number="5.8.3" class="anchored" data-anchor-id="references"><span class="header-section-number">5.8.3</span> References</h3>
+<section id="references" class="level3" data-number="5.8.4">
+<h3 data-number="5.8.4" class="anchored" data-anchor-id="references"><span class="header-section-number">5.8.4</span> References</h3>
 <div id="refs" role="list" style="display: none">
 
 </div>
-<p>Reading is ISLP section 8.2 — bagging, random forests, and boosting — plus the XGBoost “Introduction to Boosted Trees” tutorial, which derives the regularized objective we waved at on slide 18.</p>
-<p>Next week: Regularization and Model Selection. We take the penalty idea that showed up inside XGBoost and give it a lecture of its own. See you then.</p>
+<p>The slide lists the four sources cited today: Breiman’s papers on bagging and on random forests, Molnar’s book on interpretable machine learning, and the XGBoost paper by Chen and Guestrin.</p>
+<p>For reading, take section eight point two of I-S-L-P, which covers bagging, random forests and boosting. Add the XGBoost tutorial called “Introduction to Boosted Trees,” which derives the regularized objective we waved at on slide twenty.</p>
+<p>Next week is Lecture 6, on regularization and model selection. We’ll take the penalty idea that showed up inside XGBoost and give it a lecture of its own. See you then.</p>
 </section>
 </section>
 <section id="timing-guide" class="level2" data-number="5.9">
@@ -882,32 +952,32 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>Bagging &amp; OOB</td>
-<td>5–7</td>
-<td style="text-align: right;">~6 min</td>
+<td>5–8</td>
+<td style="text-align: right;">~7 min</td>
 </tr>
 <tr class="odd">
 <td>Random forests</td>
-<td>8–10</td>
+<td>9–11</td>
 <td style="text-align: right;">~6 min</td>
 </tr>
 <tr class="even">
 <td>Feature importance &amp; Python</td>
-<td>11–13</td>
+<td>12–14</td>
 <td style="text-align: right;">~6 min</td>
 </tr>
 <tr class="odd">
 <td>Boosting &amp; XGBoost</td>
-<td>14–20</td>
-<td style="text-align: right;">~9 min</td>
+<td>15–22</td>
+<td style="text-align: right;">~10 min</td>
 </tr>
 <tr class="even">
 <td>Close</td>
-<td>21–24</td>
-<td style="text-align: right;">~4 min</td>
+<td>23–27</td>
+<td style="text-align: right;">~5 min</td>
 </tr>
 </tbody>
 </table>
-<p>This is the longest deck in the course. If you must compress, slides 10 and 19 — the two hyperparameter tables — survive trimming best. Do <strong>not</strong> compress slides 6, 9, or 15: the variance floor, the decorrelation fix, and the bagging-versus-boosting distinction are what the whole lecture is built on.</p>
+<p>This is the longest deck in the course. If you must compress, slides 11 and 21 — the two hyperparameter tables — survive trimming best. Do <strong>not</strong> compress slides 7, 10, or 16: the variance floor, the decorrelation fix, and the bagging-versus-boosting distinction are what the whole lecture is built on.</p>
 
 
 </section>

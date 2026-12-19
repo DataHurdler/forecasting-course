@@ -272,50 +272,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -375,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="setup" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">7.2</span> Setup</h2>
-<div id="befeb0c5" class="cell" data-execution_count="1">
+<div id="d33d7189" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -412,7 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="7.3" class="anchored" data-anchor-id="step-1-from-a-panel-to-windows"><span class="header-section-number">7.3</span> Step 1 — From a panel to windows</h2>
 <p>A network cannot read a dataframe. It needs a stack of fixed-size examples.</p>
 <p>For each series, slide a 26-week window along the history: the window is the input, the units in the following week is the target.</p>
-<div id="2c981cff" class="cell" data-execution_count="2">
+<div id="3b3b4b5e" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>X, Y, D <span class="op">=</span> [], [], []</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _, g <span class="kw">in</span> weekly.groupby([<span class="st">"store_id"</span>, <span class="st">"cat_id"</span>]):</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    arr <span class="op">=</span> g[CHANNELS].values.astype(<span class="st">"float32"</span>)</span>
@@ -428,9 +434,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X shape </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">  (windows, weeks, channels)"</span>)</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"train </span><span class="sc">{</span>train_mask<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss">   test </span><span class="sc">{</span>test_mask<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><strong>Notice the window count is far larger than the row count.</strong> Every week is the end of one window and the interior of twenty-five others, so 8,310 rows become ~7,500 overlapping examples. That overlap is why the effective sample size is much smaller than it looks.</p>
+<p><strong>Notice the window count is close to the row count, yet the windows overlap heavily.</strong> The 8,310 rows become 7,530 windows, and most weeks sit inside 26 of them as input. That overlap is why the effective sample size is much smaller than it looks.</p>
 <p>Now standardize — <strong>using training statistics only</strong>.</p>
-<div id="b738ef7c" class="cell" data-execution_count="3">
+<div id="c2d2ec4b" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> X[train_mask].mean(axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>), keepdims<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sd <span class="op">=</span> X[train_mask].std(axis<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>), keepdims<span class="op">=</span><span class="va">True</span>) <span class="op">+</span> <span class="fl">1e-8</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>y_mu, y_sd <span class="op">=</span> Y[train_mask].mean(), Y[train_mask].std()</span>
@@ -461,22 +467,22 @@ Walkthrough
 <pre><code>30 series, 8,310 rows</code></pre>
 <pre><code>X shape (7530, 26, 4)  (windows, weeks, channels)
 train 5,940   test 1,590</code></pre>
-<p>Here is the reframing that every method from here to the end of the course depends on.</p>
-<p>A network cannot read a dataframe. It needs a stack of identically-shaped examples. So for each series we slide a 26-week window along the history: those 26 weeks are the input, the units in week 27 are the target, and the <em>target’s</em> date decides whether the example is training or test.</p>
-<p>Four channels — units, SNAP days, event days, average price. Twenty-six weeks. So each example is a 26-by-4 block.</p>
-<p>Now notice the count, because it is a trap dressed as good news. <strong>8,310 rows became 7,530 examples.</strong> It looks like you have seven and a half thousand independent observations. You do not. Every week appears in twenty-six different windows — once as a target, twenty-five times as interior context. The examples overlap almost completely with their neighbors.</p>
-<p>So the effective sample size is far smaller than 7,530, and that matters for how much you should trust anything this network tells you. Half of Homework 5’s difficulty is remembering this.</p>
+<p>Here’s the reframing that every method from here to the end of the course depends on.</p>
+<p>A network can’t read a dataframe. It needs a stack of examples that all have the same shape. So for each series, we slide a twenty-six-week window along the history. Those twenty-six weeks are the input, the units in week twenty-seven are the target, and the <em>target’s</em> date decides whether the example goes into training or test.</p>
+<p>There are four channels: units, SNAP days, event days and the average price. With twenty-six weeks, each example is a block of twenty-six by four.</p>
+<p>Now notice the count, because it’s a trap dressed up as good news. <strong>Eight thousand three hundred ten rows became seven thousand five hundred thirty examples.</strong> It looks as if you have seven and a half thousand independent observations. You don’t. Most weeks appear as input in twenty-six different windows, and once more as a target, so the examples overlap almost completely with their neighbors.</p>
+<p>So the effective sample size is far smaller than seven thousand five hundred thirty, and that matters for how much you should trust anything this network tells you. Half of the difficulty in Homework 5 is remembering this.</p>
 <pre><code>flattened to 104 features per example</code></pre>
-<p>Two details, both of which are graded in Homework 5.</p>
-<p><strong>The statistics come from training data only.</strong> <code>mu</code> and <code>sd</code> are computed under <code>train_mask</code> and then applied to everything. Standardizing with statistics computed over the full dataset leaks test-period information into training, and it will not raise an error — it will just quietly make your results better than they are.</p>
-<p><strong>And then we flatten.</strong> Twenty-six weeks by four channels becomes 104 numbers in a row. A feedforward network has no notion of sequence; it sees 104 unordered features. Hold that thought — it is the answer to one of the closing questions, and it is what Lecture 8 exists to fix. <strong>This block is Homework 5 Part 1 Question 1.</strong> Keep it.</p>
+<p>There are two details here, and both of them are graded in Homework 5.</p>
+<p>The first is that the statistics come from the training data only. The mean and the standard deviation, mu and s-d in the code, are computed under the training mask and then applied to everything. If you standardize with statistics computed over the full dataset, you leak information from the test period into training. It won’t raise an error. It will just quietly make your results look better than they are.</p>
+<p>The second is that we then flatten. Twenty-six weeks by four channels becomes a hundred and four numbers in a row. A feedforward network has no notion of sequence, so it sees a hundred and four unordered features. Hold on to that thought, because it’s the answer to one of the closing questions, and it’s what Lecture 8, next week, exists to fix. This block is what Homework 5, Part 1, Question 1 asks for, so <strong>keep it</strong>.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-2-train-a-network" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="step-2-train-a-network"><span class="header-section-number">7.4</span> Step 2 — Train a network</h2>
-<div id="3ae9d31f" class="cell" data-execution_count="4">
+<div id="41df2def" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_model(n_features, seed):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    torch.manual_seed(seed)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nn.Sequential(</span>
@@ -503,7 +509,7 @@ train 5,940   test 1,590</code></pre>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"parameters: </span><span class="sc">{</span><span class="bu">sum</span>(p.numel() <span class="cf">for</span> p <span class="kw">in</span> model.parameters())<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"test RMSE:  </span><span class="sc">{</span>train(model)<span class="sc">:,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><strong>Note <code>shuffle=False</code>.</strong> Almost every PyTorch tutorial sets it <code>True</code>. For a time series it destroys the ordering, and nothing warns you.</p>
+<p><strong>Note <code>shuffle=False</code>.</strong> Almost every PyTorch tutorial sets it <code>True</code>. Here it keeps every run identical, so a seed gives the same number each time. Shuffling these <em>training</em> windows would not leak the future: each window carries its own past, and the split is by time. What leaks is shuffling or splitting at random <em>before</em> the time split, and nothing warns you when you do.</p>
 <p><strong>Compare that RMSE against your records.</strong> XGBoost managed 781 on this panel in Homework 4, and a 46-coefficient LASSO managed 744. Your network has around 22,000 parameters.</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -520,11 +526,11 @@ Walkthrough
 <div class="callout-body-container callout-body">
 <pre><code>parameters: 21,761
 test RMSE:  1,109</code></pre>
-<p>Three layers — 104 in, 128, 64, one out — with ReLU and dropout between them. <strong>Twenty-one thousand seven hundred and sixty-one parameters</strong>, trained on 5,940 overlapping examples.</p>
-<p>One line deserves attention. <code>shuffle=False</code> in the DataLoader. Almost every PyTorch tutorial you will find sets it to <code>True</code>, because for images it is right. For a time series it destroys the ordering, and — this is the theme of the lab — <strong>nothing warns you.</strong> No error, no warning, just a number that is wrong in a way you cannot see.</p>
-<p>Now the result. 1,109 on the test weeks, against a seasonal-naive benchmark of 2,152. So the network is roughly twice as good as the benchmark. On a panel where a typical week is about 9,300 units, that is an error of about 12%.</p>
-<p>And now the comparison you should not skip. On this same panel, in Homework 4, <strong>XGBoost managed 781</strong> and a <strong>46-coefficient LASSO managed 744.</strong> Twenty-two thousand parameters lost to forty-six coefficients. Not narrowly — by about 45%.</p>
-<p>I am not going to soften that, and you should not expect the rest of the lab to rescue it. It is the honest result on this dataset, and <em>why</em> is one of your discussion questions. But hold the number 1,109 loosely for about ninety seconds, because Step 3 is going to tell you how much that particular number is worth.</p>
+<p>The network has three layers. A hundred and four inputs go into a hundred twenty-eight units, then sixty-four, then one output, with ReLU and dropout between them. That’s <strong>twenty-one thousand seven hundred sixty-one parameters</strong>, trained on five thousand nine hundred forty overlapping examples.</p>
+<p>One line deserves attention, and that’s shuffle equals False, in the DataLoader. Almost every PyTorch tutorial you’ll find sets it to True. Here it keeps every run identical, so a given seed gives the same number each time. Shuffling these training windows wouldn’t leak anything, because each window carries its own past, and they all come from before the cutoff. What leaks is a random split made <em>before</em> the time split. And this is the theme of the lab: <strong>nothing warns you</strong>. There’s no error and no warning, just a number that’s wrong in a way you can’t see.</p>
+<p>Now the result. The network scores eleven-oh-nine on the test weeks, against a seasonal-naive benchmark of twenty-one fifty-two, so it’s roughly twice as good as the benchmark. On a panel where a typical week is about nine thousand three hundred units, that’s an error of about twelve percent.</p>
+<p>Now for the comparison you shouldn’t skip. On this same panel, in Homework 4, <strong>XGBoost managed seven eighty-one</strong>, and a LASSO with forty-six coefficients managed <strong>seven forty-four</strong>. So twenty-two thousand parameters lost to forty-six coefficients, and not narrowly. They lost by about half.</p>
+<p>I’m not going to soften that, and you shouldn’t expect the rest of the lab to rescue it. It’s the honest result on this dataset, and <em>why</em> it happens is one of your discussion questions. But hold the number eleven-oh-nine loosely for about ninety seconds, because Step 3 is going to tell you how much that particular number is worth.</p>
 </div>
 </div>
 </div>
@@ -532,7 +538,7 @@ test RMSE:  1,109</code></pre>
 <section id="step-3-run-it-again" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="step-3-run-it-again"><span class="header-section-number">7.5</span> Step 3 — Run it again</h2>
 <p>Same code, same data, same settings. Only the random seed changes.</p>
-<div id="8d6fa0ec" class="cell" data-execution_count="5">
+<div id="b15bf95d" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> seed <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"seed </span><span class="sc">{</span>seed<span class="sc">}</span><span class="ss">:  test RMSE </span><span class="sc">{</span>train(make_model(X_tr.shape[<span class="dv">1</span>], seed))<span class="sc">:,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -550,7 +556,7 @@ Walkthrough
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Same code. Same data. Same settings. Same machine. The only thing that changes is the random seed — which controls the initial weights and which units dropout switches off.</p>
+<p>It’s the same code, the same data, the same settings and the same machine. The only thing that changes is the random seed, which controls the initial weights and which units dropout switches off.</p>
 <pre><code>seed 1:  test RMSE 1,109
 seed 2:  test RMSE 1,176
 seed 3:  test RMSE 946</code></pre>
@@ -567,9 +573,10 @@ Try it
 
 </div>
 </div>
-<p>Pause the video and say what just happened, in one sentence, before I do. Nothing about the problem changed and the answer moved by <strong>230 RMSE</strong> — from 946 to 1,176.</p>
-<p>Sit with the size of that. 230 is not a rounding error. It is about 20% of the result. It is larger than most differences you will ever see quoted between two competing architectures in a blog post.</p>
-<p>And notice which seed won. Seed 3 gives <strong>946</strong> — the best number anywhere in this lab. If I had run seed 3 first and stopped there, I would have reported 946 and believed it. If I had run seed 2 first, I would have reported 1,176 and believed <em>that</em>. The reported number would depend entirely on an integer nobody thinks of as part of the experiment. That is the whole lab. Everything from here is working out the consequences.</p>
+<p>Pause the video, and say what just happened in one sentence, before I do.</p>
+<p>Nothing about the problem changed, and the answer moved by <strong>two hundred thirty</strong> in RMSE, from nine forty-six to eleven seventy-six.</p>
+<p>Sit with the size of that. Two hundred thirty isn’t a rounding error. It’s about twenty percent of the result, and it’s larger than most of the differences you’ll ever see quoted between two competing architectures in a blog post.</p>
+<p>And notice which seed won. Seed three gives <strong>nine forty-six</strong>, the best number anywhere in this lab. If I’d run seed three first and stopped there, I would have reported nine forty-six and believed it. If I’d run seed two first, I would have reported eleven seventy-six and believed <em>that</em>. The number I reported would depend entirely on an integer that nobody thinks of as part of the experiment. That’s the whole lab. Everything from here on works out the consequences.</p>
 </div>
 </div>
 </div>
@@ -577,14 +584,14 @@ Try it
 <section id="step-4-so-how-would-you-compare-two-settings" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="step-4-so-how-would-you-compare-two-settings"><span class="header-section-number">7.6</span> Step 4 — So how would you compare two settings?</h2>
 <p>Here is the trap. Suppose you want to know whether weight decay helps. You try three values, train once each, and pick the winner.</p>
-<div id="564db7db" class="cell" data-execution_count="6">
+<div id="1372f799" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>single <span class="op">=</span> {wd: train(make_model(X_tr.shape[<span class="dv">1</span>], seed<span class="op">=</span><span class="dv">1</span>), weight_decay<span class="op">=</span>wd)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>          <span class="cf">for</span> wd <span class="kw">in</span> (<span class="fl">0.0</span>, <span class="fl">1e-4</span>, <span class="fl">1e-2</span>)}</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> wd, r <span class="kw">in</span> single.items():</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"weight_decay=</span><span class="sc">{</span>wd<span class="sc">:&lt;7}</span><span class="ss"> test RMSE </span><span class="sc">{</span>r<span class="sc">:,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Now do it honestly — <strong>five seeds per setting</strong>, and look at the spread as well as the mean.</p>
-<div id="8b084d21" class="cell" data-execution_count="7">
+<div id="d4d728c0" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> wd <span class="kw">in</span> (<span class="fl">0.0</span>, <span class="fl">1e-4</span>, <span class="fl">1e-2</span>):</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    runs <span class="op">=</span> [train(make_model(X_tr.shape[<span class="dv">1</span>], s), weight_decay<span class="op">=</span>wd) <span class="cf">for</span> s <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)]</span>
@@ -608,7 +615,7 @@ Compare the two tables before you go on
 </div>
 </div>
 <p><strong>Your turn:</strong> using your own two tables, state the smallest RMSE difference you would be willing to call real.</p>
-<div id="cb716982" class="cell" data-execution_count="8">
+<div id="482fe8ce" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in ----</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># spread = ___                      # &lt;- a number from your five-seed table</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"differences smaller than about {spread:,.0f} RMSE are not evidence")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -626,21 +633,23 @@ Walkthrough
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Here is the trap, and it is the single most common mistake in applied deep learning. You want to know whether weight decay helps. Three values, one training run each, pick the winner.</p>
+<p>Here’s the trap, and it’s the single most common mistake in applied deep learning.</p>
+<p>You want to know whether weight decay helps. So you try three values, train once on each, and pick the winner.</p>
 <pre><code>weight_decay=0.0     test RMSE 1,109
 weight_decay=0.0001  test RMSE 1,007
 weight_decay=0.01    test RMSE 1,142</code></pre>
-<p>Clear result. <code>1e-4</code> wins by <strong>102 RMSE</strong> over no weight decay at all. Nine percent. You would write that down, you would put it in a slide, and honestly most people would put it in a paper.</p>
-<p>Now do it honestly. Five seeds per setting, and report the spread as well as the mean.</p>
+<p>That looks like a clear result. A weight decay of one e minus four wins by <strong>a hundred and two</strong> in RMSE over no weight decay at all, which is nine percent. You’d write that down, you’d put it on a slide, and, honestly, most people would put it in a paper.</p>
+<p>Now do it honestly, with five seeds per setting, and report the spread as well as the mean.</p>
 <pre><code>weight_decay  mean  sd  min  max
            0  1084  86  946 1176
       0.0001  1088 134  991 1343
         0.01  1241 278 1050 1792</code></pre>
 <p>The two means differ by <strong>four</strong>.</p>
-<p>Not “the effect was smaller than we thought.” Not “the advantage was modest.” The 102-point advantage that the single-seed experiment found <strong>did not exist.</strong> Seed 1 happened to be a good draw for <code>1e-4</code> and an average draw for zero, and that is the entire finding.</p>
-<p>Look closer and it is worse than that. On <code>min</code> and on <code>max</code>, no weight decay is <em>better</em> than <code>1e-4</code> — 946 against 991, 1,176 against 1,343. The setting with the worse spread has the marginally better mean, by four. There is no effect here in any direction.</p>
-<p>Now the column the single run could never have produced: <strong><code>sd</code></strong>.</p>
-<p><code>1e-2</code> is worse on average — 1,241 — but the important number is 278, more than three times the spread of no weight decay at all. It returned 1,050 once and 1,792 another time. That is a different <em>kind</em> of bad from a setting that reliably lands at 1,240. One is a model that is mediocre; the other is a model you cannot make promises about. You cannot see that in one run. Ever.</p>
+<p>That isn’t “the effect was smaller than we thought,” and it isn’t “the advantage was modest.” The advantage of a hundred and two points that the single-seed experiment found <strong>didn’t exist</strong>. Seed one happened to be a good draw for one e minus four and an average draw for zero, and that’s the entire finding.</p>
+<p>Look closer, and it’s worse than that. On both the minimum and the maximum, no weight decay is <em>better</em> than one e minus four: nine forty-six against nine ninety-one, and eleven seventy-six against thirteen forty-three. The setting with the tighter spread also has the slightly better mean, by four. There’s no effect here in either direction.</p>
+<p>Now look at the column a single run could never have produced, which is the standard deviation, s-d.</p>
+<p>The largest setting, one e minus two, which is zero point zero one, is worse on average, at twelve forty-one. But the important number is its spread of two hundred seventy-eight, which is more than three times the spread with no weight decay at all. It returned ten fifty once, and seventeen ninety-two another time. That’s a different <em>kind</em> of bad from a setting that reliably lands at twelve forty. One is a model that’s mediocre, and the other is a model you can’t make promises about.</p>
+<p>You can’t see that in one run, ever.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -654,9 +663,9 @@ Try it
 
 </div>
 </div>
-<p>Fill in the blank and answer the question in your own words: what is the smallest RMSE difference you would be willing to call real on this problem?</p>
-<p>There is no single right answer, but there is a defensible way to reason. The run-to-run standard deviation at your best setting is about <strong>86</strong>. Two single runs differing by less than that are telling you nothing at all. If you want to claim a difference of that size is real, you need several seeds per setting and you need to compare the distributions, not the winners.</p>
-<p>Which means: <strong>a difference under roughly 100 RMSE, from single runs, is not evidence.</strong> And you will notice that this disqualifies almost every architecture comparison you have ever read.</p>
+<p>Fill in the blank, and answer the question in your own words: what’s the smallest difference in RMSE that you’d be willing to call real on this problem?</p>
+<p>There’s no single right answer, but there is a defensible way to reason about it. The run-to-run standard deviation at your best setting is about <strong>eighty-six</strong>. Two single runs that differ by less than that are telling you nothing at all. If you want to claim that a difference of that size is real, you need several seeds per setting, and you need to compare the distributions, not the winners.</p>
+<p>So a difference under roughly a hundred in RMSE, from single runs, <strong>isn’t evidence</strong>. And you’ll notice that this rules out almost every architecture comparison you’ve ever read.</p>
 </div>
 </div>
 </div>
@@ -664,7 +673,7 @@ Try it
 <section id="step-5-break-it-on-purpose" class="level2" data-number="7.7">
 <h2 data-number="7.7" class="anchored" data-anchor-id="step-5-break-it-on-purpose"><span class="header-section-number">7.7</span> Step 5 — Break it on purpose</h2>
 <p>One line, no error message.</p>
-<div id="606d908d" class="cell" data-execution_count="9">
+<div id="c4d887f6" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> train_broken(model, epochs<span class="op">=</span><span class="dv">60</span>, lr<span class="op">=</span><span class="fl">5e-4</span>):</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    opt <span class="op">=</span> torch.optim.Adam(model.parameters(), lr<span class="op">=</span>lr)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    lossfn <span class="op">=</span> nn.MSELoss()</span>
@@ -683,7 +692,7 @@ Try it
 <span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"with    zero_grad():  </span><span class="sc">{</span>train(make_model(X_tr.shape[<span class="dv">1</span>], <span class="dv">1</span>))<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
 <span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"without zero_grad():  </span><span class="sc">{</span>train_broken(make_model(X_tr.shape[<span class="dv">1</span>], <span class="dv">1</span>))<span class="sc">:,.0f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Without <code>zero_grad()</code>, PyTorch <strong>accumulates</strong> gradients across batches instead of replacing them, so every update uses a sum of all gradients seen so far in that epoch.</p>
+<p>Without <code>zero_grad()</code>, PyTorch <strong>accumulates</strong> gradients across batches instead of replacing them. Nothing resets them at the end of an epoch either, so every update uses the sum of every gradient computed since training began: all 60 epochs’ worth by the end.</p>
 <p>No exception. No warning. Just a model that trains badly — and note <em>how</em> badly. The broken version lands at <strong>7,325</strong>, which is more than three times worse than the seasonal-naive benchmark of 2,152. A one-line omission turned a working model into something far worse than predicting last year’s value.</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -698,14 +707,14 @@ Walkthrough
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>One last thing, and it is the same theme in a different costume.</p>
-<p>Look at <code>train_broken</code>. One line is commented out — <code>opt.zero_grad()</code>. Everything else is identical.</p>
+<p>There’s one last thing, and it’s the same theme in a different costume.</p>
+<p>Look at the function called train broken. One line is commented out, the call to zero-grad on the optimizer, and everything else is identical.</p>
 <pre><code>with    zero_grad():  1,109
 without zero_grad():  7,325</code></pre>
-<p>PyTorch <strong>accumulates</strong> gradients by default. It does not replace them. If you never zero them, every update is driven by the sum of every gradient seen so far in that epoch — so the steps get larger and larger and increasingly unrelated to the batch in front of you.</p>
-<p>The result is 7,325. The seasonal-naive benchmark is 2,152. <strong>The broken model is three and a half times worse than predicting last year’s value.</strong></p>
-<p>And the point is not the number, it is everything that did not happen. No exception. No warning. No NaN. The loop ran to completion in the normal amount of time and returned a float. If you had not had a benchmark to compare against, you would have had no way to know.</p>
-<p>That is why Lecture 1 spent a whole session on benchmarks, and it is why every scoreboard in this course starts with seasonal naive. A benchmark is not there to flatter your model. It is the only thing standing between you and a silent bug.</p>
+<p>PyTorch <strong>accumulates</strong> gradients by default. It doesn’t replace them, and nothing resets them at the end of an epoch. If you never zero them, every update is driven by the sum of every gradient computed since training began, which is sixty epochs’ worth by the end. So the direction of each step has less and less to do with the batch in front of you.</p>
+<p>The result is seven thousand three hundred twenty-five, and the seasonal-naive benchmark is twenty-one fifty-two. <strong>The broken model is more than three times worse than predicting last year’s value.</strong></p>
+<p>And the point isn’t the number. It’s everything that didn’t happen. There was no exception, no warning, and no NaN, meaning no “not a number.” The loop ran to completion in the normal amount of time and returned an ordinary number. If you hadn’t had a benchmark to compare against, you’d have had no way to know.</p>
+<p>That’s why Lecture 1, back in the first week, told you to always beat a benchmark first, and it’s why every scoreboard in this course starts with seasonal naive. A benchmark isn’t there to flatter your model. It’s the only thing standing between you and a silent bug.</p>
 </div>
 </div>
 </div>
@@ -744,12 +753,12 @@ Try it
 
 </div>
 </div>
-<p>Three questions for the board.</p>
-<p><strong>The seeds.</strong> You now know a single run tells you very little. But papers, blog posts, and vendor benchmarks routinely report exactly one. When you read “our model achieves RMSE 1,050”, what do you need to know before believing it beats a baseline at 1,100? Be specific about what you would ask for — and notice that today, a 50-point gap is well inside one standard deviation.</p>
-<p><strong>The comparison.</strong> Twenty-two thousand parameters lost to a forty-six-coefficient LASSO, 1,084 against 744. Give one reason that is <em>not</em> “neural networks need more data.” Think about what your network can actually see: 104 unordered numbers. It does not know that feature 1 and feature 5 are the same channel a week apart, or that the channels are four different quantities. It has to learn the layout of its own input from 5,940 heavily overlapping examples — and the LASSO was handed that structure by whoever engineered the features.</p>
-<p><strong>The practice.</strong> In Homework 5 you compare five architectures. Given today, what will you actually do when one comes out 80 RMSE ahead of another?</p>
-<p>I’ll tell you what the honest answer is, because it is also the assignment’s answer: you say the difference is inside the noise, and you say so <em>even when the architecture you like is ahead</em>. Homework 5 Part 3 asks you to rank five architectures. Some of those gaps will be real and some will be seeds. Knowing which is which is the skill being tested.</p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Next week: a network that knows its 104 inputs came from a sequence.</p>
+<p>Here are three questions to work through before you go.</p>
+<p>The first is about the seeds. You now know that a single run tells you very little. But papers, blog posts and vendor benchmarks routinely report exactly one. When you read “our model achieves an RMSE of ten fifty,” what do you need to know before you believe it beats a baseline at eleven hundred? Be specific about what you’d ask for, and notice that today, a gap of fifty points is well inside one standard deviation.</p>
+<p>The second is about the comparison. Twenty-two thousand parameters lost to a LASSO with forty-six coefficients, ten eighty-four against seven forty-four. Give one reason that <em>isn’t</em> “neural networks need more data.” Think about what your network can actually see, which is a hundred and four unordered numbers. It doesn’t know that feature one and feature five are the same channel a week apart, or that the channels are four different quantities. It has to learn the layout of its own input from five thousand nine hundred forty heavily overlapping examples, and the LASSO was handed that structure by whoever engineered the features.</p>
+<p>The third is about practice. In Homework 5 you compare five architectures. Given what you saw today, what will you actually do when one of them comes out eighty points ahead of another in RMSE?</p>
+<p>I’ll tell you the honest answer, because it’s also the assignment’s answer. You say the difference is inside the noise, and you say so <em>even when the architecture you like is ahead</em>. Part 3 of Homework 5 asks you to rank five architectures. Some of those gaps will be real, and some will be seeds. Knowing which is which is the skill being tested.</p>
+<p>Solutions go up on Canvas after class. Next week, in Lab 8, you’ll meet a network that knows its hundred and four inputs came from a sequence.</p>
 </div>
 </div>
 </div>

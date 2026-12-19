@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -415,7 +421,7 @@ This lab is slow
 </section>
 <section id="setup" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">10.2</span> Setup</h2>
-<div id="17af7efe" class="cell" data-execution_count="1">
+<div id="9ad32b7f" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -468,17 +474,17 @@ Walkthrough
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Same panel, same cutoff, same standardization. One difference from the recurrent lab: the window is fixed at <strong>52 weeks</strong> throughout, because a long window is where attention is supposed to earn its keep. If direct long-range paths are worth anything, a full year of history is where we should see it.</p>
-<p>That choice is also why this lab is slow. Attention compares every position with every other position, so the cost grows with the <em>square</em> of the window. Fifty-two weeks means 2,704 pairwise comparisons per example per head per layer.</p>
+<p>The panel, the cutoff date and the standardization are all the same as before. The one difference from last week’s recurrent lab is that the window stays at <strong>fifty-two weeks</strong> throughout, because a long window is where attention is supposed to earn its keep. If direct paths to distant weeks are worth anything, a full year of history is where we should see it.</p>
+<p>That choice is also why this lab is slow. Attention compares every position with every other position, so the cost grows with the <em>square</em> of the window. With fifty-two weeks, that comes to two thousand seven hundred and four comparisons for each example, in each head, in each layer.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-1-positional-encoding-before-the-model" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="step-1-positional-encoding-before-the-model"><span class="header-section-number">10.3</span> Step 1 — Positional encoding, before the model</h2>
-<p>Attention computes a <strong>weighted average</strong> over positions. Averaging does not care about order: shuffle the input and every attention output is unchanged.</p>
+<p>Attention computes a <strong>weighted average</strong> over positions. Averaging does not care about order: shuffle the input and each week’s attention output is unchanged, only moved along with its week.</p>
 <p>So position has to be added to the input itself. The standard device is a set of sinusoids of different frequencies.</p>
-<div id="1b8af441" class="cell" data-execution_count="2">
+<div id="e5ae6370" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sinusoidal(seq_len, d_model):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    pe <span class="op">=</span> torch.zeros(seq_len, d_model)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    pos <span class="op">=</span> torch.arange(seq_len).unsqueeze(<span class="dv">1</span>).<span class="bu">float</span>()</span>
@@ -507,10 +513,10 @@ Walkthrough
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Start with the problem, because the solution makes no sense without it.</p>
-<p>Attention computes a <strong>weighted average</strong> over positions. And an average does not care about order — reverse the sequence, shuffle it, deal it like a deck of cards, and every attention output is <strong>identical</strong>. The mechanism is permutation-invariant by construction.</p>
-<p>That is a catastrophe for forecasting. “Sales were 3,000 last week and 9,000 a year ago” and “sales were 9,000 last week and 3,000 a year ago” are the same bag of numbers and completely different futures.</p>
-<p>So position has to be put into the input itself, before attention ever sees it. The standard device is a set of sinusoids at different frequencies.</p>
+<p>Let’s start with the problem, because the solution makes no sense without it.</p>
+<p>Attention computes a <strong>weighted average</strong> over positions, and an average doesn’t care about order. Reverse the sequence, shuffle it, or deal it out like a deck of cards, and each week’s attention output stays exactly the same. It simply moves along with its week. The technical term for that is permutation-equivariant, and the mechanism is built that way.</p>
+<p>Our model reads its forecast from the last position, so it always knows which week is the most recent. Everything before that week is a bag. For forecasting, that’s a catastrophe. Picture two histories. In the first, sales were three thousand two weeks ago and nine thousand a year ago. In the second, sales were nine thousand two weeks ago and three thousand a year ago. Those are the same bag of numbers, and they point to completely different futures.</p>
+<p>So position has to be put into the input itself, before attention ever sees it. The standard way to do that is with a set of sine and cosine waves at different frequencies.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -524,17 +530,17 @@ Try it
 
 </div>
 </div>
-<p>Pause on the heat map and check two properties before I name them.</p>
-<p><strong>One: every column is distinct.</strong> Each week has its own signature down the 64 dimensions, so the model can tell position 3 from position 47.</p>
-<p><strong>Two, and this is the part people miss: nearby columns look similar.</strong> Week 20 and week 21 have almost the same pattern; week 20 and week 50 do not. That means the encoding carries <em>relative</em> distance, not just an arbitrary label per slot. A model can learn “about four weeks apart” as a concept rather than memorizing every pair of indices — which is what makes the scheme work at positions it never saw in training.</p>
-<p>That is why sinusoids rather than, say, just numbering the weeks 1 to 52.</p>
+<p>Pause the video on the heat map, and check two properties for yourself before I name them.</p>
+<p>The first property is that every column is distinct. Each week has its own signature running down the sixty-four dimensions, so the model can tell position three from position forty-seven.</p>
+<p>The second, which people miss, is that nearby columns look similar. Week twenty and week twenty-one have almost the same pattern, while week twenty and week fifty don’t. That means the encoding carries the <em>relative</em> distance between weeks, not just an arbitrary label for each slot. So a model can learn “about four weeks apart” as a single idea, wherever that pair of weeks falls in the window, rather than memorizing every pair of positions.</p>
+<p>That’s why we use sine and cosine waves rather than, say, just numbering the weeks from one to fifty-two.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-2-build-the-encoder" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="step-2-build-the-encoder"><span class="header-section-number">10.4</span> Step 2 — Build the encoder</h2>
-<div id="3df51739" class="cell" data-execution_count="3">
+<div id="e2f7c20d" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TransformerForecaster(nn.Module):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, n_channels<span class="op">=</span><span class="dv">4</span>, d_model<span class="op">=</span><span class="dv">64</span>, nhead<span class="op">=</span><span class="dv">4</span>, layers<span class="op">=</span><span class="dv">2</span>, use_pe<span class="op">=</span><span class="va">True</span>):</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
@@ -588,10 +594,10 @@ Walkthrough
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The whole architecture is four objects: a linear layer lifting 4 channels to 64 dimensions, the positional encoding, two <code>TransformerEncoderLayer</code>s, and a linear head reading the final position.</p>
-<p><strong>That line is the subject of the lab.</strong> One addition. Everything else in this class is supplied by PyTorch.</p>
+<p>The whole architecture is four objects. There’s a linear layer that lifts the four input channels up to sixty-four dimensions, then the positional encoding, then two <code>TransformerEncoderLayer</code>s, and finally a linear head that reads the last position.</p>
+<p>That line is what this whole lab is about. It’s a <strong>single addition</strong>, and everything else in this class is supplied by PyTorch.</p>
 <pre><code>Transformer — 67,329 parameters, test RMSE 1,013</code></pre>
-<p>Sixty-seven thousand parameters. Hold that against last week: the vanilla RNN had <strong>4,545</strong> and scored 805. So attention arrives with <strong>fifteen times</strong> the parameters of the model it needs to beat.</p>
+<p>That’s sixty-seven thousand parameters. Hold that against last week, when the vanilla RNN had <strong>four thousand five hundred forty-five</strong> and scored eight-oh-five. So attention arrives with roughly <strong>fifteen times</strong> the parameters of the model it has to beat.</p>
 </div>
 </div>
 </div>
@@ -599,7 +605,7 @@ Walkthrough
 <section id="step-3-delete-the-line" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="step-3-delete-the-line"><span class="header-section-number">10.5</span> Step 3 — Delete the line</h2>
 <p>Same model, same data, same seeds — <code>use_pe=False</code> removes the single addition in <code>forward</code>.</p>
-<div id="3277ce02" class="cell" data-execution_count="4">
+<div id="7200a57f" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> use_pe <span class="kw">in</span> (<span class="va">True</span>, <span class="va">False</span>):</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    runs <span class="op">=</span> [train(use_pe, s)[<span class="dv">0</span>] <span class="cf">for</span> s <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>)]</span>
@@ -618,13 +624,13 @@ Nothing raised an exception
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The model without positional encoding trained happily, converged, and returned forecasts. It was simply working from an <strong>unordered bag of 52 weeks</strong> — it could not tell last week from a year ago.</p>
+<p>The model without positional encoding trained happily, converged, and returned forecasts. It still knew which week was most recent, because it reads its forecast from the last position, but it saw the other 51 as an <strong>unordered bag</strong> — it could not tell two weeks ago from a year ago.</p>
 <p>Compare the gap against the run-to-run spread in the <code>sd</code> column. This is not noise.</p>
 <p><code>nn.TransformerEncoderLayer</code> gives you attention, residuals, layer norm and the feed-forward sublayer. It does <strong>not</strong> give you position. That is yours to add, and nothing checks that you did.</p>
 </div>
 </div>
 <p><strong>Your turn:</strong> express the penalty as a percentage of the with-encoding RMSE.</p>
-<div id="7012089d" class="cell" data-execution_count="5">
+<div id="120b9726" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in ----</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># df = pd.DataFrame(rows)</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># penalty = ___ - ___</span></span>
@@ -644,16 +650,16 @@ Walkthrough
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Same model, same data, same two seeds. <code>use_pe=False</code> removes that one addition in <code>forward</code> and changes nothing else.</p>
+<p>It’s the same model, the same data and the same two seeds. Setting <code>use_pe=False</code> removes that one addition in <code>forward</code>, and it changes nothing else.</p>
 <pre><code>positional encoding  mean  sd         runs
                 yes   990  23  [1013, 967]
                  no  1282   8 [1290, 1274]</code></pre>
-<p><strong>292 RMSE.</strong> About 29% worse, from deleting one line.</p>
-<p>And now the sentence I want you to take out of this course, never mind this lab: <strong>nothing raised an exception.</strong></p>
-<p>The model without positional encoding trained for thirty epochs. The loss went down. It converged. It returned forecasts in the right units, in the right shape, with a plausible RMSE that is better than the seasonal-naive benchmark of 2,152. If you had no comparison to make, you would ship it.</p>
-<p>What it was actually doing is working from an <strong>unordered bag of 52 weeks.</strong> It could not distinguish last week from a year ago. It knew what the year contained and nothing about when.</p>
-<p>Look at the <code>sd</code> column before anyone asks. The two conditions have spreads of 23 and 8 against a gap of 292 — twelve to thirty-six times the noise. By the standard Lab 7 set, this is about as unambiguous as a result gets.</p>
-<p>The practical warning: <code>nn.TransformerEncoderLayer</code> hands you attention, residual connections, layer normalization and the feed-forward sublayer. It does <strong>not</strong> hand you position, there is no default, and nothing checks that you added it. In a language model you would notice, because the output would be word salad. In a forecaster the output is a number, and numbers always look fine.</p>
+<p>The gap is <strong>two hundred ninety-two</strong> in RMSE. That’s about twenty-nine percent worse, from deleting one line.</p>
+<p>And now here’s the sentence I want you to take out of this course, never mind this lab: <strong>nothing raised an exception.</strong></p>
+<p>The model without positional encoding trained for thirty epochs. Its loss went down, and it converged. It returned forecasts in the right units and the right shape, with a plausible RMSE that even beats the seasonal-naive benchmark of twenty-one fifty-two. If you had nothing to compare it with, you would ship it.</p>
+<p>What it was actually doing was reading last week plus an <strong>unordered bag of the other fifty-one</strong>. It couldn’t tell two weeks ago from a year ago. It knew what the year contained, and nothing about when.</p>
+<p>Now, look at the <code>sd</code> column before you ask whether this is noise. The two conditions have spreads of twenty-three and eight, against a gap of two hundred ninety-two, so the gap is twelve to thirty-six times the noise. Lab 7, where you trained your first network, taught you that a gap smaller than the run-to-run spread isn’t evidence. This one is about as clear as a result gets.</p>
+<p>Here’s the practical warning. <code>nn.TransformerEncoderLayer</code> hands you attention, the residual connections, layer normalization and the feed-forward sublayer. It does <strong>not</strong> hand you position. There’s no default for it, and nothing checks that you added it. In a language model you would notice, because the output would be word salad. In a forecaster the output is a number, and numbers always look fine.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -667,27 +673,27 @@ Try it
 
 </div>
 </div>
-<p>Fill in the blank and express the penalty as a percentage. You should get 292 RMSE, 29% worse.</p>
+<p>Now pause the video, fill in the blank, and express the penalty as a percentage of the RMSE with the encoding. You should get two hundred ninety-two in RMSE, which is twenty-nine percent worse.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-4-where-attention-lands" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="step-4-where-attention-lands"><span class="header-section-number">10.6</span> Step 4 — Where attention lands</h2>
-<div id="292069c4" class="cell" data-execution_count="6">
+<div id="b4fd7324" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>board <span class="op">=</span> {</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LASSO, 46 features (HW4)"</span>: <span class="dv">744</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"XGBoost (HW4)"</span>: <span class="dv">781</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Vanilla RNN (Lab 9 Pt 1)"</span>: <span class="dv">805</span>,</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LSTM (Lab 9 Pt 1)"</span>: <span class="dv">998</span>,</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Transformer (today)"</span>: <span class="bu">round</span>(np.mean([r <span class="cf">for</span> r <span class="kw">in</span> rows[<span class="dv">0</span>][<span class="st">"runs"</span>]])),</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1D CNN (Lab 8)"</span>: <span class="dv">1032</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"1D CNN (Lab 8, 26-week window)"</span>: <span class="dv">1032</span>,</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Seasonal naive"</span>: <span class="dv">2152</span>,</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.Series(board).sort_values().to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The Transformer beats the CNN and lands level with the LSTM, on roughly <strong>fifteen times</strong> the parameters of the RNN that beat both.</p>
-<p><strong>Every advantage attention has is an advantage at scale.</strong> Parallel computation across positions matters when a sequence is thousands of steps and a corpus is billions of tokens. Direct long-range paths matter when the signal genuinely sits far back. Neither describes 5,900 windows of weekly retail demand.</p>
+<p><strong>Every advantage attention has is an advantage at scale.</strong> Parallel computation across positions matters when a sequence is thousands of steps and a corpus is billions of tokens. Direct long-range paths matter when the signal genuinely sits far back. Neither describes 5,160 training windows of weekly retail demand.</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
@@ -701,17 +707,18 @@ Walkthrough
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre><code>LASSO, 46 features (HW4)     744
-XGBoost (HW4)                781
-Vanilla RNN (Lab 9 Pt 1)     805
-Transformer (today)          990
-LSTM (Lab 9 Pt 1)            998
-1D CNN (Lab 8)              1032
-Seasonal naive              2152</code></pre>
-<p>Read it honestly. The Transformer beats the CNN. It <strong>ties the LSTM</strong> — 990 against 998, a gap of 8 when the run-to-run spread is 23, so those two are indistinguishable. And it loses to the vanilla RNN by 185, on <strong>fifteen times</strong> the parameters.</p>
-<p>Nothing here is a failed implementation. This is the architecture working correctly on a problem it was not designed for. And that is the point worth carrying. <strong>Every advantage attention has is an advantage at scale.</strong></p>
-<p>Parallel computation across positions is transformative when your sequence is thousands of steps and your corpus is billions of tokens — an RNN has to walk the sequence one step at a time, and a Transformer does not. Direct paths between distant positions matter when the signal genuinely sits far back and must survive the journey.</p>
-<p>Neither describes 5,160 training windows of weekly retail demand, where the answer is mostly in the last few weeks. You are paying for a mechanism whose benefits do not exist at this size, with parameters that have to be estimated from data you do not have.</p>
+<pre><code>LASSO, 46 features (HW4)           744
+XGBoost (HW4)                      781
+Vanilla RNN (Lab 9 Pt 1)           805
+Transformer (today)                990
+LSTM (Lab 9 Pt 1)                  998
+1D CNN (Lab 8, 26-week window)    1032
+Seasonal naive                    2152</code></pre>
+<p>Let’s read it honestly. The Transformer beats the 1D CNN from Lab 8, which read twenty-six-week windows. It <strong>ties the LSTM</strong>: nine ninety against nine ninety-eight is a gap of eight, while the run-to-run spread is twenty-three, so you can’t tell those two apart. And it loses to the vanilla RNN by one hundred eighty-five, with roughly <strong>fifteen times</strong> as many parameters.</p>
+<p>Remember, too, that last week’s lead of the RNN over the LSTM was measured at this same thirty-epoch budget. When both were trained for a hundred epochs, on twenty-six-week windows, they tied.</p>
+<p>None of this is a failed implementation. It’s the architecture working correctly on a problem it wasn’t designed for. And that’s the point worth carrying away. <strong>Every advantage attention has is an advantage at scale.</strong></p>
+<p>Parallel computation across positions is transformative when your sequence is thousands of steps long and your training data runs to billions of tokens. An RNN has to walk the sequence one step at a time, and a Transformer doesn’t. Direct paths between distant positions matter when the signal genuinely sits far back and has to survive the trip.</p>
+<p>Neither of those describes five thousand one hundred sixty training windows of weekly retail demand, where the answer is mostly in the last few weeks. You’re paying for a mechanism whose benefits don’t exist at this size, with parameters that have to be estimated from data you don’t have.</p>
 </div>
 </div>
 </div>
@@ -750,13 +757,13 @@ Try it
 
 </div>
 </div>
-<p>Three questions for the board.</p>
-<p><strong>The missing line.</strong> You have now met four failures that produce a plausible number and no error: <code>KFold</code> on a time series, a forgotten <code>zero_grad()</code>, a transposed axis, and a missing positional encoding. What do they have in common, and what single practice would have caught all four?</p>
-<p>valid program that means something other than what you intended. Types cannot catch that. Only a benchmark you trust, computed on held-out time, can — which is why the seasonal-naive row has been on every scoreboard since Lecture 1.*</p>
-<p><strong>The architecture.</strong> Describe a forecasting problem where you would expect the Transformer to beat everything else here. Be specific about two things: sequence length and data volume.</p>
-<p><strong>For Homework 5.</strong> Part 2 asks you to fit all three sequence models and explain the ranking. You have now seen it. What the lab does not answer is whether the ranking would survive on a different series — name one property of a series that would most likely flip it.</p>
-<p>And one closing thought that is worth more than the ranking. Everything you have built in the last four weeks — feedforward, convolutional, recurrent, attention — lost to a 46-coefficient LASSO from Homework 4. That is not an argument against neural networks. It is an argument about <strong>matching the model to the problem</strong>: 5,900 overlapping windows of weekly retail demand is not the regime any of these architectures was designed for, and the honest thing to do is say so and pick the model that fits the data you actually have.</p>
-<p>That is the argument Lecture 13 makes with the whole course’s scoreboard in front of it.</p>
+<p>Here are three questions to work through on your own before you go.</p>
+<p>The first is about the missing line. You’ve now met four failures that produce a plausible number and no error. The first was using <code>KFold</code> on a time series, back in Lecture 1. Then came a forgotten <code>zero_grad()</code> in Lab 7, a reshape where a transpose belonged in Lab 8, and today, a missing positional encoding. What do they have in common, and what single practice would have caught all four?</p>
+<p>Here’s the answer I’d steer you toward. None of them is a coding error. Each one is a valid program that means something other than what you intended, and no type check can catch that. Only a benchmark you trust, computed on held-out time, can catch it, and that’s why the seasonal-naive row has been on every scoreboard since Lecture 1.</p>
+<p>The second question is about the architecture. Describe a forecasting problem where you’d expect the Transformer to beat everything else here. Be specific about two things: how long the sequences are, and how much data there is.</p>
+<p>The third question looks ahead to Homework 5. Part 2 of that homework asks you to fit all three sequence models and explain the ranking, and you’ve now seen that ranking. What this lab doesn’t answer is whether the ranking would survive on a different series. So name one property of a series that would most likely flip it.</p>
+<p>I’ll close with one thought that’s worth more than the ranking. Everything you’ve built in the last four weeks, the feedforward network, the convolutional one, the recurrent ones and now attention, lost to a LASSO with forty-six coefficients from Homework 4. That isn’t an argument against neural networks. It’s an argument about <strong>matching the model to the problem</strong>. Five thousand one hundred sixty overlapping windows of weekly retail demand aren’t the conditions any of these architectures was designed for, and the honest thing to do is to say so, and to pick the model that fits the data you actually have.</p>
+<p>That’s the argument Lecture 13, the synthesis at the end of the course, makes with the whole course’s scoreboard in front of it.</p>
 </div>
 </div>
 </div>

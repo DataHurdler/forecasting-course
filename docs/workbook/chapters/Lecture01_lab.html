@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -405,7 +411,7 @@ window.Quarto = {
 <section id="setup" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">1.2</span> Setup</h2>
 <p>Nothing to fill in here — run it and move on.</p>
-<div id="6d474745" class="cell" data-execution_count="1">
+<div id="936a9613" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -444,7 +450,7 @@ window.Quarto = {
 <section id="step-1-look-at-it-first" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="step-1-look-at-it-first"><span class="header-section-number">1.3</span> Step 1 — Look at it first</h2>
 <p>Never fit anything before you have seen the series.</p>
-<div id="f2e6432c" class="cell" data-execution_count="2">
+<div id="681bcf60" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">3.5</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ax.plot(train.index, train.values, label<span class="op">=</span><span class="st">"train"</span>, lw<span class="op">=</span><span class="fl">1.4</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ax.plot(test.index, test.values, label<span class="op">=</span><span class="st">"test (held out)"</span>, lw<span class="op">=</span><span class="fl">1.4</span>)</span>
@@ -465,8 +471,8 @@ Walkthrough
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Never fit anything before you’ve looked at the series. This takes ten seconds and it will save you an hour.</p>
-<p>Two things. First, the level roughly doubles across five years — this store’s household aisle is growing, and growing substantially. Second, and this is the one to hold onto: <strong>the level is still moving at the end of the training window.</strong> It hasn’t flattened out. Whatever we fit has to say something about where the level goes next.</p>
+<p>Never fit anything before you’ve looked at the series. It takes ten seconds, and it’ll save you an hour.</p>
+<p>There are two things to see. First, the level roughly doubles across five years, so this store’s household aisle is growing, and growing substantially. Second, and this is the one to hold on to, the level is <strong>still moving</strong> at the end of the training window. It hasn’t flattened out. Whatever we fit has to say something about where the level goes next.</p>
 <p>That single observation is the whole lab. Everything that happens in the next twenty minutes is a consequence of the level moving.</p>
 </div>
 </div>
@@ -475,7 +481,7 @@ Walkthrough
 <section id="step-2-establish-the-benchmark" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="step-2-establish-the-benchmark"><span class="header-section-number">1.4</span> Step 2 — Establish the benchmark</h2>
 <p>Before any model, the thing to beat. <strong>Seasonal naive</strong> says: this week next year looks like this week last year.</p>
-<div id="6c080e24" class="cell" data-execution_count="3">
+<div id="3408d0c3" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rmse(actual, pred):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(np.sqrt(np.mean((np.asarray(actual) <span class="op">-</span> np.asarray(pred)) <span class="op">**</span> <span class="dv">2</span>)))</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -501,10 +507,10 @@ Walkthrough
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Before any model, the thing to beat.</p>
-<p>Seasonal naive says: this week next year looks like this week last year. That’s it. One line — <code>y.shift(52)</code>. No parameters, no fitting, no estimation.</p>
+<p>Before any model, we need the thing to beat.</p>
+<p>Seasonal naive says that this week next year looks like this week last year, and that’s all it says. It’s one line, <code>y.shift(52)</code>, with no parameters, no fitting and no estimation.</p>
 <pre><code>Seasonal naive  RMSE 973</code></pre>
-<p>Nine hundred and seventy-three. Remember that number, because everything from here is measured against it. If a model can’t beat 973, it does not deserve to be in production no matter how sophisticated it is.</p>
+<p>That’s nine seventy-three. Remember that number, because everything from here on is measured against it. If a model can’t beat nine seventy-three, it doesn’t deserve to be in production, no matter how sophisticated it is.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -518,8 +524,8 @@ Try it
 
 </div>
 </div>
-<p>Pause here. Before you run anything else, write down a number — an actual number, on paper or in a comment. What RMSE do you think a proper exponential smoothing model will get on this series?</p>
-<p>I’m asking you to commit because in Step 4 you’re going to check it, and the gap between what you expected and what happened is worth more to you than the result itself. Guessing privately and then quietly adjusting is not the same exercise. Write it down. Then come back.</p>
+<p>Pause the video here. Before you run anything else, write down a number, an actual number, on paper or in a comment. What RMSE do you think a proper exponential smoothing model will get on this series?</p>
+<p>I’m asking you to commit, because in Step 4 you’re going to check it, and the gap between what you expected and what happened is worth more to you than the result itself. Guessing privately and then quietly adjusting isn’t the same exercise. Write it down, and then come back.</p>
 </div>
 </div>
 </div>
@@ -527,7 +533,7 @@ Try it
 <section id="step-3-fit-the-three-models" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="step-3-fit-the-three-models"><span class="header-section-number">1.5</span> Step 3 — Fit the three models</h2>
 <p>All three calls come straight from Lecture 1. Run this, then <strong>predict the ordering before you look at Step 4</strong> — write your guess down.</p>
-<div id="4f7ef5be" class="cell" data-execution_count="4">
+<div id="9d0be955" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SES — level only.</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ses_fit <span class="op">=</span> SimpleExpSmoothing(train).fit()</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>results[<span class="st">"SES"</span>] <span class="op">=</span> (rmse(test, ses_fit.forecast(N_TEST)),</span>
@@ -570,10 +576,10 @@ Walkthrough
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><em>(Screen: run the three-model cell. It takes a few seconds — Holt-Winters is estimating 52 seasonal indices.)</em></p>
-<p>Three models, three lines, all straight from Lecture 1. SES — level only. No trend, no seasonality. The simplest thing that could work.</p>
-<p>Holt — level plus trend. Undamped for now; we come back to that in Step 5, and the fact that I’m flagging it should tell you something. Holt-Winters — level, trend, and seasonality, additive, period 52.</p>
-<p>One constraint worth respecting. Holt-Winters estimates a seasonal index for every one of the 52 weeks, and it needs two full cycles — 104 observations — just to initialize. You have 225 training weeks, so you’re fine. You will not always be fine. When you get to a series with three years of weekly data and you’re wondering why Holt-Winters won’t fit, this is why.</p>
+<p><em>(Run the three-model cell. It takes a few seconds, because Holt-Winters is estimating fifty-two seasonal indices.)</em> Here are three models in three lines, all straight from Lecture 1.</p>
+<p>The first is SES, which tracks the level only, with no trend and no seasonality. It’s the simplest thing that could work.</p>
+<p>The second is Holt, which adds a trend to the level. It’s undamped for now. We come back to that in Step 5, and the fact that I’m flagging it should tell you something. The third is Holt-Winters, with level, trend and seasonality, all additive, and a period of fifty-two.</p>
+<p>There’s one constraint worth respecting here. Holt-Winters estimates a seasonal index for every one of the fifty-two weeks, and it needs two full cycles, a hundred and four observations, just to initialize. You have two hundred twenty-five training weeks, so you’re fine. You won’t always be fine. When you get to a series with three years of weekly data, and you’re wondering why Holt-Winters won’t fit, this is why.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -587,20 +593,20 @@ Try it
 
 </div>
 </div>
-<p>Before you scroll to Step 4: predict the ordering. Which of these three wins, which comes last? Write it down next to your number from Step 2.</p>
-<p>Most people rank them by sophistication — Holt-Winters first, because it models the most. See whether you did.</p>
+<p>Before you scroll to Step 4, pause and predict the ordering. Which of these three wins, and which comes last? Write it down next to your number from Step 2.</p>
+<p>Most people rank them by sophistication, with Holt-Winters first because it models the most. See whether you did.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-4-compare-honestly" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="step-4-compare-honestly"><span class="header-section-number">1.6</span> Step 4 — Compare honestly</h2>
-<div id="bc0f46ee" class="cell" data-execution_count="5">
+<div id="676d358d" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tbl <span class="op">=</span> (pd.DataFrame(results, index<span class="op">=</span>[<span class="st">"RMSE"</span>, <span class="st">"MAE"</span>]).T</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>         .sort_values(<span class="st">"RMSE"</span>).<span class="bu">round</span>(<span class="dv">0</span>).astype(<span class="bu">int</span>))</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tbl.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><strong>Stop before reading on:</strong> did any model beat the benchmark? By how much? And was it the model you expected in Step 2?</p>
+<p><strong>Stop before reading on:</strong> did any model beat the benchmark? By how much? And was it the model you expected in Step 3?</p>
 <p><em>In the room:</em> say your answer to the person next to you, and make them say theirs.<br>
 <em>On your own:</em> score yourself against what you already wrote down. Scroll back to the RMSE number from Step 2 and the ordering from Step 3, and write two lines in a comment:</p>
 <pre><code># guess ____, actual ____, off by ____
@@ -624,11 +630,11 @@ SES              427   352
 Holt-Winters     885   814
 Seasonal naive   973   848
 Holt            1166  1029</code></pre>
-<p>Read that from the bottom.</p>
-<p><strong>Holt is last.</strong> Eleven sixty-six. Worse than the benchmark — worse than shifting the series back a year and calling it a day. Holt is the model that adds a trend to SES, and this series has an obvious trend. It should have helped. It made things twenty percent worse than doing nothing.</p>
-<p><strong>Holt-Winters is third.</strong> Eight eighty-five. It beats the benchmark, but only just, and it loses badly to a model with no trend and no seasonality in it at all. This is the most sophisticated thing on the table and it’s mid.</p>
-<p><strong>SES wins, and it isn’t close.</strong> Four twenty-seven against a benchmark of 973 — less than half the error. The simplest model on the list, the one that only tracks the level, beat everything.</p>
-<p>Now compare that to what you wrote down. If you predicted Holt-Winters would win because it models the most structure, you are in good company and you have just learned the most useful thing in this lab: <strong>more structure is not more accuracy.</strong> Every parameter Holt-Winters estimates is a parameter that can be estimated badly, and 52 seasonal indices from 225 observations is a lot of estimating.</p>
+<p>Let’s read it from the bottom up.</p>
+<p>Holt is last, at eleven sixty-six. That’s worse than the benchmark, worse than shifting the series back a year and calling it a day. Holt is the model that adds a trend to SES, and this series has an obvious trend, so it should have helped. Instead, it made things twenty percent worse than doing nothing.</p>
+<p>Holt-Winters is third. It’s eight eighty-five here, but you may see eight seventy-five, because this one fit depends on the optimizer and the platform. Either way it beats the benchmark, but only just, and it loses badly to a model with no trend and no seasonality in it at all. This is the most sophisticated thing on the table, and it’s mid.</p>
+<p>And SES wins, and it isn’t close. It’s four twenty-seven against a benchmark of nine seventy-three, which is less than half the error. The simplest model on the list, the one that only tracks the level, beat everything.</p>
+<p>Now compare that with what you wrote down. If you predicted Holt-Winters would win because it models the most structure, you’re in good company, and you’ve just learned the most useful thing in this lab: <strong>more structure is not more accuracy.</strong> Every parameter Holt-Winters estimates is a parameter that can be estimated badly, and fifty-two seasonal indices from two hundred twenty-five observations is a lot of estimating.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -642,13 +648,9 @@ Try it
 
 </div>
 </div>
-<p>Pause and answer these in the discussion thread for Week 1:</p>
-<ol type="1">
-<li>Did any model beat the benchmark, and by how much?</li>
-<li>Was the winner the model you predicted in Step 3?</li>
-<li>Holt is worse than doing nothing. Before you watch Step 5 — what’s your hypothesis for why?</li>
-</ol>
-<p>Post before you continue. The next step gives away the answer to number three, and the guess is worth more than the answer.</p>
+<p>Pause the video, and do two things. First, score yourself in writing. Scroll back to the RMSE you wrote down in Step 2 and the ordering from Step 3, and write two lines in a comment. In the first line, put your guess, the actual number, and how far off you were. In the second, say whether your ordering was right, and if it wasn’t, which model you misplaced first.</p>
+<p>Then answer three questions in the discussion thread for Week 1. The first is whether any model beat the benchmark, and by how much. The second is whether the winner was the model you predicted in Step 3. And the third is about Holt, which did worse than doing nothing. Before you watch Step 5, what’s your hypothesis for why?</p>
+<p>Post before you continue. The next step gives away the answer to the third question, and your guess is worth more than the answer.</p>
 </div>
 </div>
 </div>
@@ -656,7 +658,7 @@ Try it
 <section id="step-5-break-it-then-fix-it" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="step-5-break-it-then-fix-it"><span class="header-section-number">1.7</span> Step 5 — Break it, then fix it</h2>
 <p>Look at where Holt’s forecast goes.</p>
-<div id="cb57f2de" class="cell" data-execution_count="6">
+<div id="585193b9" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">3.5</span>))</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>ax.plot(test.index, test.values, label<span class="op">=</span><span class="st">"actual"</span>, lw<span class="op">=</span><span class="fl">1.6</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ax.plot(test.index, ses_fit.forecast(N_TEST), label<span class="op">=</span><span class="st">"SES"</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
@@ -665,7 +667,7 @@ Try it
 </div>
 <p>Lecture 1 warned that undamped linear extrapolation gets unrealistic past about six periods. You are forecasting <strong>52</strong>.</p>
 <p><strong>Your turn:</strong> refit Holt with a damped trend and add it to the table. One keyword argument.</p>
-<div id="1e860c6d" class="cell" data-execution_count="7">
+<div id="6f13e776" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in the one keyword argument ----</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># holt_damped = Holt(train, ___).fit()             # &lt;- damped_trend=True</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
@@ -676,7 +678,7 @@ Try it
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#         .sort_values("RMSE").round(0).astype(int).to_string())</span></span>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"estimated phi: {holt_damped.params['damping_trend']:.3f}")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Report the value of <span class="math inline">\(\phi\)</span>. What does it mean that it came out below 1?</p>
+<p>Report the value of <span class="math inline">\(\phi\)</span> — then check it against the range statsmodels searches, which is <span class="math inline">\(0.8 \le \phi \le 0.995\)</span>. If yours reads exactly 0.800, the optimizer stopped at the edge of that range: it wanted <em>more</em> damping than it was allowed. That is the bound talking, not an estimate. Now compare the damped model’s RMSE with SES’s. What does that suggest the damped trend is actually doing?</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
@@ -691,9 +693,9 @@ Walkthrough
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Here’s what went wrong. Look at where Holt’s forecast goes.</p>
-<p>That’s a straight line, and it does not stop. Holt estimated a positive trend from the training data — correctly, the series <em>was</em> growing — and then extrapolated it linearly for fifty-two consecutive weeks. By the end of the horizon it’s forecasting a level the store has never reached.</p>
-<p>Lecture 1 warned that undamped linear extrapolation stops being credible after about six periods. You are forecasting fifty-two. The model isn’t wrong about the trend; it’s wrong about the trend continuing forever.</p>
-<p>Meanwhile SES, the dashed flat line, just says “about here” — and about-here turns out to be a much better guess than a confident straight line pointed at the ceiling.</p>
+<p>That’s a straight line, and it doesn’t stop. Holt estimated a positive trend from the training data, and it was right to, because the series <em>was</em> growing. Then it extrapolated that trend in a straight line for fifty-two consecutive weeks. By the end of the horizon, it’s forecasting a level the store has never reached.</p>
+<p>Lecture 1 warned, on the slide about Holt’s method, that undamped linear extrapolation stops being credible after about six periods. You’re forecasting fifty-two. The model isn’t wrong about the trend. It’s wrong about the trend continuing forever.</p>
+<p>Meanwhile SES, the dashed flat line, just says “about here.” And “about here” turns out to be a much better guess than a confident straight line pointed at the ceiling.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -707,15 +709,17 @@ Try it
 
 </div>
 </div>
-<p>Your turn, and it’s genuinely one keyword argument. Uncomment the block and fill in the blank:</p>
+<p>Now it’s your turn, and it really is one keyword argument. Uncomment the block and fill in the blank:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>holt_damped <span class="op">=</span> Holt(train, damped_trend<span class="op">=</span><span class="va">True</span>).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>That’s the fix. Add it to the table, print the result, and print the estimated phi. Pause here and do it — it’s thirty seconds of typing and you’ll remember it because you typed it.</p>
+<p>That’s the fix. Add it to the table, print the result, and print the estimated phi. Pause the video here and do it. It’s thirty seconds of typing, and you’ll remember it because you typed it.</p>
 <pre><code>Holt (damped)    426   351
 SES              427   352</code></pre>
-<p>Phi comes out at <strong>0.800</strong>. Two things here, and the second one is the honest one.</p>
-<p>First: damping rescued the model completely. Eleven sixty-six down to four twenty-six. Same model, same data, same trend estimate — one parameter that says “the trend decays as you forecast further out” moved it from worst on the table to best. Phi of 0.8 means each step ahead gets eighty percent of the previous step’s trend, so the forecast bends toward flat instead of running off. That is what phi below 1 <em>means</em>, and it’s the answer to the question in the lab.</p>
-<p>Second — and don’t let this slide past — <strong>damped Holt beat SES by one unit of RMSE.</strong> Four twenty-six against four twenty-seven. That is not a win. On a different held-out year it could easily flip. If you report “the damped model is best” you’re reporting noise as a finding.</p>
-<p>What actually happened is that damped Holt and SES are the same answer arrived at two ways. Damping the trend hard enough is close to not having a trend. The honest summary is: <em>on this series, models that keep the forecast near the current level beat models that extrapolate, and the two ways of doing that tie.</em></p>
+<p>Phi comes out at <strong>zero point eight zero zero</strong>. There are three things to see here, and the last two are the honest ones.</p>
+<p>First, damping rescued the model. It went from eleven sixty-six down to four twenty-six, from worst on the table to best.</p>
+<p>Second, look hard at that phi before you interpret it. Statsmodels only searches for phi between zero point eight and zero point nine nine five, and zero point eight zero zero is the floor of that range, to the third decimal. The optimizer didn’t find eighty percent. It ran into the wall, because it wanted more damping than it was allowed. So “phi is zero point eight” is a fact about the software’s default bounds, not about this store. An estimate sitting exactly on the edge of its allowed range is the first thing to distrust in any fitted model.</p>
+<p>And it isn’t the same trend estimate, either. The undamped model carries a slope of about thirty units a week into the test year. The damped refit set its trend smoothing to zero, so its starting slope just shrank by a fifth every week, for all two hundred twenty-five training weeks, until it was effectively nothing. So the damped forecast isn’t a bending trend at all. It’s a flat line at six thousand six hundred eighty-eight units, within half a unit of SES’s flat line.</p>
+<p>Third, and don’t let this slide past, <strong>damped Holt beat SES by one unit of RMSE</strong>, four twenty-six against four twenty-seven. That isn’t a win, and now you know why. They’re the same forecast. If you report that the damped model is best, you’re reporting noise as a finding.</p>
+<p>So here’s the honest summary. On this series, models that keep the forecast near the current level beat models that extrapolate, and the damped model got there by switching its trend off.</p>
 </div>
 </div>
 </div>
@@ -723,7 +727,7 @@ SES              427   352</code></pre>
 <section id="step-6-same-store.-different-aisle.-opposite-answer." class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="step-6-same-store.-different-aisle.-opposite-answer."><span class="header-section-number">1.8</span> Step 6 — Same store. Different aisle. Opposite answer.</h2>
 <p>Change one word — <code>HOUSEHOLD</code> becomes <code>FOODS</code>. Same store, same code, same horizon.</p>
-<div id="bbd3bc97" class="cell" data-execution_count="8">
+<div id="0a9db8c2" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> get_series(<span class="st">"TX_1"</span>, <span class="st">"FOODS"</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>train2, test2 <span class="op">=</span> y2.iloc[:<span class="op">-</span>N_TEST], y2.iloc[<span class="op">-</span>N_TEST:]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -749,15 +753,15 @@ Walkthrough
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Change one word. <code>HOUSEHOLD</code> becomes <code>FOODS</code>. Same store, same code, same horizon, same fifty-two weeks held out.</p>
-<pre><code>TX_1 FOODS   seasonal naive RMSE 1308
-TX_1 FOODS   SES            RMSE 1474</code></pre>
+<p>Now change one word: <code>HOUSEHOLD</code> becomes <code>FOODS</code>. It’s the same store, the same code, the same horizon, and the same fifty-two weeks held out.</p>
+<pre><code>TX_1 FOODS   seasonal naive RMSE 1,308
+TX_1 FOODS   SES            RMSE 1,474</code></pre>
 <p>The ranking flips.</p>
-<p>On the household aisle, SES beat the benchmark by more than half. On the food aisle of the same store, the benchmark wins and SES is about thirteen percent worse. Nothing changed except which shelf we’re looking at.</p>
-<p>So what’s different? It isn’t the store. It isn’t the method — the code is character-for-character identical apart from one string.</p>
-<p>It’s visible in one number. For household, the test year sits about <strong>fifteen percent above</strong> the year before it. The level moved, so seasonal naive carried a stale level forward and lost badly — and a method that tracks the level won.</p>
-<p>For foods, the level barely moved — about <strong>one and a half percent down</strong>. When the level doesn’t move, last year is an excellent guess, and there’s nothing for a level-tracking model to add. <strong>It is not the store, and it is not the method. It is whether the level moved.</strong></p>
-<p>That’s the sentence to leave with. And notice what it does to the claim we opened with — “always beat a benchmark first” isn’t process hygiene. It’s the only thing that told us the answer was different on these two series. If you’d fit SES on household, seen it win, and rolled it out across the store, you’d have shipped a model that’s thirteen percent worse than doing nothing on the food aisle, and nothing in your workflow would have told you.</p>
+<p>On the household aisle, SES cut the benchmark’s error by more than half. On the food aisle of the same store, the benchmark wins, and SES is about thirteen percent worse. Nothing changed except which shelf we’re looking at.</p>
+<p>So what’s different? It isn’t the store. It isn’t the method either, because the code is identical, character for character, apart from one string.</p>
+<p>The difference shows up in one number. For household goods, the test year sits about <strong>fifteen percent above</strong> the year before it. The level moved, so seasonal naive carried a stale level forward and lost badly, and a method that tracks the level won.</p>
+<p>For foods, the level barely moved. It went about one and a half percent down. When the level doesn’t move, last year is an excellent guess, and there’s nothing for a level-tracking model to add. So it isn’t the store, and it isn’t the method. <strong>It’s whether the level moved.</strong></p>
+<p>That’s the sentence to leave with. And notice what it does to the claim we opened with. “Always beat a benchmark first” isn’t process hygiene. It’s the only thing that told us the answer was different on these two series. If you’d fit SES on household goods, seen it win, and rolled it out across the store, you’d have shipped a model that’s thirteen percent worse than doing nothing on the food aisle, and nothing in your workflow would have told you.</p>
 </div>
 </div>
 </div>
@@ -795,10 +799,10 @@ Try it
 
 </div>
 </div>
-<p>Here’s the question, and it’s the one that shows up in your job rather than in your homework.</p>
-<p>You now have two series where the best method is different. You are responsible for all thirty series in this dataset, and you have to pick <strong>one</strong> approach to run in production every month. What do you actually do — and what would you need to measure to decide?</p>
-<p>“Fit everything and pick the winner per series” is a legitimate answer. But say what it costs you: thirty model selections a month, each one a chance to overfit the held-out year; a pipeline that can silently switch methods between runs; and no single story to tell the person who asks why the forecast changed.</p>
-<p>Post your answer in the Week 1 thread before the next lecture. Two or three sentences. There isn’t a key for this one — I want to see how you reason about it, and we’ll pick it up in Lecture 2 when the methods get more complicated and the temptation gets worse. Solutions for the coded parts go up on Canvas after the deadline. See you in Lecture 2.</p>
+<p>Here’s the last question, and it’s the one that shows up in your job rather than in your homework.</p>
+<p>You now have two series where the best method is different. You’re responsible for all thirty series in this dataset, and you have to pick <strong>one</strong> approach to run in production every month. What do you actually do, and what would you need to measure to decide?</p>
+<p>“Fit everything and pick the winner per series” is a legitimate answer. But say what it costs you. It means thirty model selections a month, and each one is a chance to overfit the held-out year. It means a pipeline that can silently switch methods between runs. And it leaves you with no single story to tell the person who asks why the forecast changed.</p>
+<p>Post your answer in the Week 1 thread before the next lecture, in two or three sentences. There isn’t a key for this one. I want to see how you reason about it, and we’ll pick it up in Lecture 2, on ARIMA and VAR, when the methods get more complicated and the temptation gets worse. Solutions for the coded parts go up on Canvas after class. See you in Lecture 2.</p>
 </div>
 </div>
 </div>
@@ -806,8 +810,12 @@ Try it
 <section id="what-your-run-should-produce" class="level2" data-number="1.10">
 <h2 data-number="1.10" class="anchored" data-anchor-id="what-your-run-should-produce"><span class="header-section-number">1.10</span> What your run should produce</h2>
 <p>Your numbers will differ where a model is stochastic; these are the values this lab produces on the pinned environment.</p>
-<p>Everything the lab prints, for checking against your screen. These are deterministic; if yours differ, the data changed.</p>
+<p>Everything the lab prints, for checking against your screen. These are deterministic, with one exception: the Holt-Winters fit sits on a parameter boundary, so its row depends on the optimizer and the platform. For every other row, if yours differ, the data changed.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Quantity</th>
@@ -833,7 +841,7 @@ Try it
 </tr>
 <tr class="odd">
 <td>Holt-Winters RMSE / MAE</td>
-<td>885 / 814</td>
+<td>885 / 814 on the rendered page; 875 / 804 on Linux with the pinned versions (optimizer-dependent)</td>
 </tr>
 <tr class="even">
 <td>Holt (damped) RMSE / MAE</td>
@@ -841,7 +849,7 @@ Try it
 </tr>
 <tr class="odd">
 <td>Estimated phi</td>
-<td>0.800</td>
+<td>0.800 (statsmodels’ lower bound; the fitted trend is ≈ 0)</td>
 </tr>
 <tr class="even">
 <td>SES estimated alpha</td>
@@ -865,7 +873,7 @@ Try it
 </tr>
 </tbody>
 </table>
-<p><strong>Note for the instructor.</strong> Holt-Winters emits a <code>ConvergenceWarning</code> on this series — the optimizer does not fully converge while estimating 52 seasonal indices. The lab suppresses warnings globally in Setup, so students will not see it. It does not change the conclusion (Holt-Winters loses to SES either way), but it is a second, quieter piece of evidence for the same point: that model is being asked to estimate more than this sample supports.</p>
+<p><strong>Note for the instructor.</strong> Holt-Winters may emit a <code>ConvergenceWarning</code> on this series, depending on the platform: on Linux with the pinned versions it converges without one, to 875 / 804. The fit lands on a parameter boundary (trend and seasonal smoothing both 0), so the optimum shifts slightly from machine to machine. The lab suppresses warnings globally in Setup, so students will not see a warning either way. None of this changes the conclusion (Holt-Winters loses to SES either way), but it is a second, quieter piece of evidence for the same point: that model is being asked to estimate more than this sample supports.</p>
 
 
 </section>

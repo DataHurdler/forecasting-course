@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -403,7 +409,7 @@ window.Quarto = {
 </section>
 <section id="setup" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">12.2</span> Setup</h2>
-<div id="24a813fa" class="cell" data-execution_count="1">
+<div id="44b08f20" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -457,9 +463,9 @@ Walkthrough
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre><code>train 225 weeks, test 52 weeks | 6 Fourier coefficients standing in for 52</code></pre>
-<p>CA_1 FOODS again — the series you have been forecasting since Homework 2 — held out for a full final year.</p>
-<p>One line deserves attention. <strong>Six coefficients standing in for fifty-two.</strong> Three sine-cosine pairs describe the annual shape, rather than fifty-two weekly dummies. That is a modeling choice with a cost and a benefit: you cannot represent a one-week spike, but you have six parameters to estimate instead of fifty-two, on 225 observations. Remember it — it comes back in Step 3 as a suspect.</p>
-<p>Also note the standardization. <code>y_z</code> is the series in standard units, because the priors below — <code>Exponential(10)</code>, <code>Normal(0, 0.5)</code> — assume unit scale. Priors are not scale-free, and this is the line that makes them defensible.</p>
+<p>It’s CA_1 FOODS again, the series you’ve been forecasting since Homework 1, and this time we hold out a full final year.</p>
+<p>One line deserves your attention: <strong>six coefficients standing in for fifty-two</strong>. Three sine-cosine pairs describe the annual shape, instead of fifty-two weekly dummies. That’s a modeling choice with a cost and a benefit. You can’t represent a one-week spike, but you have six parameters to estimate instead of fifty-two, on two hundred twenty-five observations. Remember it, because it comes back in Step 3 as a suspect.</p>
+<p>Also notice the standardization. <code>y_z</code> is the series in standard units, because the priors below, an Exponential with rate ten and a Normal with standard deviation zero point five, assume unit scale. Priors aren’t scale-free, and this is the line that makes them defensible.</p>
 </div>
 </div>
 </div>
@@ -467,7 +473,7 @@ Walkthrough
 <section id="step-1-fit-it-the-obvious-way" class="level2" data-number="12.3">
 <h2 data-number="12.3" class="anchored" data-anchor-id="step-1-fit-it-the-obvious-way"><span class="header-section-number">12.3</span> Step 1 — Fit it the obvious way</h2>
 <p>The model is a drifting level plus seasonality. PyMC has a distribution for a random walk, so the natural thing is to use it.</p>
-<div id="ad6d803c" class="cell" data-execution_count="2">
+<div id="d578d7ad" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> centered:</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    sigma_level <span class="op">=</span> pm.Exponential(<span class="st">"sigma_level"</span>, <span class="fl">10.0</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    level <span class="op">=</span> pm.GaussianRandomWalk(<span class="st">"level"</span>, sigma<span class="op">=</span>sigma_level, shape<span class="op">=</span>n)</span>
@@ -497,15 +503,15 @@ Walkthrough
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The model is a drifting level plus seasonality. PyMC has a distribution for a random walk, so the obvious thing is to reach for it: <code>pm.GaussianRandomWalk</code>. It reads exactly like the maths.</p>
+<p>The model is a drifting level plus seasonality. PyMC has a distribution for a random walk, so the obvious thing is to reach for it: <code>pm.GaussianRandomWalk</code>. It reads exactly like the math.</p>
 <pre><code>R-hat        1.022   (want &lt; 1.01)
 ESS (bulk)   274     (want &gt; 400)
 divergences  0</code></pre>
-<p><strong>It did not converge</strong>, and I want you to look carefully at <em>how</em> you know.</p>
-<p>R-hat is 1.022, above the 1.01 threshold — the four chains do not agree with each other. Effective sample size is 274, below 400 — the draws are so autocorrelated that six thousand samples carry less information than a few hundred independent ones. And <strong>divergences are zero.</strong></p>
-<p>That last line matters, because divergences are the diagnostic everyone learns first, and here they are silent. The sampler never had to give up on a step; it just wandered badly. <strong>Different pathologies trip different instruments</strong> — which is precisely why you check all three, every time, rather than the one you remember.</p>
-<p>Next week you will see the mirror image: a model where R-hat and ESS both pass and forty-three divergences are the only thing objecting.</p>
-<p>And note this is <strong>not</strong> fixed by asking the sampler to try harder. <code>target_accept</code> is already at 0.95. The problem is not effort.</p>
+<p>It <strong>did not converge</strong>, and I want you to look carefully at <em>how</em> you know.</p>
+<p>R-hat is one point zero two two, above the threshold of one point zero one, which means the four chains don’t agree with each other. The effective sample size is two hundred seventy-four, below four hundred. The draws are so autocorrelated that six thousand samples carry less information than a few hundred independent ones. And the divergences are zero.</p>
+<p>That last line matters, because divergences are the diagnostic everyone learns first, and here they’re silent. The sampler never had to give up on a step. It just wandered badly. <strong>Different pathologies trip different instruments</strong>, which is precisely why you check all three, every time, rather than the one you remember.</p>
+<p>Next week, in Lab 11, Part 2, you’ll see the mirror image: a model where R-hat and the effective sample size both pass, and forty-three divergences are the only thing objecting.</p>
+<p>And notice that this is <strong>not</strong> fixed by asking the sampler to try harder. <code>target_accept</code> is already at zero point nine five. The problem isn’t effort.</p>
 </div>
 </div>
 </div>
@@ -513,7 +519,7 @@ divergences  0</code></pre>
 <section id="step-2-reparameterize" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="step-2-reparameterize"><span class="header-section-number">12.4</span> Step 2 — Reparameterize</h2>
 <p>The problem is the <em>shape</em> of the posterior, not the model. Write the walk as a cumulative sum of standard Normal draws scaled by <code>sigma_level</code>, and the sampler gets a geometry it can navigate.</p>
-<div id="7246874b" class="cell" data-execution_count="3">
+<div id="50871341" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> model:</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    sigma_level <span class="op">=</span> pm.Exponential(<span class="st">"sigma_level"</span>, <span class="fl">10.0</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> pm.Normal(<span class="st">"z"</span>, <span class="dv">0</span>, <span class="dv">1</span>, shape<span class="op">=</span>n)                              <span class="co"># standard normal</span></span>
@@ -529,9 +535,9 @@ divergences  0</code></pre>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"ESS (bulk)   </span><span class="sc">{</span>s<span class="sc">.</span>ess_bulk<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.0f}</span><span class="ss">    (want &gt; 400)"</span>)</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"divergences  </span><span class="sc">{</span><span class="bu">int</span>(idata.sample_stats.diverging.<span class="bu">sum</span>())<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><strong>Same model, same data, same priors.</strong> <code>cumsum(z * sigma)</code> and <code>GaussianRandomWalk(sigma=sigma)</code> describe the identical distribution — only the coordinates the sampler explores have changed.</p>
+<p><strong>Same data, same priors on <code>sigma_level</code>, <code>beta</code> and <code>sigma</code>.</strong> <code>cumsum(z * sigma)</code> and <code>GaussianRandomWalk(sigma=sigma)</code> describe the same random walk; what changed is the coordinates the sampler explores. One difference is not coordinates: <code>GaussianRandomWalk</code> lets the first week’s level start anywhere (its default start is <code>Normal(0, 100)</code>; PyMC warns about it, and the Setup cell silences warnings), while the <code>cumsum</code> starts the walk near zero. That nudges <code>sigma_level</code> up a little, so the two fits are <em>almost</em> the same model, not exactly.</p>
 <p>Look at the components it recovered:</p>
-<div id="5393c93d" class="cell" data-execution_count="4">
+<div id="1cc9de07" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lev <span class="op">=</span> idata.posterior[<span class="st">"level"</span>].values.reshape(<span class="op">-</span><span class="dv">1</span>, n).mean(<span class="dv">0</span>) <span class="op">*</span> y_sd <span class="op">+</span> y_mu</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sea <span class="op">=</span> (idata.posterior[<span class="st">"beta"</span>].values.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span><span class="op">*</span>K) <span class="op">@</span> X_tr.T).mean(<span class="dv">0</span>) <span class="op">*</span> y_sd</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -557,14 +563,15 @@ Walkthrough
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The problem is the <strong>shape of the posterior</strong>, not the model.</p>
-<p>A centered random walk couples the level to <code>sigma_level</code>: when the scale is small, the steps must be small, so the posterior narrows into a funnel that the sampler cannot traverse at a single step size. The fix is to write the walk as a cumulative sum of <strong>standard</strong> Normal draws, scaled afterwards. Now <code>z</code> and <code>sigma_level</code> are independent in the posterior geometry.</p>
+<p>A centered random walk couples the level to <code>sigma_level</code>. When the scale is small, the steps have to be small, so the posterior narrows into a funnel that the sampler can’t traverse with a single step size. The fix is to write the walk as a cumulative sum of <strong>standard</strong> Normal draws, scaled afterwards. Now <code>z</code> and <code>sigma_level</code> are independent in the prior and much less coupled in the posterior, and the sampler gets a geometry it can navigate.</p>
 <pre><code>R-hat        1.002   (want &lt; 1.01)
 ESS (bulk)   2376    (want &gt; 400)
 divergences  0</code></pre>
-<p>R-hat 1.022 to 1.002. Effective sample size 274 to <strong>2,376</strong> — nearly nine times more information out of the same number of draws.</p>
-<p>And here is the sentence to say slowly: <strong>same model, same data, same priors.</strong> <code>cumsum(z * sigma)</code> and <code>GaussianRandomWalk(sigma=sigma)</code> describe the <em>identical</em> distribution. Nothing about what we believe has changed. Only the coordinate system the sampler explores.</p>
-<p>That is worth internalising, because it is unlike everything else in this course. This is not a modeling improvement or a bias-variance trade. It is a <strong>computational</strong> fix to a <strong>computational</strong> problem, and the give-away is that the posterior it targets is unchanged.</p>
-<p>And now the payoff of a structural model — you can look at the parts. Top panel, the level: a slow drift under the noise. Bottom panel, the seasonal shape the six Fourier coefficients recovered. Neither of those is available from XGBoost at any price.</p>
+<p>R-hat went from one point zero two two to one point zero zero two. The effective sample size went from two hundred seventy-four to <strong>two thousand three hundred seventy-six</strong>, which is nearly nine times more information out of the same number of draws.</p>
+<p>And here’s the sentence to say slowly: <strong>same data, same random walk, new coordinates.</strong> A <code>cumsum</code> of z times sigma, and a <code>GaussianRandomWalk</code> with that same sigma, describe the same walk. What changed is the coordinate system the sampler explores.</p>
+<p>That’s worth internalizing, because it’s unlike everything else in this course. It isn’t a modeling improvement, and it isn’t a bias-variance trade. It’s a <strong>computational</strong> fix to a <strong>computational</strong> problem.</p>
+<p>There’s one honest footnote. The two fits are <em>almost</em> the same model, not exactly. <code>GaussianRandomWalk</code> lets week one’s level start anywhere, because its default start is a Normal with a standard deviation of one hundred. PyMC warns about that default, and our Setup cell silences warnings, so you never saw it. The <code>cumsum</code> version starts the walk near zero. That one difference nudges sigma-level up, from about four hundred fifty units a week to about five hundred twenty. A default you didn’t choose is still a prior.</p>
+<p>And now you get the payoff of a structural model, which is that you can look at the parts. The top panel shows the level, a slow drift under the noise. The bottom panel shows the seasonal shape that the six Fourier coefficients recovered. Neither of those is available from XGBoost at any price.</p>
 </div>
 </div>
 </div>
@@ -574,7 +581,7 @@ divergences  0</code></pre>
 <p>To forecast you need the level at each future week. There are two candidates, and one of them is theoretically right.</p>
 <p><strong>Held constant:</strong> carry the last estimated level forward unchanged. Simple, and it asserts the level stops drifting the moment your data ends — which is not what the model says.</p>
 <p><strong>Propagated:</strong> let the level keep random-walking forward, exactly as it did in-sample. This is what the fitted model actually implies.</p>
-<div id="413b3693" class="cell" data-execution_count="5">
+<div id="ad778068" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>post <span class="op">=</span> idata.posterior</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>lev_last <span class="op">=</span> post[<span class="st">"level"</span>].values[:, :, <span class="op">-</span><span class="dv">1</span>].ravel()</span>
@@ -627,7 +634,7 @@ The theoretically correct choice calibrated worse. Work out why.
 </div>
 </div>
 <p><strong>Your turn:</strong> check the size of the estimated drift against the noise it is competing with.</p>
-<div id="a6339d1b" class="cell" data-execution_count="6">
+<div id="3d6fbe8f" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in ----</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># print(az.summary(idata, var_names=[___, ___],        # &lt;- the two scale parameters</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#                  ci_kind="hdi", ci_prob=0.94).round(4).to_string())</span></span>
@@ -636,7 +643,7 @@ The theoretically correct choice calibrated worse. Work out why.
 </div>
 <hr>
 <p><strong>Now split coverage by horizon</strong>, which is where the difference actually shows.</p>
-<div id="9b3026ba" class="cell" data-execution_count="7">
+<div id="b10a4527" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> by_horizon(draws, label):</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> np.percentile(draws, [<span class="dv">3</span>, <span class="dv">97</span>], axis<span class="op">=</span><span class="dv">0</span>) <span class="op">*</span> y_sd <span class="op">+</span> y_mu</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    inside <span class="op">=</span> (actual <span class="op">&gt;=</span> lo) <span class="op">&amp;</span> (actual <span class="op">&lt;=</span> hi)</span>
@@ -665,14 +672,14 @@ Walkthrough
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>To forecast you need the level at each future week, and there are two candidates.</p>
-<p><strong>Held constant.</strong> Carry the last estimated level forward unchanged. Simple — and it asserts that the level stops drifting the moment your data ends, which is not what the model says.</p>
-<p><strong>Propagated.</strong> Let the level keep random-walking forward exactly as it did in-sample. This is what the fitted model actually implies. It is the defensible choice.</p>
+<p>To forecast, you need the level at each future week, and there are two candidates.</p>
+<p>The first is to hold the level constant. You carry the last estimated level forward, unchanged. That’s simple, and it asserts that the level stops drifting the moment your data ends, which isn’t what the model says.</p>
+<p>The second is to propagate it. You let the level keep random-walking forward, exactly as it did in-sample. This is what the fitted model actually implies, and it’s the defensible choice.</p>
 <pre><code>             method  RMSE  coverage_%  mean_width
 level held constant  1589          96        6340
    level propagated  1589         100       11667</code></pre>
-<p>The point forecasts are <strong>identical</strong> — 1,589 on both rows, and not by coincidence. Propagating the level adds steps whose mean is zero, so the expected level is unchanged and RMSE simply cannot tell these two apart. Everything separating them is in the <strong>interval</strong>, which differs by a factor of nearly two, and not in the direction you would predict.</p>
-<p>The theoretically correct method <strong>over-covers</strong>: 100% of weeks fell inside a 94% interval. The shortcut lands at 96%, close to nominal. <strong>The defensible choice calibrated worse.</strong></p>
+<p>The point forecasts are <strong>identical</strong>, one thousand five hundred eighty-nine on both rows, and that’s not a coincidence. Propagating the level adds steps whose mean is zero, so the expected level is unchanged, and RMSE simply can’t tell these two apart. Everything that separates them is in the <strong>interval</strong>, which differs by a factor of nearly two, and not in the direction you’d predict.</p>
+<p>The theoretically correct method over-covers. A hundred percent of the weeks fell inside a ninety-four percent interval, while the shortcut lands at ninety-six percent, close to nominal. So the <strong>defensible choice calibrated worse</strong>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -686,18 +693,19 @@ Try it
 
 </div>
 </div>
-<p>Pause and work out why before I tell you. Then do the first “your turn” — print the two scale parameters and the drift accumulated over 52 weeks.</p>
-<p>Over 52 weeks a random walk accumulates about <span class="math inline">\(\sqrt{52}\)</span> — call it seven — times <code>sigma_level</code> of drift. So if <code>sigma_level</code> is even somewhat too large, the interval inflates fast, and it inflates with the <em>square root of the horizon</em>.</p>
-<p><strong>And there is good reason to think it is too large</strong>, which brings back the Fourier choice from the setup. The random walk is the most flexible component in this model. Anything the six coefficients cannot represent — a promotion, a holiday that moves, a single bad week — has nowhere else to go, so it gets absorbed into the level. That inflates <code>sigma_level</code> beyond genuine drift, and the forecast then propagates that inflated drift for a year.</p>
-<p>So — and this is the sentence that matters — the frozen version is <strong>not right</strong>. It is wrong in a way that happens to <strong>cancel</strong> an overestimated drift, on this series, at this horizon. Rely on that and it will fail somewhere else, silently, and you will not know which of the two errors moved.</p>
+<p>Pause the video, and work out why before I tell you. Then do the first “your turn,” which prints the two scale parameters and the drift accumulated over fifty-two weeks.</p>
+<p>Over fifty-two weeks, a random walk accumulates about the square root of fifty-two times <code>sigma_level</code> of drift, and the square root of fifty-two is about seven. So if <code>sigma_level</code> is even somewhat too large, the interval inflates fast, and it inflates with the <em>square root of the horizon</em>.</p>
+<p>And there’s good reason to think it <strong>is</strong> too large, which brings back the Fourier choice from the setup. The random walk is the most flexible component in this model. Anything the six coefficients can’t represent, like a promotion, a holiday that moves, or a single bad week, has nowhere else to go, so it gets absorbed into the level. That inflates <code>sigma_level</code> beyond genuine drift, and the forecast then propagates that inflated drift for a year.</p>
+<p>So, and this is the sentence that matters, the frozen version is <strong>not right</strong>. It’s wrong in a way that happens to cancel an overestimated drift, on this series, at this horizon. Rely on that, and it will fail somewhere else, silently, and you won’t know which of the two errors moved.</p>
 <pre><code>coverage / mean width, by horizon (nominal 94%)
              method      wk 1-13      wk 14-39      wk 40-52
 level held constant 100% / 6,255   92% / 6,537  100% / 6,027
    level propagated 100% / 8,081 100% / 11,974 100% / 14,637</code></pre>
 <p>Read the <strong>widths</strong> across each row, not the coverage.</p>
-<p>The frozen version: 6,255 at weeks 1–13, and 6,027 at weeks 40–52. It is <em>narrower</em> a year out than a month out. It has no mechanism to widen, because nothing in it knows that time has passed. The propagated version: 8,081, then 11,974, then 14,637. It nearly doubles.</p>
-<p><strong>One of these models knows that forecasting further ahead is harder, and the other does not.</strong> That is a structural difference, not a scoring difference, and it is why the aggregate table on its own would have misled you. On this series, at this horizon, the ignorance happened to cost nothing. On a series with a genuinely drifting level it would cost a great deal.</p>
-<p>And notice the only sub-nominal cell in the table: the frozen version drops to <strong>92%</strong> in weeks 14–39. Its respectable 96% average is hiding a stretch where it is overconfident. Aggregates hide things; that is the third time this course has said so.</p>
+<p>The frozen version is six thousand two hundred fifty-five wide in weeks one to thirteen, and six thousand twenty-seven wide in weeks forty to fifty-two. It’s <em>narrower</em> a year out than a month out. It has no mechanism to widen, because nothing in it knows that time has passed.</p>
+<p>The propagated version goes from eight thousand eighty-one, to eleven thousand nine hundred seventy-four, to fourteen thousand six hundred thirty-seven. It nearly doubles.</p>
+<p>So one of these models <strong>knows</strong> that forecasting further ahead is harder, and the other one doesn’t. That’s a structural difference, not a scoring difference, and it’s why the aggregate table on its own would have misled you. On this series, at this horizon, the ignorance happened to cost nothing. On a series with a genuinely drifting level, it would cost a great deal.</p>
+<p>And notice the only cell in the table that falls below nominal. The frozen version drops to <strong>ninety-two percent</strong> in weeks fourteen to thirty-nine. Its respectable ninety-six percent average is hiding a stretch where it’s overconfident. Aggregates hide things, and this isn’t the first time this course has said so.</p>
 </div>
 </div>
 </div>
@@ -705,7 +713,7 @@ level held constant 100% / 6,255   92% / 6,537  100% / 6,027
 <section id="step-4-calibrated-is-not-the-same-as-useful" class="level2" data-number="12.6">
 <h2 data-number="12.6" class="anchored" data-anchor-id="step-4-calibrated-is-not-the-same-as-useful"><span class="header-section-number">12.6</span> Step 4 — Calibrated is not the same as useful</h2>
 <p>Take the propagated version — the one the model implies — and ask two separate questions of it.</p>
-<div id="4d77ad91" class="cell" data-execution_count="8">
+<div id="da81405a" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> score(draws_b, <span class="st">"level propagated"</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"coverage      </span><span class="sc">{</span>res[<span class="st">'coverage_%'</span>]<span class="sc">}</span><span class="ss">%   against a nominal 94%"</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mean width    </span><span class="sc">{</span>res[<span class="st">'mean_width'</span>]<span class="sc">:,}</span><span class="ss"> units"</span>)</span>
@@ -716,7 +724,7 @@ level held constant 100% / 6,255   92% / 6,537  100% / 6,027
 <p><strong>Question one: is it calibrated?</strong> Compare coverage against 94%.</p>
 <p><strong>Question two: is it useful?</strong> Compare the width against the size of the thing you are forecasting, and ask whether you would place an inventory order against it.</p>
 <p><strong>Your turn:</strong> state, in one sentence each, your answer to both — and whether passing the first excuses failing the second.</p>
-<div id="84cabdea" class="cell" data-execution_count="9">
+<div id="123efe94" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and answer in the strings ----</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># calibrated = "..."</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># useful     = "..."</span></span>
@@ -735,15 +743,15 @@ Walkthrough
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Take the propagated version — the one the model implies — and ask it two <strong>separate</strong> questions.</p>
+<p>Take the propagated version, the one the model implies, and ask it two <strong>separate</strong> questions.</p>
 <pre><code>coverage      100%   against a nominal 94%
 mean width    11,667 units
               = 59% of average weekly units
 RMSE          1,589
 seasonal naive  1,660</code></pre>
-<p><strong>Question one: is it calibrated?</strong> Yes, and then some. 100% against a nominal 94% — not overconfident. Conservative. <strong>Question two: is it useful?</strong></p>
-<p>The interval is <strong>11,667 units wide on a series averaging about 19,700</strong> — call it plus or minus thirty percent. Now say that out loud as a business sentence: <em>“I am 94% confident that next week’s demand is somewhere between roughly thirty percent below and thirty percent above average.”</em></p>
-<p>Nobody places an inventory order against that. It is honest and it is useless, and those are not the same axis.</p>
+<p>The first question is whether it’s calibrated. It is, and then some. It covered a hundred percent of the weeks against a nominal ninety-four, so it isn’t overconfident. It’s conservative. The second question is whether it’s useful.</p>
+<p>The interval is <strong>eleven thousand six hundred sixty-seven units wide on average</strong>, on a series that averages about nineteen thousand seven hundred. Call it plus or minus thirty percent, <em>on average</em>: about twenty percent in the first quarter, and thirty-seven in the last. Now say that out loud as a business sentence: “I’m ninety-four percent confident that demand six months from now is somewhere between roughly thirty percent below and thirty percent above average.”</p>
+<p>Nobody places an inventory order against that. It’s honest, and it’s useless, and those aren’t the same axis.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -757,9 +765,10 @@ Try it
 
 </div>
 </div>
-<p>Write your one-sentence answer to each question, and then the third question the lab actually asks: does passing the first excuse failing the second?</p>
-<p>And the point forecast: 1,589 against seasonal naive’s 1,660. <strong>About 4% better</strong>, for a model that took twenty seconds to sample, a reparameterization to converge, and a page of code.</p>
-<p>If accuracy were the argument for this model, that number would be an embarrassment. Accuracy is not the argument. What you bought is a level and a seasonal component you can plot and defend, a full distribution for every future week, and — the thing the whole lab has been about — an interval that <strong>admits when it does not know</strong>. Whether that trade is worth 5% is a business question, and it depends entirely on whether anyone downstream will use the uncertainty you went to the trouble of producing.</p>
+<p>Pause the video, and write a one-sentence answer to each question. Then answer the third question the lab actually asks: does passing the first excuse failing the second?</p>
+<p>The answer to that third question is no. A hundred percent coverage against a nominal ninety-four isn’t praise. It’s a miss in the conservative direction, and an interval can be honest and still be too wide to act on. Passing the first doesn’t excuse failing the second.</p>
+<p>Then there’s the point forecast: one thousand five hundred eighty-nine, against seasonal naive’s one thousand six hundred sixty. That’s <strong>about four percent better</strong>, for a model that took twenty seconds to sample, a reparameterization to converge, and a page of code.</p>
+<p>If accuracy were the argument for this model, that number would be an embarrassment. But accuracy isn’t the argument. What you bought is a level and a seasonal component you can plot and defend, a full distribution for every future week, and, the thing this whole lab has been about, an interval that <strong>admits when it doesn’t know</strong>. Whether that trade is worth the effort is a business question, and it depends entirely on whether anyone downstream will use the uncertainty you went to the trouble of producing.</p>
 </div>
 </div>
 </div>
@@ -798,13 +807,14 @@ Try it
 
 </div>
 </div>
-<p>Three questions for the board.</p>
-<p><strong>The two problems.</strong> The convergence failure was caught by a <strong>diagnostic</strong> — R-hat and ESS, computed from the fit alone, before you looked at any data you were predicting. The over-wide interval was caught by nothing of the sort: it needed a <strong>held-out year and a coverage calculation</strong>. What is the structural difference between those two kinds of error, and what habit catches the second kind?</p>
-<p>held-out check asks “is the model any good?” — and no amount of the first substitutes for the second. A perfectly converged sampler will happily give you a useless interval.*</p>
-<p><strong>The payoff.</strong> The point forecast beat seasonal naive by about four percent. Given that, what did fitting this model actually buy? Name one business question it answers that XGBoost from Homework 4 cannot.</p>
-<p><strong>The fix.</strong> The interval is honest and too wide to act on. Propose one change to the <strong>model</strong> — not the forecasting code — that would narrow it, and say what you are assuming in exchange.</p>
-<p>assumes the level really does drift slowly; or more seasonal flexibility so the Fourier terms stop dumping their residual into the level. The second is the more interesting answer because it addresses the cause rather than the symptom.*</p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Next week: ten series instead of one, and what happens when some of them barely have any data.</p>
+<p>Here are three questions to work through on your own before you go.</p>
+<p>The first is about the two problems. The convergence failure was caught by a <strong>diagnostic</strong>: R-hat and the effective sample size, computed from the fit alone, before you looked at any data you were predicting. The over-wide interval was caught by nothing of the sort. It needed a <strong>held-out year and a coverage calculation</strong>. What’s the structural difference between those two kinds of error, and what habit catches the second kind?</p>
+<p>Here’s the difference worth landing. A diagnostic asks whether the computation worked, and a held-out check asks whether the model is any good. No amount of the first substitutes for the second, so the habit that catches the second kind is the held-out check. A perfectly converged sampler will happily give you a useless interval.</p>
+<p>The second question is about the payoff. The point forecast beat seasonal naive by about four percent. Given that, what did fitting this model actually buy? Name one business question it can answer that XGBoost from Homework 4 can’t.</p>
+<p>Step 4 already gave you the first half: a level and a seasonal component you can defend, a full distribution for every future week, and an interval that’s honest about what it doesn’t know. For the business question, start from the one in this week’s lecture: how much stock keeps the chance of a stockout under five percent? XGBoost hands you one number per week, and that question needs a distribution.</p>
+<p>The third question is about the fix. The interval is honest and too wide to act on. Propose one change to the <strong>model</strong>, not the forecasting code, that would narrow it, and say what you’re assuming in exchange.</p>
+<p>There are two good answers, and both are in this lab. One is a tighter prior on <code>sigma_level</code>, which assumes the level really does drift slowly. The other is more seasonal flexibility, so that the Fourier terms stop dumping their residual into the level. The second is the more interesting answer, because it addresses the cause rather than the symptom.</p>
+<p>Solutions for the coded parts go up on Canvas after class. Next week, in Lab 11, Part 2, we’ll have ten series instead of one, and we’ll see what happens when some of them barely have any data.</p>
 </div>
 </div>
 </div>
@@ -859,7 +869,7 @@ Try it
 </tr>
 <tr class="odd">
 <td>Interval width in context</td>
-<td>11,667 on a mean of ~19,700 → about <strong>±30%</strong></td>
+<td>11,667 on a mean of ~19,700 → about <strong>±30% on average</strong> (±20% in weeks 1–13, ±37% in weeks 40–52)</td>
 </tr>
 <tr class="even">
 <td>Seasonal naive</td>

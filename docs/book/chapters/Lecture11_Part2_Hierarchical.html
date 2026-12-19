@@ -253,19 +253,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Transformers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I — Foundations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Time Series</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -277,13 +277,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III — Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis — What the Semester Measured</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
   </div>
 </li>
     </ul>
@@ -312,6 +312,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#the-model-in-pymc" id="toc-the-model-in-pymc" class="nav-link" data-scroll-target="#the-model-in-pymc"><span class="header-section-number">13.4.1</span> The Model in PyMC</a></li>
   <li><a href="#the-trap-write-it-the-obvious-way-and-it-breaks" id="toc-the-trap-write-it-the-obvious-way-and-it-breaks" class="nav-link" data-scroll-target="#the-trap-write-it-the-obvious-way-and-it-breaks"><span class="header-section-number">13.4.2</span> The Trap: Write It the Obvious Way and It Breaks</a></li>
+  <li><a href="#why-it-breaks-a-funnel" id="toc-why-it-breaks-a-funnel" class="nav-link" data-scroll-target="#why-it-breaks-a-funnel"><span class="header-section-number">13.4.3</span> Why It Breaks: a Funnel</a></li>
   </ul></li>
   <li><a href="#reading-the-result" id="toc-reading-the-result" class="nav-link" data-scroll-target="#reading-the-result"><span class="header-section-number">13.5</span> Reading the Result</a>
   <ul class="collapse">
@@ -321,7 +322,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">13.6</span> Key Takeaways</a>
   <ul class="collapse">
-  <li><a href="#lecture-11-part-2-key-takeaways" id="toc-lecture-11-part-2-key-takeaways" class="nav-link" data-scroll-target="#lecture-11-part-2-key-takeaways"><span class="header-section-number">13.6.1</span> Lecture 11 Part 2: Key Takeaways</a></li>
+  <li><a href="#lecture-11-part-2-key-takeaways" id="toc-lecture-11-part-2-key-takeaways" class="nav-link" data-scroll-target="#lecture-11-part-2-key-takeaways"><span class="header-section-number">13.6.1</span> Lecture 11, Part 2: Key Takeaways</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">13.6.2</span> References</a></li>
   </ul></li>
   </ul>
@@ -359,71 +360,54 @@ window.Quarto = {
 <li>Reading the Result</li>
 <li>Key Takeaways</li>
 </ol>
-<p>Five parts. Which series may be pooled — the question before the model. Then partial pooling itself, which is one extra line of code. Then fitting it, and a trap that catches nearly everyone the first time. Then reading the result, checked against data the model never saw. And takeaways.</p>
+<p>We’ll take this in five parts. First, which series may be pooled at all, which is the question that comes before the model. Second, partial pooling itself, which turns out to be one extra line of code. Third, fitting it, along with a trap that catches nearly everyone the first time. Fourth, reading the result, and checking it against data the model never saw. And we’ll finish with the takeaways.</p>
 </section>
 <section id="which-series-may-be-pooled" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="which-series-may-be-pooled"><span class="header-section-number">13.2</span> Which Series May Be Pooled</h2>
 <p>Before you pool anything, ask what the groups have in common.</p>
+<p>This first section makes one point: before you pool anything, ask what the groups have in common.</p>
 <section id="the-question" class="level3" data-number="13.2.1">
 <h3 data-number="13.2.1" class="anchored" data-anchor-id="the-question"><span class="header-section-number">13.2.1</span> The Question</h3>
-<p>A concrete one, and you have met it before. <strong>Does demand rise in weeks when SNAP benefits are disbursed, and by how much — store by store?</strong> Homework 3’s memo had you stock up for SNAP weeks store by store, which assumed those differences are real. Today we check.</p>
-<p><strong>But one question comes before the model.</strong> SNAP is a <em>food</em> assistance program. Measure the raw SNAP-week effect on log units in all thirty series, grouped by category:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Category</th>
-<th style="text-align: right;">Mean effect</th>
-<th style="text-align: right;">Spread across stores</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>FOODS</strong> (10 series)</td>
-<td style="text-align: right;"><span class="math inline">\(+0.089\)</span></td>
-<td style="text-align: right;">0.058</td>
-</tr>
-<tr class="even">
-<td>HOBBIES (10 series)</td>
-<td style="text-align: right;"><span class="math inline">\(+0.006\)</span></td>
-<td style="text-align: right;">0.010</td>
-</tr>
-<tr class="odd">
-<td>HOUSEHOLD (10 series)</td>
-<td style="text-align: right;"><span class="math inline">\(+0.011\)</span></td>
-<td style="text-align: right;">0.014</td>
-</tr>
-</tbody>
-</table>
+<p><strong>Does demand rise in weeks when SNAP benefits are disbursed, and by how much — store by store?</strong> Homework 3’s memo assumed those differences were real. First, a check that needs no model: SNAP is a <em>food</em> program.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture11_Part2/question_strip.svg" class="quarto-figure quarto-figure-center figure-img" height="290"></p>
+</figure>
+</div>
 <p><strong>These are not thirty versions of the same thing.</strong> FOODS responds; the other two barely move. Pooling all thirty would tell the model they are interchangeable.</p>
-<p>Here’s a concrete business question, and you’ve met it before. <strong>Does demand rise in weeks when SNAP benefits are disbursed, and by how much — store by store?</strong></p>
-<p>Homework 3’s memo had you decide which store-categories to stock up for a SNAP week rather than applying one national uplift. That question <em>assumed</em> the per-series differences were real. Today we check. But one question comes before the model, and it costs nothing to ask.</p>
-<p>SNAP is a <strong>food</strong> assistance program. So let’s measure the raw SNAP-week effect — no model, just the difference in mean log units — in all thirty series, grouped by category. FOODS, ten series: plus point-oh-eight-nine, with a spread across stores of point-oh-five-eight. HOBBIES, ten series: plus point-oh-oh-six. HOUSEHOLD, ten series: plus point-oh-one-one.</p>
-<p>Look at that first column. FOODS responds. The other two barely move — and that is not a surprise once you say it out loud, because SNAP is food assistance. You could have predicted the sign of that table before computing it.</p>
-<p><strong>These are not thirty versions of the same thing.</strong> Pooling all thirty would be telling the model they are interchangeable, and the model would believe you.</p>
-<p>And I want to stress how cheap that check was. Three group-bys and a subtraction. No model, no sampler, no priors. Two minutes of work.</p>
-<p>That is characteristic of the most valuable checks in this course — the leakage checks, the benchmark, the planted noise control in Homework 3. They are nearly free, they happen before the modeling, and they are the ones people skip because they don’t feel like real analysis.</p>
+<p><span class="neutral smaller">Each dot: one series, high-SNAP weeks minus the rest, mean log units, 277 weeks. Spread: SD across stores.</span></p>
+<p>Here’s a concrete business question, and you’ve met it before. <strong>Does demand rise in weeks when SNAP benefits are paid out, and by how much, store by store?</strong></p>
+<p>The memo in Homework 3, the one on trees and random forests, asked how your model could help decide which store-category combinations to stock up for a SNAP week, rather than applying one national uplift. That question <em>assumed</em> the differences between series were real. Today we check.</p>
+<p>But one question comes before the model, and it costs nothing to ask. SNAP is a <strong>food</strong> assistance program. So let’s measure the raw SNAP-week effect in all thirty series, over all two hundred seventy-seven weeks of each one. There’s no model here. It’s just the mean log units in high-SNAP weeks minus the mean in the other weeks.</p>
+<p>Each dot is one series, meaning one store and one category. There are three rows, with ten stores in each. The dashed line at zero means no effect at all, and the black bar in each row is that category’s mean.</p>
+<p>Start at the bottom. HOBBIES and HOUSEHOLD sit in a tight huddle right on the zero line. Their means are plus zero point zero zero six and plus zero point zero one one, and the spread across stores is about a hundredth. A few stores even come out slightly negative.</p>
+<p>Now look at FOODS. Every one of the ten dots is to the right of zero, and the mean is plus zero point zero eight nine, which is roughly a nine percent lift. And look how wide that row is. It runs from California 2, at about plus zero point zero one, to Wisconsin 2, at about plus zero point two one. The spread across stores is zero point zero five eight, which is four to six times what the other two rows show.</p>
+<p>So FOODS responds, and the other two barely move. That’s no surprise once you say it out loud, because SNAP is food assistance. You could have predicted which row would sit apart before computing anything.</p>
+<p>Notice what that wide blue row is, too. It’s the spread that a hierarchy over the FOODS stores has to explain. Some of it is stores genuinely differing, and some of it is noise, because even two hundred seventy-seven weeks is a finite sample. Splitting those two apart is exactly the job we’ll hand the model in a few slides.</p>
+<p>So <strong>these are not thirty versions of the same thing.</strong> Pooling all thirty would tell the model they’re interchangeable, and the model would believe you.</p>
+<p>I want to stress how cheap that check was. It took three group-bys and a subtraction, with no model, no sampler and no priors. That’s two minutes of work.</p>
+<p>That’s typical of the most valuable checks in this course: the leakage checks, the benchmark, and the planted noise control in Homework 3. They’re nearly free, they happen before the modeling, and they’re the ones people skip because they don’t feel like real analysis.</p>
 </section>
 <section id="exchangeability-the-assumption-under-every-hierarchy" class="level3" data-number="13.2.2">
 <h3 data-number="13.2.2" class="anchored" data-anchor-id="exchangeability-the-assumption-under-every-hierarchy"><span class="header-section-number">13.2.2</span> Exchangeability: the Assumption Under Every Hierarchy</h3>
-<p>Partial pooling rests on one assumption, worth naming before we use it.</p>
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>Exchangeable</p>
 </div>
 <p>Groups are <strong>exchangeable</strong> when, before seeing the data, you have no reason to expect one to differ from another in a particular direction. Swapping their labels would not change what you believe.</p>
 </div>
-<p>The ten FOODS series qualify: same category, different stores, and you could not say in advance which store’s SNAP effect should be largest. FOODS against HOBBIES does <strong>not</strong> — you know before looking that a food-assistance program moves food.</p>
-<p><strong>The setup for today.</strong> We work with the <strong>ten FOODS series</strong>, and deliberately thin <strong>five</strong> of them down to <strong>8 weeks</strong>. Five series are data-rich, five are data-poor. That imbalance is the whole point.</p>
+<p>The ten FOODS stores qualify: nobody could say in advance which store’s SNAP effect is largest. FOODS against HOBBIES does <strong>not</strong>: a food program moves food.</p>
+<p><strong>Today:</strong> the <strong>ten FOODS series</strong>, five thinned to <strong>8 weeks</strong>. That imbalance is the point.</p>
 <p><span class="neutral smaller">The lab pools all thirty anyway, and measures what it costs.</span></p>
-<p>So let’s name the assumption properly, because it sits under every hierarchical model you will ever build.</p>
-<p>Groups are <strong>exchangeable</strong> when, <em>before seeing the data</em>, you have no reason to expect one to differ from another in a particular direction. Swapping their labels would not change what you believe. That’s the test. Not “are they similar?” — but “would relabelling them change my expectations?”</p>
-<p>That distinction matters, so let me push on it. Exchangeable does <strong>not</strong> mean identical. The ten FOODS stores certainly differ — different neighborhoods, different sizes, different customers. Exchangeability doesn’t deny that.</p>
-<p>It says something weaker and more useful: that before seeing data, you have no basis for ordering them. You cannot say <em>in advance</em> that the Texas store’s SNAP effect should exceed California’s.</p>
-<p>That’s a claim about your knowledge, not about the world. Which is why it’s a judgment call you have to make and defend — and why no diagnostic can make it for you.</p>
-<p>Apply it. The ten FOODS series <strong>qualify</strong>: same category, ten different stores, and you genuinely could not say in advance which store’s SNAP effect should be largest. Swap the store labels and you’d believe exactly the same things.</p>
+<p>So let’s name the assumption properly, because it sits under every hierarchical model you’ll ever build.</p>
+<p>Groups are <strong>exchangeable</strong> when, <em>before seeing the data</em>, you have no reason to expect one to differ from another in a particular direction. Swapping their labels wouldn’t change what you believe. That’s the test. The question isn’t “are they similar?” It’s “would relabeling them change what I expect?”</p>
+<p>That distinction matters, so let me push on it. Exchangeable does <strong>not</strong> mean identical. The ten FOODS stores certainly differ. They have different neighborhoods, different sizes and different customers, and exchangeability doesn’t deny any of that.</p>
+<p>It says something weaker and more useful: before seeing the data, you have no basis for ranking them. You can’t say <em>in advance</em> that the Texas store’s SNAP effect should be bigger than California’s.</p>
+<p>That’s a claim about your knowledge, not about the world. That’s why it’s a judgment call you have to make and defend, and it’s why no diagnostic can make it for you.</p>
+<p>Now let’s apply it. The ten FOODS series <strong>qualify</strong>. They’re the same category in ten different stores, and you genuinely couldn’t say in advance which store’s SNAP effect should be largest. Swap the store labels, and you’d believe exactly the same things.</p>
 <p>FOODS against HOBBIES does <strong>not</strong> qualify. You know before looking that a food-assistance program moves food. There’s a direction, and you knew it in advance.</p>
-<p>So for today we work with the <strong>ten FOODS series</strong> — the defensible set — and we deliberately thin <strong>five</strong> of them down to eight weeks of data. Five data-rich, five data-poor. That imbalance is the whole point of the exercise.</p>
-<p>And in the lab, we pool all thirty anyway — on purpose — and measure exactly what it costs. I’d encourage you to do that one carefully. It is the most instructive forty minutes of the semester, because the wrong model looks <em>completely fine</em> until you check it against held-out data.</p>
+<p>So for today we work with the <strong>ten FOODS series</strong>, which is the set we can defend, and we deliberately thin five of them down to eight weeks of data. That leaves five series rich in data and five poor in it, and that imbalance is the whole point of the exercise.</p>
+<p>In the lab, we pool all thirty anyway, on purpose, and measure exactly what it costs. I’d encourage you to do that one carefully. It’s the most instructive forty-five minutes of the semester, because the wrong model looks <em>completely fine</em> until you check it against held-out data.</p>
 </section>
 <section id="complete-pooling-and-no-pooling" class="level3" data-number="13.2.3">
 <h3 data-number="13.2.3" class="anchored" data-anchor-id="complete-pooling-and-no-pooling"><span class="header-section-number">13.2.3</span> Complete Pooling and No Pooling</h3>
@@ -455,19 +439,20 @@ window.Quarto = {
 </tbody>
 </table>
 <p><strong>You have used both already without naming them.</strong> Homework 3’s random forest pooled all thirty series into one model with store dummies — close to complete pooling. Homework 1 fitted ARIMA to one series at a time — no pooling. The choice has always been made by convenience; partial pooling makes it a modeling decision and lets the data settle it.</p>
-<p>Within that exchangeable set, there are two obvious things you could do, and each fails in a different direction.</p>
-<p><strong>Complete pooling</strong>: one SNAP effect for all ten series. One parameter. This denies that stores differ at all, so a genuinely different store gets averaged away into the crowd.</p>
-<p><strong>No pooling</strong>: a separate effect per series, estimated independently — <code>shape=10</code>. Now a series with eight weeks of data gets an estimate built from eight weeks of data. That’s mostly noise, reported as a finding. And here’s the thing — <strong>you have used both of these already, without naming them.</strong></p>
-<p>Homework 3’s random forest pooled all thirty series into one model with store dummies. That’s close to complete pooling. Homework 1 fitted ARIMA to one series at a time, completely independently. That’s no pooling.</p>
-<p>You made that choice twice, and both times you made it by <strong>convenience</strong> — by what the library made easy. Partial pooling turns it into a modeling decision, with a parameter, and lets the data settle where between the two extremes you should sit.</p>
-<p>It’s worth noticing that this is a recurring shape in the course. Something you had been deciding implicitly, by tooling default, gets promoted into an explicit parameter with a posterior.</p>
-<p>Lecture 6 did it for which predictors survive — you were choosing by intuition, then LASSO made it a penalty. Lecture 11 Part 1 did it for how fast the level may move. Today it’s how much groups share.</p>
-<p>Each time, the gain is the same: the decision becomes visible, arguable, and estimable rather than buried in a default nobody wrote down.</p>
+<p>Within that exchangeable set, there are two obvious things you could do, and each one fails in a different direction.</p>
+<p>The first is complete pooling, which means one SNAP effect for all ten series. In the code that’s a single b, drawn from one Normal, so there’s one parameter. This denies that stores differ at all, so a store that really is different gets averaged away into the crowd.</p>
+<p>The second is no pooling, which means a separate effect for each series, estimated independently. In the code that’s shape equals ten. Now a series with eight weeks of data gets an estimate built from eight weeks of data. That’s mostly noise, reported as a finding. And here’s the thing: <strong>you’ve already used both of these, without naming them.</strong></p>
+<p>The random forest in Homework 3 pooled all thirty series into one model, with store dummies. That’s close to complete pooling. Homework 1 fitted ARIMA to one series at a time, completely independently. That’s no pooling.</p>
+<p>So you’ve made this choice twice, and both times you made it by <strong>convenience</strong>, by whatever the library made easy. Partial pooling turns it into a modeling decision, with a parameter, and it lets the data settle where you should sit between the two extremes.</p>
+<p>It’s worth noticing that this is a recurring shape in the course. Something you’d been deciding implicitly, by a tooling default, gets promoted into an explicit parameter with a posterior.</p>
+<p>Lecture 6, on regularization, did it for which predictors survive. You’d been choosing them by intuition, and then LASSO turned that choice into a penalty. Part 1, last week, did it for how fast the level is allowed to move. Today it’s how much the groups share.</p>
+<p>Each time, the gain is the same. The decision becomes visible, arguable and estimable, instead of being buried in a default nobody wrote down.</p>
 </section>
 </section>
 <section id="partial-pooling" class="level2" data-number="13.3">
 <h2 data-number="13.3" class="anchored" data-anchor-id="partial-pooling"><span class="header-section-number">13.3</span> Partial Pooling</h2>
 <p>Let each series have its own effect — drawn from a shared distribution the data also estimates.</p>
+<p>In this section, each series gets its own effect, drawn from a shared distribution that the data also estimates.</p>
 <section id="the-hierarchy-is-one-extra-line" class="level3" data-number="13.3.1">
 <h3 data-number="13.3.1" class="anchored" data-anchor-id="the-hierarchy-is-one-extra-line"><span class="header-section-number">13.3.1</span> The Hierarchy Is One Extra Line</h3>
 <p>Give each series its own effect <span class="math inline">\(b_j\)</span>, but say where those effects come from:</p>
@@ -494,34 +479,36 @@ window.Quarto = {
 </tbody>
 </table>
 <p><strong>That last row is the whole idea.</strong> A series with 277 weeks barely moves; one with 8 weeks moves a long way. Nobody chose those weights — they fall out of the model.</p>
-<p>Here is the whole idea, and it really is one line.</p>
-<p>Give each series its own effect, b-j. But then say <strong>where those effects come from</strong>: b-j is drawn from a Normal with mean mu-b and standard deviation sigma-b. mu-b is the typical SNAP effect across FOODS. sigma-b is <strong>how much stores genuinely differ</strong>. And critically — both of those are <em>estimated from the data</em>, not assumed by you. Think about the two extremes.</p>
-<p>If sigma-b goes to zero, the model has concluded stores don’t differ, and every b-j collapses onto mu-b. That reproduces complete pooling.</p>
-<p>If sigma-b is large, the model has concluded they differ a lot, and each b-j is free to sit wherever its own data says. That approaches no pooling.</p>
-<p>And in between — which is where you almost always end up — each b-j is pulled toward mu-b, and <strong>how far depends on how much data that series has.</strong></p>
+<p>Here’s the whole idea, and it really is one line.</p>
+<p>Give each series its own effect, b-j. But then say <strong>where those effects come from</strong>: b-j is drawn from a Normal with mean mu-b and standard deviation sigma-b, for j from one to ten.</p>
+<p>mu-b is the typical SNAP effect across FOODS, and sigma-b is <strong>how much stores genuinely differ</strong>. And crucially, both of those are <em>estimated from the data</em>, not assumed by you. Think about the two extremes first.</p>
+<p>If sigma-b goes to zero, the model has concluded that stores don’t differ, and every b-j collapses onto mu-b. That reproduces complete pooling.</p>
+<p>If sigma-b is large, the model has concluded that they differ a lot, and each b-j is free to sit wherever its own data puts it. That approaches no pooling.</p>
+<p>And in between, which is where you almost always end up, each b-j is pulled toward mu-b, and <strong>how far it’s pulled depends on how much data that series has.</strong></p>
 <p>That last row is the whole idea, so let me say it plainly. A series with two hundred seventy-seven weeks barely moves, because its own estimate is already trustworthy. A series with eight weeks moves a long way, because its own estimate carries almost no information.</p>
-<p><strong>Nobody chose those weights.</strong> There is no threshold, no rule, no “if n is less than thirty.” They fall out of estimating sigma-b.</p>
+<p>And <strong>nobody chose those weights.</strong> There’s no threshold, no rule, nothing like “if n is less than thirty.” The weights fall out of estimating sigma-b.</p>
 </section>
 <section id="why-this-is-the-right-answer-not-a-compromise" class="level3" data-number="13.3.2">
 <h3 data-number="13.3.2" class="anchored" data-anchor-id="why-this-is-the-right-answer-not-a-compromise"><span class="header-section-number">13.3.2</span> Why This Is the Right Answer, Not a Compromise</h3>
-<p>Partial pooling sounds like splitting the difference between two bad options. It is better than that, and the reason is worth stating.</p>
-<p>When a series has 8 observations, its unpooled estimate is mostly sampling noise. The hierarchy’s pull toward <span class="math inline">\(\mu_b\)</span> is not a fudge — it is the correct response to a noisy measurement. You already believe this in another form: it is why you would not conclude a coin is biased after three flips.</p>
+<p>Partial pooling sounds like splitting the difference. It is better than that.</p>
+<p>With 8 observations, a series’ own estimate is mostly noise. Pulling it toward <span class="math inline">\(\mu_b\)</span> is the right response, not a fudge: you would not call a coin biased after three flips.</p>
 <div class="keybox">
-<p><strong>This is regularization again, for the sixth time.</strong> A hierarchical prior shrinks per-group estimates toward a common value exactly as Ridge shrinks coefficients toward zero — and here the shrinkage strength <span class="math inline">\(\sigma_b\)</span> is <em>estimated</em> rather than tuned by cross-validation.</p>
+<p><strong>Regularization, for the sixth time.</strong> The prior shrinks each group toward <span class="math inline">\(\mu_b\)</span> as Ridge shrinks coefficients toward zero — but the strength, <span class="math inline">\(\sigma_b\)</span>, is <em>estimated</em>, not tuned by cross-validation.</p>
 </div>
-<p><span class="neutral smaller">GAM smoothing penalty (L3) <span class="math inline">\(\rightarrow\)</span> tree pruning (L4) <span class="math inline">\(\rightarrow\)</span> <code>reg_lambda</code> (L5) <span class="math inline">\(\rightarrow\)</span> Ridge and LASSO (L6) <span class="math inline">\(\rightarrow\)</span> weight decay (L7) <span class="math inline">\(\rightarrow\)</span> hierarchical priors (today).</span></p>
+<p><span class="neutral smaller">Smoothing penalty (L3) <span class="math inline">\(\rightarrow\)</span> pruning (L4) <span class="math inline">\(\rightarrow\)</span> <code>reg_lambda</code> (L5) <span class="math inline">\(\rightarrow\)</span> Ridge and LASSO (L6) <span class="math inline">\(\rightarrow\)</span> weight decay (L7) <span class="math inline">\(\rightarrow\)</span> hierarchical priors.</span></p>
 <p>I want to address an objection that’s probably forming, because it’s a reasonable one.</p>
-<p>Partial pooling sounds like <strong>splitting the difference</strong> between two bad options. A fudge. Meeting in the middle because you can’t decide. It is better than that, and the reason is worth stating.</p>
-<p>When a series has eight observations, its unpooled estimate is mostly sampling noise. Pulling it toward the group mean is not a compromise — it is the <strong>correct response to a noisy measurement</strong>.</p>
-<p>You already believe this in another form. You would not conclude a coin is biased after three flips, even if all three came up heads. You’d pull your estimate toward one-half, because three flips is not much evidence. That’s shrinkage, and you do it instinctively. And this is <strong>regularization, for the sixth time this semester.</strong></p>
-<p>A hierarchical prior shrinks per-group estimates toward a common value exactly as Ridge shrinks coefficients toward zero. Same operation, different name.</p>
-<p>The smoothing penalty in Lecture 3. Cost-complexity pruning in Lecture 4. <code>reg_lambda</code> in Lecture 5. Ridge and LASSO in Lecture 6. Weight decay in Lecture 7. And now the hierarchical prior.</p>
-<p>But this version has something none of the other five had. In every previous case, you chose the shrinkage strength by cross-validation — you tried values and picked one. Here, sigma-b is <strong>estimated</strong>, as part of the model, with its own posterior and its own uncertainty. That makes it the cleanest version of the idea in the course.</p>
+<p>Partial pooling sounds like <strong>splitting the difference</strong> between two bad options. It sounds like a fudge, like meeting in the middle because you can’t decide. It’s better than that, and the reason is worth stating.</p>
+<p>When a series has eight observations, its unpooled estimate is mostly sampling noise. Pulling it toward the group mean isn’t a compromise. It’s the <strong>correct response to a noisy measurement</strong>.</p>
+<p>You already believe this in another form. You wouldn’t conclude that a coin is biased after three flips, even if all three came up heads. You’d pull your estimate back toward one half, because three flips aren’t much evidence. That’s shrinkage, and you do it by instinct. And this is <strong>regularization, for the sixth time this semester.</strong></p>
+<p>A hierarchical prior shrinks each group’s estimate toward a common value, exactly as Ridge shrinks coefficients toward zero. It’s the same operation under a different name.</p>
+<p>We met the smoothing penalty in Lecture 3, on GAMs, then cost-complexity pruning in Lecture 4, <code>reg_lambda</code> in Lecture 5, Ridge and LASSO in Lecture 6, and weight decay in Lecture 7. And now there’s the hierarchical prior.</p>
+<p>But this version has something none of the other five had. In every earlier case, you chose the shrinkage strength by cross-validation: you tried values and picked one. Here, sigma-b is <strong>estimated</strong> as part of the model, with its own posterior and its own uncertainty. That makes it the cleanest version of the idea in the course.</p>
 </section>
 </section>
 <section id="fitting-it-and-the-trap" class="level2" data-number="13.4">
 <h2 data-number="13.4" class="anchored" data-anchor-id="fitting-it-and-the-trap"><span class="header-section-number">13.4</span> Fitting It, and the Trap</h2>
 <p>The obvious code does not work, and the reason is geometry rather than statistics.</p>
+<p>This section is about fitting the model, and here’s the trap: the obvious code doesn’t work, and the reason is geometry rather than statistics.</p>
 <section id="the-model-in-pymc" class="level3" data-number="13.4.1">
 <h3 data-number="13.4.1" class="anchored" data-anchor-id="the-model-in-pymc"><span class="header-section-number">13.4.1</span> The Model in PyMC</h3>
 <div class="examplebox">
@@ -539,15 +526,15 @@ window.Quarto = {
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    pm.Normal(<span class="st">"obs"</span>, mu<span class="op">=</span>a[idx] <span class="op">+</span> b[idx]<span class="op">*</span>snap, sigma<span class="op">=</span>s, observed<span class="op">=</span>y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><code>idx</code> maps each row to its series, so <code>b[idx]</code> picks out the right effect for every observation. That indexing pattern is how every hierarchical model in PyMC is written.</p>
+<p><code>J</code> = 10 series; <code>idx</code> maps each row to its series, so <code>b[idx]</code> picks each row’s effect — the pattern behind every hierarchical model in PyMC.</p>
 <p><strong>Note what is <em>not</em> here.</strong> No decision about how much to pool, no weighting scheme, no threshold for “enough data.” Those all come out of estimating <span class="math inline">\(\sigma_b\)</span>.</p>
-<p>Here it is in PyMC. Nine lines.</p>
-<p>mu-b and sd-b are the group-level parameters — the typical effect and how much stores differ. Then z, a vector of standard Normals. Then b is constructed as mu-b plus z times sd-b. Then a per-series intercept, observation noise, and the likelihood.</p>
-<p>The pattern to internalize is <code>b[idx]</code>. <code>idx</code> maps each row to its series number, so <code>b[idx]</code> picks out the right effect for every observation. Every hierarchical model in PyMC is written that way — once you can read that line, you can read most of the applied Bayesian literature. And notice what is <strong>not</strong> in that code.</p>
-<p>There is no decision about how much to pool. No weighting scheme. No threshold for “enough data.” No rule that says series with fewer than twenty observations get shrunk by half. All of that comes out of estimating one parameter, sigma-b. That’s the elegance of it.</p>
-<p>One practical note on priors, since we’re looking at the code. <code>sd_b</code> gets a HalfNormal with scale point-two-five — positive-only, because a standard deviation must be, and concentrated on small values because we’re working in log units where an effect of point-two-five is already very large.</p>
-<p>That prior is doing real work. With only ten groups, there is not much information about how much groups differ, so the data cannot pin sigma-b down on its own. A vague prior here lets it wander large, which weakens the pooling — you’d drift toward the unpooled answer.</p>
-<p>This is the general situation with group-level scale parameters: they are the hardest thing in the model to estimate, and the place where your prior matters most.</p>
+<p>Here it is in PyMC, in eight lines.</p>
+<p>mu-b and sd-b are the group-level parameters, meaning the typical effect and how much stores differ. Then comes z, a vector of standard Normals, and b is built as mu-b plus z times sd-b. After that come a per-series intercept, the observation noise and the likelihood.</p>
+<p>The pattern to internalize is <code>b[idx]</code>. J is the number of series, which is ten here, and <code>idx</code> maps each row to its series number, so <code>b[idx]</code> picks out the right effect for every observation. Every hierarchical model in PyMC is written that way, and once you can read that line, you can read most of the applied Bayesian literature. And notice what is <strong>not</strong> in that code.</p>
+<p>There’s no decision about how much to pool. There’s no weighting scheme, no threshold for “enough data,” and no rule that says series with fewer than twenty observations get shrunk by half. All of that comes out of estimating one parameter, sigma-b. That’s the elegance of it.</p>
+<p>Here’s one practical note on priors, since we’re looking at the code. <code>sd_b</code> gets a HalfNormal prior with a scale of zero point two five. It’s positive only, because a standard deviation has to be, and it’s concentrated on small values, because we’re working in log units, where an effect of zero point two five is already very large.</p>
+<p>That prior is doing real work. With only ten groups, there isn’t much information about how much the groups differ, so the data can’t pin sigma-b down on its own. A vague prior here would let it wander large, which weakens the pooling, and you’d drift toward the unpooled answer.</p>
+<p>That’s the general situation with group-level scale parameters. They’re the hardest thing in the model to estimate, and they’re where your prior matters most.</p>
 </section>
 <section id="the-trap-write-it-the-obvious-way-and-it-breaks" class="level3" data-number="13.4.2">
 <h3 data-number="13.4.2" class="anchored" data-anchor-id="the-trap-write-it-the-obvious-way-and-it-breaks"><span class="header-section-number">13.4.2</span> The Trap: Write It the Obvious Way and It Breaks</h3>
@@ -564,183 +551,145 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Divergences</td>
-<td style="text-align: right;"><strong>127</strong></td>
-<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;"><strong>43</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
 <td>0</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\hat{R}\)</span></td>
-<td style="text-align: right;"><strong>1.044</strong></td>
-<td style="text-align: right;">1.002</td>
+<td style="text-align: right;">1.003</td>
+<td style="text-align: right;">1.003</td>
 <td><span class="math inline">\(&lt; 1.01\)</span></td>
 </tr>
 <tr class="odd">
 <td>ESS (bulk)</td>
-<td style="text-align: right;">413</td>
-<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">966</td>
+<td style="text-align: right;">1,719</td>
 <td><span class="math inline">\(&gt; 400\)</span></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Why:</strong> when <span class="math inline">\(\sigma_b\)</span> is small, the <span class="math inline">\(b_j\)</span> must crowd into a narrow band, and the posterior takes on a funnel shape — wide where <span class="math inline">\(\sigma_b\)</span> is large, pinched where it is small. A sampler tuned for the wide part cannot navigate the neck, and reports divergences.</p>
-<p><strong>Note how the alarms differ in kind.</strong> ESS <em>passes</em> — 413, just over the line, and you would not look twice. <span class="math inline">\(\hat{R}\)</span> at 1.044 fails, but it is the sort of near-miss people talk themselves out of. <strong>127 divergences against a threshold of exactly zero admits no such conversation.</strong> On hierarchical models divergences fire first and least ambiguously; do not wait for <span class="math inline">\(\hat{R}\)</span> to decide for you.</p>
-<p><span class="neutral smaller">BMCP §4.6.1, <em>Posterior Geometry Matters</em> — the single most common failure in applied hierarchical modeling.</span></p>
-<p>Now, why did I write <code>b</code> as <code>mu_b + z * sd_b</code> instead of the obvious thing?</p>
-<p>The obvious thing is <code>pm.Normal("b", mu_b, sd_b, shape=J)</code> — which reads <em>exactly</em> like the equation on slide 8. It is the natural translation. Everybody writes it that way first. And on our data it produces this. Divergences: <strong>one hundred twenty-seven</strong>, where we want zero. R-hat: one-point-oh-four-four. <strong>Fails</strong>, but only just enough to argue about. ESS: four hundred thirteen. <strong>Passes</strong> — barely, thirteen over the line.</p>
-<p>Look at those three numbers again, because they do not fail in the same way.</p>
-<p>ESS clears its threshold. You would not look twice at four hundred thirteen. R-hat is over the line at one-point-oh-four-four — and be honest about what happens in practice when a number is a little over a threshold: people run it again, or say it is close enough, or quietly widen the threshold.</p>
-<p><strong>One hundred twenty-seven divergences against a threshold of exactly zero admits none of that.</strong> There is no version of “close to zero” that gets you to a hundred and twenty-seven.</p>
-<p>So the rule to carry forward: on hierarchical models, <strong>divergences fire first and least ambiguously.</strong> Do not wait for R-hat to decide for you. Do not wait for R-hat to tell you something is wrong. It may never say so.</p>
-<p>Why does it happen? When sigma-b is small, all the b-j have to crowd into a very narrow band. So the posterior takes on a <strong>funnel</strong> shape — wide and open where sigma-b is large, pinched to a point where sigma-b is small.</p>
-<p>A sampler tunes its step size for the wide part of the funnel. Then it tries to get into the neck with steps that are far too big, fails, and reports a divergence.</p>
-<p>The non-centered form samples z from a plain standard Normal — a nice round shape with no funnel — and <em>constructs</em> b afterwards. Same model. Same posterior. Geometry the sampler can actually walk. This is BMCP section four-point-six-point-one, and it is the single most common failure in applied hierarchical modeling.</p>
-<p>The instinct when you see divergences is to raise <code>target_accept</code> — force smaller steps. Sometimes that helps a little. Here it mostly doesn’t: at point-nine-five you still get divergences, you just get fewer, and the sampler runs much slower for the privilege.</p>
-<p>Reparameterizing is the actual fix, and it costs nothing. Same answer, no divergences, and it runs faster than the centered version did.</p>
-<p>So the habit: when a hierarchical model diverges, your first move is to check whether you wrote it centered — not to tune the sampler.</p>
+<p><strong>Only one alarm fires.</strong> <span class="math inline">\(\hat{R}\)</span> and ESS pass; on those alone you would ship it. <strong>43 divergences against a threshold of zero</strong> is the objection to trust.</p>
+<p><span class="neutral smaller">Counts move with the seed, and even with the machine. Ten more seeds: 15–285 divergences centered, 0–11 non-centered; <span class="math inline">\(\hat{R}\)</span> or ESS objected in 2 of the 11 runs, divergences in all 11.</span></p>
+<p>Now, why did I write b as mu-b plus z times sd-b, instead of the obvious thing?</p>
+<p>The obvious thing is to declare b directly as a Normal, with mean mu-b, standard deviation sd-b and shape J. That’s called the <em>centered</em> form, and it reads <em>exactly</em> like the equation on slide eight. It’s the natural translation, and everybody writes it that way first. On our data, it produces this. The centered fit has <strong>forty-three</strong> divergences, where we want zero. The non-centered version has zero. R-hat is one point zero zero three for both, so it <strong>passes</strong>, comfortably.</p>
+<p>The effective sample size is nine hundred sixty-six for the centered fit and one thousand seven hundred nineteen for the non-centered one. That <strong>passes</strong> too, since even the centered number is more than twice the threshold of four hundred.</p>
+<p>Look at those three rows again, because only one of them objects.</p>
+<p>Lecture 10, two weeks ago, on Bayesian foundations, gave you three numbers to check, and it promised you’d meet divergences for real in this lecture. Here they are. If you’d checked only the other two, R-hat and the effective sample size, you would have shipped this model, because both are clean. <strong>Forty-three divergences against a threshold of exactly zero</strong> is the only alarm, and it’s the one to trust. There’s no version of “close to zero” that gets you to forty-three.</p>
+<p>Notice, too, that this is the mirror image of Part 1, last week. There, R-hat and the effective sample size failed while the divergences stayed at zero. Today the divergences are the only thing that objects.</p>
+<p>So the rule to carry forward is this: on hierarchical models, <strong>divergences fire first, and least ambiguously.</strong> Don’t wait for R-hat to tell you something is wrong, because it may never say so.</p>
+<p>Here’s one honest caveat about the exact numbers. Divergence counts aren’t stable quantities. Change the seed, or even the machine, and they move. Reading the same data back from a CSV file, which changes the last binary digit of a few hundred values, moves this count from forty-three to forty-nine. Across ten more seeds, the centered form gave anywhere from fifteen to two hundred eighty-five divergences, and the non-centered form gave from zero to eleven. What doesn’t move is the pattern. The centered form diverged on every one of the eleven runs, while R-hat or the effective sample size objected on only two of them.</p>
+<p>So if you run the lab and see a different count, that’s expected. If you see the centered form diverge and the non-centered form barely diverge at all, you’ve reproduced the finding.</p>
+</section>
+<section id="why-it-breaks-a-funnel" class="level3" data-number="13.4.3">
+<h3 data-number="13.4.3" class="anchored" data-anchor-id="why-it-breaks-a-funnel"><span class="header-section-number">13.4.3</span> Why It Breaks: a Funnel</h3>
+<p>Every posterior draw for one thin series (CA_1), against <span class="math inline">\(\sigma_b\)</span> on a log axis:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture11_Part2/funnel.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+<p><span class="smaller">Given <span class="math inline">\(\sigma_b\)</span>, the prior spreads <span class="math inline">\(b_j - \mu_b\)</span> by <span class="math inline">\(\sigma_b\)</span>: a funnel, pinched where <span class="math inline">\(\sigma_b\)</span> is small. The divergences sit in the neck (39 of 43 in the bottom tenth of <span class="math inline">\(\sigma_b\)</span>), and the chains go no lower. <span class="math inline">\(b_j = \mu_b + \sigma_b z_j\)</span> is a change of coordinates: <span class="math inline">\(z_j\)</span> spreads by 1 at every height, a column the sampler can walk. Exact for the prior; the posterior follows closely.</span></p>
+<p><span class="neutral smaller">Posterior geometry matters <span class="citation" data-cites="MartinKumarLao2021">[@MartinKumarLao2021, §4.6.1]</span>.</span></p>
+<p>Why does it happen? This picture is the answer.</p>
+<p>Every gray dot is one posterior draw from the centered fit, for one thin series, CA_1. Across the bottom is how far its SNAP effect sits from the group mean, which is b-j minus mu-b. Up the side is sigma-b, on a log scale.</p>
+<p>The dashed lines show what the prior says. Given sigma-b, b-j sits within about two sigma-b of mu-b. So when sigma-b is large the band is wide, and when sigma-b is small the band pinches almost to nothing. On a log axis, that shape is a <strong>funnel</strong>.</p>
+<p>The crimson dots are the forty-three divergences. Look where they are: <strong>in the neck.</strong> Thirty-nine of the forty-three sit in the bottom tenth of the sigma-b values the sampler visited.</p>
+<p>Now look at the dotted line. The centered chains <strong>never got below it</strong>, which means they never went below a sigma-b of about zero point zero one one. The sampler tunes its step size for the wide part of the funnel, and then it tries to get into the neck with steps that are far too big. It fails, and it reports a divergence. So it never explores the neck at all.</p>
+<p>Now here’s the non-centered fit, on the same vertical axis. Across the bottom is z-j, which is the same quantity divided by sigma-b. That’s all non-centering is. Writing b-j as mu-b plus sigma-b times z-j is a <strong>change of coordinates</strong>. Dividing each height by its own width turns the funnel into a column. Under the prior, z-j has a spread of one at every height, so the dashed lines are straight.</p>
+<p>And the sampler walks it. There are zero divergences, and it goes below the dotted line: about three and a half percent of its draws sit in the region the centered chains never reached. Thirty draws go even lower than the bottom of this axis.</p>
+<p>I should be precise about one thing. What I said about the funnel and the column is exact for the <strong>prior</strong>. The posterior adds the data, which narrows things a little, but as you can see, the draws follow the prior’s shape closely. It’s the same model and the same posterior, in different coordinates, and only one set of coordinates is walkable.</p>
+<p>This is section four point six point one of Martin, Kumar and Lao, the book cited on the slide, and it’s one of the most common failures in applied hierarchical modeling.</p>
+<p>When you see divergences, the instinct is to raise <code>target_accept</code>, which forces smaller steps. Sometimes that helps a little. Here it helps partly: at zero point nine five, the centered fit still gives fourteen divergences instead of forty-three, and it runs slower for the privilege.</p>
+<p>Reparameterizing is the real fix. It isn’t free, and on this machine the non-centered fit took a little longer per run than the centered one. But it removes the problem instead of tiptoeing around it.</p>
+<p>So here’s the habit. When a hierarchical model diverges, your first move is to check whether you wrote it centered, not to tune the sampler.</p>
 </section>
 </section>
 <section id="reading-the-result" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="reading-the-result"><span class="header-section-number">13.5</span> Reading the Result</h2>
 <p>Shrinkage, measured — and checked against data the model never saw.</p>
+<p>This section reads the result. We’ll measure the shrinkage, and then check it against data the model never saw.</p>
 <section id="shrinkage-measured" class="level3" data-number="13.5.1">
 <h3 data-number="13.5.1" class="anchored" data-anchor-id="shrinkage-measured"><span class="header-section-number">13.5.1</span> Shrinkage, Measured</h3>
-<p>Fit both models. Compare each series’ estimated SNAP effect before and after pooling.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Series group</th>
-<th style="text-align: right;">Unpooled spread</th>
-<th style="text-align: right;">After pooling</th>
-<th style="text-align: right;">Mean move</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Thin</strong> — 8 weeks (5 series)</td>
-<td style="text-align: right;">0.108</td>
-<td style="text-align: right;">0.010</td>
-<td style="text-align: right;"><strong>0.120</strong></td>
-</tr>
-<tr class="even">
-<td><strong>Full</strong> — 277 weeks (5 series)</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">0.037</td>
-<td style="text-align: right;">0.015</td>
-</tr>
-</tbody>
-</table>
-<p><span class="key-result"><strong>The data-poor series moved 8.2 times further toward the group mean than the data-rich ones.</strong></span> Nobody told the model which series were thin. It inferred that from how much each series had to say.</p>
-<p>Read the two right-hand columns together. The thin series’ apparent spread of <span class="math inline">\(0.108\)</span> nearly vanishes, while the full series <strong>keep most of theirs</strong> (<span class="math inline">\(0.055 \rightarrow 0.037\)</span>). The hierarchy did not flatten everything: it discarded spread that 8 weeks could not support and kept spread that 277 weeks could.</p>
-<p><strong>That is the claim to be skeptical of, so the next slide tests it.</strong></p>
-<p>Now let’s see what the pooling actually did. Fit both models — unpooled and hierarchical — and compare each series’ estimate before and after.</p>
-<p>The <strong>thin</strong> series, eight weeks each: unpooled spread of point-one-oh-eight, collapsing to point-oh-one-oh after pooling. Mean movement: point-one-two-zero. The <strong>full</strong> series, two hundred seventy-seven weeks: spread of point-oh-five-five, going to point-oh-three-seven. Mean movement: point-oh-one-five.</p>
-<p>So the data-poor series moved <strong>eight times further</strong> toward the group mean than the data-rich ones. And nobody told the model which series were thin. It inferred that entirely from how much each series had to say.</p>
-<p>Now read those two columns together, because this is what separates partial pooling from just averaging everything.</p>
-<p>The thin series’ apparent spread of point-one-oh-eight nearly <strong>vanishes</strong> — down to point-oh-one. But the full series <strong>keep most of theirs</strong> — point-oh-five-five down to point-oh-three-seven.</p>
-<p>The hierarchy did not flatten everything. It discarded spread that eight weeks could not support, and kept spread that two hundred seventy-seven weeks <em>could</em>.</p>
+<p>Each series’ own (unpooled) estimate, and where the hierarchy moved it:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture11_Part2/shrinkage_arrows.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+<p><span class="key-result"><strong>Thin series moved 8.1 times further toward <span class="math inline">\(\mu_b\)</span></strong></span>, though nobody said which were thin. Full series keep most of their spread (0.055 → 0.037); thin ones lose it (0.108 → 0.010).</p>
+<p><span class="neutral smaller">Each pooled estimate sits approximately at a precision-weighted point between <span class="math inline">\(\mu_b\)</span> and its own: thin series keep about a tenth of theirs, full series about three-quarters. Only approximately, because <span class="math inline">\(\mu_b\)</span> and <span class="math inline">\(\sigma_b\)</span> are integrated over.</span></p>
+<p>So let’s see what the pooling actually did. There’s one row per series. The dot is each series’ own estimate, from the unpooled fit, and the arrow goes to where the hierarchy put it.</p>
+<p>The <strong>thin</strong> series, with eight weeks each, are in crimson. Look at the length of those arrows. CA_1 starts at zero point two nine and ends just right of the dashed line, which is mu-b, at zero point zero seven eight. WI_2 starts at zero point three four and travels even farther. Even TX_1, which started <em>below</em> the group mean, gets pulled up toward it. Shrinkage moves estimates in both directions, but always toward mu-b.</p>
+<p>The <strong>full</strong> series, with two hundred seventy-seven weeks each, are in gray, and their arrows are short. TX_2 barely moves at all. That little tick is its whole journey.</p>
+<p>The average thin arrow is zero point one two zero long, and the average full arrow is zero point zero one five. So the data-poor series moved <strong>eight point one times further</strong> toward the group mean than the data-rich ones. And nobody told the model which series were thin. It inferred that entirely from how much each series had to say.</p>
+<p>Now look at where the arrowheads land, because this is what separates partial pooling from just averaging everything.</p>
+<p>The thin series’ apparent spread of zero point one zero eight nearly <strong>vanishes</strong>, down to zero point zero one. But the full series <strong>keep most of theirs</strong>, going from zero point zero five five down to zero point zero three seven. WI_3 still sits well to the right of the others after pooling.</p>
+<p>The hierarchy didn’t flatten everything. It discarded spread that eight weeks couldn’t support, and it kept spread that two hundred seventy-seven weeks <em>could</em>.</p>
+<p>There’s a clean way to see the rule it followed. Each pooled estimate lands, approximately, at a precision-weighted point between mu-b and the series’ own estimate. A thin series’ own estimate is very imprecise, so it keeps only about a tenth of it, and it goes about ninety percent of the way to mu-b. A full series keeps about three-quarters of its own. I say “approximately” because mu-b and sigma-b aren’t known numbers here, and the model averages over its uncertainty about them. Even so, a plain weighted average lands within about zero point zero one of every arrowhead.</p>
 <p>That’s a strong claim, and you should be skeptical of it. So the next slide tests it against data the model never saw.</p>
 </section>
 <section id="checked-against-data-the-model-never-saw" class="level3" data-number="13.5.2">
 <h3 data-number="13.5.2" class="anchored" data-anchor-id="checked-against-data-the-model-never-saw"><span class="header-section-number">13.5.2</span> Checked Against Data the Model Never Saw</h3>
-<p>We thinned those five series ourselves, so the weeks we removed are still there. Compare each estimate against the SNAP effect actually observed in the held-out weeks.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Thin series</th>
-<th style="text-align: right;">Unpooled</th>
-<th style="text-align: right;">Hierarchical</th>
-<th style="text-align: right;">Held-out truth</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>CA_1_FOODS</td>
-<td style="text-align: right;">0.286</td>
-<td style="text-align: right;">0.097</td>
-<td style="text-align: right;">0.087</td>
-</tr>
-<tr class="even">
-<td>CA_3_FOODS</td>
-<td style="text-align: right;">0.105</td>
-<td style="text-align: right;">0.082</td>
-<td style="text-align: right;">0.102</td>
-</tr>
-<tr class="odd">
-<td>TX_1_FOODS</td>
-<td style="text-align: right;">0.052</td>
-<td style="text-align: right;">0.075</td>
-<td style="text-align: right;">0.082</td>
-</tr>
-<tr class="even">
-<td>TX_3_FOODS</td>
-<td style="text-align: right;">0.219</td>
-<td style="text-align: right;">0.091</td>
-<td style="text-align: right;">0.072</td>
-</tr>
-<tr class="odd">
-<td>WI_2_FOODS</td>
-<td style="text-align: right;">0.338</td>
-<td style="text-align: right;">0.103</td>
-<td style="text-align: right;">0.207</td>
-</tr>
-<tr class="even">
-<td><strong>RMSE against truth</strong></td>
-<td style="text-align: right;"><strong>0.126</strong></td>
-<td style="text-align: right;"><strong>0.049</strong></td>
-<td style="text-align: right;">—</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Partial pooling was two and a half times more accurate</strong>, beating the unpooled fit on four series out of five. Those estimates were not just noisy — they were confidently wrong, and the confidence came from 8 weeks of data.</p>
-<p><span class="neutral smaller">Borrowing strength is not a figure of speech: the thin series were estimated better <em>because</em> the other five existed.</span></p>
-<p>Here’s the nice thing about having thinned those series ourselves: <strong>the weeks we removed still exist.</strong> So we can compute the SNAP effect that actually occurred in them, and grade both models against it. CA_1 FOODS. Unpooled says point-two-eight-six. Hierarchical says point-oh-nine-seven. The truth in the held-out weeks: <strong>point-oh-eight-seven.</strong> CA_3. Unpooled point-one-oh-five, hierarchical point-oh-eight-two, truth point-one-oh-two.</p>
-<p>TX_1. Unpooled point-oh-five-two, hierarchical point-oh-seven-five, truth point-oh-eight-two — note the hierarchical estimate is <em>higher</em> here, and closer. Shrinkage moves estimates both ways. TX_3. Two-one-nine, oh-nine-one, truth oh-seven-two.</p>
-<p>WI_2. Three-three-eight, one-oh-three, truth two-oh-seven. This is the one where the unpooled fit was directionally right and the hierarchical was too conservative. RMSE against the truth: unpooled point-one-two-six. Hierarchical <strong>point-oh-four-eight.</strong></p>
-<p><strong>Partial pooling was two and a half times more accurate</strong>, and it beat the unpooled fit on four of the five series.</p>
-<p>And notice the character of the unpooled errors. They were not merely noisy — they were <strong>confidently wrong</strong>. Point-three-three-eight is a specific, precise-looking claim that a store’s SNAP uplift is thirty-four percent. It came from eight weeks of data, and the truth was about twenty-one percent.</p>
-<p>Borrowing strength is not a figure of speech. The thin series were estimated better <strong>because the other five existed.</strong></p>
+<p>The weeks we thinned from CA_1, CA_3, TX_1, TX_3 and WI_2 still exist. Each ring is the SNAP effect observed in them:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture11_Part2/shrinkage_heldout.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+<p><strong>RMSE against the truth: 0.126 unpooled, 0.048 pooled — 2.6 times smaller.</strong> Pooling won on four of five; CA_3 lost narrowly, and WI_2, pulled past its truth, still ended closer than its own estimate.</p>
+<p><span class="neutral smaller">Borrowing strength is literal: the thin series were estimated better <em>because</em> the other five existed.</span></p>
+<p>Here’s the nice thing about having thinned those series ourselves: <strong>the weeks we removed still exist.</strong> They’re the weeks we thinned from CA_1, CA_3, TX_1, TX_3 and WI_2. So we can compute the SNAP effect that actually occurred in them, and grade both models against it. That’s the ring on each crimson row.</p>
+<p>Start with CA_1. The unpooled fit said zero point two eight six, and the hierarchy said zero point zero nine seven. The truth in the held-out weeks is <strong>zero point zero eight seven</strong>, right where the arrow landed.</p>
+<p>For CA_3, the arrow runs from zero point one zero five to zero point zero eight two, and the truth is zero point one zero two. This is the one series where the unpooled estimate was closer, by a hair.</p>
+<p>TX_1 went from zero point zero five two unpooled to zero point zero seven five pooled, against a truth of zero point zero eight two. The arrow pointed the right way and nearly reached the ring.</p>
+<p>TX_3 went from zero point two one nine to zero point zero nine one, and its truth is zero point zero seven two.</p>
+<p>WI_2 went from zero point three three eight all the way down to zero point one zero three, but its ring sits at zero point two zero seven, in the middle of the arrow. The hierarchy pulled it <strong>past</strong> its truth. That’s the honest cost of shrinkage. WI_2 really is a high-response store, and eight weeks weren’t enough to convince the model. Even so, the pooled estimate ended up closer than the unpooled one.</p>
+<p>The RMSE against the truth is zero point one two six unpooled, and <strong>zero point zero four eight</strong> for the hierarchy. The pooled error is <strong>two point six times smaller</strong>, and pooling beat the unpooled fit on four of the five series.</p>
+<p>Notice the character of the unpooled errors, too. They weren’t merely noisy. They were <strong>confidently wrong</strong>. Zero point three three eight is a specific, precise-looking claim that a store’s SNAP uplift is forty percent. It came from eight weeks of data, and the truth was about twenty-three percent. So borrowing strength is literal here. The thin series were estimated better <strong>because the other five existed.</strong></p>
 </section>
 <section id="what-the-model-actually-concluded" class="level3" data-number="13.5.3">
 <h3 data-number="13.5.3" class="anchored" data-anchor-id="what-the-model-actually-concluded"><span class="header-section-number">13.5.3</span> What the Model Actually Concluded</h3>
-<p>The estimated hierarchy: <span class="math inline">\(\mu_b = 0.077\)</span> with a 94% HDI of <span class="math inline">\([0.016,\ 0.150]\)</span>, and <span class="math inline">\(\sigma_b = 0.066\)</span>.</p>
-<p>In words: a SNAP week lifts FOODS units by roughly <strong>8%</strong>, and stores genuinely differ around that by about <strong>7 percentage points</strong>. Both numbers are answers, and the second one is the one no point estimate would have given you.</p>
+<p>The estimated hierarchy: <span class="math inline">\(\mu_b = 0.078\)</span> (94% HDI about <span class="math inline">\([0.02,\ 0.15]\)</span>) and <span class="math inline">\(\sigma_b = 0.065\)</span>.</p>
+<p>So a SNAP week lifts FOODS units by about <strong>8%</strong>, and stores genuinely differ around that by about <strong>7 percentage points</strong>.</p>
 <div class="warningbox">
-<p><strong>It does not license the store-level policy the unpooled fit suggested.</strong> An analyst reading the unpooled numbers would report uplifts from <span class="math inline">\(5\%\)</span> to <span class="math inline">\(40\%\)</span> and stock accordingly. The held-out weeks say that range was mostly noise — but <span class="math inline">\(\sigma_b = 0.066\)</span> says it is not <em>all</em> noise either.</p>
+<p><strong>Not a license for store-by-store stocking.</strong> The thin stores’ own estimates ran from <span class="math inline">\(5\%\)</span> to <span class="math inline">\(40\%\)</span>. The held-out weeks say that was mostly noise; <span class="math inline">\(\sigma_b = 0.065\)</span> says not <em>all</em> of it.</p>
 </div>
-<p><strong>The defensible recommendation:</strong> plan on an 8% FOODS uplift everywhere, allow real but modest store variation around it, and do not act on a store’s own estimate until that store has the weeks to support one.</p>
+<p><strong>The defensible plan:</strong> 8% everywhere, modest store variation around it, and no store’s own estimate until it has the weeks to support one.</p>
 <p>So what’s the business answer?</p>
-<p>The estimated hierarchy: mu-b of point-oh-seven-eight, with a ninety-four percent HDI from point-oh-one-seven to point-one-five-zero. And sigma-b of point-oh-six-five.</p>
-<p>In words: a SNAP week lifts FOODS units by roughly <strong>eight percent</strong>, and stores genuinely differ around that by about <strong>seven percentage points</strong>.</p>
-<p>Both of those are answers, and the second one is the one no point estimate would ever have given you. “How much do stores differ?” is a question with a number attached now. But be careful what you conclude from it.</p>
-<p>This does <strong>not</strong> license the store-level policy the unpooled fit suggested. An analyst reading those unpooled numbers would report uplifts from five percent to forty percent and build a differentiated stocking plan on it. The held-out weeks say most of that range was noise.</p>
-<p>But — and this is the part that requires care — sigma-b of point-oh-six-five says it is <strong>not all</strong> noise either. Stores do differ. Just far less than eight weeks of data made it look.</p>
-<p>So the defensible recommendation is a three-part sentence: plan on an eight percent FOODS uplift everywhere; allow for real but modest store variation around it; and do not act on any individual store’s own estimate until that store has the weeks to support one.</p>
-<p>That’s a more nuanced answer than either extreme, it’s backed by held-out data, and it is exactly what the hierarchy was for.</p>
+<p>The estimated hierarchy gives a mu-b of zero point zero seven eight, with a ninety-four percent HDI from about zero point zero two to zero point one five, and a sigma-b of zero point zero six five.</p>
+<p>In words, a SNAP week lifts FOODS units by about <strong>eight percent</strong>, and stores genuinely differ around that by about <strong>seven percentage points</strong>.</p>
+<p>Both of those are answers, and the second is the one no point estimate would ever have given you. “How much do stores differ?” is now a question with a number attached. But be careful what you conclude from it.</p>
+<p>This does <strong>not</strong> license store-by-store stocking. An analyst reading the thin stores’ own estimates would report uplifts from five percent to forty percent, and build a differentiated stocking plan on them. The held-out weeks say that most of that range was noise.</p>
+<p>But, and this is the part that takes care, a sigma-b of zero point zero six five says it is <strong>not all</strong> noise either. Stores do differ, just far less than eight weeks of data made it look.</p>
+<p>So the defensible plan comes in three parts. Plan on an eight percent FOODS uplift everywhere. Allow for real but modest store variation around it. And don’t act on any individual store’s own estimate until that store has the weeks to support one.</p>
+<p>That’s a more nuanced answer than either extreme, it’s backed by held-out data, and it’s exactly what the hierarchy was for.</p>
 </section>
 </section>
 <section id="key-takeaways" class="level2" data-number="13.6">
 <h2 data-number="13.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">13.6</span> Key Takeaways</h2>
 <p>What hierarchy buys, and what it costs.</p>
+<p>This last section sums up what a hierarchy buys you, and what it costs.</p>
 <section id="lecture-11-part-2-key-takeaways" class="level3" data-number="13.6.1">
-<h3 data-number="13.6.1" class="anchored" data-anchor-id="lecture-11-part-2-key-takeaways"><span class="header-section-number">13.6.1</span> Lecture 11 Part 2: Key Takeaways</h3>
+<h3 data-number="13.6.1" class="anchored" data-anchor-id="lecture-11-part-2-key-takeaways"><span class="header-section-number">13.6.1</span> Lecture 11, Part 2: Key Takeaways</h3>
 <div class="keybox">
 <ol type="1">
-<li><p><strong>Ask what may be pooled before you pool it.</strong> Groups must be <strong>exchangeable</strong>. FOODS and HOBBIES are not, and no amount of good sampling fixes a hierarchy built over the wrong set.</p></li>
-<li><p><strong>Complete pooling</strong> denies groups differ; <strong>no pooling</strong> lets a group with 8 observations report noise as a finding. You have used both without naming them.</p></li>
-<li><p><strong>Partial pooling</strong> gives each group its own parameter drawn from a shared distribution, and estimates how much groups genuinely differ.</p></li>
-<li><p><strong>Shrinkage is automatic and proportionate.</strong> Our thin series moved <strong>8.1<span class="math inline">\(\times\)</span></strong> further toward the group mean than data-rich ones, with nobody specifying that — and on held-out weeks it was <strong>2.6<span class="math inline">\(\times\)</span></strong> more accurate.</p></li>
-<li><p>This is <strong>regularization for the sixth time</strong> — and the only version where the shrinkage strength is estimated rather than tuned.</p></li>
-<li><p><strong>Write it non-centered.</strong> The obvious form gave 127 divergences; the reparameterized form gave 1. Same model, different geometry — and divergences objected loudest, against a threshold that allows no argument.</p></li>
+<li><p><strong>Ask what may be pooled first:</strong> groups must be <strong>exchangeable</strong>. FOODS and HOBBIES are not.</p></li>
+<li><p><strong>Complete pooling</strong> denies groups differ; <strong>no pooling</strong> reports noise as a finding.</p></li>
+<li><p><strong>Partial pooling</strong> draws each group’s parameter from a shared distribution whose spread is estimated.</p></li>
+<li><p><strong>Shrinkage is proportionate:</strong> thin series moved <strong>8.1<span class="math inline">\(\times\)</span></strong> further; held-out error was <strong>2.6<span class="math inline">\(\times\)</span></strong> smaller.</p></li>
+<li><p><strong>Regularization for the sixth time</strong>, with the strength estimated, not tuned.</p></li>
+<li><p><strong>Write it non-centered.</strong> 43 divergences became 0: same model, a change of coordinates.</p></li>
 </ol>
 </div>
-<p><span class="neutral">Next: Bayesian linear regression — coefficients as distributions, and what you can ask them.</span></p>
-<p>One, and it’s first for a reason. <strong>Ask what may be pooled before you pool it.</strong> Groups must be exchangeable. FOODS and HOBBIES are not, and no amount of good sampling fixes a hierarchy built over the wrong set.</p>
-<p>Two. Complete pooling denies groups differ; no pooling lets a group with eight observations report noise as a finding. You’ve used both without naming them.</p>
-<p>Three. Partial pooling gives each group its own parameter drawn from a shared distribution, and estimates how much groups genuinely differ.</p>
-<p>Four. Shrinkage is automatic and proportionate. Our thin series moved <strong>eight point one times</strong> further toward the group mean than data-rich ones, with nobody specifying that — and on held-out weeks it was <strong>two point six times</strong> more accurate.</p>
-<p>Five. This is regularization for the sixth time, and the only version where the shrinkage strength is estimated rather than tuned.</p>
-<p>And six. <strong>Write it non-centered.</strong> The obvious form gave a hundred and twenty-seven divergences; the reparameterized form gave one. Same model, different geometry — and divergences objected loudest, against a threshold that allows no argument.</p>
-<p>Next time: Bayesian linear regression. Coefficients as distributions, what you can ask them — and a preprocessing step you have used all semester that will silently destroy the answer.</p>
+<p><span class="neutral">Next: Bayesian linear regression — coefficients as distributions.</span></p>
+<p>There are six takeaways, and the first one comes first for a reason. <strong>Ask what may be pooled before you pool it.</strong> The groups must be exchangeable. FOODS and HOBBIES aren’t, and no amount of good sampling fixes a hierarchy built over the wrong set.</p>
+<p>Second, complete pooling denies that groups differ, and no pooling lets a group with eight observations report noise as a finding. You’ve used both without naming them.</p>
+<p>Third, partial pooling gives each group its own parameter, drawn from a shared distribution, and it estimates how much the groups genuinely differ.</p>
+<p>Fourth, shrinkage is automatic and proportionate. Our thin series moved <strong>eight point one times</strong> further toward the group mean than the data-rich ones, with nobody specifying that, and on held-out weeks their error was <strong>two point six times</strong> smaller.</p>
+<p>Fifth, this is regularization for the sixth time, and it’s the only version where the shrinkage strength is estimated rather than tuned.</p>
+<p>And the last one: <strong>write it non-centered.</strong> The obvious form gave forty-three divergences, and the reparameterized form gave none. It’s the same model with a change of coordinates, and divergences were the only alarm that fired, against a threshold that allows no argument.</p>
+<p>Next week, in Lecture 12, we move on to Bayesian linear regression: coefficients as distributions, and what you can ask them. You’ll also meet a preprocessing step you’ve used all semester, one that will silently destroy the answer.</p>
 </section>
 <section id="references" class="level3" data-number="13.6.2">
 <h3 data-number="13.6.2" class="anchored" data-anchor-id="references"><span class="header-section-number">13.6.2</span> References</h3>
@@ -1154,13 +1103,13 @@ window.Quarto = {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="pagination-link" aria-label="Bayesian Statistics II --- Time Series">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Time Series</span></span>
+      <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="pagination-link" aria-label="Bayesian Structural Time Series">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/Lecture12_BayesianRegression.html" class="pagination-link" aria-label="Bayesian Statistics III --- Bayesian Linear Regression">
-        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III — Bayesian Linear Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/Lecture12_BayesianRegression.html" class="pagination-link" aria-label="Bayesian Statistics III: Bayesian Linear Regression">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -404,7 +410,7 @@ window.Quarto = {
 </section>
 <section id="setup" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">2.2</span> Setup</h2>
-<div id="b0575d60" class="cell" data-execution_count="1">
+<div id="520e4814" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -455,23 +461,23 @@ Walkthrough
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Same pattern as Lab 1 — imports, a path helper, a series accessor, a split.</p>
+<p>The setup follows the same pattern as Lab 1, last week: imports, a path helper, a series accessor and a train-test split.</p>
 <pre><code>277 weeks — train 225, test 52</code></pre>
-<p>Same store dataset, different store and same category as Lab 1: CA_1 household. Fifty-two weeks held out.</p>
-<p>The one new import worth noticing is <code>redirect_stdout</code> from <code>contextlib</code>, and <code>io</code>. That’s not statistics — that’s damage control, and I’ll show you why in Step 5.</p>
+<p>It’s the same store dataset as Lab 1, with a different store and the same category: CA_1 household. Fifty-two weeks are held out for testing.</p>
+<p>The one new import worth noticing is <code>redirect_stdout</code>, from <code>contextlib</code>, along with <code>io</code>. That isn’t statistics. It’s damage control, and I’ll show you why in Step 5.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-1-look-then-test" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="step-1-look-then-test"><span class="header-section-number">2.3</span> Step 1 — Look, then test</h2>
-<div id="b174ff33" class="cell" data-execution_count="2">
+<div id="27c02c66" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">3.2</span>))</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ax.plot(y.index, y.values, lw<span class="op">=</span><span class="fl">1.3</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"CA_1 HOUSEHOLD — weekly units"</span>)<span class="op">;</span> plt.tight_layout()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>Notice:</strong> the level wanders. Your eye says non-stationary. Now make the test agree.</p>
-<div id="74a43e5c" class="cell" data-execution_count="3">
+<div id="18e7d2fe" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> report_adf(series, label):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    stat, p, lags, nobs, crit, _ <span class="op">=</span> adfuller(series.dropna(), autolag<span class="op">=</span><span class="st">"AIC"</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>label<span class="sc">:&lt;28}</span><span class="ss"> ADF </span><span class="sc">{</span>stat<span class="sc">:&gt;7.2f}</span><span class="ss">   p </span><span class="sc">{</span>p<span class="sc">:&gt;6.3f}</span><span class="ss">   lags </span><span class="sc">{</span>lags<span class="sc">:&gt;2}</span><span class="ss">   "</span></span>
@@ -480,7 +486,7 @@ Walkthrough
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>report_adf(y, <span class="st">"levels"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Now difference it and re-test.</p>
-<div id="c5da5932" class="cell" data-execution_count="4">
+<div id="78b231aa" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>dy <span class="op">=</span> y.diff().dropna()</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>report_adf(dy, <span class="st">"first difference"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -498,13 +504,14 @@ Walkthrough
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Look first. Always look first.</p>
-<p>The level wanders. It drifts up, it drifts back, there’s no fixed value it returns to. Your eye says non-stationary. Now make the test agree — because your eye is not evidence you can put in a report.</p>
+<p>Always look at the series first.</p>
+<p>The level wanders. It drifts up, it drifts back, and there’s no fixed value it returns to. Your eye says it’s non-stationary. Now make the test agree, because your eye isn’t evidence you can put in a report.</p>
 <pre><code>levels                       ADF   -1.33   p  0.614   lags 12   UNIT ROOT
 first difference             ADF   -5.00   p  0.000   lags 11   stationary</code></pre>
-<p>Read those two lines carefully, because this is what a <em>clean</em> case looks like and you want it in your memory for comparison later.</p>
-<p>In levels: ADF statistic minus one point three three, p-value point six one. Nowhere near significance. We fail to reject the null of a unit root — the series is non-stationary, exactly as your eye said. First difference: minus five point zero zero, p-value effectively zero. Decisive. One difference was enough.</p>
-<p>That tells you <em>d</em> equals one, and you now have an evidence trail for that choice rather than a hunch. You’ll be asked to justify a <em>d</em> in the homework. This is what the justification looks like.</p>
+<p>Read those two lines carefully, because this is what a <em>clean</em> case looks like, and you want it in your memory for comparison later.</p>
+<p>In levels, the ADF statistic is minus one point three three, with a p-value of zero point six one. That’s nowhere near significance. We fail to reject the null of a unit root, so the series is non-stationary, exactly as your eye said.</p>
+<p>After the first difference, it’s minus five point zero zero, with a p-value of effectively zero. That’s decisive, so one difference was enough.</p>
+<p>That tells you d equals one, and you now have an evidence trail for that choice rather than a hunch. You’ll be asked to justify a d in Homework 1, and this is what the justification looks like.</p>
 </div>
 </div>
 </div>
@@ -512,7 +519,7 @@ first difference             ADF   -5.00   p  0.000   lags 11   stationary</code
 <section id="step-2-now-you-are-allowed-to-read-the-acf" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="step-2-now-you-are-allowed-to-read-the-acf"><span class="header-section-number">2.4</span> Step 2 — Now you are allowed to read the ACF</h2>
 <p>Lecture 2’s rule: the ACF of a non-stationary series decays slowly no matter what the underlying process is. Run both and see it.</p>
-<div id="09ec0562" class="cell" data-execution_count="5">
+<div id="c6a06bcd" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">5</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>plot_acf(y, lags<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>,<span class="dv">0</span>])<span class="op">;</span>  axes[<span class="dv">0</span>,<span class="dv">0</span>].set_title(<span class="st">"ACF — levels (uninformative)"</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>plot_pacf(y, lags<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>,<span class="dv">1</span>])<span class="op">;</span> axes[<span class="dv">0</span>,<span class="dv">1</span>].set_title(<span class="st">"PACF — levels"</span>)</span>
@@ -540,10 +547,11 @@ Walkthrough
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Four panels. Top row is the raw series, bottom row is differenced.</p>
-<p>Look at the top ACF. It crawls down — a long slow decay, bar after bar, staying well above the significance band for twenty-plus lags.</p>
-<p>Here’s the trap. That pattern looks like enormously strong autocorrelation, and a reasonable person reads it as “there’s a lot of structure here to model.” <strong>It isn’t.</strong> That slow decay is the signature of an <em>undifferenced</em> series, and it appears no matter what the underlying process is. A random walk produces it. An AR(1) with a unit root produces it. White noise plus a trend produces it. It tells you nothing about <em>p</em> or <em>q</em>. It tells you only that you skipped a step.</p>
-<p>Now the bottom row, after differencing. That is interpretable. The bars drop into the band quickly and you can actually read structure off it.</p>
+<p>There are four panels. The top row is the raw series, and the bottom row is the differenced series.</p>
+<p>Look at the top ACF. It crawls down in a long, slow decay, bar after bar, staying well above the significance band for more than twenty lags.</p>
+<p>Here’s the trap. That pattern looks like enormously strong autocorrelation, and a reasonable person reads it as a sign that there’s a lot of structure here to model. <strong>It isn’t.</strong> That slow decay is the signature of an <em>undifferenced</em> series, and it appears no matter what the underlying process is. A random walk produces it, and a random walk is just an AR one with a unit root. White noise plus a trend produces it too.</p>
+<p>It tells you nothing about p or q. It tells you only that you skipped a step.</p>
+<p>Now look at the bottom row, after differencing. That one is interpretable. The bars drop into the band quickly, and you can actually read structure off them.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -557,15 +565,15 @@ Try it
 
 </div>
 </div>
-<p>Pause the video. Using the bottom row and the four reference patterns from Lecture 2, propose a .</p>
-<p>Write it down before you continue, and write down <em>why</em> — which panel, which lags. Then post it in the Week 2 thread. I want to see the range of proposals, because there genuinely is one, and that’s part of the lesson.</p>
+<p>Pause the video. Using the bottom row and the four reference patterns from Lecture 2, propose a p, a d and a q.</p>
+<p>Write it down before you continue, and write down <em>why</em>, meaning which panel and which lags decided it. Then post it in the Week 2 thread. I want to see the range of proposals, because there genuinely is one, and that’s part of the lesson.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-3-fit-it" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="step-3-fit-it"><span class="header-section-number">2.5</span> Step 3 — Fit it</h2>
-<div id="5327970c" class="cell" data-execution_count="6">
+<div id="19725344" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)                           <span class="co"># &lt;- REPLACE with your proposal from Step 2</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> ARIMA(train, order<span class="op">=</span>order).fit()</span>
@@ -588,9 +596,9 @@ Walkthrough
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Line one of this cell is <code>order = (1, 1, 1)</code>. <strong>Replace it with your proposal.</strong> The lab ships with (1,1,1) as a placeholder so the file renders for everyone — it is not the answer.</p>
-<p><em>(Note for the narrator: with the shipped (1,1,1) the 52-week RMSE is <strong>569</strong>. Say your own number aloud, then say the following.)</em></p>
-<p>Your number will differ from mine if you chose a different order, and that is fine — that is the exercise. What you should be able to do is say why you chose what you chose.</p>
+<p>Line one of this cell is <code>order = (1, 1, 1)</code>. <strong>Replace it with your proposal.</strong> The lab ships with one, one, one as a placeholder, so that the file renders for everyone. It isn’t the answer.</p>
+<p><em>(Note for the narrator: with the shipped (1,1,1) the 52-week RMSE is <strong>569</strong>. Say your own number aloud, then say the following.)</em> With the placeholder order, one, one, one, the fifty-two-week RMSE comes out at five hundred sixty-nine.</p>
+<p>Your number will differ from mine if you chose a different order, and that’s fine, because that’s the exercise. What you should be able to do is say why you chose what you chose.</p>
 </div>
 </div>
 </div>
@@ -598,7 +606,7 @@ Walkthrough
 <section id="step-4-break-it-the-horizon-trap" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="step-4-break-it-the-horizon-trap"><span class="header-section-number">2.6</span> Step 4 — Break it: the horizon trap</h2>
 <p>Now the same model, evaluated a different way.</p>
-<div id="a512bb56" class="cell" data-execution_count="7">
+<div id="3c271c9e" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>errs <span class="op">=</span> []</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> y.values</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">104</span>, <span class="bu">len</span>(vals) <span class="op">-</span> <span class="dv">1</span>):</span>
@@ -624,12 +632,12 @@ Walkthrough
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Same model. Different evaluation. Watch what happens to the number.</p>
+<p>This is the same model with a different evaluation. Watch what happens to the number.</p>
 <pre><code>walk-forward 1-step RMSE : 352   (172 origins)
 single-split 52-step RMSE: 569</code></pre>
-<p>Three fifty-two against five sixty-nine. The walk-forward number is nearly forty percent smaller, and it is computed from a hundred and seventy-two separate forecasts instead of one — so it even <em>looks</em> more rigorous. More origins, more evaluation, smaller error. It is enormously tempting to quote it. Do not.</p>
-<p>They are not two estimates of the same thing. They answer different questions. One-step-ahead — knowing everything up to last week, forecasting next week — is a fundamentally easier problem than standing at a fixed origin and forecasting fifty-two weeks out. Of course the error is smaller. It would be alarming if it weren’t.</p>
-<p>The question is which one matches the decision. If a planner is ordering inventory twelve months ahead, <strong>the 52-step number is the honest one</strong>, and quoting 352 to that person is not optimistic — it’s wrong.</p>
+<p>That’s three fifty-two against five sixty-nine. The walk-forward number is nearly forty percent smaller, and it’s computed from one hundred seventy-two separate forecasts instead of one, so it even <em>looks</em> more rigorous. More origins and more evaluation give you a smaller error. It’s enormously tempting to quote it. Don’t.</p>
+<p>They aren’t two estimates of the same thing, because they answer different questions. Forecasting one step ahead, knowing everything up to last week and forecasting next week, is a fundamentally easier problem than standing at a fixed origin and forecasting fifty-two weeks out. Of course the error is smaller. It would be alarming if it weren’t.</p>
+<p>The question is which one matches the decision. If a planner is ordering inventory twelve months ahead, <strong>the fifty-two-step number is the honest one</strong>, and quoting three fifty-two to that person isn’t optimistic. It’s wrong.</p>
 <p>This is the most common way I see forecast accuracy overstated in practice, and almost nobody does it dishonestly. They compute the number that’s easy to compute, and it happens to be the flattering one.</p>
 </div>
 </div>
@@ -639,7 +647,7 @@ single-split 52-step RMSE: 569</code></pre>
 <h2 data-number="2.7" class="anchored" data-anchor-id="step-5-granger-causality-and-the-trap-in-it"><span class="header-section-number">2.7</span> Step 5 — Granger causality, and the trap in it</h2>
 <p>Does the food aisle help predict the household aisle?</p>
 <p><code>grangercausalitytests</code> prints four test variants for every lag up to <code>maxlag</code> — a wall of output you did not ask for. The helper below silences it and pulls out the single F-test.</p>
-<div id="5a2bd7e0" class="cell" data-execution_count="8">
+<div id="126ac423" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>food <span class="op">=</span> get_series(<span class="st">"CA_1"</span>, <span class="st">"FOODS"</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>pair <span class="op">=</span> pd.concat([y.rename(<span class="st">"household"</span>), food.rename(<span class="st">"food"</span>)], axis<span class="op">=</span><span class="dv">1</span>).diff().dropna()</span>
@@ -656,7 +664,7 @@ single-split 52-step RMSE: 569</code></pre>
 </div>
 <p>Note the argument order: the <strong>second</strong> argument is the candidate cause. Getting this backwards is the single most common mistake with this function.</p>
 <p><strong>Your turn:</strong> run the other direction and report both F-statistics.</p>
-<div id="2cd12149" class="cell" data-execution_count="9">
+<div id="37450021" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment, then swap the two arguments ----</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># granger(___, ___)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -674,9 +682,9 @@ Walkthrough
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Does the food aisle help predict the household aisle?</p>
-<p>First, the practical note. <code>grangercausalitytests</code> prints four test variants for every lag up to <code>maxlag</code> — for lag 4, that’s a screen and a half of output nobody asked for. The helper swallows it with <code>redirect_stdout</code> and pulls out the single F-test we want. That’s what those imports were for.</p>
+<p>First, a practical note. <code>grangercausalitytests</code> prints four test variants for every lag up to <code>maxlag</code>, and for a lag of four, that’s a screen and a half of output nobody asked for. The helper swallows it with <code>redirect_stdout</code> and pulls out the single F-test we want. That’s what those imports were for.</p>
 <pre><code>      food -&gt; household  F =  3.83   p = 0.0048   significant</code></pre>
-<p>Now the argument order, and please write this down: <strong>the second argument is the candidate cause.</strong> <code>granger("household", "food")</code> asks whether food helps predict household. Getting this backwards is the single most common mistake with this function, and it is silent — you get a perfectly reasonable-looking result to the wrong question.</p>
+<p>Now the argument order, and please write this down: <strong>the second argument is the candidate cause.</strong> So <code>granger("household", "food")</code> asks whether food helps predict household. Getting this backwards is the single most common mistake with this function, and it’s silent. You get a perfectly reasonable-looking result to the wrong question.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -690,10 +698,10 @@ Try it
 
 </div>
 </div>
-<p>Your turn. Run the other direction and report both F-statistics. It’s one line — uncomment and swap the arguments.</p>
+<p>Now it’s your turn. Pause the video, run the other direction, and report both F-statistics. It’s one line: uncomment it, then swap the two arguments.</p>
 <pre><code> household -&gt; food        F =  2.80   p = 0.0263   significant</code></pre>
 <p>Both directions are significant. Food predicts household, and household predicts food.</p>
-<p>Sit with how strange that is. Household goods do not cause groceries. Groceries do not cause household goods. Nobody buys paper towels <em>because</em> they bought bananas. And yet the test says each helps predict the other, at conventional significance, in both directions. We’ll come back to what’s generating that. Hold the question.</p>
+<p>Sit with how strange that is. Household goods don’t cause groceries, and groceries don’t cause household goods. Nobody buys paper towels <em>because</em> they bought bananas. And yet the test says each one helps predict the other, at conventional significance, in both directions. We’ll come back to what’s generating that, so hold on to the question.</p>
 </div>
 </div>
 </div>
@@ -702,7 +710,7 @@ Try it
 <h2 data-number="2.8" class="anchored" data-anchor-id="step-6-the-same-test-on-macro-data-and-why-the-sample-matters"><span class="header-section-number">2.8</span> Step 6 — The same test on macro data, and why the sample matters</h2>
 <p>Step 5 used two aisles of one store. Now the question from the lecture slide: <strong>does unemployment Granger-cause retail sales?</strong></p>
 <p>Run <code>python scripts/prep_fred.py</code> once before class — it caches three FRED series to <code>data/processed/fred_monthly.csv</code>, so this step needs no network and no API key.</p>
-<div id="f85ed888" class="cell" data-execution_count="10">
+<div id="433b0d88" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fred <span class="op">=</span> pd.read_csv(data_path(<span class="st">"fred_monthly.csv"</span>), parse_dates<span class="op">=</span>[<span class="st">"date"</span>]).set_index(<span class="st">"date"</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Both series are already stationary transforms:</span></span>
@@ -723,15 +731,31 @@ Try it
 </div>
 <p>Both directions are significant, and unemployment looks like the stronger driver. That matches the story everyone expects: people lose jobs, people stop spending.</p>
 <p><strong>Now drop the COVID window and run it again.</strong></p>
-<div id="2eb44f5e" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>ex_covid <span class="op">=</span> macro[(macro.index <span class="op">&lt;</span> <span class="st">"2020-02-01"</span>) <span class="op">|</span> (macro.index <span class="op">&gt;</span> <span class="st">"2021-06-01"</span>)]</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Excluding Feb 2020 - Jun 2021 (</span><span class="sc">{</span><span class="bu">len</span>(ex_covid)<span class="sc">}</span><span class="ss"> months)"</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>granger_macro(<span class="st">"retail_growth"</span>, <span class="st">"unrate_diff"</span>, ex_covid)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>granger_macro(<span class="st">"unrate_diff"</span>, <span class="st">"retail_growth"</span>, ex_covid)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Dropping the rows first and then lagging would splice January 2020 straight onto July 2021, as if they were neighboring months. So build every lag on the unbroken series, then drop each row whose target <strong>or any of its lags</strong> falls inside the window.</p>
+<div id="ba1a4585" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> granger_excluding(effect, cause, data, start, end, lag<span class="op">=</span><span class="dv">4</span>):</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> pd.DataFrame({<span class="st">"y"</span>: data[effect]})</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, lag <span class="op">+</span> <span class="dv">1</span>):                       <span class="co"># lags on the unbroken series</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        d[<span class="ss">f"y</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>], d[<span class="ss">f"x</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>] <span class="op">=</span> data[effect].shift(k), data[cause].shift(k)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> d.dropna()</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> d[(d.index <span class="op">&lt;</span> start) <span class="op">|</span> (d.index <span class="op">&gt;</span> pd.Timestamp(end) <span class="op">+</span> pd.DateOffset(months<span class="op">=</span>lag))]</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    own <span class="op">=</span> sm.OLS(d[<span class="st">"y"</span>], sm.add_constant(d[[<span class="ss">f"y</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, lag <span class="op">+</span> <span class="dv">1</span>)]])).fit()</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    both <span class="op">=</span> sm.OLS(d[<span class="st">"y"</span>], sm.add_constant(d.drop(columns<span class="op">=</span><span class="st">"y"</span>))).fit()</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    F <span class="op">=</span> ((own.ssr <span class="op">-</span> both.ssr) <span class="op">/</span> lag) <span class="op">/</span> (both.ssr <span class="op">/</span> both.df_resid)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> stats.f.sf(F, lag, both.df_resid)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>cause<span class="sc">:&gt;12}</span><span class="ss"> -&gt; </span><span class="sc">{</span>effect<span class="sc">:&lt;14}</span><span class="ss"> F = </span><span class="sc">{</span>F<span class="sc">:6.2f}</span><span class="ss">   p = </span><span class="sc">{</span>p<span class="sc">:.4f}</span><span class="ss">"</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"   </span><span class="sc">{</span><span class="st">'significant'</span> <span class="cf">if</span> p <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="cf">else</span> <span class="st">'NOT significant'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>ex_covid <span class="op">=</span> macro[(macro.index <span class="op">&lt;</span> <span class="st">"2020-02-01"</span>) <span class="op">|</span> (macro.index <span class="op">&gt;</span> <span class="st">"2021-06-01"</span>)]</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Excluding Feb 2020 - Jun 2021 (</span><span class="sc">{</span><span class="bu">len</span>(ex_covid)<span class="sc">}</span><span class="ss"> months)"</span>)</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>granger_excluding(<span class="st">"retail_growth"</span>, <span class="st">"unrate_diff"</span>, macro, <span class="st">"2020-02-01"</span>, <span class="st">"2021-06-01"</span>)</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>granger_excluding(<span class="st">"unrate_diff"</span>, <span class="st">"retail_growth"</span>, macro, <span class="st">"2020-02-01"</span>, <span class="st">"2021-06-01"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>Your turn:</strong> restrict the sample to everything <em>before</em> February 2020 and run both directions once more.</p>
-<div id="dcaf70ac" class="cell" data-execution_count="12">
+<div id="b681d412" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in the filter ----</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># pre_covid = macro[___]                     # &lt;- rows with index &lt; "2020-02-01"</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
@@ -751,17 +775,19 @@ Walkthrough
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Now the question from the lecture slide, on real macro data. Does unemployment Granger-cause retail sales?</p>
-<p>Both series arrive already stationary — retail growth is log-differenced monthly percent change, unemployment is the monthly change in the rate. So we can test directly.</p>
+<p>Now for the question from the Granger slides in Lecture 2, on real macro data: does unemployment Granger-cause retail sales?</p>
+<p>Both series arrive already stationary. Retail growth is the log-differenced monthly percent change, and unemployment is the monthly change in the rate. So we can test directly.</p>
 <pre><code>Full sample: 1992-02 to 2026-06 (412 months)
    unrate_diff -&gt; retail_growth   F =  18.22   p = 0.0000   significant
  retail_growth -&gt; unrate_diff     F =  12.80   p = 0.0000   significant</code></pre>
-<p>Both directions significant, and unemployment is the stronger of the two — F of eighteen against thirteen. That matches the story everybody expects. People lose jobs, people stop spending. You could write that paragraph without running anything, which is exactly why you should be suspicious of how satisfying it is.</p>
-<p><strong>Now drop the COVID window.</strong></p>
+<p>Both directions are significant, and unemployment is the stronger of the two, with an F of eighteen point two two against twelve point eight. That matches the story everybody expects: people lose jobs, so people stop spending. You could write that paragraph without running anything, which is exactly why you should be suspicious of how satisfying it is.</p>
+<p>Now let’s drop the COVID window and run it again.</p>
+<p>There’s one detail in the code to notice before you run it. The lags are built on the unbroken series first, and only then are the COVID months dropped, along with the four months after them, whose lags still reach into the window. If you dropped the rows first, the test would treat January twenty twenty and July twenty twenty-one as neighbors.</p>
 <pre><code>Excluding Feb 2020 - Jun 2021 (395 months)
-   unrate_diff -&gt; retail_growth   F =   2.91   p = 0.0214   significant
- retail_growth -&gt; unrate_diff     F =   6.74   p = 0.0000   significant</code></pre>
-<p>Seventeen months removed out of four hundred and twelve — four percent of the sample. The unemployment-to-retail F-statistic falls from <strong>18.22 to 2.91.</strong> It’s still significant, barely, but it has lost about six-sevenths of its strength. The reverse direction went from 12.80 to 6.74. Weaker, but still overwhelming.</p>
+   unrate_diff -&gt; retail_growth   F =   2.42   p = 0.0480   significant
+ retail_growth -&gt; unrate_diff     F =   9.96   p = 0.0000   significant</code></pre>
+<p>That’s seventeen months removed out of four hundred twelve, or four percent of the sample. The unemployment-to-retail F-statistic falls from <strong>eighteen point two two to two point four two.</strong> It’s still significant, but only just, with a p-value of zero point zero four eight, and it has lost about seven-eighths of its strength.</p>
+<p>The reverse direction went from twelve point eight to nine point nine six. That’s only a little weaker, and still overwhelming.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -775,13 +801,13 @@ Try it
 
 </div>
 </div>
-<p>Your turn. Restrict to everything <em>before</em> February 2020 — no COVID period at all, no recovery either — and run both directions.</p>
+<p>Now it’s your turn. Pause the video, restrict the sample to everything <em>before</em> February twenty twenty, with no COVID period at all and no recovery either, and run both directions.</p>
 <pre><code>Pre-COVID, before Feb 2020 (336 months)
    unrate_diff -&gt; retail_growth   F =   1.85   p = 0.1196   NOT significant
  retail_growth -&gt; unrate_diff     F =   9.67   p = 0.0000   significant</code></pre>
-<p>Eighteen point two two. Two point nine one. One point eight five.</p>
-<p>On twenty-eight years of pre-pandemic data, unemployment does <strong>not</strong> Granger-cause retail sales. The intuitive direction — the one everybody expects, the one that has a mechanism, the one you’d put in a slide without checking — is gone.</p>
-<p>And the direction nobody leads with, retail predicting unemployment, survives every single cut: 12.80, then 6.74, then 9.67. Never above a p-value of point zero zero zero one.</p>
+<p>Put the three numbers side by side: eighteen point two two, then two point four two, then one point eight five.</p>
+<p>On twenty-eight years of pre-pandemic data, unemployment does <strong>not</strong> Granger-cause retail sales. The intuitive direction, the one everybody expects, the one that has a mechanism, and the one you’d put in a slide without checking, is gone.</p>
+<p>And the direction nobody leads with, retail predicting unemployment, survives every single cut: twelve point eight, then nine point nine six, then nine point six seven. Its p-value never rises above zero point zero zero zero one.</p>
 </div>
 </div>
 </div>
@@ -813,7 +839,7 @@ Walkthrough
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Two questions, and I want both in the Week 2 thread before Lecture 3.</p>
+<p>There are two questions here, and I want both of them in the Week 2 thread before Lecture 3.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -827,8 +853,8 @@ Try it
 
 </div>
 </div>
-<p><strong>First, the aisles.</strong> You found a two-way relationship between household goods and groceries. Neither causes the other. So what is generating it?</p>
-<p>And the commercial half, which is the one that matters: given what you found, is there anything a planner is <em>entitled</em> to do with it? Name one legitimate use and one thing they must not conclude.</p>
+<p>The first question is about the aisles. You found a two-way relationship between household goods and groceries, and neither one causes the other. So what’s generating it?</p>
+<p>And then there’s the commercial half, which is the one that matters. Given what you found, is there anything a planner is <em>entitled</em> to do with it? Name one legitimate use, and one thing they must not conclude.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -842,11 +868,12 @@ Try it
 
 </div>
 </div>
-<p><strong>Second, the macro result.</strong> One analyst runs the full sample and reports that unemployment predicts retail sales. Another runs 1992 to 2019 and reports that it does not.</p>
-<p><strong>Neither of them has made an error.</strong> Both ran the correct test, correctly, on a defensible sample. That’s what makes this worth twenty minutes of your attention rather than being a cautionary tale about sloppy work.</p>
-<p>What actually happened — and what does it tell you about a Granger result computed on a sample containing one enormous shared shock?</p>
-<p>One hint worth using: retail sales are a coincident-to-leading indicator, and unemployment is a <em>lagging</em> one. Firms cut hours and stop hiring after demand falls, not before. Does that help explain which direction survived every cut?</p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Lecture 3 next, where we leave retail data entirely — because it can’t show you what we need to see.</p>
+<p>The second question is about the macro result. One analyst runs the full sample and reports that unemployment predicts retail sales. Another runs nineteen ninety-two to twenty nineteen and reports that it doesn’t.</p>
+<p>And neither of them has made an <strong>error</strong>. Both ran the correct test, correctly, on a defensible sample. That’s what makes this worth twenty minutes of your attention, rather than being a cautionary tale about sloppy work.</p>
+<p>So what actually happened? And what does it tell you about a Granger result computed on a sample that contains one enormous shared shock?</p>
+<p>Here’s one hint worth using. Retail sales are a coincident-to-leading indicator, and unemployment is a <em>lagging</em> one. Firms cut hours and stop hiring after demand falls, not before. Does that help explain which direction survived every cut?</p>
+<p>Here’s where I’d land on that second question. COVID supplied one enormous shared shock. Both series moved violently in the same few months, and on the full sample those months were enough to make unemployment look like the stronger predictor. Take them out and that direction weakens, and before twenty twenty it’s gone. So a Granger result on a sample like that can be reporting one episode rather than how the two series usually move, and it’s worth rerunning it without the shock before you report it. The hint fits, too. Spending falls first and layoffs follow, which is why retail predicting unemployment survived every cut. And even then, it predicts. It doesn’t cause.</p>
+<p>Solutions for the coded parts go up on Canvas after class. Next is Lecture 3, on generalized additive models, where we leave retail data entirely, because it can’t show you what we need to see.</p>
 </div>
 </div>
 </div>
@@ -901,7 +928,7 @@ Try it
 </tr>
 <tr class="odd">
 <td><strong>Ex-COVID (395 mo)</strong></td>
-<td>unrate→retail F = 2.91 (p = 0.0214) · retail→unrate F = 6.74</td>
+<td>unrate→retail F = 2.42 (p = 0.048) · retail→unrate F = 9.96</td>
 </tr>
 <tr class="even">
 <td><strong>Pre-COVID (336 mo)</strong></td>

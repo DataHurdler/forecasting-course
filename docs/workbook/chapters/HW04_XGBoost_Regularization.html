@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>19&nbsp; Homework 4: Boosted Trees and Regularization – Business Forecasting — Workbook</title>
+<title>20&nbsp; Homework 4: Boosted Trees and Regularization – Business Forecasting — Workbook</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -66,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/HW05_Part1_FFN_CNN.html" rel="next">
-<link href="../chapters/HW03_Trees_RF.html" rel="prev">
+<link href="../chapters/HW03_Part2_Forests.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -146,7 +146,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/HW01_Part1_ETS.html">Assignments</a></li><li class="breadcrumb-item"><a href="../chapters/HW04_XGBoost_Regularization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/HW01_Part1_ETS.html">Assignments</a></li><li class="breadcrumb-item"><a href="../chapters/HW04_XGBoost_Regularization.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,28 +365,28 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">19.1</span> Overview</a></li>
-  <li><a href="#dataset-and-setup" id="toc-dataset-and-setup" class="nav-link" data-scroll-target="#dataset-and-setup"><span class="header-section-number">19.2</span> Dataset and Setup</a></li>
-  <li><a href="#initial-prompt-for-your-ai-assistant" id="toc-initial-prompt-for-your-ai-assistant" class="nav-link" data-scroll-target="#initial-prompt-for-your-ai-assistant"><span class="header-section-number">19.3</span> Initial Prompt for Your AI Assistant</a></li>
-  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions"><span class="header-section-number">19.4</span> Questions</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">20.1</span> Overview</a></li>
+  <li><a href="#dataset-and-setup" id="toc-dataset-and-setup" class="nav-link" data-scroll-target="#dataset-and-setup"><span class="header-section-number">20.2</span> Dataset and Setup</a></li>
+  <li><a href="#initial-prompt-for-your-ai-assistant" id="toc-initial-prompt-for-your-ai-assistant" class="nav-link" data-scroll-target="#initial-prompt-for-your-ai-assistant"><span class="header-section-number">20.3</span> Initial Prompt for Your AI Assistant</a></li>
+  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions"><span class="header-section-number">20.4</span> Questions</a>
   <ul class="collapse">
-  <li><a href="#q1-xgboost-baseline-suggested-prompts-2" id="toc-q1-xgboost-baseline-suggested-prompts-2" class="nav-link" data-scroll-target="#q1-xgboost-baseline-suggested-prompts-2"><span class="header-section-number">19.4.1</span> Q1 — XGBoost Baseline <em>(Suggested prompts: 2)</em></a></li>
-  <li><a href="#q2-hyperparameter-tuning-suggested-prompts-2" id="toc-q2-hyperparameter-tuning-suggested-prompts-2" class="nav-link" data-scroll-target="#q2-hyperparameter-tuning-suggested-prompts-2"><span class="header-section-number">19.4.2</span> Q2 — Hyperparameter Tuning <em>(Suggested prompts: 2)</em></a></li>
-  <li><a href="#q3-lasso-regularization-path-suggested-prompts-2" id="toc-q3-lasso-regularization-path-suggested-prompts-2" class="nav-link" data-scroll-target="#q3-lasso-regularization-path-suggested-prompts-2"><span class="header-section-number">19.4.3</span> Q3 — LASSO Regularization Path <em>(Suggested prompts: 2)</em></a></li>
-  <li><a href="#q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2" id="toc-q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2" class="nav-link" data-scroll-target="#q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2"><span class="header-section-number">19.4.4</span> Q4 — Elastic Net vs LASSO vs Ridge <em>(Suggested prompts: 2)</em></a></li>
-  <li><a href="#q5-walk-forward-cv-comparison-suggested-prompts-2" id="toc-q5-walk-forward-cv-comparison-suggested-prompts-2" class="nav-link" data-scroll-target="#q5-walk-forward-cv-comparison-suggested-prompts-2"><span class="header-section-number">19.4.5</span> Q5 — Walk-Forward CV Comparison <em>(Suggested prompts: 2)</em></a></li>
-  <li><a href="#q6-recommendation-memo-suggested-prompts-0-write-yourself" id="toc-q6-recommendation-memo-suggested-prompts-0-write-yourself" class="nav-link" data-scroll-target="#q6-recommendation-memo-suggested-prompts-0-write-yourself"><span class="header-section-number">19.4.6</span> Q6 — Recommendation Memo <em>(Suggested prompts: 0 — write yourself)</em></a></li>
+  <li><a href="#q1-xgboost-baseline-suggested-prompts-2" id="toc-q1-xgboost-baseline-suggested-prompts-2" class="nav-link" data-scroll-target="#q1-xgboost-baseline-suggested-prompts-2"><span class="header-section-number">20.4.1</span> Q1 — XGBoost Baseline <em>(Suggested prompts: 2)</em></a></li>
+  <li><a href="#q2-hyperparameter-tuning-suggested-prompts-2" id="toc-q2-hyperparameter-tuning-suggested-prompts-2" class="nav-link" data-scroll-target="#q2-hyperparameter-tuning-suggested-prompts-2"><span class="header-section-number">20.4.2</span> Q2 — Hyperparameter Tuning <em>(Suggested prompts: 2)</em></a></li>
+  <li><a href="#q3-lasso-regularization-path-suggested-prompts-2" id="toc-q3-lasso-regularization-path-suggested-prompts-2" class="nav-link" data-scroll-target="#q3-lasso-regularization-path-suggested-prompts-2"><span class="header-section-number">20.4.3</span> Q3 — LASSO Regularization Path <em>(Suggested prompts: 2)</em></a></li>
+  <li><a href="#q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2" id="toc-q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2" class="nav-link" data-scroll-target="#q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2"><span class="header-section-number">20.4.4</span> Q4 — Elastic Net vs LASSO vs Ridge <em>(Suggested prompts: 2)</em></a></li>
+  <li><a href="#q5-walk-forward-cv-comparison-suggested-prompts-2" id="toc-q5-walk-forward-cv-comparison-suggested-prompts-2" class="nav-link" data-scroll-target="#q5-walk-forward-cv-comparison-suggested-prompts-2"><span class="header-section-number">20.4.5</span> Q5 — Walk-Forward CV Comparison <em>(Suggested prompts: 2)</em></a></li>
+  <li><a href="#q6-recommendation-memo-suggested-prompts-0-write-yourself" id="toc-q6-recommendation-memo-suggested-prompts-0-write-yourself" class="nav-link" data-scroll-target="#q6-recommendation-memo-suggested-prompts-0-write-yourself"><span class="header-section-number">20.4.6</span> Q6 — Recommendation Memo <em>(Suggested prompts: 0 — write yourself)</em></a></li>
   </ul></li>
-  <li><a href="#submission-checklist" id="toc-submission-checklist" class="nav-link" data-scroll-target="#submission-checklist"><span class="header-section-number">19.5</span> Submission Checklist</a></li>
+  <li><a href="#submission-checklist" id="toc-submission-checklist" class="nav-link" data-scroll-target="#submission-checklist"><span class="header-section-number">20.5</span> Submission Checklist</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/HW01_Part1_ETS.html">Assignments</a></li><li class="breadcrumb-item"><a href="../chapters/HW04_XGBoost_Regularization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/HW01_Part1_ETS.html">Assignments</a></li><li class="breadcrumb-item"><a href="../chapters/HW04_XGBoost_Regularization.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></h1>
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></h1>
 </div>
 
 
@@ -413,8 +419,8 @@ Your numbers will not match mine, and that is fine
 <p>One caveat worth knowing. The broad <em>ordering</em> of models usually survives this variation. If yours comes out backwards from what the lecture found, say so in a sentence and offer a reason: either you have found something real about your run, or there is a bug worth hunting. Both are worth more marks than quietly reporting a number you do not believe.</p>
 </div>
 </div>
-<section id="overview" class="level2" data-number="19.1">
-<h2 data-number="19.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">19.1</span> Overview</h2>
+<section id="overview" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">20.1</span> Overview</h2>
 <p>Boosting builds trees sequentially — each new tree corrects the errors left by the previous ones. XGBoost is the dominant gradient boosting implementation for tabular data, and it often outperforms Random Forests given proper tuning. Regularized linear models (LASSO, Ridge, Elastic Net) take a different approach: they shrink coefficients toward zero, performing automatic feature selection while keeping the model interpretable.</p>
 <p>This homework applies both families to the same M5/Walmart data as Homework 3 — but with a <strong>deliberately richer feature set</strong> — and ends with a head-to-head comparison across every method tried in the course so far.</p>
 <p><strong>Learning objectives:</strong></p>
@@ -427,12 +433,12 @@ Your numbers will not match mine, and that is fine
 </ul>
 <hr>
 </section>
-<section id="dataset-and-setup" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="dataset-and-setup"><span class="header-section-number">19.2</span> Dataset and Setup</h2>
+<section id="dataset-and-setup" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="dataset-and-setup"><span class="header-section-number">20.2</span> Dataset and Setup</h2>
 <p>We use the same weekly M5 data and the same temporal split as Homework 3 — but we engineer many more features first, and the reason matters.</p>
 <p>In Homework 3 you had 27 features and 5,160 training rows. With <span class="math inline">\(k\)</span> that much smaller than <span class="math inline">\(n\)</span>, there is very little for a shrinkage penalty to do: ordinary least squares is already stable, and Ridge or LASSO will select almost no penalty. Regularization earns its keep when <span class="math inline">\(k\)</span> is <em>large relative to</em> <span class="math inline">\(n\)</span>, which is exactly the situation Lecture 6 opened with.</p>
 <p>So we build the feature set a working analyst would actually build — ten lags, rolling means and standard deviations at four windows, Fourier terms for the annual cycle, calendar variables, and one-hot identity columns — and let the penalty decide which survive.</p>
-<div id="54179df8" class="cell" data-execution_count="1">
+<div id="44a2cf08" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -516,8 +522,8 @@ Note the <code>.shift(1)</code> on the rolling features
 <p>Compute the <strong>seasonal-naive benchmark</strong> (predict <code>units</code> with <code>lag52</code>) on the test set before going further. Every model below is measured against it.</p>
 <hr>
 </section>
-<section id="initial-prompt-for-your-ai-assistant" class="level2" data-number="19.3">
-<h2 data-number="19.3" class="anchored" data-anchor-id="initial-prompt-for-your-ai-assistant"><span class="header-section-number">19.3</span> Initial Prompt for Your AI Assistant</h2>
+<section id="initial-prompt-for-your-ai-assistant" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="initial-prompt-for-your-ai-assistant"><span class="header-section-number">20.3</span> Initial Prompt for Your AI Assistant</h2>
 <p><em>Any assistant works — ChatGPT, Claude, Gemini, or Copilot, in an editor or in a browser tab. Paste the block below as your <strong>first</strong> message, before you ask anything else.</em></p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -574,8 +580,8 @@ Confirm by responding with: HW04_CONTEXT_ACK</code></pre>
 </div>
 <hr>
 </section>
-<section id="questions" class="level2" data-number="19.4">
-<h2 data-number="19.4" class="anchored" data-anchor-id="questions"><span class="header-section-number">19.4</span> Questions</h2>
+<section id="questions" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="questions"><span class="header-section-number">20.4</span> Questions</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -589,11 +595,11 @@ How the code cells work
 <p><strong>A cell that is empty except for a comment is where you write.</strong> The comment states the task; your code goes underneath it.</p>
 <p><strong>Some cells already contain setup code</strong> — a train/test split, a rename, a cutoff date — and end with a comment marking where your part begins. Leave the setup as it is and write below the comment. It is there so that everyone’s results are computed on the same basis.</p>
 <p>Every cell runs as the document stands, so <strong>you can render at any point, finished or not</strong>. Doing that early and often is how you avoid finding a problem at the deadline.</p>
-<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these.</p>
+<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your prompt log.</p>
 </div>
 </div>
-<section id="q1-xgboost-baseline-suggested-prompts-2" class="level3" data-number="19.4.1">
-<h3 data-number="19.4.1" class="anchored" data-anchor-id="q1-xgboost-baseline-suggested-prompts-2"><span class="header-section-number">19.4.1</span> Q1 — XGBoost Baseline <em>(Suggested prompts: 2)</em></h3>
+<section id="q1-xgboost-baseline-suggested-prompts-2" class="level3" data-number="20.4.1">
+<h3 data-number="20.4.1" class="anchored" data-anchor-id="q1-xgboost-baseline-suggested-prompts-2"><span class="header-section-number">20.4.1</span> Q1 — XGBoost Baseline <em>(Suggested prompts: 2)</em></h3>
 <p>Fit an <code>xgb.XGBRegressor</code> with the following hyperparameters:</p>
 <ul>
 <li><code>n_estimators=200</code></li>
@@ -604,7 +610,7 @@ How the code cells work
 <li><code>random_state=42</code></li>
 </ul>
 <p>Report the test RMSE. Compare it to the Random Forest RMSE you recorded in Homework 3 (enter that value in a comment) and to the seasonal-naive benchmark. Then plot the top-15 XGBoost feature importances using <code>importance_type="gain"</code> as a horizontal bar chart sorted descending.</p>
-<div id="b29892c2" class="cell" data-execution_count="2">
+<div id="5b000388" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit XGBoost baseline and plot feature importances</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <blockquote class="blockquote">
@@ -612,8 +618,8 @@ How the code cells work
 </blockquote>
 <hr>
 </section>
-<section id="q2-hyperparameter-tuning-suggested-prompts-2" class="level3" data-number="19.4.2">
-<h3 data-number="19.4.2" class="anchored" data-anchor-id="q2-hyperparameter-tuning-suggested-prompts-2"><span class="header-section-number">19.4.2</span> Q2 — Hyperparameter Tuning <em>(Suggested prompts: 2)</em></h3>
+<section id="q2-hyperparameter-tuning-suggested-prompts-2" class="level3" data-number="20.4.2">
+<h3 data-number="20.4.2" class="anchored" data-anchor-id="q2-hyperparameter-tuning-suggested-prompts-2"><span class="header-section-number">20.4.2</span> Q2 — Hyperparameter Tuning <em>(Suggested prompts: 2)</em></h3>
 <p><strong>(a)</strong> Conduct a grid search over:</p>
 <ul>
 <li><code>learning_rate</code>: [0.01, 0.05, 0.1]</li>
@@ -621,7 +627,7 @@ How the code cells work
 </ul>
 <p>Hold <code>n_estimators=300</code> fixed. Use <code>TimeSeriesSplit(n_splits=3)</code> as the CV strategy and negative RMSE as the scoring metric. Report the best combination, its CV RMSE, and its test RMSE.</p>
 <p><strong>(b)</strong> Now a second, smaller search over <strong><code>reg_lambda</code></strong> in <code>[0.1, 1.0, 10.0, 100.0]</code>, holding the rest at the best values from (a). Report the best <code>reg_lambda</code> and the resulting test RMSE.</p>
-<div id="befc7e39" class="cell" data-execution_count="3">
+<div id="af61838c" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> TimeSeriesSplit, GridSearchCV</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>param_grid <span class="op">=</span> {</span>
@@ -650,11 +656,11 @@ How the code cells work
 </blockquote>
 <hr>
 </section>
-<section id="q3-lasso-regularization-path-suggested-prompts-2" class="level3" data-number="19.4.3">
-<h3 data-number="19.4.3" class="anchored" data-anchor-id="q3-lasso-regularization-path-suggested-prompts-2"><span class="header-section-number">19.4.3</span> Q3 — LASSO Regularization Path <em>(Suggested prompts: 2)</em></h3>
+<section id="q3-lasso-regularization-path-suggested-prompts-2" class="level3" data-number="20.4.3">
+<h3 data-number="20.4.3" class="anchored" data-anchor-id="q3-lasso-regularization-path-suggested-prompts-2"><span class="header-section-number">20.4.3</span> Q3 — LASSO Regularization Path <em>(Suggested prompts: 2)</em></h3>
 <p>Standardize the features using <code>StandardScaler</code> (LASSO is sensitive to feature scale). Fit LASSO at 30 values of <code>alpha</code> spaced logarithmically from 1 to 10,000. Plot the regularization path: coefficient values on the y-axis, log₁₀(alpha) on the x-axis, one line per feature labeled by name.</p>
 <p>Identify: which features shrink to zero first (at the smallest alpha)? Which are the last to shrink (most robust to regularization)?</p>
-<div id="c424390a" class="cell" data-execution_count="4">
+<div id="e02c54d9" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>X_train_scaled <span class="op">=</span> scaler.fit_transform(X_train)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>X_test_scaled  <span class="op">=</span> scaler.transform(X_test)</span>
@@ -669,8 +675,8 @@ How the code cells work
 </blockquote>
 <hr>
 </section>
-<section id="q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2" class="level3" data-number="19.4.4">
-<h3 data-number="19.4.4" class="anchored" data-anchor-id="q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2"><span class="header-section-number">19.4.4</span> Q4 — Elastic Net vs LASSO vs Ridge <em>(Suggested prompts: 2)</em></h3>
+<section id="q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2" class="level3" data-number="20.4.4">
+<h3 data-number="20.4.4" class="anchored" data-anchor-id="q4-elastic-net-vs-lasso-vs-ridge-suggested-prompts-2"><span class="header-section-number">20.4.4</span> Q4 — Elastic Net vs LASSO vs Ridge <em>(Suggested prompts: 2)</em></h3>
 <p>Lecture 6 gave two knobs: <span class="math inline">\(\lambda\)</span> sets the <strong>total</strong> penalty, <span class="math inline">\(\alpha\)</span> (sklearn’s <code>l1_ratio</code>) sets the <strong>mix</strong>. This question separates them properly.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -691,7 +697,7 @@ Do not fix alpha across all five models
 <p>For each <code>l1_ratio</code> in <code>[1.0, 0.9, 0.5, 0.1]</code>, use <code>ElasticNetCV</code> with <code>alphas=np.logspace(-2, 4, 50)</code> and <code>cv=TimeSeriesSplit(n_splits=5)</code> to select the best alpha. Then fit a <code>RidgeCV</code> with <code>alphas=np.logspace(-2, 7, 80)</code> and the same CV.</p>
 <p>Wrap each in <code>make_pipeline(StandardScaler(), ...)</code> so scaling is refit <strong>inside each fold</strong>.</p>
 <p>Report, in one table: the model, its selected alpha, its test RMSE, and its number of non-zero coefficients out of the total.</p>
-<div id="38d9ab87" class="cell" data-execution_count="5">
+<div id="4bffb3d2" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tscv <span class="op">=</span> TimeSeriesSplit(n_splits<span class="op">=</span><span class="dv">5</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># For each l1_ratio, fit ElasticNetCV inside a pipeline with StandardScaler</span></span>
@@ -704,8 +710,8 @@ Do not fix alpha across all five models
 </blockquote>
 <hr>
 </section>
-<section id="q5-walk-forward-cv-comparison-suggested-prompts-2" class="level3" data-number="19.4.5">
-<h3 data-number="19.4.5" class="anchored" data-anchor-id="q5-walk-forward-cv-comparison-suggested-prompts-2"><span class="header-section-number">19.4.5</span> Q5 — Walk-Forward CV Comparison <em>(Suggested prompts: 2)</em></h3>
+<section id="q5-walk-forward-cv-comparison-suggested-prompts-2" class="level3" data-number="20.4.5">
+<h3 data-number="20.4.5" class="anchored" data-anchor-id="q5-walk-forward-cv-comparison-suggested-prompts-2"><span class="header-section-number">20.4.5</span> Q5 — Walk-Forward CV Comparison <em>(Suggested prompts: 2)</em></h3>
 <p>Re-use the expanding-window walk-forward CV framework from Homework 3 (13-week steps, same cutoffs). Compare four models:</p>
 <ul>
 <li>Best XGBoost (tuned hyperparameters from Q2, including <code>reg_lambda</code>)</li>
@@ -714,7 +720,7 @@ Do not fix alpha across all five models
 <li>Ridge at its <code>RidgeCV</code>-selected alpha</li>
 </ul>
 <p>Report mean CV RMSE for each in a summary table, with the seasonal-naive benchmark as a reference row.</p>
-<div id="a30916d6" class="cell" data-execution_count="6">
+<div id="80af6d2b" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cutoffs <span class="op">=</span> pd.date_range(<span class="st">"2014-01-05"</span>, <span class="st">"2015-05-17"</span>, freq<span class="op">=</span><span class="st">"13W"</span>)   <span class="co"># 6 rounds, as in HW3</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(cutoffs)<span class="sc">}</span><span class="ss"> CV rounds:"</span>, [<span class="bu">str</span>(c.date()) <span class="cf">for</span> c <span class="kw">in</span> cutoffs])</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -739,8 +745,8 @@ One honest caveat about this comparison
 </blockquote>
 <hr>
 </section>
-<section id="q6-recommendation-memo-suggested-prompts-0-write-yourself" class="level3" data-number="19.4.6">
-<h3 data-number="19.4.6" class="anchored" data-anchor-id="q6-recommendation-memo-suggested-prompts-0-write-yourself"><span class="header-section-number">19.4.6</span> Q6 — Recommendation Memo <em>(Suggested prompts: 0 — write yourself)</em></h3>
+<section id="q6-recommendation-memo-suggested-prompts-0-write-yourself" class="level3" data-number="20.4.6">
+<h3 data-number="20.4.6" class="anchored" data-anchor-id="q6-recommendation-memo-suggested-prompts-0-write-yourself"><span class="header-section-number">20.4.6</span> Q6 — Recommendation Memo <em>(Suggested prompts: 0 — write yourself)</em></h3>
 <p>No code required. In 150–200 words, write a recommendation memo addressed to Walmart regional analytics leadership. You must choose <strong>one</strong> model to deploy in production for weekly store-category demand forecasting. Your options:</p>
 <ul>
 <li>Best ETS or ARIMA (Homework 1)</li>
@@ -769,13 +775,13 @@ Do not assume the most complex model won
 <hr>
 </section>
 </section>
-<section id="submission-checklist" class="level2" data-number="19.5">
-<h2 data-number="19.5" class="anchored" data-anchor-id="submission-checklist"><span class="header-section-number">19.5</span> Submission Checklist</h2>
+<section id="submission-checklist" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="submission-checklist"><span class="header-section-number">20.5</span> Submission Checklist</h2>
 <p>Before submitting, confirm:</p>
 <ul class="task-list">
 <li><label><input type="checkbox">All code cells run without errors from top to bottom</label></li>
 <li><label><input type="checkbox">Your name replaces the <code>author:</code> placeholder at the top of the document</label></li>
-<li><label><input type="checkbox">Written responses completed in your own words (not AI-generated prose)</label></li>
+<li><label><input type="checkbox">Written responses are in your own words — none drafted by an AI assistant</label></li>
 <li><label><input type="checkbox"><code>INITIAL_PROMPT.md</code> saved in <code>submissions/hw04_&lt;your_name&gt;/</code></label></li>
 <li><label><input type="checkbox"><code>PROMPT_LOG.md</code> complete with ≤ 12 entries</label></li>
 <li><label><input type="checkbox">Every file above uploaded to the <strong>Canvas</strong> assignment</label></li>
@@ -1187,13 +1193,13 @@ Do not assume the most complex model won
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/HW03_Trees_RF.html" class="pagination-link" aria-label="Homework 3: Decision Trees and Random Forests">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span>
+      <a href="../chapters/HW03_Part2_Forests.html" class="pagination-link" aria-label="Homework 3, Part 2: Random Forests">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/HW05_Part1_FFN_CNN.html" class="pagination-link" aria-label="Homework 5: Deep Learning for Time Series">
-        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

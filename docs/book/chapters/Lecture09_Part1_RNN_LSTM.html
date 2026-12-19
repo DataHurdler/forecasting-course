@@ -253,19 +253,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Transformers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I — Foundations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Time Series</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -277,13 +277,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III — Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis — What the Semester Measured</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
   </div>
 </li>
     </ul>
@@ -306,7 +306,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#vanilla-rnn-one-equation-repeated" id="toc-vanilla-rnn-one-equation-repeated" class="nav-link" data-scroll-target="#vanilla-rnn-one-equation-repeated"><span class="header-section-number">9.3.1</span> Vanilla RNN: One Equation, Repeated</a></li>
   <li><a href="#training-it-backpropagation-through-time" id="toc-training-it-backpropagation-through-time" class="nav-link" data-scroll-target="#training-it-backpropagation-through-time"><span class="header-section-number">9.3.2</span> Training It: Backpropagation Through Time</a></li>
-  <li><a href="#why-a-vanilla-rnn-forgets" id="toc-why-a-vanilla-rnn-forgets" class="nav-link" data-scroll-target="#why-a-vanilla-rnn-forgets"><span class="header-section-number">9.3.3</span> Why a Vanilla RNN Forgets</a></li>
+  <li><a href="#why-a-vanilla-rnn-forgets-bengio1994" id="toc-why-a-vanilla-rnn-forgets-bengio1994" class="nav-link" data-scroll-target="#why-a-vanilla-rnn-forgets-bengio1994"><span class="header-section-number">9.3.3</span> Why a Vanilla RNN Forgets <span class="citation" data-cites="Bengio1994">[@Bengio1994]</span></a></li>
   </ul></li>
   <li><a href="#lstm-long-short-term-memory" id="toc-lstm-long-short-term-memory" class="nav-link" data-scroll-target="#lstm-long-short-term-memory"><span class="header-section-number">9.4</span> LSTM: Long Short-Term Memory</a>
   <ul class="collapse">
@@ -321,11 +321,12 @@ window.Quarto = {
   <li><a href="#why-the-gated-model-lost-at-30-epochs" id="toc-why-the-gated-model-lost-at-30-epochs" class="nav-link" data-scroll-target="#why-the-gated-model-lost-at-30-epochs"><span class="header-section-number">9.5.3</span> Why the Gated Model Lost at 30 Epochs</a></li>
   <li><a href="#check-1-was-it-a-fair-fight" id="toc-check-1-was-it-a-fair-fight" class="nav-link" data-scroll-target="#check-1-was-it-a-fair-fight"><span class="header-section-number">9.5.4</span> Check 1: Was It a Fair Fight?</a></li>
   <li><a href="#check-2-what-in-the-data-explains-it" id="toc-check-2-what-in-the-data-explains-it" class="nav-link" data-scroll-target="#check-2-what-in-the-data-explains-it"><span class="header-section-number">9.5.5</span> Check 2: What in the Data Explains It</a></li>
+  <li><a href="#check-2-continued-nothing-arrives-early" id="toc-check-2-continued-nothing-arrives-early" class="nav-link" data-scroll-target="#check-2-continued-nothing-arrives-early"><span class="header-section-number">9.5.6</span> Check 2, Continued: Nothing Arrives Early</a></li>
   </ul></li>
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">9.6</span> Key Takeaways</a>
   <ul class="collapse">
   <li><a href="#rnn-and-lstm-in-context" id="toc-rnn-and-lstm-in-context" class="nav-link" data-scroll-target="#rnn-and-lstm-in-context"><span class="header-section-number">9.6.1</span> RNN and LSTM in Context</a></li>
-  <li><a href="#lecture-9-part-1-key-takeaways" id="toc-lecture-9-part-1-key-takeaways" class="nav-link" data-scroll-target="#lecture-9-part-1-key-takeaways"><span class="header-section-number">9.6.2</span> Lecture 9 Part 1: Key Takeaways</a></li>
+  <li><a href="#lecture-9-part-1-key-takeaways" id="toc-lecture-9-part-1-key-takeaways" class="nav-link" data-scroll-target="#lecture-9-part-1-key-takeaways"><span class="header-section-number">9.6.2</span> Lecture 9, Part 1: Key Takeaways</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">9.6.3</span> References</a></li>
   </ul></li>
   </ul>
@@ -363,47 +364,46 @@ window.Quarto = {
 <li>In PyTorch, and Does It Work</li>
 <li>Key Takeaways</li>
 </ol>
-<p>Five parts. First, precisely where Lectures 7 and 8 ran out of road — because the limitation is specific and it’s worth naming. Then the vanilla RNN, which is one equation applied repeatedly. Then why that equation fails on long dependencies, which turns out to be a mathematical fact rather than a tuning problem. Then the LSTM, built to fix exactly that. And finally PyTorch, and an honest scoreboard.</p>
+<p>We’ll take this in five parts. First, exactly where Lectures 7 and 8 ran out of road, because the limitation is specific and it’s worth naming. Second, the vanilla RNN, which is one equation applied over and over, and why that equation fails on long dependencies. That failure turns out to be a mathematical fact rather than a tuning problem. Third, the LSTM, which was built to fix exactly that. Fourth, the code in PyTorch, and an honest scoreboard. And last, the key takeaways: what recurrence buys, what it costs, and what’s still missing.</p>
 </section>
 <section id="where-the-last-two-lectures-ran-out" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="where-the-last-two-lectures-ran-out"><span class="header-section-number">9.2</span> Where the Last Two Lectures Ran Out</h2>
 <p>Two architectures, two different ways of failing to see time.</p>
+<p>We start with the last two architectures we built, which fail to see time in two different ways.</p>
 <section id="two-architectures-that-cannot-see-time" class="level3" data-number="9.2.1">
 <h3 data-number="9.2.1" class="anchored" data-anchor-id="two-architectures-that-cannot-see-time"><span class="header-section-number">9.2.1</span> Two Architectures That Cannot See Time</h3>
-<p>Lecture 7 gave you a feedforward network. It treats each row independently — everything it knows about <em>when</em> something happened, you encoded by hand as a lag column. Shuffle the features and the model is unchanged.</p>
-<p>Lecture 8 gave you a 1D CNN, which does see local shape. But its <strong>receptive field</strong> is fixed by architecture: stacked width-5 and width-3 filters reach about seven weeks back, and no reasonable stack of small filters reaches an annual lag. Worse, pooling deliberately discarded <em>where</em> in the window each pattern occurred — and we measured that costing about 500 RMSE.</p>
+<p>Lecture 7’s feedforward network treats each row independently: everything it knows about <em>when</em>, you encoded by hand as lag columns.</p>
+<p>Lecture 8’s 1D CNN sees local shape, but each filter’s <strong>receptive field</strong> is about seven weeks (our two small kernels; depth or dilation would widen it), and pooling threw away <em>where</em> each pattern occurred — a measured 500 RMSE.</p>
 <div class="keybox">
-<p>Both architectures share one assumption: the input is a <strong>fixed-size block</strong> to be processed all at once. Neither has any notion of reading a sequence <em>in order</em> and carrying something forward.</p>
+<p>Both treat the input as a <strong>fixed-size block</strong>, processed all at once. Neither reads a sequence <em>in order</em>, carrying something forward. That is the gap today closes.</p>
 </div>
-<p>That is the gap today closes.</p>
-<p>Let’s be precise about what’s missing, because “doesn’t understand time” is too vague to act on.</p>
-<p>Lecture 7’s feedforward network treats each row independently. Everything it knows about <em>when</em> something happened, you encoded by hand as a lag column. Shuffle the feature columns and the model is unchanged. Time is not in the architecture; it’s in your feature engineering.</p>
-<p>Lecture 8’s CNN does better — it genuinely sees local shape. But its <strong>receptive field</strong> is fixed by the architecture. Stacked width-five and width-three filters reach about seven weeks back, and no reasonable stack of small filters reaches an annual lag.</p>
-<p>And worse, pooling deliberately discarded <em>where</em> in the window each pattern occurred. We measured that costing about five hundred RMSE.</p>
+<p>Let’s be precise about what’s missing, because saying a model doesn’t understand time is too vague to act on.</p>
+<p>Lecture 7’s feedforward network, from two weeks ago, treats each row independently. Everything it knows about <em>when</em> something happened, you encoded by hand as a lag column. Shuffle the feature columns, and the model is unchanged. Time isn’t in the architecture. It’s in your feature engineering.</p>
+<p>Lecture 8’s CNN, from last week, does better, because it genuinely sees local shape. But each filter’s <strong>receptive field</strong> is fixed by the architecture we chose. Our two small kernels, one five weeks wide and one three weeks wide, reach about seven weeks back. That was our choice, not a law of convolution. More layers, or dilated filters that skip over inputs, would reach further. But no small stack of plain filters reaches an annual lag.</p>
+<p>Worse, the pooling layer deliberately threw away <em>where</em> in the window each pattern occurred, and we measured that costing about five hundred in RMSE.</p>
 <p>Here’s the assumption both of them share, and it’s the one we’re breaking today.</p>
-<p>Both treat the input as a <strong>fixed-size block</strong>, to be processed all at once. Neither has any notion of reading a sequence <em>in order</em> and carrying something forward from one step to the next. That’s the gap. Everything today closes it.</p>
-<p>It’s worth noticing that we have been <em>compensating</em> for this gap all semester, quite successfully. Lag columns are a workaround. Rolling means are a workaround. The Fourier terms in Homework 4 are a workaround. Every one of them is you, the analyst, telling a memoryless model something about time that it cannot work out for itself.</p>
-<p>And they work well — LASSO on forty-six of those workarounds is still leading our scoreboard. So this isn’t a story where the old approach was broken. It’s a story about whether the model can <em>discover</em> the temporal structure instead of being handed it. That’s the question today tests.</p>
+<p>Both treat the input as a <strong>fixed-size block</strong>, to be processed all at once. Neither has any notion of reading a sequence in order and carrying something forward from one step to the next. That’s the gap, and everything today is about closing it.</p>
+<p>It’s worth noticing that we’ve been compensating for this gap all semester, and quite successfully. Lag columns are a workaround. So are rolling means, and so are the Fourier terms in Homework 4. Every one of them is you, the analyst, telling a memoryless model something about time that it can’t work out for itself.</p>
+<p>And they work well. LASSO on forty-six of those workarounds is still leading our scoreboard. So this isn’t a story where the old approach was broken. It’s a story about whether the model can <em>discover</em> the temporal structure instead of being handed it, and that’s the question today puts to the test.</p>
 </section>
 <section id="the-recurrent-idea-carry-state-forward" class="level3" data-number="9.2.2">
 <h3 data-number="9.2.2" class="anchored" data-anchor-id="the-recurrent-idea-carry-state-forward"><span class="header-section-number">9.2.2</span> The Recurrent Idea: Carry State Forward</h3>
-<p>A recurrent network reads the sequence one step at a time and maintains a <strong>hidden state</strong> <span class="math inline">\(\mathbf{h}_t\)</span> — a running summary of everything seen so far.</p>
-<p>At each step it does two things: update the summary using the new input <em>and</em> the previous summary, then optionally emit an output. The same weights are used at every step, which is weight sharing again — along time rather than along space.</p>
-<p><strong>The consequence worth sitting with.</strong> There is no fixed window. In principle <span class="math inline">\(\mathbf{h}_t\)</span> encodes the entire history <span class="math inline">\(x_1, \ldots, x_t\)</span>, so the architecture imposes no limit on how far back the model can look.</p>
-<p><strong>In principle.</strong> Most of this lecture is about the gap between that promise and what a recurrent network actually delivers — and about the architecture built to close it.</p>
-<p>The recurrent idea is simple enough to state in one sentence, and I’d like you to have it before any equations.</p>
-<p>A recurrent network reads the sequence one step at a time, and maintains a <strong>hidden state</strong> — call it h-t — which is a running summary of everything it has seen so far.</p>
-<p>At each step it does two things. It updates that summary, using the new observation <em>and</em> the previous summary. And optionally it emits an output.</p>
-<p>Critically, the <strong>same weights</strong> are used at every step. That’s weight sharing again — but along <em>time</em> rather than along space, which is where the CNN shared them.</p>
-<p>Now the consequence, and it’s a big claim.</p>
-<p>There is no fixed window. In principle, h-t encodes the <em>entire</em> history — every observation from step one to step t. The architecture imposes no limit whatsoever on how far back the model can look. Compare that with the CNN’s seven weeks, which was baked in by the filter sizes. <strong>In principle.</strong></p>
-<p>Most of this lecture is about the gap between that promise and what a recurrent network actually delivers. And then about the architecture that was invented specifically to close it.</p>
+<p>A recurrent network reads the sequence one step at a time, keeping a <strong>hidden state</strong> <span class="math inline">\(\mathbf{h}_t\)</span>: a running summary of everything so far. Each step updates the summary from the new input <em>and</em> the old summary, with the same weights every step — weight sharing again, along time instead of space.</p>
+<p><strong>The promise:</strong> no fixed window. In principle <span class="math inline">\(\mathbf{h}_t\)</span> carries the whole history.</p>
+<p><strong>In principle.</strong> Most of this lecture is about the gap between that promise and what a recurrent network delivers — and the architecture built to close it.</p>
+<p>The recurrent idea is simple enough to state in one sentence, and I’d like you to have it before we see any equations.</p>
+<p>A recurrent network reads the sequence one step at a time, and it keeps a <strong>hidden state</strong>, which we’ll call h-t. The hidden state is a running summary of everything the network has seen so far.</p>
+<p>At each step it does two things. It updates that summary, using both the new observation and the previous summary. And it can also emit an output, if we want one.</p>
+<p>The crucial point is that the <strong>same weights</strong> are used at every step. That’s weight sharing again, but this time it runs along time rather than along space, which is where the CNN shared its weights.</p>
+<p>Now here’s the consequence, and it’s a big claim. The slide calls it the promise.</p>
+<p>There’s no fixed window. In principle, h-t encodes the <em>entire</em> history, every observation from step one to step t. The architecture puts no limit at all on how far back the model can look. Compare that with the CNN’s seven weeks, which were baked in by the filter sizes. But all of that is true only <strong>in principle</strong>.</p>
+<p>Most of this lecture is about the gap between that promise and what a recurrent network actually delivers, and then about the architecture that was invented specifically to close it.</p>
 </section>
 </section>
 <section id="the-vanilla-rnn" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="the-vanilla-rnn"><span class="header-section-number">9.3</span> The Vanilla RNN</h2>
 <p>One equation, applied over and over — and the reason that is both the whole idea and the whole problem.</p>
-<p>One equation, applied over and over — and the reason that is both the whole idea and the whole problem.</p>
+<p>The next section is the vanilla RNN. It’s one equation, applied over and over, and that turns out to be both the whole idea and the whole problem.</p>
 <section id="vanilla-rnn-one-equation-repeated" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="vanilla-rnn-one-equation-repeated"><span class="header-section-number">9.3.1</span> Vanilla RNN: One Equation, Repeated</h3>
 <div class="definitionbox">
@@ -412,91 +412,64 @@ window.Quarto = {
 </div>
 <p><span class="math display">\[\mathbf{h}_t = \tanh\!\left(\mathbf{W}_h \mathbf{h}_{t-1} + \mathbf{W}_x \mathbf{x}_t + \mathbf{b}\right),
 \qquad \hat{y}_t = \mathbf{W}_y \mathbf{h}_t + \mathbf{b}_y\]</span></p>
-<p><span class="math inline">\(\mathbf{W}_h\)</span>, <span class="math inline">\(\mathbf{W}_x\)</span>, <span class="math inline">\(\mathbf{W}_y\)</span> are the <em>same</em> matrices at every step.</p>
 </div>
-<p>Read the first equation in words: the new summary is a squashed mix of the old summary and the new observation. That is the entire model.</p>
-<p>Because the weights are shared across steps, a 26-week window costs no more parameters than a 5-week one — and the same network handles sequences of different lengths without modification. Our RNN below holds about <strong>4,500 parameters</strong>, against 22,657 for the small feedforward network in Lecture 7.</p>
-<p>For forecasting we usually want one number, not a sequence, so we take the <strong>final</strong> hidden state <span class="math inline">\(\mathbf{h}_T\)</span> — the summary after reading the whole window — and put one linear layer on top of it.</p>
-<p>Here’s the recurrence. The new hidden state h-t is tanh of: W-h times the old hidden state, plus W-x times the new input, plus a bias. And the output is a linear layer on top of the hidden state.</p>
-<p>Read the first equation in words: <strong>the new summary is a squashed mix of the old summary and the new observation.</strong> That is the entire model. Everything else today is consequences of that line.</p>
-<p>The three weight matrices are the <em>same</em> at every time step. Not one per step — one, reused. Two things follow from that sharing, and both are genuinely nice.</p>
-<p>First, a twenty-six-week window costs no more parameters than a five-week one. Compare the CNN, where a longer window meant more filters or more layers. Here, window length is free.</p>
-<p>Second, the same trained network handles sequences of <em>different</em> lengths without modification. You can train on twenty-six weeks and run it on forty. Nothing in the architecture cares.</p>
-<p>Our RNN below holds about <strong>four and a half thousand parameters</strong>. Lecture 7’s small feedforward network held twenty-two thousand six hundred fifty-seven. This is a much smaller model.</p>
-<p>One practical note. For forecasting we usually want a single number, not a sequence of outputs. So we take the <strong>final</strong> hidden state — the summary after reading the whole window — and put one linear layer on top of it. That’s the pattern you’ll write in Homework 5.</p>
-<p>A word on the hidden size, since it’s the main thing you’ll tune. It’s how wide that running summary is — how much the model is allowed to carry forward. Sixty-four is a sensible default for our data. Too small and the summary can’t hold enough to be useful; too large and you’re back in the overfitting regime from Lecture 7, with far more parameters than observations.</p>
-<p>And notice the tanh in the recurrence isn’t decorative. It squashes the state to between minus one and one at every step, which keeps the running summary from growing without bound as the sequence gets longer. Remove it and the state can drift off to enormous values. It’s also, as we’re about to see, part of why the gradient dies.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part1/unrolled_rnn.svg" class="quarto-figure quarto-figure-center figure-img" height="230"></p>
+</figure>
+</div>
+<p>In words: the new summary is a squashed mix of the old summary and the new week. Shared weights mean a 26-week window costs no more parameters than a 5-week one — about <strong>4,500</strong> here, against 22,657 for Lecture 7’s network.</p>
+<p>Here’s the recurrence. The new hidden state, h-t, is the tanh of three terms added together: W-h times the old hidden state, plus W-x times the new input, plus a bias. And the output is a linear layer on top of the hidden state.</p>
+<p>In words, the new summary is a squashed mix of the old summary and the new observation. That’s the entire model, and everything else today follows from that one line.</p>
+<p>The three weight matrices are the <em>same</em> at every time step. There isn’t one set per step. There’s one set, reused.</p>
+<p>Across the top are twenty-six real weeks of Walmart food sales. It’s the same window you saw last week in Lecture 8, the run-up to Christmas twenty fifteen. Each week drops into a cell. All twenty-six cells are drawn the same because they <strong>are</strong> the same cell, with one set of weights reused at every step. The little arrows along the row are the hidden state being handed forward from week to week. And only the last one, h-twenty-six, goes into the linear layer that makes next week’s forecast.</p>
+<p>Two things follow from that sharing, and both are genuinely nice.</p>
+<p>First, a twenty-six-week window costs no more parameters than a five-week one. Compare that with the CNN, where a longer window meant more filters or more layers. Here, the length of the window is free.</p>
+<p>Second, the same trained network handles sequences of <em>different</em> lengths without any changes. You can train it on twenty-six weeks and run it on forty, and nothing in the architecture cares.</p>
+<p>As the line under the picture says, our RNN holds about <strong>four and a half thousand parameters</strong>. Lecture 7’s small feedforward network held twenty-two thousand six hundred fifty-seven. So this is a much smaller model.</p>
+<p>There’s one practical note. For forecasting we usually want a single number, not a sequence of outputs. So we take the <strong>final</strong> hidden state, which is the summary after reading the whole window, and we put one linear layer on top of it. That’s the pattern you’ll write in Homework 5.</p>
+<p>A word on the hidden size, since it’s the main thing you’ll tune. It’s how wide that running summary is, which means how much the model is allowed to carry forward. Sixty-four is a sensible default for our data. If it’s too small, the summary can’t hold enough to be useful. If it’s too large, you’re back in the overfitting regime from Lecture 7, with far more parameters than observations.</p>
+<p>And notice that the tanh in the recurrence isn’t decorative. It squashes the state to between minus one and one at every step, which keeps the running summary from growing without bound as the sequence gets longer. Take it out, and the state can drift off to enormous values. It’s also, as we’re about to see, part of why the gradient dies.</p>
 </section>
 <section id="training-it-backpropagation-through-time" class="level3" data-number="9.3.2">
 <h3 data-number="9.3.2" class="anchored" data-anchor-id="training-it-backpropagation-through-time"><span class="header-section-number">9.3.2</span> Training It: Backpropagation Through Time</h3>
-<p>Training an RNN is ordinary backpropagation applied to an unusual graph. <strong>Unroll</strong> the recurrence across the window and it becomes a 26-layer feedforward network — one layer per time step — in which every layer shares the same weights.</p>
-<p>Gradients then flow backward from the loss at step <span class="math inline">\(T\)</span> all the way to step 1. Because <span class="math inline">\(\mathbf{W}_h\)</span> appears at every step, its gradient is a <em>sum</em> of contributions from all 26 positions.</p>
+<p>Training is ordinary backpropagation on an unusual graph. <strong>Unroll</strong> the recurrence and it is a 26-layer network, one layer per week, every layer sharing the same weights. Gradients flow back from step <span class="math inline">\(T\)</span> to step 1, and <span class="math inline">\(\mathbf{W}_h\)</span>’s gradient sums contributions from all 26.</p>
 <div class="warningbox">
-<p><strong>This is where it breaks.</strong> Propagating a gradient back through <span class="math inline">\(k\)</span> steps multiplies by roughly <span class="math inline">\(\mathbf{W}_h\)</span> <span class="math inline">\(k\)</span> times. If the relevant factor is below 1, the gradient shrinks <em>exponentially</em>; above 1, it explodes. Either way, long-range signal does not survive the trip.</p>
+<p><strong>This is where it breaks.</strong> Going back <span class="math inline">\(k\)</span> steps multiplies by <span class="math inline">\(\mathbf{W}_h\)</span> and by <span class="math inline">\(\tanh' \le 1\)</span>, <span class="math inline">\(k\)</span> times. Below 1, the gradient shrinks <em>exponentially</em>; above 1, it can explode.</p>
 </div>
-<p>Exploding gradients have an easy fix — <code>clip_grad_norm_</code> caps the size of the update, and we use it. Vanishing gradients do not, which is what the next section is for.</p>
+<p>Exploding is fixed by <code>clip_grad_norm_</code>; vanishing is not — the next section.</p>
 <p>Training an RNN is ordinary backpropagation applied to an unusual graph, and the trick is to see the graph correctly.</p>
-<p><strong>Unroll</strong> the recurrence across the window. Twenty-six time steps becomes a twenty-six-layer feedforward network — one layer per step — in which every layer shares the same weights.</p>
+<p><strong>Unroll</strong> the recurrence across the window, and twenty-six time steps become a twenty-six-layer feedforward network, with one layer per step and every layer sharing the same weights.</p>
 <p>Once you see it that way, there’s nothing new. Gradients flow backward from the loss at the final step all the way to step one. Because W-h appears at <em>every</em> step, its gradient is a <strong>sum</strong> of contributions from all twenty-six positions. And this is where it breaks.</p>
-<p>Propagating a gradient back through k steps multiplies it by roughly W-h, k times over. If the relevant factor is below one, the gradient shrinks <strong>exponentially</strong> as it travels. If it’s above one, it explodes. Either way, long-range signal does not survive the trip.</p>
-<p>The exploding case has an easy fix — <code>clip_grad_norm_</code> caps the size of the update, and we use it in every recurrent model in this course. One line, and the problem is gone.</p>
-<p>The vanishing case does not have an easy fix. That’s what the next slide quantifies, and what the whole second half of the lecture is about.</p>
+<p>To propagate a gradient back through k steps, you multiply it by W-h and by the slope of the tanh, k times over. That slope is never more than one, which is what the right-hand panel of the activation figure in Lecture 7 showed. If the factor you multiply by is below one, the gradient shrinks <strong>exponentially</strong> as it travels. If it’s above one, it can explode. Either way, the long-range signal doesn’t survive the trip.</p>
+<p>The exploding case has an easy fix. The function <code>clip_grad_norm_</code> caps the size of the update, and we use it in every recurrent model in this course. It’s one line, and the problem is gone.</p>
+<p>The vanishing case doesn’t have an easy fix. That’s what the next slide puts numbers on, and it’s what the whole second half of the lecture is about.</p>
 </section>
-<section id="why-a-vanilla-rnn-forgets" class="level3" data-number="9.3.3">
-<h3 data-number="9.3.3" class="anchored" data-anchor-id="why-a-vanilla-rnn-forgets"><span class="header-section-number">9.3.3</span> Why a Vanilla RNN Forgets</h3>
-<p>Put numbers on it. Suppose each backward step multiplies the gradient by a factor of <span class="math inline">\(0.7\)</span> — an unremarkable value for a <span class="math inline">\(\tanh\)</span> network <span class="citation" data-cites="Bengio1994">[@Bengio1994]</span>.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: right;">Steps back</th>
-<th style="text-align: right;">Gradient factor</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;"><span class="math inline">\(0.70\)</span></td>
-<td>full signal</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;"><span class="math inline">\(0.17\)</span></td>
-<td>weakened but usable</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">10</td>
-<td style="text-align: right;"><span class="math inline">\(0.028\)</span></td>
-<td>barely present</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">26</td>
-<td style="text-align: right;"><span class="math inline">\(0.000\,002\)</span></td>
-<td>gone</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">52</td>
-<td style="text-align: right;"><span class="math inline">\(\approx 10^{-9}\)</span></td>
-<td>the annual lag, invisible</td>
-</tr>
-</tbody>
-</table>
-<p><strong>The promise from two slides ago fails in practice.</strong> A vanilla RNN <em>can</em> in principle encode arbitrarily long history, but the gradient that would teach it to do so has vanished long before it reaches back that far. In practice these networks learn dependencies of roughly ten steps.</p>
-<p><strong>Bengio and colleagues</strong> proved this is not an optimization bug to be tuned away — it is inherent to the architecture. Which is why the fix had to be a different architecture.</p>
-<p>Let’s put numbers on it, because “the gradient shrinks” is not vivid enough to change anyone’s behavior.</p>
-<p>Suppose each backward step multiplies the gradient by a factor of zero-point-seven. That’s an unremarkable value for a tanh network — nothing pathological. One step back: zero-point-seven. Full signal. Five steps: zero-point-one-seven. Weakened, but usable. Ten steps: zero-point-zero-two-eight. Barely present. Twenty-six steps — our window length — <strong>two millionths.</strong> Gone.</p>
-<p>Fifty-two steps, which is the annual lag: about ten to the minus nine. Invisible. There is no optimizer, no learning rate, no amount of training that recovers a signal that small.</p>
-<p>So the promise from slide five fails in practice. A vanilla RNN <em>can</em>, in principle, encode arbitrarily long history. But the gradient that would <em>teach</em> it to do so has vanished long before it reaches back that far. In practice these networks learn dependencies of roughly ten steps. Not fifty-two.</p>
-<p>And I want to stress one thing about the Bengio result. This is not an optimization bug that better tuning fixes. It was <strong>proved</strong> to be inherent to the architecture. Which is why the fix had to be a different architecture, and why the next section exists.</p>
+<section id="why-a-vanilla-rnn-forgets-bengio1994" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="why-a-vanilla-rnn-forgets-bengio1994"><span class="header-section-number">9.3.3</span> Why a Vanilla RNN Forgets <span class="citation" data-cites="Bengio1994">[@Bengio1994]</span></h3>
+<p>Suppose each backward step multiplies the gradient by <span class="math inline">\(0.7\)</span> — an unremarkable value for a <span class="math inline">\(\tanh\)</span> network — and compare our own RNN, trained on 52-week windows, measured:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part1/gradient_decay.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><strong>The same factor every step is a straight line on a log scale.</strong> Past the first few steps, ours keeps about <span class="math inline">\(0.79\)</span> a step; measured, <strong>0.4%</strong> of the gradient reaches 26 weeks back, <strong>0.001%</strong> the same week last year. <strong>Bengio and colleagues</strong> proved this is inherent to the architecture.</p>
+<p>Let’s put numbers on it, because saying that the gradient shrinks isn’t vivid enough to change anyone’s behavior.</p>
+<p>Suppose each backward step multiplies the gradient by a factor of zero point seven. That’s an unremarkable value for a tanh network, nothing pathological, and it’s the dashed gray line. Ten steps back, the gradient is zero point zero two eight, which is barely there. At twenty-six steps, which is our window length, it’s about <strong>one ten-thousandth</strong>. It’s effectively gone.</p>
+<p>A year back, it’s around ten to the minus eight, which is invisible. No optimizer, no learning rate and no amount of training can recover a signal that small.</p>
+<p>Now notice the <em>shape</em>. The vertical axis is on a log scale, and on a log scale, the same factor at every step draws a <strong>straight line</strong>. The steepness of the line <em>is</em> the factor. That’s the whole mechanism in one picture: repeated multiplication.</p>
+<p>The red line isn’t an example. It’s our own RNN, the lab’s model, trained on fifty-two-week windows, and we measured how much gradient actually reaches each step back. Past the first few steps, it keeps more than the example does, about zero point seven nine per step. Before training it kept zero point five five, so training did stretch its memory. But it’s still a straight line down. We measured the survival directly, rather than multiplying out the slope, because the first few steps would throw that calculation off. About four tenths of a percent of the gradient survives to twenty-six weeks back. By the same week last year, it’s one thousandth of a percent.</p>
+<p>So the promise from slide five fails in practice. A vanilla RNN <em>can</em>, in principle, encode an arbitrarily long history. But the gradient that would <em>teach</em> it to do that has vanished long before it reaches that far back. In practice these networks learn dependencies of roughly ten steps, not fifty-two.</p>
+<p>I want to stress one thing about the result from Bengio and colleagues. This isn’t an optimization bug that better tuning fixes. They <strong>proved</strong> that it’s built into the architecture. That’s why the fix had to be a different architecture, and it’s why the next section exists.</p>
 </section>
 </section>
 <section id="lstm-long-short-term-memory" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="lstm-long-short-term-memory"><span class="header-section-number">9.4</span> LSTM: Long Short-Term Memory</h2>
 <p>Add a memory that information passes through rather than being recomputed at every step.</p>
-<p>Add a memory that information passes through, rather than being recomputed at every step.</p>
+<p>The next section is the LSTM, which stands for long short-term memory. The idea is to add a memory that information passes through, rather than one that’s recomputed at every step.</p>
 <section id="lstm-a-cell-state-and-three-gates" class="level3" data-number="9.4.1">
 <h3 data-number="9.4.1" class="anchored" data-anchor-id="lstm-a-cell-state-and-three-gates"><span class="header-section-number">9.4.1</span> LSTM: A Cell State and Three Gates</h3>
-<p>An LSTM carries <strong>two</strong> things forward: a <strong>cell state</strong> <span class="math inline">\(\mathbf{c}_t\)</span>, which is the long-term memory, and a <strong>hidden state</strong> <span class="math inline">\(\mathbf{h}_t\)</span>, which is what the rest of the network sees. Three gates control the traffic between them <span class="citation" data-cites="Hochreiter1997">[@Hochreiter1997]</span>.</p>
+<p>An LSTM carries <strong>two</strong> things forward: a <strong>cell state</strong> <span class="math inline">\(\mathbf{c}_t\)</span>, which is the long-term memory, and a <strong>hidden state</strong> <span class="math inline">\(\mathbf{h}_t\)</span>, which is what the rest of the network sees. Three gates control the traffic between them <span class="citation" data-cites="Hochreiter1997 Gers2000">[@Hochreiter1997; @Gers2000]</span>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -515,23 +488,27 @@ window.Quarto = {
 <td><strong>Output gate</strong></td>
 <td><span class="math inline">\(\mathbf{o}_t = \sigma(\mathbf{W}_o[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_o)\)</span> — how much of memory to expose</td>
 </tr>
+<tr class="even">
+<td><strong>Candidate</strong></td>
+<td><span class="math inline">\(\tilde{\mathbf{c}}_t = \tanh(\mathbf{W}_c[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_c)\)</span> — the new content on offer</td>
+</tr>
 </tbody>
 </table>
 <p>The memory update itself is the line that matters:</p>
 <p><span class="math display">\[\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} \;+\; \mathbf{i}_t \odot \tilde{\mathbf{c}}_t,
 \qquad \mathbf{h}_t = \mathbf{o}_t \odot \tanh(\mathbf{c}_t)\]</span></p>
-<p>Each gate is a sigmoid, so it outputs between 0 and 1 — a soft switch the network learns.</p>
+<p>Here <span class="math inline">\(\sigma\)</span> is the sigmoid, so each gate outputs between 0 and 1 — a soft switch the network learns. <span class="math inline">\([\mathbf{h}_{t-1}, \mathbf{x}_t]\)</span> stacks the two vectors; <span class="math inline">\(\odot\)</span> multiplies element by element.</p>
 <p>An LSTM carries <strong>two</strong> things forward instead of one.</p>
-<p>A <strong>cell state</strong>, c-t — that’s the long-term memory. And a <strong>hidden state</strong>, h-t — that’s what the rest of the network actually sees. Three gates control the traffic between them.</p>
-<p>The <strong>forget gate</strong> decides what fraction of the old memory to keep. The <strong>input gate</strong> decides how much of the new candidate value to write in. The <strong>output gate</strong> decides how much of the memory to expose to the outside world.</p>
-<p>Each gate is a sigmoid, so it outputs a number between zero and one. Think of it as a soft switch — not open or closed, but a dial, and the network learns where to set it.</p>
+<p>The first is a cell state, c-t, which is the long-term memory. The second is a hidden state, h-t, which is what the rest of the network actually sees. Three gates control the traffic between them.</p>
+<p>The forget gate decides what fraction of the old memory to keep. The input gate decides how much of the new candidate value to write in. The output gate decides how much of the memory to expose to the outside world. And the last row is the candidate, which is the new content on offer this week. It’s a tanh of the same two inputs, and the input gate decides how much of it gets written.</p>
+<p>Here sigma means the sigmoid specifically, although in Lecture 7 it stood for any activation. So each gate outputs a number between zero and one. Think of it as a soft switch. It isn’t simply open or closed. It’s a dial, and the network learns where to set it. The square brackets just mean last week’s hidden state and this week’s input, stacked into one vector. The circled dot multiplies two vectors element by element. And f-t here is the forget gate, not last week’s filter.</p>
 <p>Now this line is the one that matters. Everything else is bookkeeping.</p>
 <p>The new cell state equals the forget gate times the old cell state, <strong>plus</strong> the input gate times the new candidate.</p>
-<p>Note the operations. There’s an element-wise multiply by a number between zero and one — that’s the forgetting. And then there’s an <strong>addition</strong>.</p>
-<p>Keep your eye on that plus sign. Two slides from now it will turn out to be the whole reason the architecture works.</p>
-<p>One more thing before we move on: notice what the gates are functions <em>of</em>. Each one takes the previous hidden state and the current input, runs them through a weight matrix, and squashes with a sigmoid.</p>
-<p>So the gates are <strong>learned and input-dependent</strong>. The network is not applying a fixed forgetting rate. It decides, at every single time step, based on what it’s currently looking at, how much to forget and how much to write.</p>
-<p>That’s a genuinely different kind of model from anything we’ve built. A LASSO coefficient is the same number for every observation. An LSTM gate is recomputed at every step of every sequence. That flexibility is the appeal — and, as the scoreboard will show, it’s also capacity you have to pay for whether or not you need it.</p>
+<p>Look at the operations. There’s an element-by-element multiplication by a number between zero and one, and that’s the forgetting. Then there’s an <strong>addition</strong>.</p>
+<p>Keep your eye on that plus sign. Two slides from now, it’ll turn out to be the whole reason the architecture works. The equation beside it is how the output gate does its job: the hidden state is the output gate times the tanh of the cell state.</p>
+<p>There’s one more thing before we move on. Notice what the gates are functions <em>of</em>. Each one takes the previous hidden state and the current input, runs them through a weight matrix, and squashes the result with a sigmoid.</p>
+<p>So the gates are <strong>learned and input-dependent</strong>. The network isn’t applying a fixed rate of forgetting. At every single time step, it decides how much to forget and how much to write, based on what it’s looking at right then.</p>
+<p>That’s a genuinely different kind of model from anything we’ve built. A LASSO coefficient is the same number for every observation. An LSTM gate is recomputed at every step of every sequence. That flexibility is the appeal, and as the scoreboard will show, it’s also capacity you have to pay for whether you need it or not.</p>
 </section>
 <section id="what-the-gates-are-doing-in-plain-terms" class="level3" data-number="9.4.2">
 <h3 data-number="9.4.2" class="anchored" data-anchor-id="what-the-gates-are-doing-in-plain-terms"><span class="header-section-number">9.4.2</span> What the Gates Are Doing, in Plain Terms</h3>
@@ -557,36 +534,39 @@ window.Quarto = {
 </tbody>
 </table>
 <p><strong>The output gate is the one people skip, and it is the subtle one.</strong> It separates <em>what the model remembers</em> from <em>what the model uses right now</em>. A vanilla RNN cannot make that distinction — its single hidden state has to serve both jobs at once, so anything it stores is immediately in play.</p>
-<p>The equations are compact, but the behavior is genuinely intuitive. Let me put it in the language of a store forecasting demand week by week.</p>
-<p>The <strong>forget</strong> gate says: “the promotion that ran three months ago no longer explains anything — drop it.” The gate closes toward zero, and that part of memory decays away.</p>
-<p>The <strong>input</strong> gate says: “this week is Thanksgiving and the spike is enormous — record it.” The gate opens toward one, and the event is written into the cell.</p>
-<p>The <strong>output</strong> gate says: “I’m holding a memory of last December, but this week is April — don’t act on it yet.” The information stays in the cell state without contaminating this week’s prediction. The output gate is the one people skip when they explain this, and it’s the subtle one.</p>
-<p>It separates <strong>what the model remembers</strong> from <strong>what the model uses right now</strong>. Those are different things, and a vanilla RNN cannot make the distinction — it has one hidden state, which has to serve both jobs at once. Anything an RNN stores is immediately in play, affecting the very next prediction.</p>
-<p>The LSTM can hold something in reserve. That’s a genuine capability, and it’s why these models work well on language, where a fact mentioned in sentence one might not matter again until sentence forty.</p>
+<p>The equations are compact, but the behavior is genuinely intuitive. Let me put it in the language of a store that forecasts demand week by week.</p>
+<p>The forget gate says, “The promotion that ran three months ago no longer explains anything, so drop it.” The gate closes toward zero, and that part of the memory decays away.</p>
+<p>The input gate says, “This week is Thanksgiving, and the spike is enormous, so record it.” The gate opens toward one, and the event is written into the cell.</p>
+<p>The output gate says, “I’m holding a memory of last December, but this week is April, so don’t act on it yet.” The information stays in the cell state without contaminating this week’s prediction. The output gate is the one people skip when they explain this, and it’s the subtle one.</p>
+<p>It separates <strong>what the model remembers</strong> from what the model uses right now. Those are different things, and a vanilla RNN can’t tell them apart. It has one hidden state, which has to do both jobs at once. Anything an RNN stores is immediately in play, and it affects the very next prediction.</p>
+<p>An LSTM can hold something in reserve. That’s a genuine capability, and it’s why these models work well on language, where a fact mentioned in sentence one might not matter again until sentence forty.</p>
 </section>
 <section id="why-the-cell-state-fixes-the-gradient" class="level3" data-number="9.4.3">
 <h3 data-number="9.4.3" class="anchored" data-anchor-id="why-the-cell-state-fixes-the-gradient"><span class="header-section-number">9.4.3</span> Why the Cell State Fixes the Gradient</h3>
-<p>Look again at the memory update, and specifically at the operation in the middle:</p>
-<p><span class="math display">\[\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \tilde{\mathbf{c}}_t\]</span></p>
-<p>The old memory enters <strong>additively</strong>, and it is not passed through a weight matrix or a <span class="math inline">\(\tanh\)</span> on the way. When the forget gate is near 1, <span class="math inline">\(\mathbf{c}_t \approx \mathbf{c}_{t-1}\)</span> plus whatever is new — and the gradient flows backward through that addition essentially undiminished.</p>
-<p>Compare with the vanilla RNN, where every backward step multiplies by <span class="math inline">\(\mathbf{W}_h\)</span> and the <span class="math inline">\(\tanh\)</span> derivative. Repeated multiplication shrinks; repeated addition does not.</p>
-<div class="keybox">
-<p><strong>You have seen this fix before.</strong> It is the ResNet skip connection from Lecture 8 — <span class="math inline">\(\mathbf{y} = \mathcal{F}(\mathbf{x}) + \mathbf{x}\)</span> — solving the same problem in the same way. Give the gradient an additive path home and depth stops destroying it.</p>
+<p>Follow a gradient backward through <span class="math inline">\(\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \tilde{\mathbf{c}}_t\)</span>. Repeated multiplication shrinks; repeated addition does not.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part1/cell_lanes.svg" class="quarto-figure quarto-figure-center figure-img" height="250"></p>
+</figure>
 </div>
-<p>LSTM (1997) predates ResNet (2015) by eighteen years — the idea was rediscovered for depth after being invented for time.</p>
-<p>Back to that plus sign.</p>
-<p>Look at how the old memory enters. It’s <strong>additive</strong>. And notice what is <em>not</em> happening to it: it is not passed through a weight matrix, and it is not passed through a tanh, on its way from c-t minus one to c-t.</p>
-<p>When the forget gate sits near one, c-t is approximately c-t minus one, plus whatever’s new. And a gradient flowing backward through that addition passes essentially <strong>undiminished</strong>.</p>
-<p>Compare the vanilla RNN, where every single backward step multiplies by W-h and by the derivative of tanh. Repeated multiplication shrinks. Repeated addition does not. And you have seen this fix before — last week.</p>
-<p>It is the ResNet skip connection. y equals F of x, <strong>plus x</strong>. Same problem: gradients dying as they travel back through depth. Same solution: give the gradient an additive path home.</p>
-<p>Here’s the detail I enjoy. The LSTM is from 1997. ResNet is from 2015. The idea was invented for <strong>time</strong>, forgotten by the computer vision community, and then rediscovered eighteen years later for <strong>depth</strong>.</p>
-<p>Same mathematics, two fields, two decades apart. Which is a decent argument for understanding mechanisms rather than memorizing architectures — the mechanism transferred, the architecture didn’t.</p>
+<div class="keybox">
+<p><strong>You have seen this fix before:</strong> Lecture 8’s skip connection, <span class="math inline">\(\mathbf{y} = \mathcal{F}(\mathbf{x}) + \mathbf{x}\)</span>. The 1997 LSTM had no forget gate, so its cell path <em>was</em> that identity, eighteen years before ResNet; the forget gate (2000) made it learnable.</p>
+</div>
+<p><span class="neutral smaller">On our panel the median forget gate is 0.52, so 7% survives four weeks. Check 2 says why.</span></p>
+<p>So let’s go back to that plus sign.</p>
+<p>The top lane is the vanilla RNN. Every backward hop multiplies by W-h and by the slope of the tanh. The red arrow gets thinner at every hop, and by the left edge almost nothing arrives.</p>
+<p>The bottom lane is the LSTM’s cell state. Look at how the old memory enters. It’s <strong>additive</strong>. The new information comes in from below, at the green plus sign. And notice what <em>isn’t</em> happening on the way from c-t minus one to c-t. There’s no weight matrix and no tanh, just the forget gate.</p>
+<p>When the forget gate sits near one, c-t is approximately c-t minus one, plus whatever’s new. A gradient flowing backward through that addition passes through essentially <strong>undiminished</strong>, so the arrow stays thick. Repeated multiplication shrinks a signal, and repeated addition doesn’t. And you’ve seen this fix before, in Lecture 8, last week.</p>
+<p>It’s the ResNet skip connection: y equals F of x, <strong>plus x</strong>. The problem there was a related one, a signal that has to pass through many layers, and the solution was the same: give the gradient an additive path home.</p>
+<p>Here’s the detail I enjoy. The LSTM is from nineteen ninety-seven, and ResNet is from twenty fifteen. The nineteen ninety-seven LSTM had no forget gate at all. Its memory path was c-t equals c-t minus one plus the new part, which is <em>exactly</em> ResNet’s identity. The forget gate came in two thousand, from Gers, Schmidhuber and Cummins, and it made that path learnable. So the idea was invented for <strong>time</strong>, forgotten by the computer vision community, and then rediscovered eighteen years later for <strong>depth</strong>.</p>
+<p>That’s the same mathematics in two fields, almost two decades apart. It’s a decent argument for understanding mechanisms rather than memorizing architectures, because the mechanism transferred and the architecture didn’t.</p>
+<p>Here’s one honest footnote. “Near one” is a condition, not a promise. On our panel, the trained forget gates sit around one half, with a median of zero point five two, so the cell keeps only about seven percent of a memory after four weeks. The model <em>chose</em> to forget. Hold on to that thought, because Check 2 explains why it was right to.</p>
 </section>
 </section>
 <section id="in-pytorch-and-does-it-work" class="level2" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="in-pytorch-and-does-it-work"><span class="header-section-number">9.5</span> In PyTorch, and Does It Work</h2>
 <p>Four lines of model code, and an honest measurement against everything else this course has fitted.</p>
-<p>Four lines of model code, and an honest measurement against everything else this course has fitted.</p>
+<p>The next section puts all this into PyTorch, which takes four lines of model code, and then measures it honestly against everything else this course has fitted.</p>
 <section id="lstm-for-forecasting-in-pytorch" class="level3" data-number="9.5.1">
 <h3 data-number="9.5.1" class="anchored" data-anchor-id="lstm-for-forecasting-in-pytorch"><span class="header-section-number">9.5.1</span> LSTM for Forecasting in PyTorch</h3>
 <div class="examplebox">
@@ -601,18 +581,19 @@ window.Quarto = {
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fc <span class="op">=</span> nn.Linear(hidden, <span class="dv">1</span>)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):        <span class="co"># x: (batch, seq_len, n_features)</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        out, (h, c) <span class="op">=</span> <span class="va">self</span>.lstm(x)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        out, (h, c) <span class="op">=</span> <span class="va">self</span>.lstm(x)   <span class="co"># nn.RNN instead: out, h = self.rnn(x)</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.fc(out[:, <span class="op">-</span><span class="dv">1</span>, :]).squeeze(<span class="op">-</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><code>batch_first=True</code> gives shape <code>(batch, seq_len, features)</code> — the <em>opposite</em> of <code>Conv1d</code>. <code>out[:, -1, :]</code> is the state after the last step. Lecture 7’s rules still hold, plus <code>clip_grad_norm_(..., 1.0)</code>.</p>
-<p>The good news: after all that machinery, the code is short. <code>nn.LSTM</code> gives you the entire thing — all three gates, the cell state, the whole update.</p>
-<p>You define the LSTM layer, you define a linear layer on top, and in <code>forward</code> you run the sequence through and take the last time step. Two things that will cost you time if you don’t know them.</p>
-<p><code>batch_first=True</code> gives you shape <code>(batch, seq_len, features)</code>. That is the <strong>opposite</strong> of what <code>Conv1d</code> wanted last week, which was <code>(batch, channels, time)</code>. If you’re moving code between the two — which Homework 5 asks you to do — this is where you’ll get a shape error.</p>
-<p>And <code>out[:, -1, :]</code> is the hidden state after the last step. That’s the summary of the whole window, which is what we put the linear layer on.</p>
-<p>Everything from Lecture 7 still applies: Adam, weight decay, <code>zero_grad()</code>, <code>shuffle=False</code>, split by time. Plus one addition — <code>clip_grad_norm_</code> with a max norm of one, to handle the exploding gradient case from slide 8.</p>
-<p>I want to flag how little of the theory shows up in the code, because it cuts both ways.</p>
-<p>Everything from the last three slides — the cell state, the three gates, the additive update, the whole reason this architecture exists — is inside <code>nn.LSTM</code>. One line. You could use this model having understood none of it.</p>
-<p>That’s the appeal of the tooling, and it’s also the risk. If you don’t know that gating solves long-range forgetting, you have no way to predict in advance that it will do nothing on a twenty-six-week window. You’d just fit it, see a worse number, and have no account of why. The measurement on the next slide is only <em>interpretable</em> because we spent twenty minutes on the mechanism.</p>
+<p>The good news is that after all that machinery, the code is short. <code>nn.LSTM</code> gives you the entire thing: all three gates, the cell state, and the whole update.</p>
+<p>You define the LSTM layer, you define a linear layer on top, and in <code>forward</code> you run the sequence through and take the last time step. There are two things here that will cost you time if you don’t know them.</p>
+<p>The first is that <code>batch_first=True</code> puts the batch first, then the sequence length, then the features. That’s the <strong>opposite</strong> of what <code>Conv1d</code> wanted last week, which was the batch, then the channels, then time. If you’re moving code between the two, and Homework 5 asks you to, this is where you’ll get a shape error.</p>
+<p>The second is the indexing <code>out[:, -1, :]</code>, which takes the last position along the time axis. It’s the hidden state after the last step, which is the summary of the whole window, and it’s what we put the linear layer on.</p>
+<p>For the vanilla RNN, which comes out best of the neural models on the next slide’s scoreboard, and which Homework 5 asks for, swap in <code>nn.RNN</code>. It returns the output and the hidden state, not the output and a pair of hidden and cell states, because there’s no cell state. If you copy the LSTM line unchanged, Python will complain about unpacking.</p>
+<p>Everything from Lecture 7 still applies: Adam, weight decay, <code>zero_grad()</code>, <code>shuffle=False</code>, and splitting by time. There’s one addition, which is <code>clip_grad_norm_</code> with a maximum norm of one, to handle the exploding gradient case from slide eight.</p>
+<p>I want to point out how little of the theory shows up in the code, because that cuts both ways.</p>
+<p>Everything from the last three slides is inside <code>nn.LSTM</code>: the cell state, the three gates, the additive update, and the whole reason this architecture exists. It’s one line. You could use this model having understood none of it.</p>
+<p>That’s the appeal of the tooling, and it’s also the risk. If you don’t know that gating solves long-range forgetting, you have no way to predict in advance that it’ll do nothing on a twenty-six-week window. You’d just fit it, see a worse number, and have no account of why. The measurement on the next slide only makes sense because we spent twenty minutes on the mechanism.</p>
 </section>
 <section id="does-it-work-the-scoreboard-so-far" class="level3" data-number="9.5.2">
 <h3 data-number="9.5.2" class="anchored" data-anchor-id="does-it-work-the-scoreboard-so-far"><span class="header-section-number">9.5.2</span> Does It Work? The Scoreboard So Far</h3>
@@ -663,16 +644,19 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><span class="key-result"><strong>Recurrence beats convolution decisively</strong></span> — and it did so on <em>four raw channels</em> with no lag engineering at all, against 46 hand-built features for LASSO. That is the case for reading a sequence in order, in one line.</p>
-<p><strong>And the LSTM lost to the vanilla RNN</strong> — at a fixed 30-epoch budget. That is not a typo, and the next three slides are about what it does and does not mean.</p>
-<p>Same weekly panel, same twenty-six-week windows, same test block as Homework 4. Everything here is directly comparable.</p>
-<p>LASSO with forty-six engineered features: seven forty-four. XGBoost: seven eighty-one. Then the <strong>vanilla RNN</strong> at eight forty-two, on four thousand five hundred parameters. Random forest: eight ninety-nine. The <strong>LSTM</strong> at nine eighty-seven, on eighteen thousand parameters. The best CNN variant at one thousand thirty-two. Seasonal naive at the bottom, twenty-one fifty-two. Two readings, and the first is genuinely good news for recurrence.</p>
-<p><strong>Recurrence beats convolution decisively</strong> — eight forty-two against one thousand thirty-two. And it did that on <strong>four raw channels</strong>, with no lag engineering at all, against forty-six hand-built features for LASSO. That is a real argument for reading a sequence in order, and it’s the strongest result deep learning gets on our data. And the second reading. <strong>The LSTM lost to the vanilla RNN</strong> — at a fixed thirty-epoch budget.</p>
-<p>That is not a typo. Hold onto the qualifier, though, because the next three slides are about what that line does and does not mean.</p>
+<p><span class="key-result"><strong>The vanilla RNN beats convolution decisively</strong></span> (842 against 1,032; the LSTM only edges it) — on <em>four raw channels</em> with no lag engineering at all, against 46 hand-built features for LASSO. That is the case for reading a sequence in order, in one line.</p>
+<p><strong>And the LSTM lost to the vanilla RNN</strong> — at a fixed 30-epoch budget. That is not a typo, and the next four slides are about what it does and does not mean.</p>
+<p>It’s the same weekly panel, the same twenty-six-week windows, and the same test block as Homework 4, so everything here is directly comparable.</p>
+<p>LASSO with forty-six engineered features scores seven forty-four. XGBoost scores seven eighty-one. Then comes the <strong>vanilla RNN</strong> at eight forty-two, with four and a half thousand parameters. The random forest scores eight ninety-nine. The <strong>LSTM</strong> scores nine eighty-seven, with eighteen thousand parameters. The best CNN variant scores one thousand thirty-two. And seasonal naive is at the bottom, at twenty-one fifty-two.</p>
+<p>The tree models have no parameter count, and that’s not an omission. A tree’s size isn’t fixed before training. It grows from the data. If you count their splits and leaves anyway, XGBoost holds about sixteen thousand numbers, which is roughly the size of the LSTM. The random forest holds about <strong>two million</strong>, more than the five thousand training rows, and it still lands between the two recurrent models. Raw counts don’t compare across model families, and averaging two hundred trees cancels out most of that size.</p>
+<p>There are two readings here, and the first is genuinely good news for recurrence.</p>
+<p><strong>The vanilla RNN beats convolution decisively</strong>, eight forty-two against one thousand thirty-two. The LSTM beats convolution too, but only just. At nine eighty-seven, it’s forty-five better. And the RNN did that on <strong>four raw channels</strong>, with no lag engineering at all, against forty-six hand-built features for LASSO. That’s a real argument for reading a sequence in order, and it’s the strongest result deep learning gets on our data.</p>
+<p>Now for the second reading. <strong>The LSTM lost to the vanilla RNN</strong>, at a fixed budget of thirty epochs.</p>
+<p>That isn’t a typo. But hold on to the qualifier, because the next four slides are about what that line does and doesn’t mean.</p>
 </section>
 <section id="why-the-gated-model-lost-at-30-epochs" class="level3" data-number="9.5.3">
 <h3 data-number="9.5.3" class="anchored" data-anchor-id="why-the-gated-model-lost-at-30-epochs"><span class="header-section-number">9.5.3</span> Why the Gated Model Lost at 30 Epochs</h3>
-<p>The result holds at all three window lengths. That rules out a fluke of one <em>window</em> — though all three rows share one panel and one split, so it is one finding measured three ways, not three independent tests:</p>
+<p>All three windows share one panel and one split: one finding measured three ways, not three tests.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -703,85 +687,67 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><strong>An LSTM solves a problem this data does not have.</strong> Gating preserves information across <em>long</em> dependency chains, and weekly demand is dominated by the recent past.</p>
-<p>The gates are not free: <strong>17,985 parameters against 4,545</strong>. But before concluding that they bought nothing, a table like this one owes two checks — <strong>was the comparison fair</strong>, and <strong>what in the data explains it</strong>. The next two slides run both.</p>
+<p><strong>An LSTM solves a problem this data does not have</strong>: gating preserves information across <em>long</em> chains, and weekly demand is dominated by the recent past. The gates cost <strong>17,985 parameters against 4,545</strong>. Two checks first: <strong>was the comparison fair</strong>, and <strong>what in the data explains it</strong>?</p>
 <div class="warningbox">
-<p>A margin measured at one training budget is a claim about that budget. We chose 30 epochs because it is the default, not because it was shown to be enough for both models.</p>
+<p>A margin measured at one training budget is a claim about that budget — and 30 epochs was just the default.</p>
 </div>
-<p>Thirteen weeks: RNN eight seventy-eight, LSTM nine ninety. Twenty-six weeks: eight forty-two against nine eighty-seven. Fifty-two weeks: eight-oh-five against nine ninety-eight. The RNN wins at all three window lengths.</p>
-<p>Now, be careful about how much that buys us. Three windows rules out a fluke of one <em>window</em>. It does not rule out much else — all three rows are the same thirty series, the same split, the same recency structure. It is one finding measured three ways, not three independent tests. Say that out loud to the room; it is the kind of distinction that separates a result from a slogan.</p>
-<p>The natural reading is: an LSTM solves a problem <strong>this data does not have</strong>. Gating preserves information across <em>long</em> dependency chains — that is what it was invented for — and weekly demand is dominated by the recent past. And the gates are not free: eighteen thousand parameters against four and a half thousand.</p>
-<p>But before we sign off on that, notice what we have <em>not</em> checked. Both models trained for thirty epochs, because thirty is what the training function defaults to. Nobody showed that thirty epochs is enough for <strong>both</strong> of them — and one of them has four times the parameters. A margin measured at one training budget is a claim about that budget.</p>
-<p>So the next two slides do the two things this table owes us: <strong>was the comparison fair</strong>, and <strong>what in the data explains it</strong>.</p>
+<p>At thirteen weeks, the RNN scores eight seventy-eight and the LSTM scores nine ninety. At twenty-six weeks, it’s eight forty-two against nine eighty-seven. At fifty-two weeks, it’s eight-oh-five against nine ninety-eight. So the RNN wins at all three window lengths.</p>
+<p>Now, be careful about how much that buys us. Three windows rule out a fluke of one window, and not much else. All three rows use the same thirty series, the same split, and the same pull from the most recent weeks. So it’s one finding measured three ways, not three independent tests, which is what the line at the top of the slide says. That’s the kind of distinction that separates a result from a slogan.</p>
+<p>The natural reading is that an LSTM solves a problem <strong>this data doesn’t have</strong>. Gating preserves information across <em>long</em> chains of dependence, which is what it was invented for, and weekly demand is dominated by the recent past. And the gates aren’t free. They cost eighteen thousand parameters, against four and a half thousand.</p>
+<p>But before we sign off on that, notice what we <em>haven’t</em> checked. Both models trained for thirty epochs, because thirty is what the training function uses by default. Nobody showed that thirty epochs is enough for <strong>both</strong> of them, and one of them has four times the parameters. A margin measured at one training budget is a claim about that budget.</p>
+<p>So the slides that follow make the two checks this table owes us. The first asks whether the comparison was fair, and the second asks what in the data explains it.</p>
 </section>
 <section id="check-1-was-it-a-fair-fight" class="level3" data-number="9.5.4">
 <h3 data-number="9.5.4" class="anchored" data-anchor-id="check-1-was-it-a-fair-fight"><span class="header-section-number">9.5.4</span> Check 1: Was It a Fair Fight?</h3>
-<p>An LSTM carries four times the parameters. Bigger models converge slower. So vary the <strong>training budget</strong> and watch the margin, at the 26-week window:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Epochs</th>
-<th style="text-align: right;">10</th>
-<th style="text-align: right;">30</th>
-<th style="text-align: right;">60</th>
-<th style="text-align: right;">100</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Vanilla RNN</td>
-<td style="text-align: right;">1,099</td>
-<td style="text-align: right;"><strong>842</strong></td>
-<td style="text-align: right;">828</td>
-<td style="text-align: right;">830</td>
-</tr>
-<tr class="even">
-<td>LSTM</td>
-<td style="text-align: right;">1,002</td>
-<td style="text-align: right;">987</td>
-<td style="text-align: right;">926</td>
-<td style="text-align: right;"><strong>821</strong></td>
-</tr>
-<tr class="odd">
-<td>Gap (LSTM − RNN)</td>
-<td style="text-align: right;">−97</td>
-<td style="text-align: right;">+145</td>
-<td style="text-align: right;">+98</td>
-<td style="text-align: right;">−9</td>
-</tr>
-</tbody>
-</table>
-<p>The gap is <strong>largest at exactly the budget we used</strong>, and it closes at every checkpoint after it. The RNN is flat from about epoch 45; the LSTM is <em>still improving</em> at 100 — we ran out of patience, not the model.</p>
-<div class="keybox">
-<p>At a fixed 30-epoch budget the RNN wins by a wide margin. At convergence the two <strong>tie</strong>. The RNN’s genuine advantage is that it gets there roughly <strong>three times faster on a quarter of the parameters</strong> — an optimization advantage, not a verdict on gating.</p>
+<p>Bigger models converge slower, and the LSTM has 4× the parameters. Vary the <strong>budget</strong>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part1/budget_curve.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
 </div>
-<p>Same two models, twenty-six-week window. This time we vary the training budget and watch the margin.</p>
-<p>At ten epochs, the LSTM is <strong>ahead</strong> by ninety-seven. At thirty — our setting — the RNN is ahead by a hundred and forty-five. At sixty, ninety-eight. At a hundred, the gap is <strong>minus nine</strong>.</p>
-<p>Read the shape of it. The gap is <strong>largest at exactly the budget we chose</strong>. Not near the largest: the largest anywhere in the range we looked at.</p>
-<p>And look at the curves separately, because they are different shapes. The RNN is finished by about epoch forty-five — eight twenty-eight, eight thirty-three, eight thirty. Flat. The LSTM is still coming down at a hundred: nine eighty-seven, nine twenty-six, eight twenty-one. It has not turned over. <strong>We ran out of patience, not the model.</strong> So the honest verdict is not “the LSTM loses.” It is three things.</p>
-<p>At a fixed thirty-epoch budget, the RNN wins by a wide margin. Given enough epochs, the two <strong>tie</strong>. And the RNN gets to its best answer roughly <strong>three times faster on a quarter of the parameters</strong> — which is a real advantage, and worth having, and is an <em>optimization</em> advantage rather than a verdict about gating.</p>
-<p>I want to be direct about what happened here. The first version of this slide deck did not have this check, and the previous slide’s table was presented as an architecture result. It is not one. It took varying a parameter nobody thinks of as part of the experiment to find that out — which is the same lesson as the seeds in Lecture 7, one level up.</p>
+<div class="keybox">
+<p>At 30 epochs the RNN wins by a wide margin. By 100 the two <strong>tie</strong>, and the LSTM is still improving: we ran out of patience, not the model. The RNN’s real edge is speed — <strong>three times faster on a quarter of the parameters</strong> — not a verdict on gating.</p>
+</div>
+<p>These are the same two models, on the twenty-six-week window. This time we vary the training budget and watch the margin. Red is the RNN, blue is the LSTM, and the dashed line marks the thirty epochs we used.</p>
+<p>At ten epochs, the LSTM is <strong>ahead</strong> by ninety-seven. At thirty, which is our setting, the RNN is ahead by a hundred and forty-five, and that’s the bracket on the chart. At sixty epochs, the RNN leads by ninety-eight. And at a hundred, the gap is <strong>minus nine</strong>.</p>
+<p>Read the shape of it. The gap is <strong>largest at exactly the budget we chose</strong>. It isn’t merely close to the largest. It’s the largest anywhere in the range we looked at.</p>
+<p>Now look at the two curves separately, because they have different shapes. The RNN is finished by about epoch forty-five. After that it reads eight twenty-eight, eight thirty-three and eight thirty, which is flat. The LSTM is still coming down at a hundred. It goes from nine eighty-seven at thirty epochs to nine twenty-six at sixty and eight twenty-one at a hundred, and it hasn’t turned over. <strong>We ran out of patience, not the model.</strong></p>
+<p>So the honest verdict isn’t that the LSTM loses. It’s three things.</p>
+<p>First, at a fixed budget of thirty epochs, the RNN wins by a wide margin. Second, given enough epochs, the two <strong>tie</strong>. And third, the RNN gets to its best answer roughly <strong>three times faster, on a quarter of the parameters</strong>. That’s a real advantage and worth having, but it’s an advantage in <em>optimization</em>, not a verdict about gating.</p>
+<p>I want to be direct about what happened here. The first version of this slide deck didn’t have this check, and the previous slide’s table was presented as a result about the architecture. It isn’t one. It took varying a setting nobody thinks of as part of the experiment to find that out. That’s the same lesson as the seeds in Lecture 7, two weeks ago, one level up.</p>
 </section>
 <section id="check-2-what-in-the-data-explains-it" class="level3" data-number="9.5.5">
 <h3 data-number="9.5.5" class="anchored" data-anchor-id="check-2-what-in-the-data-explains-it"><span class="header-section-number">9.5.5</span> Check 2: What in the Data Explains It</h3>
-<p>Gating pays when a value must survive many steps that would otherwise overwrite it. Three measurements say this panel has no such structure.</p>
-<p><strong>1. Most variance is not sequential.</strong> <strong>91%</strong> of the variation in weekly units is <em>between</em> series — which store, which category — and 9% is within a series over time. The main task is reading the level, and the last few weeks give you that.</p>
-<p><strong>2. The series are smooth.</strong> Within-series autocorrelation is <strong>0.83</strong> at lag 1 and still <strong>0.43</strong> at lag 52. That is why long memory is unnecessary rather than why it is needed: the recent past is a <em>sufficient statistic</em> for the distant past. Nothing must be carried across a gap, because the gap was filled in continuously.</p>
-<p><strong>3. Nothing in the inputs arrives early.</strong> <code>snap_days</code> correlates +0.14 with units in the same week and ≈ 0 at every lead; <code>event_days</code> is flat everywhere. No <em>announcement</em> structure — and that is precisely what a forget gate is for.</p>
-<div class="keybox">
-<p>Ask these three of your own series before reaching for a gated model: how much of my variance is cross-sectional? Is my series smooth enough that recent values already summarize old ones? Does anything in my inputs <strong>lead</strong> the target?</p>
+<p>Gating pays when a value must survive many steps that would otherwise overwrite it. Does this panel have that?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part1/panel_variance.svg" class="quarto-figure quarto-figure-center figure-img" height="320"></p>
+</figure>
 </div>
-<p>Second check. Gating pays off when a value has to survive many steps that would otherwise overwrite it. Does this panel have anything like that? Three measurements say no.</p>
-<p><strong>One. Most of the variance is not sequential at all.</strong> Ninety-one percent of the variation in weekly units is <em>between</em> series — which store, which category — and nine percent is within a series over time. The main thing a model has to get right is the level of the series in front of it, and the last few weeks tell you that. No memory mechanism required.</p>
-<p><strong>Two. The series are smooth</strong> — and this one is counter-intuitive, so take it slowly. Within-series autocorrelation is point eight three at lag one, and still point four three at lag fifty-two. That <em>looks</em> like long memory, and it is actually the reason long memory is unnecessary. Because neighboring weeks are nearly the same number, the recent past is a <strong>sufficient statistic</strong> for the distant past. Nothing has to be carried across the gap, because the gap was filled in continuously along the way.</p>
-<p>Gating earns its keep when something must survive steps that would overwrite it. Here nothing overwrites anything.</p>
-<p><strong>Three. Nothing in the inputs arrives early.</strong> SNAP days correlate about point one four with units in the same week, and essentially zero at every lead. Event days are flat everywhere, including at zero. There is no <strong>announcement</strong> structure in this data — nothing shows up at time <em>t</em> that has to be stored until <em>t</em> plus <em>k</em>. That is the textbook use for a forget gate and an input gate, and this panel does not contain one instance of it.</p>
-<p>And this is the part to carry out of the lecture — not the answer, the three questions. Before you reach for a gated model, or an attention model, on your own series: how much of my variance is cross-sectional rather than sequential? Is my series smooth enough that recent values already summarize the old ones? Does anything in my inputs <em>lead</em> the target? If the answers look like this panel’s, the extra machinery has nothing to do.</p>
+<p><strong>1. Most variance is not sequential.</strong> <strong>91%</strong> is <em>between</em> series: the task is reading the level, and the last few weeks give you that.</p>
+<p><strong>2. History helps, but it arrives smoothly.</strong> A longer window still improves the RNN (878 → 805), but no value has to survive many steps untouched.</p>
+<p><em>(There are three panels. This is the slide that transfers to your own work, so take the panels from left to right.)</em></p>
+<p>Here’s the second check. Gating pays off when a value has to survive many steps that would otherwise overwrite it. Does this panel have anything like that? Three measurements say no, and the first two are on this slide.</p>
+<p>The first measurement is that most of the variance isn’t sequential at all. This panel shows all thirty series from the lab on one axis, which is ten stores times three categories. Look at what separates them. The food series sit up between ten and thirty thousand units a week, household goods sit around five thousand, and hobbies around two thousand. The dashed line is the grand mean, at about eight thousand. The big differences are about <em>which series</em>, not <em>which week</em>.</p>
+<p>The middle panel puts a number on it, and it’s a right triangle. It’s Pythagoras, applied to variances. Every week’s distance from the grand mean splits into two pieces: the series’ own average minus the grand mean, and that week minus the series’ average. Square them and add them up over all eight thousand three hundred rows, and the cross term drops out exactly, because deviations from a mean add up to zero. So the squares add. The between-series side is about six thousand eight hundred units, the within-series side is about two thousand one hundred, and the total is about seven thousand one hundred. Square the between side, divide by the square of the total, and you get <strong>ninety-one percent</strong>. Only nine percent is variation within a series over time.</p>
+<p>So the main thing a model has to get right is the level of the series in front of it, and the last few weeks tell you that. It doesn’t take a memory mechanism.</p>
+<p>The second measurement is that history helps, but it arrives smoothly. This one is counterintuitive, so let’s take it slowly. The right panel is the autocorrelation of each series around its own mean, averaged over the thirty series. It’s zero point eight three at lag one, and still zero point four three at lag fifty-two. That <em>looks</em> like long memory, and history does help. In the table two slides back, the RNN improved from eight seventy-eight to eight-oh-five as the window grew from thirteen weeks to fifty-two. But the help arrives smoothly. Because neighboring weeks are nearly the same number, no single value has to survive many steps untouched. The gap is filled in continuously along the way.</p>
+<p>Gating earns its keep when something has to survive steps that would overwrite it, and here nothing overwrites anything.</p>
+</section>
+<section id="check-2-continued-nothing-arrives-early" class="level3" data-number="9.5.6">
+<h3 data-number="9.5.6" class="anchored" data-anchor-id="check-2-continued-nothing-arrives-early"><span class="header-section-number">9.5.6</span> Check 2, Continued: Nothing Arrives Early</h3>
+<p><strong>3. Nothing arrives early.</strong> <code>snap_days</code> correlates +0.14 with units in the same week. Its −0.13 and +0.12 two and four weeks ahead only echo that through the monthly SNAP calendar, and <code>event_days</code> is flat everywhere. No <em>announcement</em> structure — exactly what a forget gate is for.</p>
+<div class="keybox">
+<p>Ask these of your own series before reaching for a gated model: How much of my variance is cross-sectional? Do recent values already summarize old ones? Does anything in my inputs <strong>lead</strong> the target?</p>
+</div>
+<p>The third measurement is that nothing in the inputs arrives early. SNAP days correlate about zero point one four with units in the same week. Two and four weeks ahead you do see something, minus zero point one three and plus zero point one two, but that’s the calendar, not a warning. SNAP days fall on the same dates every month, so this week’s count tells you the count two and four weeks out, and those weeks have their own same-week effect. It’s the same plus zero point one four, echoed. Event days are flat everywhere, including in the same week. There’s no <strong>announcement</strong> structure in this data, nothing that shows up at time t and has to be stored until time t plus k. That’s the textbook use for a forget gate and an input gate, and this panel doesn’t contain a single instance of it.</p>
+<p>And this is the part to carry out of the lecture. It isn’t the answer. It’s the three questions. Before you reach for a gated model, or an attention model, on your own series, ask these. How much of my variance is cross-sectional rather than sequential? Is my series smooth enough that recent values already summarize the old ones? And does anything in my inputs <em>lead</em> the target? If the answers look like this panel’s, the extra machinery has nothing to do.</p>
 </section>
 </section>
 <section id="key-takeaways" class="level2" data-number="9.6">
 <h2 data-number="9.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">9.6</span> Key Takeaways</h2>
 <p>What recurrence buys, what it costs, and what is still missing.</p>
+<p>That brings us to the key takeaways: what recurrence buys, what it costs, and what’s still missing.</p>
 <section id="rnn-and-lstm-in-context" class="level3" data-number="9.6.1">
 <h3 data-number="9.6.1" class="anchored" data-anchor-id="rnn-and-lstm-in-context"><span class="header-section-number">9.6.1</span> RNN and LSTM in Context</h3>
 <table class="caption-top table">
@@ -821,36 +787,38 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>An LSTM holds roughly <strong>four times</strong> the parameters of a vanilla RNN at the same hidden size — each of the three gates plus the candidate needs its own weight matrix. That is the price of the memory, and on a short window you pay it for nothing.</p>
-<p><strong>What is still missing.</strong> An LSTM reads strictly left to right, one step at a time, so it cannot be parallelized across the sequence, and everything it knows about step 3 must survive being squeezed through every state between 3 and <span class="math inline">\(T\)</span>. Part 2 removes both constraints.</p>
-<p>Four architectures, three questions. Does it see order? How much can it actually remember? What does it cost?</p>
-<p>The FFN on lags: no order, and it remembers whatever you engineered. The CNN: local order only, about seven steps. The vanilla RNN: yes to order, roughly ten to thirty steps in practice — note that’s <em>practice</em>, not the theoretical unlimited. The LSTM: yes, and hundreds of steps, at four times the cost.</p>
-<p>An LSTM holds roughly four times the parameters of a vanilla RNN at the same hidden size, because each of the three gates plus the candidate needs its own weight matrix. That’s the price of the memory. On a short window you pay it for nothing.</p>
-<p>If you go looking, you’ll also meet the <strong>GRU</strong> — the gated recurrent unit. It merges the forget and input gates into one and drops the separate cell state, so it sits between the two models on this table: more gating than a vanilla RNN, fewer parameters than an LSTM.</p>
-<p>On data like ours, where the gates aren’t earning their keep anyway, a GRU often performs about like an LSTM at lower cost. It’s a reasonable thing to try in your final project if you go down this road — and a reasonable thing to skip, given what the scoreboard says about this whole family on this dataset. And here’s what’s still missing, because it motivates next week.</p>
-<p>An LSTM reads strictly left to right, one step at a time. Two consequences. It <strong>cannot be parallelized</strong> across the sequence — step t needs step t minus one finished, so a thousand-step sequence takes a thousand sequential operations no matter how much hardware you own.</p>
-<p>And everything it knows about step three has to survive being squeezed through <strong>every</strong> hidden state between three and the end. The gates make that survival more likely, but the information is still passing through a bottleneck at every step.</p>
-<p>Part 2 removes both constraints, with a mechanism that lets every position look directly at every other position in a single operation.</p>
+<p>An LSTM holds about <strong>four times</strong> an RNN’s parameters at the same hidden size: three gates and the candidate each need a weight matrix. On a short window you pay that for nothing.</p>
+<p><strong>Still missing:</strong> an LSTM reads strictly left to right, so it cannot be parallelized, and everything about step 3 must squeeze through every state between 3 and <span class="math inline">\(T\)</span>. Part 2 removes both.</p>
+<p>The table puts four architectures against three questions. Does it see order? How much can it actually remember? And what does it cost?</p>
+<p>The feedforward network on lags doesn’t see order, and it remembers whatever you engineered. The CNN sees local order only, about seven steps. The vanilla RNN does see order, and it remembers roughly ten to thirty steps in practice. Note that this is <em>practice</em>, not the unlimited memory of the theory. Those first three are all cheap. The LSTM sees order too, and it can remember hundreds of steps, at four times the cost.</p>
+<p>An LSTM holds roughly four times the parameters of a vanilla RNN at the same hidden size, because each of the three gates and the candidate needs its own weight matrix. That’s the price of the memory, and on a short window you pay it for nothing.</p>
+<p>If you go looking, you’ll also meet the GRU, the gated recurrent unit. It merges the forget and input gates into one and drops the separate cell state, so it sits between the two models on this table. It has more gating than a vanilla RNN and fewer parameters than an LSTM.</p>
+<p>On data like ours, where the gates aren’t earning their keep anyway, a GRU often performs about as well as an LSTM at lower cost. It’s a reasonable thing to try in your final project if you go down this road, and a reasonable thing to skip, given what the scoreboard says about this whole family on this dataset.</p>
+<p>Here’s what’s still missing, and it motivates next week.</p>
+<p>An LSTM reads strictly from left to right, one step at a time, and that has two consequences. The first is that it <strong>can’t be parallelized</strong> across the sequence. Step t needs step t minus one to be finished, so a thousand-step sequence takes a thousand operations in a row, no matter how much hardware you own.</p>
+<p>The second is that everything it knows about step three has to survive being squeezed through <strong>every</strong> hidden state between step three and the end. The gates make that survival more likely, but the information still passes through a bottleneck at every step.</p>
+<p>Part 2, next week, removes both constraints, with a mechanism that lets every position look directly at every other position in a single operation.</p>
 </section>
 <section id="lecture-9-part-1-key-takeaways" class="level3" data-number="9.6.2">
-<h3 data-number="9.6.2" class="anchored" data-anchor-id="lecture-9-part-1-key-takeaways"><span class="header-section-number">9.6.2</span> Lecture 9 Part 1: Key Takeaways</h3>
+<h3 data-number="9.6.2" class="anchored" data-anchor-id="lecture-9-part-1-key-takeaways"><span class="header-section-number">9.6.2</span> Lecture 9, Part 1: Key Takeaways</h3>
 <div class="keybox">
 <ol type="1">
-<li><p>A <strong>recurrent network</strong> reads a sequence in order and carries a hidden state. Weights are shared across time, so window length costs no parameters.</p></li>
-<li><p>Training is <strong>backpropagation through time</strong>: unroll the recurrence and it is a deep network whose layers share weights. Repeated multiplication shrinks the gradient exponentially — at 52 steps, around <span class="math inline">\(10^{-9}\)</span>.</p></li>
-<li><p>An <strong>LSTM</strong> adds a cell state updated <strong>additively</strong>. Addition preserves gradients where multiplication destroys them — the ResNet fix, eighteen years earlier.</p></li>
-<li><p>Three gates: <strong>forget</strong> what is stale, <strong>input</strong> what is new, <strong>output</strong> what is relevant now.</p></li>
-<li><p>On our panel both recurrent models <strong>beat every CNN variant</strong> on four raw channels — and both still lose to a 46-coefficient LASSO.</p></li>
-<li><p>The <strong>LSTM lost to the vanilla RNN at a 30-epoch budget</strong>, at all three window lengths — but the two <strong>tie</strong> once both are trained to convergence, and 91% of this panel’s variance is cross-sectional anyway. Gating solves long-range forgetting; this data does not suffer from it. <strong>Fit the architecture to the problem — and check that a margin survives the budget you measured it at.</strong></p></li>
+<li><p>A <strong>recurrent network</strong> reads in order, carrying a hidden state.</p></li>
+<li><p><strong>Backpropagation through time</strong> multiplies at every step, so the gradient shrinks exponentially — ours keeps 0.001% of it a year back.</p></li>
+<li><p>An <strong>LSTM</strong>’s cell state is updated <strong>additively</strong>: the ResNet fix, eighteen years earlier.</p></li>
+<li><p>Three gates: <strong>forget</strong> the stale, <strong>input</strong> the new, <strong>output</strong> what matters now.</p></li>
+<li><p>Both <strong>beat every CNN</strong>; both lose to a 46-coefficient LASSO.</p></li>
+<li><p>The LSTM <strong>lost at 30 epochs and tied by 100</strong>. Check a margin survives the training budget.</p></li>
 </ol>
 </div>
-<p><span class="neutral">Next week: attention and Transformers — reading the whole sequence at once.</span></p>
-<p>One. A recurrent network reads a sequence in order and carries a hidden state. Weights are shared across time, so window length costs no parameters.</p>
-<p>Two. Training is backpropagation through time — unroll the recurrence and it’s a deep network whose layers share weights. Repeated multiplication shrinks the gradient exponentially. At fifty-two steps, around ten to the minus nine.</p>
-<p>Three. An LSTM adds a cell state updated <strong>additively</strong>. Addition preserves gradients where multiplication destroys them — the ResNet fix, eighteen years earlier. Four. Three gates: forget what’s stale, input what’s new, output what’s relevant now.</p>
-<p>Five. On our panel, both recurrent models beat every CNN variant, on four raw channels. And both still lose to a forty-six-coefficient LASSO.</p>
-<p>And six. The LSTM lost to the vanilla RNN at a thirty-epoch budget, at all three window lengths — and tied once both reached convergence. Gating solves long-range forgetting; a twenty-six-week window doesn’t suffer from it. So the gates bought four times the parameters and nothing else. <strong>Fit the architecture to the problem.</strong></p>
-<p>Next week: attention and Transformers. Reading the whole sequence at once.</p>
+<p>Let me pull together the main points.</p>
+<p>First, a recurrent network reads a sequence in order and carries a hidden state. Its weights are shared across time, so the length of the window costs no parameters.</p>
+<p>Second, training is backpropagation through time. Unroll the recurrence, and it’s a deep network whose layers share their weights. Repeated multiplication shrinks the gradient exponentially, and our own RNN keeps only about a thousandth of a percent of it a year back.</p>
+<p>Third, an LSTM adds a cell state that’s updated <strong>additively</strong>. Addition preserves gradients where multiplication destroys them. It’s the ResNet fix, eighteen years earlier.</p>
+<p>Fourth, there are three gates. The forget gate drops what’s stale, the input gate writes what’s new, and the output gate exposes what matters now.</p>
+<p>Fifth, on our panel both recurrent models beat every CNN variant, on four raw channels. And both still lose to a LASSO with forty-six coefficients.</p>
+<p>And last, the LSTM lost to the vanilla RNN at a budget of thirty epochs, at all three window lengths, and the two tied by a hundred epochs, with the LSTM still improving. So check that a margin survives the training budget before you call it a result. Gating solves long-range forgetting, and a twenty-six-week window doesn’t suffer from it, so the gates bought four times the parameters and nothing else. <strong>Fit the architecture to the problem.</strong></p>
+<p>Next week, in Lecture 9, Part 2, we turn to attention and Transformers, which read the whole sequence at once.</p>
 </section>
 <section id="references" class="level3" data-number="9.6.3">
 <h3 data-number="9.6.3" class="anchored" data-anchor-id="references"><span class="header-section-number">9.6.3</span> References</h3>
@@ -1269,8 +1237,8 @@ window.Quarto = {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/Lecture09_Part2_Transformers.html" class="pagination-link" aria-label="Transformers">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Transformers</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/Lecture09_Part2_Transformers.html" class="pagination-link" aria-label="Attention and Transformers">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

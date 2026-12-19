@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -400,12 +406,12 @@ window.Quarto = {
 <p>A hierarchical model lets thirty series share information: each gets its own effect, drawn from a common distribution the data also estimates. Data-poor series borrow from data-rich ones, and nobody has to choose the weights.</p>
 <p>That is genuinely powerful, and today you will watch it work. You will also watch it produce a confidently wrong answer — on the same data, with clean diagnostics, textbook shrinkage, and no warning of any kind.</p>
 <p>The difference between the two runs is not the code. It is a decision made before any code was written: <strong>which series belong in the same hierarchy.</strong></p>
-<p><strong>Suggested time:</strong> ~45 minutes · <strong>You will need:</strong> <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, <code>pymc</code>, <code>arviz</code>, and <code>data/processed/m5_weekly.csv</code>. Six model fits, most under 30 seconds.</p>
+<p><strong>Suggested time:</strong> ~45 minutes · <strong>You will need:</strong> <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, <code>pymc</code>, <code>arviz</code>, and <code>data/processed/m5_weekly.csv</code>. Five model fits, most under 30 seconds.</p>
 <hr>
 </section>
 <section id="setup" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">13.2</span> Setup</h2>
-<div id="51d939ba" class="cell" data-execution_count="1">
+<div id="f901949a" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -428,7 +434,7 @@ window.Quarto = {
 </div>
 <p>Our question: <strong>does a high-SNAP week lift units, and by how much in each store?</strong></p>
 <p>We will need one helper repeatedly — the SNAP effect actually observed in a set of weeks, with no model involved. It is just the difference in mean log units between high-SNAP weeks and the rest.</p>
-<div id="e45ca858" class="cell" data-execution_count="2">
+<div id="c42873db" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> empirical_effect(frame, series_name):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Observed high-SNAP effect on log units for one series."""</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> frame[frame.series <span class="op">==</span> series_name]</span>
@@ -450,9 +456,9 @@ Walkthrough
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre><code>30 series | 8,310 rows | 22.1% of weeks are high-SNAP</code></pre>
-<p>The question: <strong>does a high-SNAP week lift units, and by how much in each store?</strong></p>
-<p>And note this helper, because it is what makes the whole lab possible. It computes the SNAP effect actually observed in a set of weeks — the difference in mean log units between high-SNAP weeks and the rest — with <strong>no model involved.</strong> Later we will hold weeks back, fit a model without them, and then use this function to ask what really happened in those weeks.</p>
-<p>Most of the time you cannot grade a model this way. Today you can, because we are going to create the missing data ourselves.</p>
+<p>The question is this: <strong>does a high-SNAP week lift units, and by how much in each store?</strong></p>
+<p>Take note of this helper, because it’s what makes the whole lab possible. It computes the SNAP effect actually observed in a set of weeks, which is the difference in mean log units between high-SNAP weeks and the rest, with <strong>no model involved.</strong> Later we’ll hold some weeks back, fit a model without them, and then use this function to ask what really happened in those weeks.</p>
+<p>Most of the time, you can’t grade a model this way. Today you can, because we’re going to create the missing data ourselves.</p>
 </div>
 </div>
 </div>
@@ -461,7 +467,7 @@ Walkthrough
 <h2 data-number="13.3" class="anchored" data-anchor-id="step-1-build-the-imbalance"><span class="header-section-number">13.3</span> Step 1 — Build the imbalance</h2>
 <p>Real panels are lopsided: some series have years of history, others are new stores or newly re-categorized products with a handful of usable weeks. We create that imbalance deliberately so we can check the answer later.</p>
 <p>Thin every third series down to 8 weeks. The weeks we remove are not thrown away — they become a held-out set that the model never sees, and that we will use in Step 3 to grade it.</p>
-<div id="c1c47a0e" class="cell" data-execution_count="3">
+<div id="fda4a07c" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>codes, uniq <span class="op">=</span> pd.factorize(df.series)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"idx"</span>] <span class="op">=</span> codes</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="bu">len</span>(uniq)</span>
@@ -481,7 +487,7 @@ Walkthrough
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>thin<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> thin series (8 weeks each), </span><span class="sc">{</span>(<span class="op">~</span>thin)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> full series"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Here is the model. It is the one from lecture, written non-centered, and it takes a flag so we can reuse it for the unpooled fit.</p>
-<div id="c81ed5a8" class="cell" data-execution_count="4">
+<div id="55943d95" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fit(data, kind, n_series, centered<span class="op">=</span><span class="va">False</span>, target_accept<span class="op">=</span><span class="fl">0.9</span>):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""kind: 'unpooled' or 'hier'. Returns the InferenceData."""</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> data.idx.values</span>
@@ -523,9 +529,9 @@ Walkthrough
 <div class="callout-body-container callout-body">
 <pre><code>train 5,620 rows | held-out 2,690 rows
 10 thin series (8 weeks each), 20 full series</code></pre>
-<p>Real panels are lopsided — some series have years of history, others are new stores with a handful of weeks. We manufacture that imbalance: every third series cut down to <strong>8 weeks</strong>.</p>
-<p>The weeks we remove are not discarded. They go into <code>heldout</code>, the model never sees them, and in Step 3 they become the answer key.</p>
-<p>Remember the rule: <code>j % 3 == 0</code>. Every third series. It looks arbitrary and it is about to matter enormously.</p>
+<p>Real panels are lopsided. Some series have years of history, and others are new stores with a handful of weeks. So we manufacture that imbalance: every third series gets cut down to <strong>eight weeks</strong>.</p>
+<p>The weeks we remove aren’t thrown away. They go into <code>heldout</code>, the model never sees them, and in Step 3 they become the answer key.</p>
+<p>Remember the rule in the code: j modulo three equals zero, which picks every third series. It looks arbitrary, and it’s about to matter enormously.</p>
 </div>
 </div>
 </div>
@@ -533,7 +539,7 @@ Walkthrough
 <section id="step-2-fit-it-and-admire-the-shrinkage" class="level2" data-number="13.4">
 <h2 data-number="13.4" class="anchored" data-anchor-id="step-2-fit-it-and-admire-the-shrinkage"><span class="header-section-number">13.4</span> Step 2 — Fit it, and admire the shrinkage</h2>
 <p>Fit both models on all thirty series and measure how far each estimate moved.</p>
-<div id="d5066788" class="cell" data-execution_count="5">
+<div id="5b9d0e17" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>idata_u30 <span class="op">=</span> fit(train, <span class="st">"unpooled"</span>, J)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>idata_h30 <span class="op">=</span> fit(train, <span class="st">"hier"</span>, J)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -549,7 +555,7 @@ Walkthrough
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>diag(idata_u30, <span class="st">"unpooled"</span>)</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>diag(idata_h30, <span class="st">"hierarchical"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="b7f55fa1" class="cell" data-execution_count="6">
+<div id="32c83217" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>move_thin <span class="op">=</span> np.<span class="bu">abs</span>(bh30[thin] <span class="op">-</span> bu30[thin]).mean()</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>move_full <span class="op">=</span> np.<span class="bu">abs</span>(bh30[<span class="op">~</span>thin] <span class="op">-</span> bu30[<span class="op">~</span>thin]).mean()</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -565,7 +571,7 @@ Walkthrough
 </div>
 <p>Everything a hierarchical model is supposed to do, it did. Diagnostics are clean. The data-poor series moved an order of magnitude further toward the group mean than the data-rich ones, and nobody told the model which was which.</p>
 <p>The shrinkage plot makes it visual.</p>
-<div id="ad219322" class="cell" data-execution_count="7">
+<div id="a0177dee" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(J):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> <span class="st">"crimson"</span> <span class="cf">if</span> thin[j] <span class="cf">else</span> <span class="st">"steelblue"</span></span>
@@ -603,17 +609,17 @@ Walkthrough
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre><code>Diagnostics
-  unpooled       r_hat 1.004  ess  6637  divergences    0
-  hierarchical   r_hat 1.001  ess  5203  divergences    0</code></pre>
-<p>Both models sampled cleanly. R-hat near one, effective sample sizes in the thousands, not one divergence. If you were checking your work the way Lecture 10 taught you, you would stop here satisfied.</p>
+  unpooled       r_hat 1.003  ess  6100  divergences    0
+  hierarchical   r_hat 1.003  ess  5077  divergences    0</code></pre>
+<p>Both models sampled cleanly. R-hat is near one, the effective sample sizes are in the thousands, and there isn’t a single divergence. If you were checking your work the way Lecture 10 taught you, two weeks ago, you’d stop here, satisfied.</p>
 <pre><code>              unpooled spread   after pooling   mean move
-  thin (8w)       0.104           0.000          0.110
-  full (277w)     0.012           0.001          0.010
+  thin (8w)       0.106           0.000          0.111
+  full (277w)     0.012           0.001          0.009
 
-  ratio: thin series moved 11.5x further
-  mu_b 0.011   sd_b 0.008</code></pre>
-<p>And this is textbook. The thin series — 8 weeks each — moved <strong>11.5 times further</strong> toward the group mean than the full series did. Nobody told the model which series were starved. It worked that out from how much each one had to say.</p>
-<p>The picture makes it obvious: the red lines, the thin series, collapse onto the dashed group mean. The blue lines barely move.</p>
+  ratio: thin series moved 11.9x further
+  mu_b 0.011   sd_b 0.007</code></pre>
+<p>And this is textbook. The thin series, with eight weeks each, moved <strong>eleven point nine times further</strong> toward the group mean than the full series did. Nobody told the model which series were starved of data. It worked that out from how much each one had to say.</p>
+<p>The picture makes it obvious. The red lines, which are the thin series, collapse onto the dashed group mean, and the blue lines barely move.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -627,10 +633,11 @@ Try it
 
 </div>
 </div>
-<p>Pause the video and write one sentence: what would you now tell the business about SNAP weeks? Keep it where you can see it. Step 3 is going to ask whether it was right. Before we grade it, look at one number I have not commented on. <strong><code>sd_b</code> is 0.008.</strong></p>
-<p>That is the model’s estimate of how much stores differ from one another. Eight thousandths of a log unit — which is to say, the model has concluded that all thirty of these series respond to SNAP <strong>essentially identically</strong>.</p>
-<p>Hold that up against what you know about the world. Thirty series spanning three states, three product categories, stores of different sizes. Is “they are all the same” plausible?</p>
-<p>It is not a diagnostic. Nothing flags it. But it is a <strong>claim about the world</strong>, and claims about the world can be sanity-checked in a way that R-hat cannot.</p>
+<p>Pause the video, and write one sentence: what would you now tell the business about SNAP weeks? Keep it where you can see it, because Step 3 is going to ask whether it was right.</p>
+<p>Before we grade it, look at one number I haven’t commented on yet. <strong><code>sd_b</code> is zero point zero zero seven.</strong></p>
+<p>That’s the model’s estimate of how much stores differ from one another. Seven thousandths of a log unit means the model has concluded that all thirty of these series respond to SNAP in <strong>essentially the same way</strong>.</p>
+<p>Hold that up against what you know about the world. These are thirty series spanning three states, three product categories and stores of different sizes. Is “they’re all the same” plausible?</p>
+<p>It isn’t a diagnostic, and nothing flags it. But it is a <strong>claim about the world</strong>, and you can check a claim about the world against what you know, which is something you can never do with R-hat.</p>
 </div>
 </div>
 </div>
@@ -638,7 +645,7 @@ Try it
 <section id="step-3-grade-it-against-the-weeks-it-never-saw" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="step-3-grade-it-against-the-weeks-it-never-saw"><span class="header-section-number">13.5</span> Step 3 — Grade it against the weeks it never saw</h2>
 <p>We thinned those ten series ourselves. The weeks we removed are sitting in <code>heldout</code>, and each thinned series has hundreds of them. So we can compute the effect that <em>actually</em> occurred and compare.</p>
-<div id="80ffeaa7" class="cell" data-execution_count="8">
+<div id="cfccd45c" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>thin_names <span class="op">=</span> [uniq[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(J) <span class="cf">if</span> thin[j]]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> np.array([empirical_effect(heldout, s) <span class="cf">for</span> s <span class="kw">in</span> thin_names])</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>est_u <span class="op">=</span> np.array([bu30[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(J) <span class="cf">if</span> thin[j]])</span>
@@ -683,24 +690,24 @@ Walkthrough
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <pre><code>    series  unpooled  hierarchical  held_out_truth
-CA_1_FOODS     0.294         0.011           0.087
-CA_2_FOODS     0.017         0.011           0.011
-CA_3_FOODS     0.035         0.011           0.105
-CA_4_FOODS     0.132         0.011           0.039
-TX_1_FOODS     0.089         0.011           0.082
-TX_2_FOODS     0.171         0.011           0.067
-TX_3_FOODS     0.132         0.011           0.074
-WI_1_FOODS    -0.015         0.011           0.033
-WI_2_FOODS     0.289         0.011           0.209
-WI_3_FOODS     0.015         0.011           0.177
+CA_1_FOODS     0.298         0.011           0.087
+CA_2_FOODS     0.014         0.011           0.011
+CA_3_FOODS     0.037         0.011           0.105
+CA_4_FOODS     0.126         0.011           0.039
+TX_1_FOODS     0.092         0.011           0.082
+TX_2_FOODS     0.172         0.011           0.067
+TX_3_FOODS     0.133         0.011           0.074
+WI_1_FOODS    -0.016         0.011           0.033
+WI_2_FOODS     0.292         0.011           0.209
+WI_3_FOODS     0.017         0.011           0.177
 
-  RMSE vs truth:  unpooled 0.102   hierarchical 0.097
+  RMSE vs truth:  unpooled 0.103   hierarchical 0.098
   mean held-out effect across these series: 0.089</code></pre>
-<p>Read the middle column first. <strong>0.011, ten times.</strong> The hierarchical model reported essentially the same effect for every one of these ten series.</p>
-<p>Now read the last column. The held-out weeks — hundreds of them per series, weeks the model never saw — say the true effects average <strong>0.089</strong>, and range from 0.011 up to 0.209.</p>
-<p>The model was not merely imprecise. It moved all ten series to a number roughly <strong>eight times too small</strong>, and reported tight intervals around it.</p>
-<p>And look at the RMSE line, because it takes away the last consolation. Unpooled 0.102, hierarchical 0.097. All of that shrinkage — the beautiful collapsing lines, the 11.5× ratio — bought a <strong>five percent</strong> improvement over just fitting each series separately.</p>
-<p>Now the sentence that matters most in this lecture. <strong>The diagnostics could never have caught this.</strong> R-hat, ESS and divergences ask whether the sampler explored the posterior of <em>the model you wrote</em>. They cannot ask whether that was the right model to write. Every diagnostic passed, and every diagnostic was answering a different question from the one you cared about.</p>
+<p>Read the middle column first. It says <strong>zero point zero one one, ten times over.</strong> The hierarchical model reported essentially the same effect for every one of these ten series.</p>
+<p>Now read the last column. The held-out weeks, hundreds of them per series, weeks the model never saw, say that the true effects average <strong>zero point zero eight nine</strong>, and that they range from zero point zero one one up to zero point two zero nine.</p>
+<p>So the model wasn’t merely imprecise. It moved all ten series to a number roughly <strong>eight times too small</strong>, and it reported tight intervals around it.</p>
+<p>Now look at the RMSE line, because it takes away the last consolation. It’s zero point one zero three unpooled and zero point zero nine eight hierarchical. All of that shrinkage, the beautiful collapsing lines and the ratio of eleven point nine, bought a <strong>five percent</strong> improvement over simply fitting each series on its own.</p>
+<p>Now here’s the sentence that matters most in this lab. <strong>The diagnostics could never have caught this.</strong> R-hat, the effective sample size and the divergences all ask whether the sampler explored the posterior of <em>the model you wrote</em>. They can’t ask whether that was the right model to write. Every diagnostic passed, and every one of them was answering a different question from the one you cared about.</p>
 </div>
 </div>
 </div>
@@ -709,10 +716,10 @@ WI_3_FOODS     0.015         0.011           0.177
 <h2 data-number="13.6" class="anchored" data-anchor-id="step-4-find-out-what-went-wrong"><span class="header-section-number">13.6</span> Step 4 — Find out what went wrong</h2>
 <p>Two things are wrong, and one of them is invisible until you look.</p>
 <p>First, look at which series we thinned.</p>
-<div id="df1edaf6" class="cell" data-execution_count="9">
+<div id="af9125d2" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"thinned series:"</span>, thin_names)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="45e6189b" class="cell" data-execution_count="10">
+<div id="b56c8479" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Empirical high-SNAP effect by category (all data, no model):"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cat, grp <span class="kw">in</span> df.groupby(<span class="st">"cat_id"</span>):</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    effs <span class="op">=</span> [empirical_effect(grp, s) <span class="cf">for</span> s <span class="kw">in</span> grp.series.unique()]</span>
@@ -736,7 +743,7 @@ Exchangeability is a modeling assumption, and it is yours to defend
 <p>Nothing in PyMC checks this. No diagnostic reports it. It is subject-matter knowledge, applied before the model is written.</p>
 </div>
 </div>
-<div id="8b88b4c0" class="cell" data-execution_count="11">
+<div id="c58e00bb" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and answer in the strings ----</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># whose_fault = "..."   # &lt;- would a bigger sample have fixed this? why or why not?</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print(whose_fault)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -757,14 +764,14 @@ Walkthrough
 <p>Two things went wrong, and they compound.</p>
 <pre><code>thinned series: ['CA_1_FOODS', 'CA_2_FOODS', 'CA_3_FOODS', 'CA_4_FOODS', 'TX_1_FOODS',
                  'TX_2_FOODS', 'TX_3_FOODS', 'WI_1_FOODS', 'WI_2_FOODS', 'WI_3_FOODS']</code></pre>
-<p>Every thinned series is a <strong>FOODS</strong> series. All ten. That is not a coincidence and it is not bad luck — the panel is ordered store-major with three categories each, so <code>j % 3 == 0</code> selects the same category every time.</p>
+<p>Every thinned series is a <strong>FOODS</strong> series, all ten of them. That isn’t a coincidence, and it isn’t bad luck. The panel is ordered store by store, with three categories in each store, so taking every third series selects the same category every time.</p>
 <pre><code>Empirical high-SNAP effect by category (all data, no model):
   FOODS      n=10  mean +0.089  sd 0.058
   HOBBIES    n=10  mean +0.006  sd 0.010
   HOUSEHOLD  n=10  mean +0.011  sd 0.014</code></pre>
-<p>And there it is. <strong>SNAP is a food assistance program.</strong> FOODS responds at +0.089. HOBBIES and HOUSEHOLD are at +0.006 and +0.011 — indistinguishable from nothing. So put the two together, because neither alone is fatal.</p>
-<p>We told the model that thirty series were <strong>thirty interchangeable draws from one distribution.</strong> They are not: twenty of them have no effect and ten do. The group mean therefore landed near zero, dominated by the twenty. And then — the second error — we starved <strong>precisely the ten series that had something to say</strong>, so those ten had almost no data with which to resist being pulled toward a mean built from series unlike them.</p>
-<p>That is why <code>sd_b</code> came out at 0.008. Averaged across a group where two thirds genuinely have no effect, “stores are all the same” is the best summary of a badly-posed question.</p>
+<p>And there it is. <strong>SNAP is a food assistance program.</strong> FOODS responds, at plus zero point zero eight nine. HOBBIES and HOUSEHOLD sit at plus zero point zero zero six and plus zero point zero one one, which is indistinguishable from nothing. So put the two together, because neither one alone is fatal.</p>
+<p>We told the model that thirty series were <strong>thirty interchangeable draws from one distribution.</strong> They aren’t. Twenty of them have no effect, and ten do. So the group mean landed near zero, dominated by the twenty. Then came the second error. We starved <strong>precisely the ten series that had something to say</strong>, so those ten had almost no data with which to resist being pulled toward a mean built from series unlike them.</p>
+<p>That’s why <code>sd_b</code> came out at zero point zero zero seven. Averaged across a group where two-thirds of the series genuinely have no effect, “the stores are all the same” is the best summary of a badly posed question.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -778,10 +785,10 @@ Try it
 
 </div>
 </div>
-<p>Pause and answer the question in the code cell: <strong>would a bigger sample have fixed this?</strong></p>
-<p>No — and this is worth being clear about, because “get more data” is the reflex. More weeks per series would sharpen each estimate, and the hierarchy would still be pulling FOODS series toward a mean computed from HOBBIES and HOUSEHOLD. The error is in the <em>structure</em> we imposed, and no quantity of data corrects a structural mistake. It just makes you more confident about it.</p>
-<p><strong>Exchangeability is a modeling assumption and it is yours to defend.</strong> Groups are exchangeable when, before seeing the data, you have no reason to expect one to differ from another in a particular direction. Ten FOODS series across ten stores: plausible. FOODS against HOBBIES: you knew the answer before you looked.</p>
-<p>Nothing in PyMC checks this. No diagnostic reports it. It is subject-matter knowledge, applied before the model is written.</p>
+<p>Pause the video, and answer the question in the code cell: <strong>would a bigger sample have fixed this?</strong></p>
+<p>No, it wouldn’t, and this is worth being clear about, because “get more data” is the reflex. More weeks per series would sharpen each estimate, and the hierarchy would still be pulling the FOODS series toward a mean computed from HOBBIES and HOUSEHOLD. The error is in the <em>structure</em> we imposed, and no quantity of data corrects a structural mistake. It just makes you more confident about it.</p>
+<p><strong>Exchangeability is a modeling assumption, and it’s yours to defend.</strong> Groups are exchangeable when, before seeing the data, you have no reason to expect one to differ from another in a particular direction. Ten FOODS series across ten stores is plausible. FOODS against HOBBIES isn’t, because you knew the answer before you looked.</p>
+<p>Nothing in PyMC checks this, and no diagnostic reports it. It’s subject-matter knowledge, applied before the model is written.</p>
 </div>
 </div>
 </div>
@@ -789,7 +796,7 @@ Try it
 <section id="step-5-do-it-on-the-exchangeable-set" class="level2" data-number="13.7">
 <h2 data-number="13.7" class="anchored" data-anchor-id="step-5-do-it-on-the-exchangeable-set"><span class="header-section-number">13.7</span> Step 5 — Do it on the exchangeable set</h2>
 <p>Restrict to the ten FOODS series — the set we can actually defend pooling — and rebuild the same imbalance: thin every other one to 8 weeks.</p>
-<div id="fcf7acc3" class="cell" data-execution_count="12">
+<div id="5a4012f0" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>foods <span class="op">=</span> df[df.cat_id <span class="op">==</span> <span class="st">"FOODS"</span>].copy()</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>codes_f, uniq_f <span class="op">=</span> pd.factorize(foods.series)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>foods[<span class="st">"idx"</span>] <span class="op">=</span> codes_f</span>
@@ -809,7 +816,7 @@ Try it
 <span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>Jf<span class="sc">}</span><span class="ss"> FOODS series | </span><span class="sc">{</span>thin_f<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> thinned to 8 weeks"</span>)</span>
 <span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"train </span><span class="sc">{</span><span class="bu">len</span>(train_f)<span class="sc">:,}</span><span class="ss"> rows | held-out </span><span class="sc">{</span><span class="bu">len</span>(heldout_f)<span class="sc">:,}</span><span class="ss"> rows"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="b764acb8" class="cell" data-execution_count="13">
+<div id="6b13ed4e" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>idata_uf <span class="op">=</span> fit(train_f, <span class="st">"unpooled"</span>, Jf)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>idata_hf <span class="op">=</span> fit(train_f, <span class="st">"hier"</span>, Jf)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>buf, bhf <span class="op">=</span> b_means(idata_uf, Jf), b_means(idata_hf, Jf)</span>
@@ -817,7 +824,7 @@ Try it
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>gf <span class="op">=</span> az.summary(idata_hf, var_names<span class="op">=</span>[<span class="st">"mu_b"</span>, <span class="st">"sd_b"</span>], ci_kind<span class="op">=</span><span class="st">"hdi"</span>, ci_prob<span class="op">=</span><span class="fl">0.94</span>)</span>
 <span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gf.<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="6c969873" class="cell" data-execution_count="14">
+<div id="db086bf5" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>mt <span class="op">=</span> np.<span class="bu">abs</span>(bhf[thin_f] <span class="op">-</span> buf[thin_f]).mean()</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>mf <span class="op">=</span> np.<span class="bu">abs</span>(bhf[<span class="op">~</span>thin_f] <span class="op">-</span> buf[<span class="op">~</span>thin_f]).mean()</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"              unpooled spread   after pooling   mean move"</span>)</span>
@@ -829,7 +836,7 @@ Try it
 </div>
 <p>Compare that middle column to Step 2’s. There, <em>everything</em> collapsed onto the group mean. Here the thin series collapse but the full series <strong>keep most of their spread</strong> — the model discarded variation that 8 weeks could not support and kept variation that 277 weeks could. That is what partial pooling is supposed to look like.</p>
 <p>Now grade it the same way.</p>
-<div id="e93afb99" class="cell" data-execution_count="15">
+<div id="0ef5658e" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>tn <span class="op">=</span> [uniq_f[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(Jf) <span class="cf">if</span> thin_f[j]]</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>truth_f <span class="op">=</span> np.array([empirical_effect(heldout_f, s) <span class="cf">for</span> s <span class="kw">in</span> tn])</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>eu <span class="op">=</span> np.array([buf[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(Jf) <span class="cf">if</span> thin_f[j]])</span>
@@ -845,7 +852,7 @@ Try it
 <span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"   (</span><span class="sc">{</span>r_u <span class="op">/</span> r_h<span class="sc">:.1f}</span><span class="ss">x better)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>That is borrowing strength, and now it is real.</strong> The same code, the same priors, the same diagnostics — and the thin series are estimated well because the other five exist. The only thing that changed was which series were allowed into the hierarchy.</p>
-<div id="5093d965" class="cell" data-execution_count="16">
+<div id="cc4b1cc0" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in the comparison ----</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># print("30-series pooling improved RMSE by ___%")   # &lt;- from Step 3's two numbers</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print("FOODS-only pooling improved RMSE by ___%")  # &lt;- from the two above</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -865,29 +872,30 @@ Walkthrough
 <div class="callout-body-container callout-body">
 <pre><code>10 FOODS series | 5 thinned to 8 weeks
 train 1,425 rows | held-out 1,345 rows</code></pre>
-<p>Same code. Same priors. Same thinning trick — every other series cut to 8 weeks. The <strong>only</strong> change is which series are allowed into the hierarchy.</p>
+<p>It’s the same code, the same priors and the same thinning trick, this time with every other series cut to eight weeks. The <strong>only</strong> change is which series are allowed into the hierarchy.</p>
 <pre><code>       mean     sd hdi94_lb hdi94_ub ess_bulk ess_tail r_hat
-mu_b  0.077  0.035    0.016     0.15     1315     1619  1.00
-sd_b  0.066  0.038    0.012     0.15      756     1016  1.00</code></pre>
-<p><code>mu_b</code> is <strong>0.077</strong> — a real SNAP effect, where before it was 0.011. And <code>sd_b</code> is <strong>0.066</strong>, where before it was 0.008. Eight times larger.</p>
-<p>That second number is the interesting one. The model now says stores genuinely differ from one another, because on a defensible group they do. The earlier 0.008 was not a finding about stores; it was an artifact of asking about the wrong group.</p>
+mu_b  0.078  0.035    0.017     0.15     1544     1588  1.00
+sd_b  0.065  0.038   0.0097     0.16     1027     1153  1.00</code></pre>
+<p><code>mu_b</code> is <strong>zero point zero seven eight</strong>, a real SNAP effect, where before it was zero point zero one one. And <code>sd_b</code> is <strong>zero point zero six five</strong>, where before it was zero point zero zero seven. That’s nine times larger.</p>
+<p>That second number is the interesting one. The model now says that stores genuinely differ from one another, because on a group you can defend, they do. The earlier zero point zero zero seven wasn’t a finding about stores. It was an artifact of asking about the wrong group.</p>
 <pre><code>              unpooled spread   after pooling   mean move
   thin (8w)       0.108           0.010          0.120
-  full (277w)     0.055           0.038          0.015
+  full (277w)     0.055           0.037          0.015
 
-  ratio: thin moved 8.2x further</code></pre>
-<p>Compare the middle column with Step 2’s. There, <strong>everything</strong> collapsed — thin spread went to 0.000, full to 0.001. Here the thin series collapse to 0.010 but the full series <strong>keep most of their spread</strong>: 0.055 down to 0.038, about seventy percent retained.</p>
-<p>That is what partial pooling is supposed to look like. The model discarded variation that 8 weeks could not support, and kept variation that 277 weeks could. In Step 2 it discarded everything, which should have been the tell.</p>
+  ratio: thin moved 8.1x further</code></pre>
+<p>Compare the middle column with the one in Step 2. There, <strong>everything</strong> collapsed: the thin spread went to zero point zero zero zero, and the full spread to zero point zero zero one. Here, the thin series collapse to zero point zero one zero, but the full series <strong>keep most of their spread</strong>, going from zero point zero five five down to zero point zero three seven. That’s about two-thirds of it retained.</p>
+<p>That’s what partial pooling is supposed to look like. The model discarded variation that eight weeks couldn’t support, and kept variation that two hundred seventy-seven weeks could. In Step 2 it discarded everything, and that should have been the tell.</p>
 <pre><code>    series  unpooled  hierarchical  held_out_truth
-CA_1_FOODS     0.292         0.097           0.087
-CA_3_FOODS     0.103         0.080           0.102
-TX_1_FOODS     0.052         0.074           0.082
-TX_3_FOODS     0.211         0.090           0.072
-WI_2_FOODS     0.338         0.101           0.207
+CA_1_FOODS     0.286         0.097           0.087
+CA_3_FOODS     0.105         0.082           0.102
+TX_1_FOODS     0.052         0.075           0.082
+TX_3_FOODS     0.219         0.091           0.072
+WI_2_FOODS     0.338         0.103           0.207
 
-  RMSE vs truth:  unpooled 0.126   hierarchical 0.049   (2.6x better)</code></pre>
-<p>Now read the middle column against the last one. 0.097 against 0.087. 0.080 against 0.102. 0.090 against 0.072. These are <em>close</em>, and each one came from a series with <strong>eight weeks of data.</strong> RMSE against the truth: 0.126 unpooled, <strong>0.049</strong> hierarchical. Two and a half times better.</p>
-<p><strong>That is borrowing strength, and now it is real.</strong> Same code, same priors, same diagnostics — and the thin series are estimated well because the other five exist. The only thing that changed was which series were allowed into the hierarchy.</p>
+  RMSE vs truth:  unpooled 0.126   hierarchical 0.048   (2.6x better)</code></pre>
+<p>Now read the middle column against the last one. It’s zero point zero nine seven against zero point zero eight seven, then zero point zero eight two against zero point one zero two, then zero point zero nine one against zero point zero seven two. These are <em>close</em>, and each one came from a series with <strong>eight weeks of data.</strong></p>
+<p>The RMSE against the truth is zero point one two six unpooled and <strong>zero point zero four eight</strong> hierarchical, an error two point six times smaller.</p>
+<p><strong>That’s borrowing strength, and now it’s real.</strong> It’s the same code, the same priors and the same diagnostics, and the thin series are estimated well because the other five exist. The only thing that changed was which series were allowed into the hierarchy.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -901,7 +909,8 @@ Try it
 
 </div>
 </div>
-<p>Fill in the comparison in the last cell: what percentage did pooling improve RMSE in Step 3, and what percentage here?</p>
+<p>Pause the video, and fill in the comparison in the last cell. By what percentage did pooling improve the RMSE in Step 3, and by what percentage here?</p>
+<p>In Step 3, pooling took the RMSE from zero point one zero three to zero point zero nine eight, which is an improvement of about five percent. Here it went from zero point one two six to zero point zero four eight, which is an improvement of about sixty-two percent.</p>
 </div>
 </div>
 </div>
@@ -911,7 +920,7 @@ Try it
 <p>One more failure, and this one <em>is</em> mechanical. The natural way to write the hierarchy reads exactly like the equation:</p>
 <div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> pm.Normal(<span class="st">"b"</span>, mu_b, sd_b, shape<span class="op">=</span>J)   <span class="co"># the centered form</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Fit it that way and watch the diagnostics.</p>
-<div id="d8f19119" class="cell" data-execution_count="17">
+<div id="3111dd9a" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>idata_cent <span class="op">=</span> fit(train_f, <span class="st">"hier"</span>, Jf, centered<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Diagnostics"</span>)</span>
@@ -929,7 +938,8 @@ Which alarm fired
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Look at the two columns. <span class="math inline">\(\hat{R}\)</span> is near the threshold and ESS clears 400 — on those two numbers alone you might have shipped it. The divergence count is unambiguous.</p>
+<p>Look at the two columns. <span class="math inline">\(\hat{R}\)</span> passes and ESS clears 400 — on those two numbers alone you would have shipped it. The divergence count is unambiguous.</p>
+<p>Your count may not match a classmate’s: divergence counts move with the seed, and even with the machine. The pattern should not move — the centered form diverges, the non-centered form barely or not at all.</p>
 <p>On hierarchical models, divergences are the sensitive instrument. Do not wait for <span class="math inline">\(\hat{R}\)</span>.</p>
 </div>
 </div>
@@ -946,16 +956,18 @@ Walkthrough
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>One more failure, and this one <strong>is</strong> mechanical rather than conceptual.</p>
-<p>The natural way to write a hierarchy reads exactly like the equation: <code>b = pm.Normal("b", mu_b, sd_b, shape=J)</code>. Everybody writes it that way first. It is called the centered form.</p>
+<p>Here’s one more failure, and this one <strong>is</strong> mechanical rather than conceptual.</p>
+<p>The natural way to write a hierarchy reads exactly like the equation. You declare b directly as a Normal, with mean <code>mu_b</code>, standard deviation <code>sd_b</code> and shape J. Everybody writes it that way first, and it’s called the centered form.</p>
 <pre><code>Diagnostics
-  centered        r_hat 1.044  ess   413  divergences  127
-  non-centered    r_hat 1.002  ess  1728  divergences    1</code></pre>
-<p>Same model. Same data. The same posterior, if you could sample it — but the centered form makes the sampler walk a <strong>funnel</strong>: when <code>sd_b</code> is small the individual <code>b_j</code> must crowd into a narrow neck, and a sampler tuned for the wide part of the funnel cannot get into the neck.</p>
-<p>Now read the three numbers as three different <em>kinds</em> of warning, because that is the lesson. <strong>ESS passes.</strong> 413, thirteen over the threshold. You would not look twice.</p>
-<p><strong>R-hat fails</strong> — 1.044 against 1.01. But be honest about what happens in practice when a number is a little over a line: people rerun it, or call it close enough, or decide the threshold is conservative.</p>
-<p><strong>127 divergences against a threshold of exactly zero.</strong> There is no version of “close to zero” that gets you to a hundred and twenty-seven. It admits no conversation.</p>
-<p>So the rule: on hierarchical models, <strong>divergences fire first and least ambiguously.</strong> Do not wait for R-hat to decide for you.</p>
+  centered       r_hat 1.003  ess   966  divergences   43
+  non-centered   r_hat 1.003  ess  1719  divergences    0</code></pre>
+<p>It’s the same model and the same data. It would even give the same posterior, if you could sample it. But the centered form makes the sampler walk a <strong>funnel</strong>. When <code>sd_b</code> is small, the individual b-j have to crowd into a narrow neck, and a sampler tuned for the wide part of the funnel can’t get into the neck.</p>
+<p>Now read the three numbers, because only one of them objects, and that’s the lesson.</p>
+<p>The effective sample size <strong>passes</strong>. At nine hundred sixty-six, it’s more than twice the threshold, and you wouldn’t look twice.</p>
+<p>R-hat <strong>passes</strong> too, at one point zero zero three against one point zero one. Those are two of the three numbers Lecture 10 taught you to check, and on those two alone, you would have shipped this model.</p>
+<p>Then there are <strong>forty-three divergences, against a threshold of exactly zero.</strong> There’s no version of “close to zero” that gets you to forty-three, and there’s nothing to argue about.</p>
+<p>If your number differs from this one, that’s expected, because divergence counts move with the seed and even with the machine. Over ten other seeds, we saw fifteen to two hundred eighty-five divergences in the centered form, and zero to eleven in the non-centered form. What held every time was the pattern. The centered form diverged on all eleven runs, and R-hat or the effective sample size caught it on only two.</p>
+<p>So here’s the rule. On hierarchical models, <strong>divergences fire first, and least ambiguously.</strong> Don’t wait for R-hat to decide for you.</p>
 </div>
 </div>
 </div>
@@ -965,7 +977,7 @@ Walkthrough
 <blockquote class="blockquote">
 <p><strong>Discuss (the failure):</strong> Step 2’s model had clean diagnostics, textbook shrinkage, and a defensible-sounding conclusion. Step 3 showed it was wrong. What kind of check caught it, and why could no amount of sampler diagnostics have done so?</p>
 <p><strong>Discuss (the assumption):</strong> You are asked to pool weekly demand across the ten stores in one chain. Name one variable that, if it differed across those stores, would break exchangeability the way category did here — and say how you would handle it without abandoning the hierarchy.</p>
-<p><strong>Discuss (the judgment):</strong> In Step 5, <code>sd_b</code> came out around 0.07 — stores genuinely differ. The unpooled fit put the range at roughly 5% to 33%. Given both numbers, what do you actually recommend the business do for the next SNAP week?</p>
+<p><strong>Discuss (the judgment):</strong> In Step 5, <code>sd_b</code> came out around 0.07 — stores genuinely differ. The unpooled fit put the thin stores’ range at roughly 5% to 40%. Given both numbers, what do you actually recommend the business do for the next SNAP week?</p>
 <p><strong>Discuss (the thread):</strong> This is the sixth time this semester that a model has been improved by pulling estimates toward a common value. Name the other five, and say what is different about the shrinkage strength here.</p>
 </blockquote>
 <hr>
@@ -995,14 +1007,16 @@ Try it
 
 </div>
 </div>
-<p>Four questions for the board.</p>
-<p><strong>The failure.</strong> Step 2 had clean diagnostics, textbook shrinkage and a defensible conclusion. Step 3 showed it was wrong. What kind of check caught it, and why could no amount of sampler diagnostics have done so? model never saw can audit the model.*</p>
-<p><strong>The assumption.</strong> You are asked to pool weekly demand across the ten stores in one chain. Name one variable that, if it differed across those stores, would break exchangeability the way category did here — and say how you would handle it <strong>without</strong> abandoning the hierarchy.</p>
-<p>as a predictor, or nest the hierarchy — stores within regions — rather than giving up on pooling.*</p>
-<p><strong>The judgment.</strong> In Step 5, <code>sd_b</code> came out around 0.066, so stores genuinely differ. The unpooled fit put the range at roughly 5% to 33%. Given both numbers, what do you actually recommend the business do for the next SNAP week?</p>
-<p><strong>The thread.</strong> This is the sixth time this semester a model improved by pulling estimates toward a common value. Name the other five, and say what is different about the shrinkage strength here.</p>
-<p>and the difference is that here the strength is* estimated from the data <em>rather than chosen by you and tuned on a validation set. <code>sd_b</code> is the shrinkage parameter, and the model infers it.</em></p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Next week: Bayesian linear regression — and a preprocessing step you have used all semester that silently destroys the answer.</p>
+<p>Here are four questions to work through on your own before you go.</p>
+<p>The first is about the failure. Step 2 had clean diagnostics, textbook shrinkage and a conclusion that sounded defensible, and Step 3 showed it was wrong. What kind of check caught it, and why could no amount of sampler diagnostics have done so?</p>
+<p>The answer is held-out data. Diagnostics audit the computation, and only data the model never saw can audit the model.</p>
+<p>The second is about the assumption. Suppose you’re asked to pool weekly demand across the ten stores in one chain. Name one variable that, if it differed across those stores, would break exchangeability the way category did here, and say how you’d handle it <strong>without</strong> abandoning the hierarchy.</p>
+<p>A good answer puts that variable at a level the hierarchy can absorb. You can put the offending variable into the model as a predictor, or you can nest the hierarchy, with stores within regions, rather than giving up on pooling.</p>
+<p>The third is about judgment. In Step 5, <code>sd_b</code> came out around zero point zero six five, so stores genuinely differ. The unpooled fit put the thin stores’ range at roughly five percent to forty percent. Given both numbers, what do you actually recommend the business do for the next SNAP week?</p>
+<p>The answer the lecture gave comes in three parts. Plan on an eight percent FOODS uplift at every store, which is Step 5’s <code>mu_b</code> of zero point zero seven eight. Allow for real but modest variation between stores around it, because <code>sd_b</code> says they do differ. And don’t act on any one store’s own estimate until that store has the weeks to support one. Step 5’s grading showed how far eight weeks of a store’s own data can mislead you.</p>
+<p>The last one is about the thread running through the course. This is the sixth time this semester that a model has improved by pulling estimates toward a common value. Name the other five, and say what’s different about the shrinkage strength here.</p>
+<p>The other five are the smoothing penalty on GAMs in Lecture 3, tree pruning in Lecture 4, <code>reg_lambda</code> in Lecture 5, Ridge and LASSO in Lecture 6, and weight decay in Lecture 7. What’s different here is that the strength is <em>estimated from the data</em>, rather than chosen by you and tuned on a validation set. <code>sd_b</code> is the shrinkage parameter, and the model infers it.</p>
+<p>Solutions for the coded parts go up on Canvas after class. Next week, in Lecture 12, we turn to Bayesian linear regression, and to a preprocessing step you’ve used all semester that silently destroys the answer.</p>
 </div>
 </div>
 </div>
@@ -1010,7 +1024,7 @@ Try it
 <section id="what-your-run-should-produce" class="level2" data-number="13.10">
 <h2 data-number="13.10" class="anchored" data-anchor-id="what-your-run-should-produce"><span class="header-section-number">13.10</span> What your run should produce</h2>
 <p>Your numbers will differ where a model is stochastic; these are the values this lab produces on the pinned environment.</p>
-<p><code>random_seed=42</code> throughout; six fits, whole lab ≈ 3 minutes.</p>
+<p><code>random_seed=42</code> throughout; five fits, whole lab ≈ 3 minutes.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1033,15 +1047,15 @@ Try it
 </tr>
 <tr class="odd">
 <td><strong>Step 2</strong> diagnostics</td>
-<td>unpooled 1.004 / 6,637 / 0 · hierarchical 1.001 / 5,203 / <strong>0</strong> — all clean</td>
+<td>unpooled 1.003 / 6,100 / 0 · hierarchical 1.003 / 5,077 / <strong>0</strong> — all clean</td>
 </tr>
 <tr class="even">
 <td>Step 2 shrinkage</td>
-<td>thin 0.104 → <strong>0.000</strong> (move 0.110) · full 0.012 → 0.001 (move 0.010) · ratio <strong>11.5×</strong></td>
+<td>thin 0.106 → <strong>0.000</strong> (move 0.111) · full 0.012 → 0.001 (move 0.009) · ratio <strong>11.9×</strong></td>
 </tr>
 <tr class="odd">
 <td>Step 2 hierarchy</td>
-<td><code>mu_b</code> <strong>0.011</strong> · <code>sd_b</code> <strong>0.008</strong> ← implausibly small; the substantive tell</td>
+<td><code>mu_b</code> <strong>0.011</strong> · <code>sd_b</code> <strong>0.007</strong> ← implausibly small; the substantive tell</td>
 </tr>
 <tr class="even">
 <td><strong>Step 3</strong> grading</td>
@@ -1049,7 +1063,7 @@ Try it
 </tr>
 <tr class="odd">
 <td>Step 3 RMSE</td>
-<td>unpooled 0.102 · hierarchical 0.097 — pooling bought <strong>~5%</strong></td>
+<td>unpooled 0.103 · hierarchical 0.098 — pooling bought <strong>~5%</strong></td>
 </tr>
 <tr class="even">
 <td><strong>Step 4</strong> by category</td>
@@ -1061,23 +1075,23 @@ Try it
 </tr>
 <tr class="even">
 <td><strong>Step 5</strong> hierarchy</td>
-<td><code>mu_b</code> <strong>0.077</strong> [0.016, 0.150] · <code>sd_b</code> <strong>0.066</strong> — 8× Step 2’s</td>
+<td><code>mu_b</code> <strong>0.078</strong> [0.02, 0.15] · <code>sd_b</code> <strong>0.065</strong> — 9× Step 2’s</td>
 </tr>
 <tr class="odd">
 <td>Step 5 shrinkage</td>
-<td>thin 0.108 → 0.010 · full 0.055 → <strong>0.038</strong> (70% retained) · ratio <strong>8.2×</strong></td>
+<td>thin 0.108 → 0.010 · full 0.055 → <strong>0.037</strong> (two-thirds retained) · ratio <strong>8.1×</strong></td>
 </tr>
 <tr class="even">
 <td>Step 5 grading</td>
-<td>unpooled 0.126 · hierarchical <strong>0.049</strong> — <strong>2.6× better</strong></td>
+<td>unpooled 0.126 · hierarchical <strong>0.048</strong> — <strong>2.6× better</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>Step 6</strong> centered</td>
-<td>R-hat <strong>1.044</strong> · ESS 413 · divergences <strong>127</strong></td>
+<td>R-hat 1.003 · ESS 966 · divergences <strong>43</strong> (seed-dependent: 15–285 over ten other seeds)</td>
 </tr>
 <tr class="even">
 <td>Step 6 non-centered</td>
-<td>R-hat 1.002 · ESS 1,728 · divergences <strong>1</strong></td>
+<td>R-hat 1.003 · ESS 1,719 · divergences <strong>0</strong> (0–11 over ten other seeds)</td>
 </tr>
 </tbody>
 </table>

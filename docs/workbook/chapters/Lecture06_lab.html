@@ -301,50 +301,56 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW03_Trees_RF.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3: Decision Trees and Random Forests</span></span></a>
+  <a href="../chapters/HW03_Part1_Trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Homework 3, Part 1: Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/HW03_Part2_Forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 3, Part 2: Random Forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW04_XGBoost_Regularization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 4: Boosted Trees and Regularization</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/HW05_Part1_FFN_CNN.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW05_Part2_Sequence.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  <a href="../chapters/HW05_Part3_Comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Homework 5: Deep Learning for Time Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/HW06_Part1_Foundations_TS.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/HW06_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 6: Bayesian Foundations, Time Series, and Hierarchical Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/HW07_Bayesian_Regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Homework 7: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
       </ul>
@@ -404,7 +410,7 @@ window.Quarto = {
 </section>
 <section id="setup" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">6.2</span> Setup</h2>
-<div id="037d97ea" class="cell" data-execution_count="1">
+<div id="df954107" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -473,19 +479,19 @@ Walkthrough
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Look at what the setup does, because nothing in it is unreasonable.</p>
-<p>Twenty-eight consecutive lags, because you don’t know which one matters. A few weekly lags — 35, 42, 49, 56. Last year’s lags, 364, 365, 366. Rolling means and standard deviations at five windows. Three Fourier pairs for annual seasonality. Day-of-week dummies. Then SNAP, events, day-of-year and price.</p>
+<p>There are twenty-eight consecutive lags, because you don’t know which one matters. There are a few weekly lags, at thirty-five, forty-two, forty-nine, and fifty-six days, and last year’s lags, at three sixty-four, three sixty-five, and three sixty-six. There are rolling means and standard deviations at five windows, three Fourier pairs for annual seasonality, and day-of-week dummies. Then come SNAP, events, day of year, and price.</p>
 <pre><code>k = 62 features, n_train = 1210, n/k = 19.5</code></pre>
-<p>Sixty-two predictors. Thirty-five lags, ten rolling statistics, six Fourier terms, seven day-of-week dummies, four others.</p>
-<p>Nobody sat down and decided to fit a sixty-two-parameter model. Every one of those columns was a defensible small decision, and the total is what routine feature engineering produces. That is the honest version of how this problem arrives: not from ambition, from diligence.</p>
-<p>Right now the ratio is comfortable — about twenty observations per parameter. Hold onto that number, because Step 1 is going to take it apart.</p>
+<p>That’s sixty-two predictors: thirty-five lags, ten rolling statistics, six Fourier terms, seven day-of-week dummies, and four others.</p>
+<p>Nobody sat down and decided to fit a sixty-two-parameter model. Every one of those columns was a defensible small decision, and the total is what routine feature engineering produces. That’s the honest version of how this problem arrives: not from ambition, but from diligence.</p>
+<p>Right now the ratio is comfortable, at about twenty observations per parameter. Hold on to that number, because Step 1 is going to take it apart.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-1-break-it" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="step-1-break-it"><span class="header-section-number">6.3</span> Step 1 — Break it</h2>
-<p>With 1,210 training rows and 62 features, OLS is fine. Now shrink the training window and watch.</p>
-<div id="60703617" class="cell" data-execution_count="2">
+<p>With 1,210 training rows and 62 features, OLS forecasts well. Now shrink the training window and watch.</p>
+<div id="75cdb9e7" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">1210</span>, <span class="dv">400</span>, <span class="dv">200</span>, <span class="dv">120</span>, <span class="dv">80</span>):</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    sub <span class="op">=</span> train.iloc[<span class="op">-</span>n:]</span>
@@ -504,9 +510,10 @@ Walkthrough
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.DataFrame(rows).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><strong>Read that table across, then down.</strong> As the training window shrinks, the largest OLS coefficient grows from about 150 to the hundreds of thousands, and the test RMSE from 280 into the millions. Nothing about the <em>problem</em> changed — same features, same target, same test set. Only the ratio of observations to parameters.</p>
+<p><strong>Read that table across, then down.</strong> As the training window shrinks, the OLS test RMSE climbs from 280 into the millions. Nothing about the <em>problem</em> changed — same features, same target, same test set. Only the ratio of observations to parameters.</p>
 <p>Ridge, with a one-line change, degrades gracefully across the entire range.</p>
 <p>That is Lecture 6’s opening argument, and you just measured it.</p>
+<p><strong>Read the <code>OLS_max_coef</code> column with care.</strong> This design is <em>exactly</em> collinear at every window size, not just nearly so: <code>roll7_mean</code>, <code>roll14_mean</code> and <code>roll28_mean</code> are averages of lags that are already features, and the seven <code>dow_</code> dummies always sum to 1. The 62 columns have rank 58, so OLS has no unique coefficients anywhere in this table. <code>LinearRegression</code> does not complain; it returns one particular solution, the minimum-norm one, and the coefficient column describes that solver’s pick, not “the” OLS coefficients. The RMSE column is still meaningful: the same identities hold in the test rows, so every least-squares solution makes the same forecasts.</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -520,20 +527,22 @@ Walkthrough
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>We keep the features and the test set fixed and shrink only the training window. Four years, then about one, then two hundred days, then a hundred and twenty, then eighty. Same problem throughout. Only the ratio changes.</p>
+<p>We keep the features and the test set fixed, and we shrink only the training window. It starts at about three years, then about one year, then two hundred days, then a hundred and twenty, and then eighty. The problem stays the same throughout, and only the ratio changes.</p>
 <pre><code>   n  n/k OLS_max_coef OLS_test_RMSE Ridge_test_RMSE
 1210 19.5          153           280             278
  400  6.5          636         2,071             323
  200  3.2        1,364         5,874             363
  120  1.9    1,049,739     3,578,141             621
   80  1.3      355,629     2,072,167             770</code></pre>
-<p>Read across the OLS columns. At twenty observations per parameter, the largest coefficient is <strong>153</strong> and the test RMSE is <strong>280</strong> — a perfectly respectable model. At six observations per parameter, the coefficient is 636 and the error has multiplied by seven. At three, it is 1,364 and 5,874.</p>
-<p>And then the bottom two rows stop being a degradation and become an explosion. The largest coefficient is <strong>over a million.</strong> The test RMSE is <strong>three and a half million</strong> — on a series where a busy day is four thousand units.</p>
-<p>Now here is the part I want you to take away, and it is not in the printed table.</p>
-<p>At n = 120, that model’s <strong>training</strong> RMSE is about <strong>145.</strong> It looks fine. If you fitted it and looked only at how it fits the data you gave it, you would ship it. It is the best-fitting model on this slide and it is wrong by a factor of a thousand on data it has not seen.</p>
-<p>One technical point, because a careful student will ask. We never crossed the line the lecture warned about. Sixty-two features and eighty rows — there are still more observations than parameters, so OLS has a unique solution the whole way down this table. <strong>You do not need k greater than n to get this.</strong> Twenty-eight consecutive lags of a smooth series are nearly collinear with one another, and near-collinearity is enough. The matrix does not have to be singular, only close to it.</p>
-<p>Now the right-hand column. Same data, same features, same rows — <code>Ridge(alpha=100)</code> instead of <code>LinearRegression()</code>. One word changed. 278, 323, 363, 621, 770.</p>
-<p>It gets worse as data gets scarcer, which it should. But it degrades <em>gracefully</em>, and at the row where OLS is out by three and a half million, Ridge is at 621 — roughly the benchmark. Not good, but the model is still a model. That is Lecture 6’s opening argument, and you just measured it.</p>
+<p>Read across the OLS columns, and start with the test RMSE. At twenty observations per parameter, it’s <strong>two hundred eighty</strong>, which is a perfectly respectable model. At six observations per parameter, the error has multiplied by seven. At three, it’s five thousand eight hundred seventy-four.</p>
+<p>Then the bottom two rows stop being a degradation and become an explosion. The test RMSE is <strong>three and a half million</strong>, on a series where a busy day is four thousand units. The largest coefficient climbs past a million right alongside it, but hold that column loosely. I’ll come back to why in a moment.</p>
+<p>You may also notice that those bottom two rows aren’t in order: a hundred and twenty rows does worse than eighty on both columns. There’s no lesson in that ordering. Once a design is this badly conditioned, the size of the blow-up is essentially arbitrary. What matters is the scale of both numbers.</p>
+<p>Now here’s the part I want you to take away, and it isn’t in the printed table.</p>
+<p>At n equals a hundred and twenty, that model’s <strong>training</strong> RMSE is about <strong>a hundred forty-five</strong>. It looks fine. If you fitted it and looked only at how well it fits the data you gave it, you would ship it. And on data it hasn’t seen, its error is three and a half million.</p>
+<p>Here’s one technical point, because a careful student will ask about it. With sixty-two features and eighty rows, there are still more rows than parameters, so we never crossed the line the lecture warned about, where k is greater than n.&nbsp;<strong>You don’t need k greater than n to get this.</strong> Twenty-eight consecutive lags of a smooth series are nearly collinear with one another, and that alone is enough to wreck the forecasts.</p>
+<p>And here’s the honest footnote on the coefficient column. This design isn’t just nearly collinear. It’s <em>exactly</em> collinear, at every window size. The seven-, fourteen- and twenty-eight-day rolling means are averages of lags that are already in the model, and the seven day-of-week dummies always add up to one. That’s four exact dependencies, so the sixty-two columns have a rank of fifty-eight, and OLS has no unique set of coefficients anywhere in this table. <code>LinearRegression</code> doesn’t complain. It quietly hands back one particular solution, the minimum-norm one, so read that column as the solver’s pick, not as “the” OLS coefficients. The RMSE column is safe, because the same identities hold in the test rows, so every one of those solutions makes the same forecasts.</p>
+<p>Now look at the right-hand column. It’s the same data, the same features, and the same rows, with <code>Ridge(alpha=100)</code> in place of <code>LinearRegression()</code>. One word changed. The numbers run two seventy-eight, three twenty-three, three sixty-three, six twenty-one, and seven seventy.</p>
+<p>It gets worse as the data gets scarcer, which it should. But it degrades <em>gracefully</em>, and at the row where OLS is out by three and a half million, Ridge is at six twenty-one, which is roughly the benchmark. It isn’t good, but the model is still a model. That’s the opening argument of Lecture 6, and you just measured it.</p>
 </div>
 </div>
 </div>
@@ -541,7 +550,7 @@ Walkthrough
 <section id="step-2-two-penalties-two-behaviors" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="step-2-two-penalties-two-behaviors"><span class="header-section-number">6.4</span> Step 2 — Two penalties, two behaviors</h2>
 <p>Back to the full training set. Fit Ridge and LASSO at a comparable penalty and count what survives.</p>
-<div id="d6ad10ad" class="cell" data-execution_count="3">
+<div id="c4463216" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sc <span class="op">=</span> StandardScaler().fit(X_train)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Xs, Xts <span class="op">=</span> sc.transform(X_train), sc.transform(X_test)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -566,17 +575,17 @@ Walkthrough
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Back to the full training set, where OLS was fine, and now compare the two penalties.</p>
+<p>Now go back to the full training set, where OLS forecast well, and compare the two penalties.</p>
 <pre><code>  OLS    test RMSE   280   non-zero coefficients  62/62
   Ridge  test RMSE   278   non-zero coefficients  62/62
   LASSO  test RMSE   286   non-zero coefficients  21/62</code></pre>
-<p>I want you to notice the disappointing thing first, because if I skip it you will notice it anyway and trust me less.</p>
-<p><strong>On the full training set, regularization buys essentially nothing.</strong> Ridge is two units better than OLS. LASSO is six units worse. With nineteen observations per parameter there was no problem to solve, and the penalty solved it.</p>
-<p>That is the correct lesson, not a failed demo. Regularization is <strong>insurance</strong>, and Step 1 is the fire. You do not judge insurance by what it pays out in a year when the house doesn’t burn down.</p>
-<p>But look at the last column, because that is where the two penalties differ in kind and not just in degree.</p>
-<p>Ridge keeps all sixty-two coefficients and shrinks them toward zero. LASSO sets forty-one of them to <strong>exactly</strong> zero and keeps twenty-one.</p>
-<p>So for six units of RMSE — about two percent — LASSO handed you a model with a third as many moving parts. That is not an accuracy trade, it is a <em>communicability</em> trade. Twenty-one coefficients is a model you can print and discuss. Sixty-two is a model you can only run.</p>
-<p>Neither penalty is better. They encode different beliefs: Ridge believes many predictors each matter a little, LASSO believes a few matter and the rest are noise. Which belief is right is a question about your data, and in Step 3 you get to see which one this series votes for.</p>
+<p>I want you to notice the disappointing thing first, because if I skip it, you’ll notice it anyway and trust me less.</p>
+<p>On the full training set, regularization buys <strong>essentially nothing</strong>. Ridge is two units better than OLS, and LASSO is six units worse. With nineteen and a half observations per parameter, there was no problem to solve, and the penalty solved it.</p>
+<p>That’s the correct lesson, not a failed demo. Regularization is <strong>insurance</strong>, and Step 1 is the fire. You don’t judge insurance by what it pays out in a year when the house doesn’t burn down.</p>
+<p>But look at the last column, because that’s where the two penalties differ in kind and not just in degree.</p>
+<p>Ridge keeps all sixty-two coefficients and shrinks them toward zero. LASSO sets forty-one of them to <strong>exactly</strong> zero, and keeps twenty-one.</p>
+<p>So for six units of RMSE, about two percent, LASSO handed you a model with a third as many moving parts. That isn’t an accuracy trade. It’s a trade for <em>communicability</em>. Twenty-one coefficients is a model you can print and discuss, while sixty-two is a model you can only run.</p>
+<p>Neither penalty is better. They encode different beliefs. Ridge believes that many predictors each matter a little, and LASSO believes that a few matter and the rest are noise. Which belief is right is a question about your data, and in Step 3 you get to see which one this series votes for.</p>
 </div>
 </div>
 </div>
@@ -584,7 +593,7 @@ Walkthrough
 <section id="step-3-the-path-and-the-order-features-die-in" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="step-3-the-path-and-the-order-features-die-in"><span class="header-section-number">6.5</span> Step 3 — The path, and the order features die in</h2>
 <p>Lecture 6 argued that the <strong>order</strong> predictors leave is a more stable finding than any single coefficient table. Produce that ordering.</p>
-<div id="35f13ae7" class="cell" data-execution_count="4">
+<div id="5ebc1a68" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>alphas <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">60</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> []</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a <span class="kw">in</span> alphas:</span>
@@ -598,11 +607,11 @@ Walkthrough
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"log10(alpha)"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].set_ylabel(<span class="st">"non-zero coefficients"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].set_title(<span class="st">"model size"</span>)</span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="39558b94" class="cell" data-execution_count="5">
+<div id="0b275a35" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>survivors, order <span class="op">=</span> <span class="bu">set</span>(FEATURES), []</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a, coefs <span class="kw">in</span> <span class="bu">zip</span>(alphas, paths):</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    nz <span class="op">=</span> <span class="bu">set</span>(np.array(FEATURES)[coefs <span class="op">!=</span> <span class="dv">0</span>])</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> gone <span class="kw">in</span> survivors <span class="op">-</span> nz:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> gone <span class="kw">in</span> <span class="bu">sorted</span>(survivors <span class="op">-</span> nz, key<span class="op">=</span>FEATURES.index):   <span class="co"># ties leave together; fix their order</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        order.append(gone)</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    survivors <span class="op">=</span> nz</span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
@@ -620,8 +629,9 @@ Look at what survived
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Read that list of survivors and find the pattern in the lag numbers before reading on.</p>
-<p>Almost all of them are <strong>multiples of 7</strong>. Nobody told the model this series has a weekly cycle, and there is no explicit “week” feature among the lags. Under increasing penalty the LASSO independently kept the lags that align with day-of-week and discarded the ones that do not.</p>
+<p>Lecture 6 drew this path with the weekly lags in red. Check the list above against it: which survivor is <em>not</em> a multiple of 7, and why might the LASSO keep it anyway? Decide before reading on.</p>
+<p>Almost all of them are <strong>multiples of 7</strong>. The exception, <code>lag1</code>, earns its place differently: yesterday is the freshest reading of the level the series is at now.</p>
+<p>The model also had seven day-of-week dummies, a direct encoding of the weekly cycle, yet under heavy penalty it dropped every one of them and kept the lags that align with day-of-week, discarding the ones that do not.</p>
 <p>That is what makes the dropout ordering worth reporting: it recovered the structure of the series, not just a ranking of columns.</p>
 </div>
 </div>
@@ -638,10 +648,10 @@ Walkthrough
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Sixty LASSO fits along a grid of penalties, from 0.1 up to 1,000, and we plot every coefficient’s trajectory.</p>
-<p>Each line is one feature. At the left, weak penalty, everything is alive. Move right and lines collapse onto zero one after another. By the right-hand edge — and I checked this — <strong>every single coefficient is zero.</strong> The model at alpha = 1,000 predicts the mean and nothing else.</p>
-<p>The right panel is the same thing counted: model size against penalty. It is a staircase down from 62 to 0. At alpha = 100, nine features are left.</p>
-<p>Lecture 6 argued that the <strong>order</strong> features leave is a more stable finding than any one coefficient table — coefficients wobble under resampling, the elimination order mostly does not. So let’s read the order.</p>
+<p>This step runs sixty LASSO fits along a grid of penalties, from zero point one up to one thousand, and it plots every coefficient’s trajectory.</p>
+<p>Each line is one feature. At the left, where the penalty is weak, everything is alive. Move right, and the lines collapse onto zero one after another. By the right-hand edge, and I checked this, <strong>every single coefficient is zero.</strong> The model at an alpha of one thousand predicts the mean and nothing else.</p>
+<p>The right panel counts the same thing, as model size against penalty. It’s a staircase down from sixty-two to zero. At an alpha of one hundred, nine features are left.</p>
+<p>Lecture 6 argued that the <strong>order</strong> in which features leave is a more stable finding than any one coefficient table. Coefficients wobble when you resample, but the order of elimination mostly doesn’t. So let’s read the order.</p>
 <pre><code>the last 8 features standing, in reverse order of elimination:
    lag28
    lag7
@@ -651,6 +661,7 @@ Walkthrough
    lag21
    lag1
    lag56</code></pre>
+<p>Two pairs leave at the same penalty step: lag twenty-eight with lag seven, and lag twenty-one with lag one. The lab sorts each tie, so this list comes out the same on every run.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -664,32 +675,18 @@ Try it
 
 </div>
 </div>
-<p>Pause here. Read those eight lag numbers and find the pattern before I say it.</p>
-<ol start="28" type="1">
-<li><ol start="7" type="1">
-<li><ol start="35" type="1">
-<li><ol start="364" type="1">
-<li><ol start="14" type="1">
-<li><ol start="21" type="1">
-<li><ol start="56" type="1">
-<li>Every one of them is a <strong>multiple of seven</strong> except <code>lag1</code>.</li>
-</ol></li>
-</ol></li>
-</ol></li>
-</ol></li>
-</ol></li>
-</ol></li>
-</ol>
-<p>Now think about what was available to be chosen. The feature set had twenty-eight consecutive lags — 1, 2, 3, all the way to 28. There is no “week” feature. Nothing in the data told the model that seven days is a meaningful interval. The day-of-week dummies were there as an alternative route to the same information, and the LASSO dropped those too.</p>
-<p>Under increasing penalty, forced to give things up, it kept exactly the lags that align with day-of-week and discarded the ones that do not. It also kept <code>lag364</code> — which is fifty-two weeks, so the same-day-last-year lag that is <em>also</em> a multiple of seven, rather than <code>lag365</code>.</p>
-<p>That is why the dropout ordering is worth reporting to someone. It did not just rank your columns. It recovered the structure of the series — a weekly cycle plus an annual echo — from a pile of undifferentiated lags. And it agrees with what the tree found on its own in Lab 4, when day-of-week took 79% of the importance. Two completely different model families, same finding.</p>
+<p>Pause the video here. You saw this path in the lecture, with the weekly lags drawn in red. Find the one survivor that isn’t a multiple of seven, and think about why the LASSO might keep it anyway.</p>
+<p>Twenty-eight, seven, thirty-five, three sixty-four, fourteen, twenty-one, and fifty-six. Every one of them is a <strong>multiple of seven</strong> except lag one. And lag one survives for a different reason. Yesterday is the freshest reading of the level the series is at right now, and no weekly lag gives you that.</p>
+<p>Now think about what was available to be chosen. The feature set had twenty-eight consecutive lags, from one, two, and three all the way to twenty-eight. It also had seven day-of-week dummies, which are a direct encoding of the weekly cycle. At the weakest penalty, some of those dummies carry the biggest coefficients in the model. Under heavy penalty, the LASSO dropped every one of them.</p>
+<p>Forced to give things up, it kept exactly the lags that align with the day of the week, and it discarded the ones that don’t. It also kept lag three sixty-four, which is fifty-two weeks back. So it chose the same-day-last-year lag that is <em>also</em> a multiple of seven, rather than lag three sixty-five.</p>
+<p>That’s why the dropout ordering is worth reporting to someone. It didn’t just rank your columns. It recovered the structure of the series, a weekly cycle plus an annual echo, from a pile of undifferentiated lags. And it agrees with what the tree found on its own in Lab 4, when day of week took seventy-nine percent of the importance. Two completely different model families reached the same finding.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="step-4-choosing-alpha-and-the-one-standard-error-rule" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="step-4-choosing-alpha-and-the-one-standard-error-rule"><span class="header-section-number">6.6</span> Step 4 — Choosing alpha, and the one-standard-error rule</h2>
-<div id="06170f0e" class="cell" data-execution_count="6">
+<div id="ff0bd1f3" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>tscv <span class="op">=</span> TimeSeriesSplit(n_splits<span class="op">=</span><span class="dv">5</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">1</span>, <span class="fl">2.5</span>, <span class="dv">30</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -710,7 +707,7 @@ Try it
 <span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"test </span><span class="sc">{</span>rmse(y_test, m.predict(X_test))<span class="sc">:5,.0f}</span><span class="ss">   non-zero </span><span class="sc">{</span><span class="bu">int</span>(np.<span class="bu">sum</span>(m[<span class="op">-</span><span class="dv">1</span>].coef_ <span class="op">!=</span> <span class="dv">0</span>))<span class="sc">:3d}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>Your turn:</strong> plot the CV curve with its one-standard-error band, and mark both chosen alphas.</p>
-<div id="b518cc1a" class="cell" data-execution_count="7">
+<div id="b6679851" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- your turn: uncomment and fill in the blank ----</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># fig, ax = plt.subplots(figsize=(7, 3.4))</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ax.plot(np.log10(grid), means)</span></span>
@@ -734,13 +731,13 @@ Walkthrough
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>So far I have been picking penalties by hand. Now do it properly: five-fold <code>TimeSeriesSplit</code>, thirty candidate alphas, and — this matters — the scaler goes <strong>inside</strong> the pipeline, so it is refitted on each fold’s training rows and never sees the validation fold.</p>
+<p>So far I’ve been picking penalties by hand. Now let’s do it properly, with five-fold <code>TimeSeriesSplit</code> and thirty candidate alphas. And this part matters: the scaler goes <strong>inside</strong> the pipeline, so it’s refitted on each fold’s training rows and never sees the validation fold.</p>
 <pre><code>  CV minimum   alpha   19.64   CV   323   test   286   non-zero  21
   one-SE rule  alpha   59.68   CV   346   test   309   non-zero  11</code></pre>
-<p>Two ways to read the same CV curve.</p>
-<p>The <strong>CV minimum</strong> takes the alpha with the best cross-validated score. Standard, and it lands on 21 features.</p>
-<p>The <strong>one-standard-error rule</strong> takes the <em>largest</em> alpha — the simplest model — whose CV score is still within one standard error of the best. The argument is that the CV curve is itself an estimate with noise on it, so a model that is statistically indistinguishable from the best but much simpler is the better bet.</p>
-<p>Here that means going from <strong>21 features to 11</strong>, and paying <strong>23 units of test RMSE</strong> for it — 286 up to 309, about eight percent.</p>
+<p>There are two ways to read the same cross-validation curve.</p>
+<p>The <strong>CV minimum</strong> takes the alpha with the best cross-validated score. That’s the standard choice, and it lands on twenty-one features.</p>
+<p>The <strong>one-standard-error rule</strong> takes the <em>largest</em> alpha, meaning the simplest model, whose score is still within one standard error of the best. The argument is that the cross-validation curve is itself an estimate with noise on it, so a model that’s statistically indistinguishable from the best, but much simpler, is the better bet.</p>
+<p>Here that means going from <strong>twenty-one features to eleven</strong>, and paying <strong>twenty-three units of test RMSE</strong> for it. The test error goes from two eighty-six up to three oh nine, which is about eight percent.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -754,10 +751,10 @@ Try it
 
 </div>
 </div>
-<p>Two things to do. First, uncomment the plot and fill in the blank — the one-SE index — so you can see the band and both verticals. Then answer the question the lab asks: is that trade worth it here?</p>
-<p>I’ll give you the shape of the answer rather than the answer, because the honest reply is that <strong>the lab has not told you enough to decide.</strong></p>
-<p>If this model is going into a dashboard that a person reads and questions, eleven coefficients against twenty-one is a real gain, and eight percent is cheap. If it is one component inside an automated replenishment system that nobody reads, you just paid eight percent for a property nobody consumes.</p>
-<p>It is worth knowing what the eleven survivors are: <code>lag1</code>, <code>lag7</code>, <code>lag14</code>, <code>lag21</code>, <code>lag27</code>, <code>lag28</code>, <code>lag35</code>, <code>lag56</code>, <code>lag364</code>, the 364-day rolling mean, and <code>snap</code>. Nine lags, a level, and the SNAP flag. That is a model you could describe out loud in one sentence — and notice <code>snap</code> survived to the very end, which is the same feature permutation importance rescued in Lab 5.</p>
+<p>Pause the video, because there are two things to do. First, uncomment the plot and fill in the blank, which is the one-standard-error index, so that you can see the band and both vertical lines. Then answer the question the lab asks: is that trade worth it here?</p>
+<p>I’ll give you the shape of the answer rather than the answer itself, because the honest reply is that <strong>the lab hasn’t told you enough to decide.</strong></p>
+<p>If this model is going into a dashboard that a person reads and questions, eleven coefficients against twenty-one is a real gain, and eight percent is cheap. If it’s one component inside an automated replenishment system that nobody reads, you just paid eight percent for a property nobody uses.</p>
+<p>It’s worth knowing what the eleven survivors are. They’re lags one, seven, fourteen, twenty-one, twenty-seven, twenty-eight, thirty-five, fifty-six, and three sixty-four, plus the three-hundred-sixty-four-day rolling mean and the SNAP flag. That’s nine lags, a level, and SNAP, a model you could describe out loud in one sentence. And notice that SNAP made the cut. It’s the same feature that permutation importance rescued in Lab 5.</p>
 </div>
 </div>
 </div>
@@ -765,7 +762,7 @@ Try it
 <section id="step-5-why-your-cv-number-looks-worse-than-the-truth" class="level2" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="step-5-why-your-cv-number-looks-worse-than-the-truth"><span class="header-section-number">6.7</span> Step 5 — Why your CV number looks worse than the truth</h2>
 <p>The CV RMSE above is noticeably higher than the test RMSE. That is not a mistake, and the reason is sitting in Step 1.</p>
-<div id="c4c59056" class="cell" data-execution_count="8">
+<div id="e13666e4" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, (tr_idx, va_idx) <span class="kw">in</span> <span class="bu">enumerate</span>(tscv.split(X_train), <span class="dv">1</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> make_pipeline(StandardScaler(), Lasso(alpha<span class="op">=</span><span class="dv">20</span>, max_iter<span class="op">=</span><span class="dv">50000</span>)).fit(X_train[tr_idx], y_train[tr_idx])</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  fold </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">: train n=</span><span class="sc">{</span><span class="bu">len</span>(tr_idx)<span class="sc">:4d}</span><span class="ss"> (n/k=</span><span class="sc">{</span><span class="bu">len</span>(tr_idx)<span class="op">/</span><span class="bu">len</span>(FEATURES)<span class="sc">:4.1f}</span><span class="ss">)   "</span></span>
@@ -786,17 +783,18 @@ Walkthrough
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>One loose end from Step 4 that you should not let pass. The CV score at the minimum was <strong>323</strong>. The test RMSE of that same model was <strong>286</strong>. Cross-validation was pessimistic by about 13%.</p>
-<p>If those had gone the other way you would be worried. This direction has a specific cause, and it is sitting in Step 1.</p>
+<p>There’s one loose end from Step 4 that you shouldn’t let pass. The cross-validation score at the minimum was <strong>three twenty-three</strong>, and the test RMSE of that same model was <strong>two eighty-six</strong>. Cross-validation was pessimistic by about thirteen percent.</p>
+<p>If those had gone the other way, you’d be worried. This direction has a specific cause, and it’s sitting in Step 1.</p>
 <pre><code>  fold 1: train n= 205 (n/k= 3.3)   val n=201   RMSE   433
   fold 2: train n= 406 (n/k= 6.5)   val n=201   RMSE   294
   fold 3: train n= 607 (n/k= 9.8)   val n=201   RMSE   325
   fold 4: train n= 808 (n/k=13.0)   val n=201   RMSE   257
   fold 5: train n=1009 (n/k=16.3)   val n=201   RMSE   308</code></pre>
-<p>Look at fold 1. It trains on 205 rows — three observations per parameter. That is the row from Step 1’s table where OLS was already at 5,874, and it is scored as though it were the model you are going to ship. It comes in at 433, far worse than any other fold. The model you actually ship trains on all 1,210 rows. No fold ever saw that much data.</p>
-<p>So expanding-window cross-validation is <strong>structurally pessimistic</strong>: it averages in early folds fitted on a fraction of your data. And you can put a number on how much that costs. The five folds average to 323. Drop fold 1 alone and the remaining four average to <strong>296</strong> — against a test RMSE of <strong>286.</strong> Almost the entire gap was that one starved fold. Two conclusions, and the second is the one that gets violated in practice.</p>
-<p>First: read a walk-forward CV number as a <strong>conservative</strong> estimate. It is a lower bound on your model’s quality, not an unbiased estimate of it, and being conservative is a fine property in a forecast you are going to stake inventory on.</p>
-<p>Second, and please do not do this: the pessimism is <strong>not</strong> a reason to switch to random k-fold splits. Random folds would fix the number, and they would fix it by training on Thursday to predict the previous Tuesday. The optimistic number you get back would be measuring your model’s ability to interpolate inside a period it has already seen, which is not the job. A pessimistic estimate of the right quantity beats an accurate estimate of the wrong one.</p>
+<p>Look at fold one. It trains on two hundred five rows, which is about three observations per parameter. That’s the row from Step 1’s table where OLS was already at five thousand eight hundred seventy-four, and this fold is scored as though it were the model you’re going to ship. It comes in at four thirty-three, far worse than any other fold.</p>
+<p>The model you actually ship trains on all twelve hundred and ten rows, and no fold ever saw that much data.</p>
+<p>So expanding-window cross-validation is <strong>structurally pessimistic</strong>. It averages in early folds that were fitted on a fraction of your data. And you can put a number on what that costs. The five folds average to three twenty-three. Drop fold one alone, and the remaining four average to <strong>two ninety-six</strong>, against a test RMSE of <strong>two eighty-six</strong>. Almost the entire gap came from that one starved fold. There are two conclusions, and the second is the one that gets violated in practice.</p>
+<p>The first is to read a walk-forward cross-validation number as a <strong>conservative</strong> estimate. It’s a lower bound on your model’s quality, not an unbiased estimate of it, and being conservative is a fine property in a forecast you’re going to stake inventory on.</p>
+<p>The second, and please don’t do this, is that the pessimism is <strong>not</strong> a reason to switch to random k-fold splits. Random folds would shrink the number, and they’d do it by training on Thursday to predict the previous Tuesday. To be fair to them, on a lag regression like this one, that does no harm. The paper Lecture 6 cites, by Bergmeir and his co-authors, shows that k-fold is valid for a pure autoregression with uncorrelated errors. But you rarely know that you’re in that case. When you aren’t, the number you get back measures your model’s ability to interpolate inside a period it has already seen, which isn’t the job. A pessimistic estimate of the right quantity beats an accurate estimate of the wrong one.</p>
 </div>
 </div>
 </div>
@@ -804,7 +802,7 @@ Walkthrough
 <section id="before-you-leave" class="level2" data-number="6.8">
 <h2 data-number="6.8" class="anchored" data-anchor-id="before-you-leave"><span class="header-section-number">6.8</span> Before you leave</h2>
 <p>Add today’s best linear model to the scoreboard you have been building since Lab 4.</p>
-<div id="ea462e1e" class="cell" data-execution_count="9">
+<div id="88a683e1" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> make_pipeline(StandardScaler(), Lasso(alpha<span class="op">=</span>grid[i_min], max_iter<span class="op">=</span><span class="dv">50000</span>)).fit(X_train, y_train)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>board <span class="op">=</span> {</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Benchmark (same day last year)"</span>: rmse(y_test, test.units_lag365.values),</span>
@@ -840,7 +838,7 @@ LASSO, 62 features (today)        286
 Random Forest (Lab 5)             248
 XGBoost (Lab 5)                   244</code></pre>
 <p>Today’s model, with six times as many features as the tree ensembles had, lands <strong>third</strong>.</p>
-<p>Say that plainly rather than skating past it. Sixty-two engineered features, a properly cross-validated penalty, and a careful pipeline produced 286 — comfortably better than one tree, and comfortably worse than a Random Forest you fitted in two lines with no feature engineering at all in Lab 5.</p>
+<p>Say that plainly rather than skating past it. Sixty-two engineered features, a properly cross-validated penalty, and a careful pipeline produced two eighty-six. That’s comfortably better than one tree, and comfortably worse than the Random Forest you fitted in two lines in Lab 5, with just ten hand-picked columns.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -854,12 +852,12 @@ Try it
 
 </div>
 </div>
-<p>Three questions for the board.</p>
-<p><strong>Why trees win here.</strong> Name one property of daily store sales that favours a tree ensemble over an additive linear model, however many lags you feed it. It is in the tree you read out loud in Lab 4 — think about what happens on a weekend when yesterday was already busy, and whether a model that adds up separate effects can express that.</p>
-<p><strong>The counterpoint, and this one matters for Homework 4.</strong> In Homework 4 you run this comparison on the weekly, thirty-series panel with forty-six features. The ranking may not come out the same. What is different about that problem that could change the answer? Think about how many observations per series you get at weekly frequency, and what pooling thirty series does to the noise.</p>
-<p><strong>The one to argue about.</strong> You have now fitted five model families to this one series — a GAM in Homework 2, a tree, a forest, boosting, and a regularized linear model. Hand exactly one of them to a store manager who will never retune it and will not be retrained. Which, and is it the one with the lowest RMSE?</p>
-<p>Notice the two properties this lab measured that RMSE does not see. The eleven-feature LASSO is the only model of the five you could write on a whiteboard. And Step 1 showed you which models fail <em>loudly</em> versus quietly — OLS at n=120 had a beautiful training fit and was wrong by a factor of a thousand. In a year, if this store’s data collection changes and the model quietly gets less data than it used to, which of your five would you rather be running unattended?</p>
-<p>Solutions for the coded parts go up on Canvas after the deadline. Next week we leave linear models behind for good and start on neural networks.</p>
+<p>Here are three questions to work through before you go. Pause the video after each one.</p>
+<p>The first is why trees win here. Name one property of daily store sales that favors a tree ensemble over an additive linear model, however many lags you feed it. It’s in the tree you read out loud in Lab 4. Think about what happens on a weekend when yesterday was already busy, and whether a model that adds up separate effects can express that.</p>
+<p>The second is the counterpoint, and this one matters for Homework 4. In Homework 4 you run this comparison on the weekly panel of thirty series, with forty-six features, and the ranking may not come out the same. What’s different about that problem that could change the answer? Think about how many observations per series you get at weekly frequency, and what pooling thirty series does to the noise.</p>
+<p>The third is the one to argue about. You’ve now fitted five model families to this one series: a GAM in Homework 2, a tree, a forest, boosting, and a regularized linear model. Hand exactly one of them to a store manager who won’t retune it for a year and won’t be retrained. Which one do you choose, and is it the one with the lowest RMSE?</p>
+<p>Notice two properties that this lab measured and that RMSE doesn’t see. The eleven-feature LASSO is the only one of the five you could write down as a single equation. And Step 1 showed you which models fail <em>loudly</em> and which fail quietly. OLS at a hundred and twenty rows had a beautiful training fit, and its test error was three and a half million. A year from now, if this store’s data collection changes and the model quietly gets less data than it used to, which of your five would you rather be running unattended?</p>
+<p>Solutions for the coded parts go up on Canvas after class. Next week, in Lecture 7, we leave linear models behind for a while and start on neural networks.</p>
 </div>
 </div>
 </div>

@@ -221,19 +221,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Transformers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I — Foundations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Time Series</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -245,13 +245,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III — Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis — What the Semester Measured</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
   </div>
 </li>
     </ul>
@@ -283,7 +283,8 @@ window.Quarto = {
   <li><a href="#forecast-evaluation" id="toc-forecast-evaluation" class="nav-link" data-scroll-target="#forecast-evaluation"><span class="header-section-number">1.4</span> Forecast Evaluation</a>
   <ul class="collapse">
   <li><a href="#how-do-we-measure-forecast-accuracy" id="toc-how-do-we-measure-forecast-accuracy" class="nav-link" data-scroll-target="#how-do-we-measure-forecast-accuracy"><span class="header-section-number">1.4.1</span> How Do We Measure Forecast Accuracy?</a></li>
-  <li><a href="#the-golden-rule-always-evaluate-out-of-sample" id="toc-the-golden-rule-always-evaluate-out-of-sample" class="nav-link" data-scroll-target="#the-golden-rule-always-evaluate-out-of-sample"><span class="header-section-number">1.4.2</span> The Golden Rule: Always Evaluate Out-of-Sample</a></li>
+  <li><a href="#comparing-across-series-mape-and-mase" id="toc-comparing-across-series-mape-and-mase" class="nav-link" data-scroll-target="#comparing-across-series-mape-and-mase"><span class="header-section-number">1.4.2</span> Comparing Across Series: MAPE and MASE</a></li>
+  <li><a href="#the-golden-rule-always-evaluate-out-of-sample" id="toc-the-golden-rule-always-evaluate-out-of-sample" class="nav-link" data-scroll-target="#the-golden-rule-always-evaluate-out-of-sample"><span class="header-section-number">1.4.3</span> The Golden Rule: Always Evaluate Out-of-Sample</a></li>
   </ul></li>
   <li><a href="#course-roadmap" id="toc-course-roadmap" class="nav-link" data-scroll-target="#course-roadmap"><span class="header-section-number">1.5</span> Course Roadmap</a>
   <ul class="collapse">
@@ -327,15 +328,14 @@ window.Quarto = {
 <li>Forecast Evaluation</li>
 <li>Course Roadmap</li>
 </ol>
-<p>Four parts today.</p>
-<p>We start with why forecasting matters — the business framing, the notation, and the benchmarks you must beat before anyone should take your model seriously.</p>
-<p>Then exponential smoothing: simple exponential smoothing, Holt’s method, Holt-Winters, and the ETS framework that ties them all together. Then forecast evaluation — the accuracy metrics and the one rule you must never break. And we’ll close with a roadmap for the semester.</p>
+<p>We’ll take today in four parts. We start with why forecasting matters: the business framing, the notation we’ll use all semester, and the benchmarks you must beat before anyone should take your model seriously.</p>
+<p>Second comes exponential smoothing. That means simple exponential smoothing, Holt’s method, Holt-Winters, and the ETS framework that ties them all together. Third is forecast evaluation, which covers the accuracy metrics and the one rule you must never break. And we’ll close with a roadmap for the semester.</p>
 </section>
 <section id="why-forecasting-matters" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="why-forecasting-matters"><span class="header-section-number">1.2</span> Why Forecasting Matters</h2>
 <p>Every business decision made today depends on expectations about tomorrow.</p>
-<p>Part one. Why forecasting matters.</p>
-<p>The framing I want you to carry all semester is this: every business decision made today rests on some expectation about tomorrow. Forecasting is just the discipline of making that expectation explicit, and checkable.</p>
+<p>Let’s begin with part one, on why forecasting matters.</p>
+<p>Here’s the framing I want you to carry all semester. Every business decision made today depends on some expectation about tomorrow. Forecasting is simply the discipline of making that expectation explicit, and checkable.</p>
 <section id="forecasting-is-everywhere-in-business" class="level3" data-number="1.2.1">
 <h3 data-number="1.2.1" class="anchored" data-anchor-id="forecasting-is-everywhere-in-business"><span class="header-section-number">1.2.1</span> Forecasting Is Everywhere in Business</h3>
 <table class="caption-top table">
@@ -369,14 +369,14 @@ window.Quarto = {
 </tbody>
 </table>
 <p>Every one of these is a <em>decision</em> waiting on a number. <strong>A decision is only as good as the forecast it rests on.</strong></p>
-<p>Look at this table. Four domains, and in each one, a question somebody is actually being paid to answer.</p>
-<p>Operations and supply chain. How much inventory should Walmart order for Black Friday? How many nurses does a hospital need next Tuesday night? Get the first one wrong and you either have empty shelves on the busiest day of the year, or a warehouse full of unsold goods in January. Get the second one wrong and you either burn out your staff or you pay for nurses standing around.</p>
-<p>Finance and risk. Will credit card defaults rise next quarter? What will the Fed Funds rate be in six months? Banks hold capital against these answers. Regulators check the answers.</p>
-<p>Marketing and strategy. How many units will this new product sell in year one? What’s the lifetime value of this customer cohort? These numbers decide whether a product launches at all.</p>
-<p>And macro and public policy. Will GDP grow by two percent or three percent next year? What will unemployment be in Q4? A one-point difference here moves billions in tax revenue.</p>
-<p>Here’s what I want you to notice. Not one of these is a question about statistics. Every single one is a <em>decision</em> waiting on a number. Somebody has to place an order, set a capital reserve, approve a launch, write a budget — and they’re stuck until the number arrives.</p>
-<p>That’s the line at the bottom of the slide, and it’s the sentence I’d most like you to remember from today. A decision is only as good as the forecast it rests on.</p>
-<p>Which cuts both ways. A brilliant forecast attached to no decision is an academic exercise. And a decision resting on a lazy forecast is just a guess wearing a suit.</p>
+<p>Look at this table. It covers four domains, and in each one there’s a question somebody is actually being paid to answer.</p>
+<p>The first domain is operations and supply chain. How much inventory should Walmart order for Black Friday? How many nurses does a hospital need next Tuesday night? Get the first one wrong, and you either have empty shelves on the busiest day of the year or a warehouse full of unsold goods in January. Get the second one wrong, and you either burn out your staff or pay for nurses standing around.</p>
+<p>Next is finance and risk. Will credit card defaults rise next quarter? What will the Fed Funds rate be in six months? Banks hold capital against these answers, and regulators check them.</p>
+<p>Then there’s marketing and strategy. How many units will this new product sell in its first year? What’s the lifetime value of this customer cohort? Numbers like these decide whether a product launches at all.</p>
+<p>And last, there’s macro and public policy. Will GDP grow by two percent or by three percent next year? What will unemployment be in the fourth quarter? A one-point difference here moves billions in tax revenue.</p>
+<p>Here’s what I want you to notice. Not one of these is a question about statistics. Every single one is a <em>decision</em> waiting on a number. Somebody has to place an order, set a capital reserve, approve a launch or write a budget, and they’re stuck until the number arrives.</p>
+<p>That’s the line at the bottom of the slide, and it’s the sentence I’d most like you to remember from today: a decision is only as good as the forecast it rests on.</p>
+<p>And that cuts both ways. A brilliant forecast attached to no decision is an academic exercise. A decision resting on a lazy forecast is just a guess wearing a suit.</p>
 </section>
 <section id="the-basic-setup" class="level3" data-number="1.2.2">
 <h3 data-number="1.2.2" class="anchored" data-anchor-id="the-basic-setup"><span class="header-section-number">1.2.2</span> The Basic Setup</h3>
@@ -386,24 +386,24 @@ window.Quarto = {
 </div>
 <p>A <span class="hi">time series</span> is an ordered sequence of observations <span class="math inline">\(\{y_1, y_2, \ldots, y_T\}\)</span> where <span class="math inline">\(t\)</span> indexes time.</p>
 </div>
-<p><strong>Notation used throughout the course:</strong></p>
+<p><strong>Notation for the whole course:</strong></p>
 <ul>
 <li><span class="math inline">\(y_t\)</span> — observed value at time <span class="math inline">\(t\)</span></li>
-<li><span class="math inline">\(h\)</span> — <span class="hi">forecast horizon</span>, how many periods ahead</li>
+<li><span class="math inline">\(h\)</span> — <span class="hi">forecast horizon</span>: harder as <span class="math inline">\(h\)</span> grows, as uncertainty compounds</li>
 <li><span class="math inline">\(\hat{y}_{t+h|t}\)</span> — forecast of <span class="math inline">\(y_{t+h}\)</span> made using information at time <span class="math inline">\(t\)</span></li>
 <li><span class="math inline">\(e_t = y_t - \hat{y}_{t|t-1}\)</span> — <span class="hi">forecast error</span></li>
 </ul>
-<p>Forecasting monthly retail sales, <span class="math inline">\(h=1\)</span> is next month and <span class="math inline">\(h=12\)</span> is a year out. The problem gets harder as <span class="math inline">\(h\)</span> grows, because uncertainty compounds.</p>
-<p>Under squared-error loss the optimal forecast is the <strong>conditional expectation</strong>, <span class="math inline">\(\hat{y}_{t+h|t} = \mathbb{E}[y_{t+h} \mid \mathcal{F}_t]\)</span>, where <span class="math inline">\(\mathcal{F}_t\)</span> is everything known at time <span class="math inline">\(t\)</span>.</p>
-<p>Let’s get precise. Some notation, and we’ll use it for the rest of the semester.</p>
-<p>A <strong>time series</strong> is an ordered sequence of observations, y-one through y-T, where t indexes time. The word doing the work in that definition is <em>ordered</em>. Order is what makes this different from every other dataset you’ve worked with. If I shuffle the rows of a customer database, I’ve lost nothing. If I shuffle a time series, I’ve destroyed it.</p>
-<p>Four pieces of notation. y-sub-t is the observed value at time t. Straightforward. h is the <strong>forecast horizon</strong> — how many periods ahead we’re looking.</p>
-<p>y-hat, subscript t-plus-h given t, is our forecast of the value at time t-plus-h, made using only the information we have at time t. That vertical bar matters enormously. It says: here is what I knew when I made this call. We’ll come back to that bar repeatedly. And e-sub-t is the <strong>forecast error</strong> — what actually happened minus what we said would happen.</p>
-<p>Concretely: forecasting monthly retail sales, h equals one is next month, and h equals twelve is a year out. And the problem gets harder as h grows, because uncertainty compounds. Next month is mostly determined by conditions that already exist. Twelve months out, the economy could turn, a competitor could enter, your supply chain could break.</p>
-<p>Now the line at the bottom is the theoretical anchor for the whole course.</p>
-<p>Under squared-error loss, the optimal forecast is the <strong>conditional expectation</strong> — the expected value of y at time t-plus-h, given everything we know at time t.</p>
-<p>Two things worth flagging. First, “under squared-error loss.” That qualifier is doing real work. If you care about squared errors, the conditional mean is optimal. Change the loss function and the optimal forecast changes — under absolute error, for instance, you’d want the conditional <em>median</em>. Optimal is always optimal <em>with respect to something</em>.</p>
-<p>Second, that script-F is the information set. Every model we build this semester is essentially a different guess about how to turn an information set into a conditional expectation. Exponential smoothing does it one way. Neural networks do it another. But that’s the target, all twelve lectures.</p>
+<p>Under squared-error loss the best forecast is the <strong>conditional expectation</strong>, <span class="math inline">\(\hat{y}_{t+h|t} = \mathbb{E}[y_{t+h} \mid \mathcal{F}_t]\)</span>, where <span class="math inline">\(\mathcal{F}_t\)</span> is everything known at time <span class="math inline">\(t\)</span>.</p>
+<p>Now let’s get precise. Here’s some notation, and we’ll use it for the rest of the semester.</p>
+<p>A <strong>time series</strong> is an ordered sequence of observations, y-one through y-T, where t indexes time. The word doing the work in that definition is <em>ordered</em>. Order is what makes this different from every other dataset you’ve worked with. If I shuffle the rows of a customer database, I’ve lost nothing. If I shuffle a time series, I’ve destroyed it. There are four pieces of notation on the slide. The first is y-sub-t, which is simply the observed value at time t.</p>
+<p>The second is h, the <strong>forecast horizon</strong>, which is how many periods ahead we’re looking.</p>
+<p>The third is y-hat, subscript t-plus-h given t. That’s our forecast of the value at time t-plus-h, made using only the information we have at time t. That vertical bar matters enormously. It says, here is what I knew when I made this call. We’ll come back to that bar again and again.</p>
+<p>And the fourth is e-sub-t, the forecast error, which is what actually happened minus what we said would happen.</p>
+<p>To make the horizon concrete, suppose we’re forecasting monthly retail sales. Then h equals one is next month, and h equals twelve is a year out. The problem gets harder as h grows, because uncertainty compounds. Next month is mostly determined by conditions that already exist. Twelve months out, the economy could turn, a competitor could enter, or your supply chain could break.</p>
+<p>Now, the line at the bottom of the slide is the theoretical anchor for the whole course.</p>
+<p>Under squared-error loss, the best forecast is the <strong>conditional expectation</strong>, which is the expected value of y at time t-plus-h, given everything we know at time t.</p>
+<p>There are two things worth flagging here. The first is the phrase “under squared-error loss.” That qualifier is doing real work. If you care about squared errors, the conditional mean is optimal. Change the loss function, and the optimal forecast changes. Under absolute error, for instance, you’d want the conditional <em>median</em>. Optimal always means optimal <em>with respect to something</em>.</p>
+<p>The second is that script F, which is the information set, everything known at time t. Every model we build this semester is essentially a different guess about how to turn an information set into a conditional expectation. Exponential smoothing does it one way, and neural networks do it another, but that’s the target in every lecture.</p>
 </section>
 <section id="components-of-a-time-series" class="level3" data-number="1.2.3">
 <h3 data-number="1.2.3" class="anchored" data-anchor-id="components-of-a-time-series"><span class="header-section-number">1.2.3</span> Components of a Time Series</h3>
@@ -414,113 +414,67 @@ window.Quarto = {
 <li><span class="hi"><span class="math inline">\(C_t\)</span> Cycle</span> — medium-run business-cycle swings</li>
 <li><span class="hi"><span class="math inline">\(I_t\)</span> Irregular</span> — random shocks</li>
 </ul>
-<p>Which parts matter depends entirely on the series: retail sales are trend + seasonality, quarterly GDP is trend + cycle, daily stock returns are mostly irregular, and energy demand has all four.</p>
+<p>Which parts matter depends on the series: retail sales are trend + seasonality, quarterly GDP is trend + cycle, daily stock returns are mostly irregular.</p>
 <div class="warningbox">
 <p><strong>Ignoring seasonality causes large, systematic errors.</strong> A non-seasonal model on monthly retail data will consistently under-forecast December and over-forecast January — every single year.</p>
 </div>
-<p>Before modeling anything, it helps to know what you’re looking at. The classical decomposition says any series is the sum of four parts. Trend — the long-run direction. Is this growing, shrinking, or flat over years?</p>
-<p>Seasonality — the regular, calendar-driven pattern. December retail. Summer electricity. Monday morning traffic. The key word is <em>regular</em>: it repeats on a known cycle.</p>
-<p>Cycle — medium-run swings. Business cycles. These are the ones people confuse with seasonality, so let me separate them clearly. Seasonality has a fixed, known period. Cycles don’t. A recession doesn’t arrive every forty-eight months on schedule. And irregular — the random shocks. Everything left over.</p>
-<p>Which parts matter depends entirely on the series. Retail sales are trend plus seasonality. Quarterly GDP is trend plus cycle. Daily stock returns are mostly irregular — which is why predicting them is so hard. Energy demand has all four.</p>
-<p>Now read the warning box with me, because this is a mistake I see constantly.</p>
-<p>Ignoring seasonality causes large, <em>systematic</em> errors. Not random ones — systematic. A non-seasonal model on monthly retail data will consistently under-forecast December and over-forecast January. Every single year.</p>
-<p>That word “systematic” is why this matters. Random error averages out. Systematic error doesn’t. If you’re wrong by the same amount in the same direction every December, you will be short of stock in the same month every year, and no amount of data collection fixes it. The model is structurally wrong.</p>
+<p>Before we model anything, it helps to know what we’re looking at. The classical decomposition says that any series can be written as the sum of four parts. On the slide that’s the additive form: y-sub-t equals T plus S plus C plus I, all at time t.</p>
+<p>The first part is the trend, which is the long-run direction. Is the series growing, shrinking, or flat over the years?</p>
+<p>The second is seasonality, which is the regular, calendar-driven pattern. Think of December retail, summer electricity, or Monday morning traffic. The key word is <em>regular</em>: it repeats on a known cycle.</p>
+<p>The third is the cycle, meaning the medium-run swings of the business cycle. These are the ones people confuse with seasonality, so let me separate the two clearly. Seasonality has a fixed, known period, and cycles don’t. A recession doesn’t arrive every forty-eight months on schedule. And the fourth is the irregular part, the random shocks, which is everything left over.</p>
+<p>Which parts matter depends entirely on the series. Retail sales are trend plus seasonality. Quarterly GDP is trend plus cycle. Daily stock returns are mostly irregular, which is why predicting them is so hard. And energy demand has all four.</p>
+<p>Now, read the warning box with me, because this is a mistake I see constantly.</p>
+<p>Ignoring seasonality causes large, <em>systematic</em> errors. They aren’t random errors, they’re systematic ones. A non-seasonal model on monthly retail data will consistently under-forecast December and over-forecast January, every single year.</p>
+<p>That word “systematic” is why this matters. Random error averages out, and systematic error doesn’t. If you’re wrong by the same amount in the same direction every December, you’ll be short of stock in the same month every year, and no amount of data collection will fix it. The model is structurally wrong.</p>
 </section>
 <section id="always-beat-a-benchmark-first" class="level3" data-number="1.2.4">
 <h3 data-number="1.2.4" class="anchored" data-anchor-id="always-beat-a-benchmark-first"><span class="header-section-number">1.2.4</span> Always Beat a Benchmark First</h3>
-<p>Before presenting any forecast model, check that it beats a <strong>naive benchmark</strong>. A model that cannot beat the baseline has zero value.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 35%">
-<col style="width: 32%">
-<col style="width: 32%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Benchmark</th>
-<th>Forecast</th>
-<th>Use when</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Naïve</td>
-<td><span class="math inline">\(\hat{y}_{t+h\|t} = y_t\)</span></td>
-<td>Asset prices, random walks</td>
-</tr>
-<tr class="even">
-<td>Seasonal naïve</td>
-<td><span class="math inline">\(\hat{y}_{t+h\|t} = y_{t+h-m}\)</span></td>
-<td>Any series with a season</td>
-</tr>
-<tr class="odd">
-<td>Mean</td>
-<td><span class="math inline">\(\hat{y}_{t+h\|t} = \bar{y}_t\)</span></td>
-<td>No trend, no season</td>
-</tr>
-<tr class="even">
-<td>Drift</td>
-<td><span class="math inline">\(\hat{y}_{t+h\|t} = y_t + h\hat{c}\)</span></td>
-<td>Trend, no season</td>
-</tr>
-</tbody>
-</table>
-<p><span class="neutral smaller">This is not a formality. In the M4 Competition many machine learning models <em>failed</em> to beat simple exponential smoothing <span class="citation" data-cites="Makridakis2020">[@Makridakis2020]</span>.</span></p>
-<p>This slide is a professional standard, and I want to be blunt about it.</p>
-<p>Before you present any forecast model to anyone, check that it beats a naive benchmark. A model that can’t beat the baseline has zero value. Not “a little value.” Zero.</p>
-<p>Four standard benchmarks in the table.</p>
-<p>The <strong>naive</strong> forecast: tomorrow equals today. y-hat equals y-sub-t. Sounds stupid. It is extremely hard to beat for asset prices, because if you could reliably beat it, you’d be rich rather than in this class.</p>
-<p>The <strong>seasonal naive</strong>: this December equals last December. Use it for any series with a season, and it is a genuinely tough benchmark for retail. The <strong>mean</strong>: forecast the historical average. Use when there’s no trend and no season.</p>
-<p>And <strong>drift</strong>: take the last value and extend the average historical slope. Use when there’s trend but no season.</p>
-<p>Now the line at the bottom. This is not a formality.</p>
-<p>In the M4 Competition — one of the big open forecasting competitions, a hundred thousand series — many machine learning models <em>failed to beat</em> simple exponential smoothing.</p>
-<p>Sit with that. Sophisticated methods, real researchers, and they lost to a method from the 1950s that you’ll learn in about ten minutes.</p>
-<p>There are two lessons. One: complexity is not accuracy. A model isn’t better because it’s harder to explain. Two: the benchmark is how you find out. Without it, you have no idea whether your fancy model is adding anything at all.</p>
-<p>So: benchmark first, always. And if your model loses to seasonal naive, that is a finding, not a failure. Report it.</p>
+<p>Before presenting any model, check that it beats a <strong>naive benchmark</strong>: a model that cannot beat the baseline has zero value. Each forecast (red) is built from a line (blue):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture01_ETS_Eval/benchmarks.svg" class="quarto-figure quarto-figure-center figure-img" height="400"></p>
+</figure>
+</div>
+<p><span class="neutral smaller">CA_1 FOODS; RMSE over the 52 shaded test weeks. In the M4 Competition many machine learning models <em>failed</em> to beat simple exponential smoothing <span class="citation" data-cites="Makridakis2020">[@Makridakis2020]</span>.</span></p>
+<p>This slide is about a professional standard, and I want to be blunt about it.</p>
+<p>Before you present any forecast model to anyone, check that it beats a naive benchmark. A model that can’t beat the baseline has zero value. I don’t mean a little value. I mean zero.</p>
+<p>Here are four standard benchmarks, all on the same series, CA_1 FOODS, which is the store you’ll forecast in the homework.</p>
+<p>The gray line is the data. The shaded strip on the right is the test year, the fifty-two weeks we hold back. In each panel, the red line is the forecast, and the blue line is what it’s built from. Every one of these is a shape you could draw with a ruler.</p>
+<p>In the bottom left is the <strong>naive</strong> forecast, which says tomorrow equals today. You take the last training week, the blue dot, and hold it flat for a year. It sounds stupid, but it’s extremely hard to beat for asset prices, because if you could reliably beat it, you’d be rich rather than sitting in this class.</p>
+<p>In the bottom right is the <strong>mean</strong>. That’s the average of every training week, the dashed blue line, held flat. Use it when there’s no trend and no season.</p>
+<p>In the top right is <strong>drift</strong>. Draw a chord from the very first training week to the last one, the two blue dots, and keep going at the same slope. That’s the average historical change, extended forward. Use it when there’s a trend but no season.</p>
+<p>And in the top left is the <strong>seasonal naive</strong> forecast. You take last year, the blue stretch, and slide it right by fifty-two weeks, so this December equals last December. Use it for any series with a season.</p>
+<p>Now, read the red numbers. Seasonal naive wins, at sixteen sixty. Then comes drift at seventeen sixty-four, naive at seventeen ninety-four, and the mean last, at eighteen eighty-one. On a series with a season, the benchmark that copies the season wins, and for retail it’s a genuinely tough benchmark. Hold on to that sixteen sixty. It’s the number every model in this course has to beat on this series, all the way to Lecture 11, on Bayesian time series models.</p>
+<p>Now look at the line at the bottom of the slide, because it isn’t a formality.</p>
+<p>In the M4 Competition, one of the big open forecasting competitions, with a hundred thousand series, many machine learning models <em>failed to beat</em> simple exponential smoothing.</p>
+<p>Sit with that for a moment. These were sophisticated methods from real researchers, and they lost to a method from the nineteen fifties that you’ll learn in about ten minutes.</p>
+<p>There are two lessons here. The first is that complexity is not accuracy. A model isn’t better because it’s harder to explain. The second is that the benchmark is how you find out. Without one, you have no idea whether your fancy model is adding anything at all.</p>
+<p>So benchmark first, always. And if your model loses to seasonal naive, that’s a finding, not a failure, so report it.</p>
 </section>
 </section>
 <section id="exponential-smoothing" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="exponential-smoothing"><span class="header-section-number">1.3</span> Exponential Smoothing</h2>
 <p>Recent observations should carry more weight than old ones.</p>
-<p>Part two. Exponential smoothing. The core intuition is one sentence: recent observations should carry more weight than old ones.</p>
+<p>That brings us to part two, on exponential smoothing. The core intuition fits in one sentence: recent observations should carry more weight than old ones.</p>
 <section id="the-problem-with-equal-weights" class="level3" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="the-problem-with-equal-weights"><span class="header-section-number">1.3.1</span> The Problem with Equal Weights</h3>
-<p>Most classical methods treat every historical observation equally — but what if the world <strong>changes</strong>? When a retailer’s sales pattern shifts after a store renovation, equal-weighting the pre-renovation data buys months of systematic over- or under-forecasting.</p>
-<p><strong>Exponential weighting</strong> assigns geometrically declining weights, so recent observations matter more:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Observation</th>
-<th>Age</th>
-<th>Weight</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(y_T\)</span></td>
-<td>0</td>
-<td><span class="math inline">\(\alpha\)</span></td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(y_{T-1}\)</span></td>
-<td>1</td>
-<td><span class="math inline">\(\alpha(1-\alpha)\)</span></td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(y_{T-2}\)</span></td>
-<td>2</td>
-<td><span class="math inline">\(\alpha(1-\alpha)^2\)</span></td>
-</tr>
-</tbody>
-</table>
-<p><span class="neutral smaller"><span class="math inline">\(\alpha \in (0,1]\)</span> is the forgetting rate. High <span class="math inline">\(\alpha\)</span> = short memory; low <span class="math inline">\(\alpha\)</span> = long memory.</span></p>
+<p>Most classical methods weight every observation equally — but what if the world <strong>changes</strong>? After a store renovation, equal weights keep forecasting the old store for months.</p>
+<p><strong>Exponential weighting:</strong> an observation <span class="math inline">\(k\)</span> weeks old gets weight <span class="math inline">\(\alpha(1-\alpha)^k\)</span>. High <span class="math inline">\(\alpha\)</span> = short memory; low <span class="math inline">\(\alpha\)</span> = long memory:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture01_ETS_Eval/ses_weights.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+<p><span class="neutral smaller">Fitted <span class="math inline">\(\alpha\)</span> on two aisles of one store. Log scale: each week back is the same step down, <span class="math inline">\(\times(1-\alpha)\)</span>.</span></p>
 <p>Here’s the problem we’re solving.</p>
-<p>Most classical methods treat every historical observation equally. Every data point gets the same vote. That’s fine if the world is stable — but what if it changes?</p>
-<p>Take a concrete case. A retailer renovates a store. Traffic patterns shift, the product mix shifts, sales shift. If your model is equal-weighting three years of pre-renovation data, it will keep forecasting the old store. And it won’t be wrong once — it’ll be wrong for months, in the same direction, until the new data finally outweighs the old. <strong>Exponential weighting</strong> fixes this. Assign geometrically declining weights, so recent observations matter more.</p>
-<p>Look at the table. The most recent observation, y-sub-T, gets weight alpha. The one before it gets alpha times one-minus-alpha. The one before that, alpha times one-minus-alpha squared. Each step back in time, the weight shrinks by a constant factor.</p>
-<p>Two things worth noticing. The weights never hit exactly zero — old data still counts, just less and less. And they sum to one, so this is a proper weighted average, not an arbitrary reweighting.</p>
-<p>Alpha is the forgetting rate. High alpha means short memory — you react fast, you forget fast. Low alpha means long memory — you’re stable, but slow to notice change.</p>
-<p>Hold onto alpha. It’s about to become the single parameter of our first model.</p>
+<p>Most classical methods treat every historical observation equally, so every data point gets the same vote. That’s fine if the world is stable, but what if it changes?</p>
+<p>Take a concrete case. A retailer renovates a store, and sales shift. If your model weights three years of pre-renovation data equally, it’ll keep forecasting the old store. It’ll be wrong for months, in the same direction, until the new data finally outweighs the old.</p>
+<p>We fix this with <strong>exponential weighting</strong>. An observation k weeks old gets a weight of alpha times one-minus-alpha to the power k. With each step back in time, the weight shrinks by the same factor. A high alpha means a short memory, and a low alpha means a long one.</p>
+<p>These are real weights from the store you’ll use in the lab, two aisles of Walmart’s store TX_1, with alpha fitted to each. Each bar is the weight on one past week. The vertical axis is on a log scale, where each gridline is ten times the one below it, and on a log scale, shrinking by the same factor every week makes a straight staircase.</p>
+<p>On the left is household goods, with alpha at zero point six two, so last week alone gets sixty-two percent of the vote. On the right is food, with alpha at zero point two one, and a much gentler staircase.</p>
+<p>The dashed line is equal weighting, one over two hundred twenty-five, because there are two hundred twenty-five training weeks. On household goods, every week older than five gets <em>less</em> than an equal share. On food, it’s every week older than sixteen.</p>
+<p>Now look at the triangles. Think of the bars as weights sitting on a plank. The triangle is where the plank balances, which is the average age of the data the forecast is built from. For household goods, it’s zero point six weeks, so essentially last week. For food, it’s three point seven weeks. Equal weighting would balance a hundred and twelve weeks back, more than two years in the past.</p>
+<p>The weights never hit exactly zero, and they add up to one, so this is a proper weighted average. Alpha is the forgetting rate. With a high alpha, the memory is short: you react fast, and you forget fast. With a low alpha, the memory is long, so the forecast is stable but slow to notice change. It’s the same store, with two aisles and two very different memories. Hold on to alpha, because it’s about to become the single parameter of our first model.</p>
 </section>
 <section id="simple-exponential-smoothing-ses" class="level3" data-number="1.3.2">
 <h3 data-number="1.3.2" class="anchored" data-anchor-id="simple-exponential-smoothing-ses"><span class="header-section-number">1.3.2</span> Simple Exponential Smoothing (SES)</h3>
@@ -528,44 +482,32 @@ window.Quarto = {
 <div class="definitionbox-title">
 <p>SES Update Equation</p>
 </div>
-<p>Let <span class="math inline">\(\ell_t\)</span> be the <strong>level</strong> at time <span class="math inline">\(t\)</span>:</p>
-<p><span class="math display">\[\ell_t = \alpha\, y_t + (1-\alpha)\,\ell_{t-1}, \qquad 0 &lt; \alpha \leq 1\]</span></p>
-<p><strong>Forecast:</strong> <span class="math inline">\(\hat{y}_{T+h|T} = \ell_T\)</span> for all horizons <span class="math inline">\(h \geq 1\)</span> (flat)</p>
+<p>The <strong>level</strong> <span class="math inline">\(\ell_t\)</span> closes the fraction <span class="math inline">\(\alpha\)</span> of each week’s gap (<span class="math inline">\(0 &lt; \alpha \leq 1\)</span>); the forecast is flat.</p>
+<p><span class="math display">\[
+\ell_t = \alpha\, y_t + (1-\alpha)\,\ell_{t-1}
+       = \ell_{t-1} + \alpha\,(y_t - \ell_{t-1}),
+\qquad \hat{y}_{T+h|T} = \ell_T
+\]</span></p>
 </div>
-<div class="columns">
-<div class="column" style="width:48%;">
-<p><strong>Large <span class="math inline">\(\alpha\)</span> (e.g.&nbsp;0.8):</strong></p>
-<ul>
-<li>Reacts quickly to shocks</li>
-<li>Noisy, volatile forecasts</li>
-<li>Good for rapidly changing series</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<p><strong>Small <span class="math inline">\(\alpha\)</span> (e.g.&nbsp;0.1):</strong></p>
-<ul>
-<li>Slow to adapt</li>
-<li>Smooth, stable forecasts</li>
-<li>Good for slowly evolving series</li>
-</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture01_ETS_Eval/ses_levels.svg" class="quarto-figure quarto-figure-center figure-img" height="270"></p>
+</figure>
 </div>
-</div>
-<p>SES <strong>nests both benchmarks</strong>: <span class="math inline">\(\alpha = 1\)</span> gives the naïve forecast, and <span class="math inline">\(\alpha \to 0\)</span> gives the historical mean.</p>
-<p><span class="neutral smaller">Use when there is no trend and no seasonality.</span></p>
-<p>Here’s the model. One equation.</p>
-<p>The level at time t equals alpha times the current observation, plus one-minus-alpha times the previous level. Alpha between zero and one.</p>
-<p>Read that as a compromise. Every period you get new information, y-sub-t, and you have your existing belief, ell-t-minus-one. Alpha is how much you let the new information move you. It’s a learning rate.</p>
-<p>And the forecast is just: y-hat equals ell-T, for every horizon h. Flat. Whatever the level is now is what we predict forever.</p>
-<p>That flatness is the model’s honest admission of its own limits. Simple exponential smoothing has no concept of trend. If your series is climbing, SES will forecast a horizontal line and be wrong by more every period. We’ll fix that on the next slide.</p>
-<p>Now the comparison in the middle.</p>
-<p>Large alpha — say zero point eight. You react quickly to shocks. But your forecasts are noisy and volatile, because you’re chasing every wiggle. Good for rapidly changing series.</p>
-<p>Small alpha — say zero point one. You adapt slowly. Your forecasts are smooth and stable. Good for slowly evolving series.</p>
-<p>There’s no universally right answer. It’s a genuine bias-variance tradeoff, and we’ll name it that way in Lecture 4. In practice you estimate alpha from the data by minimizing squared error.</p>
-<p>And here’s the elegant part. SES <em>nests both benchmarks</em> from slide seven. Set alpha to exactly one, and the level becomes y-sub-t — that’s the naive forecast. Let alpha go to zero, and you get the historical mean.</p>
-<p>So SES isn’t a competitor to those benchmarks. It’s a dial that spans them, and estimating alpha is letting the data pick the point on that dial. Use it when there’s no trend and no seasonality.</p>
+<p><span class="smaller">Large <span class="math inline">\(\alpha\)</span> chases every wiggle; small <span class="math inline">\(\alpha\)</span> is smooth but slow. SES <strong>nests both benchmarks</strong>: <span class="math inline">\(\alpha = 1\)</span> is naïve, <span class="math inline">\(\alpha \to 0\)</span> the historical mean.</span> <span class="neutral smaller"><em>CA_1 FOODS. No trend, no season.</em></span></p>
+<p>Here’s the model. It’s one equation, written two ways.</p>
+<p>The first way says the new level is alpha times the current observation, plus one-minus-alpha times the previous level. The second way is the same equation rearranged, and it’s the one to picture. The new level is the old level plus alpha times the <em>gap</em> between what just happened, y-sub-t, and what the old level said. Every week, the level closes the fraction alpha of that gap, where alpha is above zero and at most one. So alpha works like a learning rate.</p>
+<p>That’s the picture on the right. It shows one real week, the first week of July twenty thirteen, in food sales at Walmart’s store CA_1. Sales jumped four thousand eight hundred and sixty-two units above the old level. With alpha at zero point three two, the level moved up one thousand five hundred and thirty-four units. That’s about a third of the gap, and the level kept two thirds of its old belief.</p>
+<p>And the forecast is just y-hat equals ell-T, for every horizon h, so it’s flat.</p>
+<p>Here we have two years of weekly food sales in gray, and then the test year, shaded. Three levels run through it. The orange one, with alpha at zero point eight, closes eighty percent of every gap. It chases every wiggle, and it’s almost a copy of the data. The blue one, with alpha at zero point one, closes ten percent. It’s smooth, but it’s slow. See how long it takes to come down after the twenty thirteen peak. The red one is the alpha statsmodels picked, zero point three two, by minimizing next-week squared errors in the training data.</p>
+<p>Then the test year starts, and each level runs flat. That flatness is the model’s honest admission of its limits, because SES has no concept of trend or season. We’ll fix trend on the next slide.</p>
+<p>There’s one twist worth knowing. On this test year, the three flat lines land within about thirty units of RMSE of each other, and the fitted one isn’t the best. That’s because alpha is fitted to next-week errors, not to errors a whole year ahead.</p>
+<p>And here’s the elegant part. SES <em>nests both benchmarks</em> from slide seven. Set alpha to exactly one, and the level becomes y-sub-t, which is the naive forecast. Let alpha go to zero, and you get the historical mean.</p>
+<p>So SES isn’t a competitor to those benchmarks. It’s a dial that spans them, and estimating alpha means letting the data pick the point on that dial. Use it when there’s no trend and no seasonality.</p>
 </section>
 <section id="holts-method-adding-trend" class="level3" data-number="1.3.3">
 <h3 data-number="1.3.3" class="anchored" data-anchor-id="holts-method-adding-trend"><span class="header-section-number">1.3.3</span> Holt’s Method: Adding Trend</h3>
-<p>SES produces a <em>flat</em> forecast. If the series trends, track both the level and the slope.</p>
+<p>SES is <em>flat</em>. For a trending series, track the level <span class="math inline">\(\ell_t\)</span> and the slope <span class="math inline">\(b_t\)</span>:</p>
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>Holt’s Linear Exponential Smoothing <span class="citation" data-cites="Holt2004">[@Holt2004]</span></p>
@@ -574,18 +516,25 @@ window.Quarto = {
 <p><strong>Trend:</strong> <span class="math inline">\(b_t = \beta^*(\ell_t - \ell_{t-1}) + (1-\beta^*)\,b_{t-1}\)</span></p>
 <p><strong>Forecast:</strong> <span class="math inline">\(\hat{y}_{T+h|T} = \ell_T + h\,b_T\)</span></p>
 </div>
-<p>Read <span class="math inline">\(\ell_t\)</span> as where the series <em>is</em> now and <span class="math inline">\(b_t\)</span> as its current growth rate.</p>
-<p><strong>Linear extrapolation gets unrealistic at long horizons.</strong> For <span class="math inline">\(h &gt; 6\)</span> use the <strong>damped trend</strong> variant, <span class="math inline">\(\hat{y}_{T+h|T} = \ell_T + \sum_{j=1}^{h}\phi^j b_T\)</span> with <span class="math inline">\(0 &lt; \phi &lt; 1\)</span>. At <span class="math inline">\(\phi = 0.85\)</span> the forecast converges to a finite ceiling instead of growing forever.</p>
-<p>SES gives a flat forecast. So if the series trends, we need more. Holt’s insight, from 1957, is to track two things instead of one: the level, and the slope.</p>
-<p>Three equations in the box.</p>
-<p>The <strong>level</strong> equation looks like SES, with one change: instead of comparing against the old level, we compare against the old level plus the old trend. We account for the fact that the series was expected to move.</p>
-<p>The <strong>trend</strong> equation is the same smoothing idea applied to the slope. How much did the level change this period? Blend that with our previous estimate of the slope, controlled by beta-star.</p>
-<p>And the <strong>forecast</strong> is level plus h times trend. Now we get a sloped line instead of a flat one.</p>
-<p>The reading I’d offer: ell-t is where the series <em>is</em> right now, and b-sub-t is how fast it’s moving. Position and velocity.</p>
-<p>Now the caution, and this one has cost people real money.</p>
-<p>Linear extrapolation gets unrealistic at long horizons. That forecast is a straight line extended forever. Twelve months out, fine. Five years out, your model is projecting a company that grows without limit. Nothing grows without limit.</p>
-<p>The fix is the <strong>damped trend</strong>. Multiply the trend by phi, then phi squared, then phi cubed, with phi between zero and one. Each step forward, the trend contributes a little less.</p>
-<p>At phi equals zero point eight-five, the forecast converges to a finite ceiling instead of growing forever. And empirically, damped trend is one of the strongest performers in forecasting competitions — often beating far more sophisticated models. Use it for anything beyond about six periods.</p>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Straight lines get unrealistic far out.</strong> For <span class="math inline">\(h &gt; 6\)</span>, the <strong>damped trend</strong> multiplies each week’s rise by <span class="math inline">\(\phi\)</span> (<span class="math inline">\(0 &lt; \phi &lt; 1\)</span>), so the forecast levels off under <span class="math inline">\(\ell_T + b_T\,\phi/(1-\phi)\)</span>.</p>
+</div><div class="column" style="width:58%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture01_ETS_Eval/damped_trend.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>SES gives a flat forecast, so if the series trends, we need more. Holt’s insight, from nineteen fifty-seven, was to track two things instead of one: the level, and the slope.</p>
+<p>There are three equations in the box. The <strong>level</strong> equation looks like the one for SES, except that it compares against the old level <em>plus</em> the old trend, because the series was expected to move. The trend equation applies the same smoothing idea to the slope, controlled by beta-star. And the forecast is the level plus h times the trend, so it’s a sloped line instead of a flat one.</p>
+<p>Read ell-t as where the series <em>is</em> right now, and b-sub-t as how fast it’s moving. They’re position and velocity.</p>
+<p>Now the caution, and this one has cost people real money. That forecast is a straight line, extended forever, and nothing grows without limit.</p>
+<p>Here’s Holt fitted to the same food series. Today’s level is twenty-one thousand two hundred seventy-two units, and the fitted slope is seventy units a week. The red line is the undamped forecast: plus seventy, every week, forever. By the end of a year, that’s three thousand six hundred more units a week than the store sells today. On the real test year, that model’s RMSE is three thousand four hundred and twenty-eight, which is about double what SES got.</p>
+<p>The fix is the <strong>damped trend</strong>, in blue. Each week ahead adds phi times the previous week’s rise, where phi sits between zero and one. Here phi is zero point eight five, which is an illustrative value. The first week adds about sixty units instead of seventy, the next adds about fifty, and the one after that adds forty-three. It’s a staircase whose steps shrink by the same factor each week.</p>
+<p>And a staircase like that has a top. Add up all the steps, forever, and you never pass the dashed line, which is today’s level plus five point seven weeks’ worth of slope. That’s the ceiling, ell-T plus b-T times phi over one-minus-phi. So instead of adding three thousand six hundred units over a year, the damped forecast adds at most about four hundred.</p>
+<p>Empirically, the damped trend is one of the strongest performers in forecasting competitions. Use it for anything beyond about six periods ahead. In the lab you’ll fit phi yourself, and I’ll ask you to look hard at where it lands.</p>
 </section>
 <section id="holt-winters-level-trend-and-seasonality" class="level3" data-number="1.3.4">
 <h3 data-number="1.3.4" class="anchored" data-anchor-id="holt-winters-level-trend-and-seasonality"><span class="header-section-number">1.3.4</span> Holt-Winters: Level, Trend, and Seasonality</h3>
@@ -593,111 +542,110 @@ window.Quarto = {
 <div class="definitionbox-title">
 <p>Holt-Winters Additive Method <span class="citation" data-cites="Winters1960">[@Winters1960]</span></p>
 </div>
-<p><span class="math inline">\(\ell_t = \alpha(y_t - s_{t-m}) + (1-\alpha)(\ell_{t-1}+b_{t-1})\)</span></p>
-<p><span class="math inline">\(b_t = \beta^*(\ell_t - \ell_{t-1}) + (1-\beta^*)\,b_{t-1}\)</span></p>
-<p><span class="math inline">\(s_t = \gamma(y_t - \ell_{t-1} - b_{t-1}) + (1-\gamma)\,s_{t-m}\)</span></p>
-<p><strong>Forecast:</strong> <span class="math inline">\(\hat{y}_{T+h|T} = \ell_T + h\,b_T + s_{T+h-m}\)</span>   (<span class="math inline">\(m\)</span> = seasonal period)</p>
+<p><span class="math display">\[
+\begin{aligned}
+\ell_t &amp;= \alpha(y_t - s_{t-m}) + (1-\alpha)(\ell_{t-1}+b_{t-1}) \\
+b_t &amp;= \beta^*(\ell_t - \ell_{t-1}) + (1-\beta^*)\,b_{t-1} \\
+s_t &amp;= \gamma(y_t - \ell_{t-1} - b_{t-1}) + (1-\gamma)\,s_{t-m} \\
+\hat{y}_{T+h|T} &amp;= \ell_T + h\,b_T + s_{T+h-m} \qquad (m = \text{seasonal period};\ h \le m)
+\end{aligned}
+\]</span></p>
 </div>
 <div class="columns">
 <div class="column" style="width:48%;">
 <p><strong>Additive seasonality:</strong></p>
 <ul>
-<li>Seasonal swings are constant in size</li>
-<li>Same ± amount every December</li>
+<li>Swings constant in size: the same ± amount every December</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <p><strong>Multiplicative seasonality:</strong></p>
 <ul>
-<li>Swings grow with the level</li>
-<li>Retail sales, tourism</li>
+<li>Swings grow with the level: retail sales, tourism</li>
 </ul>
 </div>
 </div>
-<p>In US retail sales the December spike grows every year as overall sales grow, which makes it <strong>multiplicative</strong>.</p>
-<p><span class="neutral smaller">Requires at least <span class="math inline">\(2m\)</span> observations to initialize (<span class="math inline">\(m=12\)</span> for monthly data).</span></p>
-<p>One more component. Holt-Winters adds seasonality, so now we’re tracking three things.</p>
-<p>The equations look intimidating, so let me just point at the structure. Level, trend, and now a <strong>seasonal</strong> equation with a third smoothing parameter, gamma. And notice the subscript: s-sub-t-minus-m, where m is the seasonal period — twelve for monthly data, four for quarterly, seven for daily data with a weekly cycle. We’re looking back one full season.</p>
-<p>In the level equation, we subtract the seasonal component before updating. We de-seasonalize first, then update. Then the forecast adds the season back in.</p>
-<p>Now the comparison — and this is a real decision you’ll have to make.</p>
-<p><strong>Additive</strong> seasonality: swings are constant in size. December adds the same amount every year, whether the store is big or small.</p>
-<p><strong>Multiplicative</strong> seasonality: swings grow with the level. December is plus thirty <em>percent</em>, not plus a fixed number of dollars.</p>
-<p>How do you tell? Look at the plot. If the seasonal swings get visibly bigger as the series grows, it’s multiplicative.</p>
-<p>US retail sales are the textbook case. The December spike grows every year as overall sales grow — so it’s multiplicative. Retail and tourism usually are.</p>
-<p>One practical constraint at the bottom: you need at least two full seasons of data to initialize. For monthly data, that’s twenty-four observations minimum. With eighteen months of history you cannot fit a seasonal model, no matter how much you want to.</p>
+<p>US retail’s December spike grows as overall sales grow: <strong>multiplicative</strong>.</p>
+<p><span class="neutral smaller">Needs at least <span class="math inline">\(2m\)</span> observations to initialize (<span class="math inline">\(m=12\)</span> for monthly data).</span></p>
+<p>Holt-Winters adds one more component, seasonality, so now we’re tracking three things.</p>
+<p>The equations look intimidating, so let me just point at the structure. There’s the level, the trend, and now a <strong>seasonal</strong> equation with a third smoothing parameter, gamma. Notice the subscript, s-sub-t-minus-m, where m is the seasonal period. That’s twelve for monthly data, four for quarterly data, and seven for daily data with a weekly cycle. We’re looking back one full season.</p>
+<p>In the level equation, we subtract the seasonal component before updating. So we de-seasonalize first, and then we update. Then the forecast adds the season back in. As written, that formula holds for horizons up to one season. Past that, you reuse the last season’s index again.</p>
+<p>Now the comparison, and this is a real decision you’ll have to make.</p>
+<p>With <strong>additive</strong> seasonality, the swings are constant in size. December adds the same amount every year, whether the store is big or small.</p>
+<p>With <strong>multiplicative</strong> seasonality, the swings grow with the level. December is plus thirty <em>percent</em>, not plus a fixed number of dollars.</p>
+<p>How do you tell which one you have? Look at the plot. If the seasonal swings get visibly bigger as the series grows, it’s multiplicative.</p>
+<p>US retail sales are the textbook case. The December spike grows every year as overall sales grow, so it’s multiplicative. Retail and tourism usually are.</p>
+<p>There’s one practical constraint at the bottom of the slide: you need at least two full seasons of data to initialize. For monthly data, that’s twenty-four observations at minimum. With eighteen months of history, you can’t fit a seasonal model, no matter how much you want to.</p>
 </section>
 <section id="the-ets-framework-a-unified-view" class="level3" data-number="1.3.5">
 <h3 data-number="1.3.5" class="anchored" data-anchor-id="the-ets-framework-a-unified-view"><span class="header-section-number">1.3.5</span> The ETS Framework: A Unified View</h3>
-<p><span class="citation" data-cites="Hyndman2021">@Hyndman2021</span> unify every exponential smoothing method as a <strong>state space model</strong>: Error × Trend × Seasonal.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Component</th>
-<th>Options</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Error (<span class="math inline">\(E\)</span>)</td>
-<td>A, M</td>
-<td>Additive / Multiplicative</td>
-</tr>
-<tr class="even">
-<td>Trend (<span class="math inline">\(T\)</span>)</td>
-<td>N, A, A<sub>d</sub></td>
-<td>None / Additive / Damped</td>
-</tr>
-<tr class="odd">
-<td>Seasonal (<span class="math inline">\(S\)</span>)</td>
-<td>N, A, M</td>
-<td>None / Additive / Multiplicative</td>
-</tr>
-</tbody>
-</table>
-<p>That gives 15 valid combinations, and the ones we have just built are among them: <strong>ETS(A,N,N)</strong> is SES, <strong>ETS(A,A,N)</strong> is Holt linear, <strong>ETS(A,A<sub>d</sub>,N)</strong> is Holt damped, <strong>ETS(A,A,A)</strong> is Holt-Winters additive, and <strong>ETS(A,A,M)</strong> is Holt-Winters multiplicative.</p>
-<p><strong>Automatic selection:</strong> fit all 15 and pick the minimum AIC. In Python, <code>statsmodels.tsa.exponential_smoothing.ets.ETSModel</code>.</p>
+<p><span class="citation" data-cites="Hyndman2021">@Hyndman2021</span> unify every exponential smoothing method as a <strong>state space model</strong>: Error × Trend × Seasonal. Trend and season set the forecast’s shape:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture01_ETS_Eval/ets_grid.svg" class="quarto-figure quarto-figure-center figure-img" height="380"></p>
+</figure>
+</div>
+<p><span class="smaller">The error, A or M, changes the intervals, not the shape. Additive error with a multiplicative season is unstable, so 9 × 2 − 3 = 15 models. <strong>Automatic selection:</strong> fit all 15, keep the minimum AIC (<code>ETSModel</code> in statsmodels).</span> <span class="neutral smaller">Schematic shapes, not data.</span></p>
 <p>Now let’s tie it together, because it may feel like we’ve collected three unrelated techniques. We haven’t. They’re one family.</p>
-<p>Hyndman and Athanasopoulos — the authors of our textbook — unify every exponential smoothing method as a <strong>state space model</strong>, described by three letters: Error, Trend, Seasonal.</p>
-<p>The <strong>Error</strong> can be additive or multiplicative. The <strong>Trend</strong> can be none, additive, or damped. The <strong>Seasonal</strong> can be none, additive, or multiplicative. Fifteen valid combinations. And every method from the last three slides is one of them. ETS(A,N,N) — additive error, no trend, no season — that’s simple exponential smoothing. ETS(A,A,N) is Holt linear. ETS(A,A-damped,N) is Holt with a damped trend. ETS(A,A,A) is Holt-Winters additive, and ETS(A,A,M) is Holt-Winters multiplicative.</p>
-<p>So they weren’t three tricks. They were four points in a structured space, and now you can see the whole space at once — including combinations we never discussed.</p>
-<p>And here’s the practical payoff. <strong>Automatic selection.</strong> You don’t have to agonize over which of the fifteen to use. Fit all fifteen, and pick the one with the minimum AIC. In Python, that’s the ETSModel class in statsmodels, and it will do the search for you.</p>
-<p>Which raises a fair question: if the computer picks the model, why did we walk through the equations? Because when the automatic selection returns something strange — a multiplicative trend on a series that shouldn’t have one — you need to recognize that and know why it’s wrong. Automation is a labor-saving device, not a substitute for judgment.</p>
+<p>Hyndman and Athanasopoulos, the authors of our textbook, unify every exponential smoothing method as a <strong>state space model</strong>, described by three letters: E for error, T for trend, and S for seasonal.</p>
+<p>The trend can be none, additive, or damped. The season can be none, additive, or multiplicative. Three times three is nine, and the grid shows all nine as forecast shapes.</p>
+<p>These are drawings, not data. The gray is a made-up history, and the red is each method’s forecast.</p>
+<p>Read down the first column. With no trend, the forecast is flat, and that’s SES. With an additive trend, it’s a straight line up, and that’s Holt. With a damped trend, the line bends over and levels off. That’s Holt damped, the ceiling from two slides ago.</p>
+<p>Now read across. An additive season repeats the same swing on top of the trend, and that’s Holt-Winters additive. A multiplicative season scales the swing with the level, so as the trend climbs, the swings grow, and that’s Holt-Winters multiplicative. And look at the top row. With no trend, the level never moves, so additive and multiplicative look the same. A multiplicative season only shows itself once the level changes.</p>
+<p>So where’s the error letter? It isn’t in the picture, because it doesn’t change the shape. With the same parameters, additive and multiplicative errors give the same point forecast. What changes is the prediction interval around it. So each of the nine cells is really two models, which makes eighteen.</p>
+<p>Three of them, the ones with additive errors and a multiplicative season in the right-hand column, are numerically unstable, because the state equations end up dividing by numbers that can get close to zero. That’s why that column says “error M only.” Eighteen minus three is fifteen. It’s also why Holt-Winters multiplicative is ETS M-A-M, with multiplicative errors to go with the multiplicative season. And every method from the last three slides is one of the fifteen. ETS A-N-N is SES, ETS A-A-N is Holt, ETS A, A-damped, N is the damped trend, and ETS A-A-A is Holt-Winters additive.</p>
+<p>So these weren’t separate tricks. They were points in a structured space, and now you can see the whole space at once, including combinations we never discussed.</p>
+<p>Here’s the practical payoff, which is <strong>automatic selection</strong>. You don’t have to agonize over which of the fifteen to use. You fit all fifteen, and you keep the one with the minimum AIC. In Python, the ETSModel class in statsmodels fits any one of them. The search itself is a short loop over the fifteen that you write, and the AIC comes back with every fit.</p>
+<p>That raises a fair question. If the computer picks the model, why did we walk through the equations? Because when automatic selection returns something strange, like a multiplicative season on a series whose swings don’t grow, you need to recognize it and know why it’s wrong. Automation is a labor-saving device, not a substitute for judgment.</p>
 </section>
 </section>
 <section id="forecast-evaluation" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="forecast-evaluation"><span class="header-section-number">1.4</span> Forecast Evaluation</h2>
 <p>Forecasting without evaluation is not science — it is storytelling.</p>
-<p>Part three. Forecast evaluation.</p>
-<p>And the line on this slide is one I mean literally: forecasting without evaluation is not science. It’s storytelling.</p>
+<p>That brings us to part three, on forecast evaluation.</p>
+<p>The line on this slide is one I mean literally: forecasting without evaluation is not science. It’s storytelling.</p>
 <section id="how-do-we-measure-forecast-accuracy" class="level3" data-number="1.4.1">
 <h3 data-number="1.4.1" class="anchored" data-anchor-id="how-do-we-measure-forecast-accuracy"><span class="header-section-number">1.4.1</span> How Do We Measure Forecast Accuracy?</h3>
-<p>Given out-of-sample errors <span class="math inline">\(e_{T+h} = y_{T+h} - \hat{y}_{T+h|T}\)</span>:</p>
+<p>Draw each out-of-sample error <span class="math inline">\(e_{T+h} = y_{T+h} - \hat{y}_{T+h|T}\)</span> as a square. CA_1 FOODS, the 52 test weeks:</p>
 <div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Scale-dependent:</strong></p>
-<p><span class="math display">\[\text{RMSE} = \sqrt{\tfrac{1}{H}\sum_{h=1}^{H} e_{T+h}^2}\]</span></p>
+<div class="column" style="width:36%;">
 <p><span class="math display">\[\text{MAE} = \tfrac{1}{H}\sum_{h=1}^{H} |e_{T+h}|\]</span></p>
-<p><span class="neutral smaller">Same units as <span class="math inline">\(y_t\)</span>. Compare models on the <em>same</em> series.</span></p>
-</div><div class="column" style="width:46%;">
-<p><strong>Scale-free:</strong></p>
-<p><span class="math display">\[\text{MAPE} = \tfrac{100\%}{H}\sum_{h=1}^{H}\left|\tfrac{e_{T+h}}{y_{T+h}}\right|\]</span></p>
-<p><span class="math display">\[\text{MASE} = \tfrac{\text{MAE}}{\text{MAE}_{\text{seas. naïve}}}\]</span></p>
-<p><span class="neutral smaller">Compare <em>across</em> series.</span></p>
+<p><span class="math display">\[\text{RMSE} = \sqrt{\tfrac{1}{H}\sum_{h=1}^{H} e_{T+h}^2}\]</span></p>
+<p><span class="smaller">MAE is the average <strong>side</strong> (dashed). RMSE is the side of the average <strong>square</strong> (filled), so <span class="math inline">\(\text{RMSE} \geq \text{MAE}\)</span>.</span></p>
+</div><div class="column" style="width:62%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture01_ETS_Eval/error_squares.svg" class="quarto-figure quarto-figure-center figure-img" height="430"></p>
+</figure>
 </div>
 </div>
-<p><strong>RMSE vs.&nbsp;MAE:</strong> RMSE punishes large errors harder. When big misses are especially costly — a stockout, an understaffed shift — prefer RMSE.</p>
-<p><strong>MASE</strong> is the one to report across series: <span class="math inline">\(\text{MASE} &lt; 1\)</span> beats seasonal naïve, <span class="math inline">\(\text{MASE} &gt; 1\)</span> is <span class="negative">worse</span> than doing nothing clever. It is the standard in the M-Competitions <span class="citation" data-cites="Makridakis2020">[@Makridakis2020]</span>.</p>
-<p>We have out-of-sample errors — actual minus forecast. How do we summarize them into one number?</p>
-<p>Two families.</p>
-<p>On the left, <strong>scale-dependent</strong> measures. RMSE is the square root of the mean squared error. MAE is the mean absolute error. Both come out in the same units as your data — dollars, units, patients. Which makes them easy to explain to a manager: “we’re off by about four hundred units a month.” But it also means you can only compare models on the <em>same</em> series. An RMSE of four hundred means nothing next to an RMSE of two.</p>
-<p>On the right, <strong>scale-free</strong> measures. MAPE is mean absolute <em>percentage</em> error. MASE is the mean absolute error divided by the MAE of a seasonal naive forecast. These let you compare <em>across</em> series.</p>
-<p>Now, RMSE versus MAE. Because RMSE squares the errors before averaging, it punishes large errors much harder. One catastrophic miss hurts RMSE far more than several small ones.</p>
-<p>So which should you use? It depends on your cost function. If big misses are especially costly — a stockout, an understaffed shift, a blown capital reserve — prefer RMSE, because it reflects that asymmetry. If all errors hurt roughly in proportion to size, MAE is more representative. That’s a business judgment, not a statistical one. Ask what the error actually costs.</p>
-<p>And <strong>MASE</strong> is the one I’d have you report when comparing across series. It’s built on the benchmark idea from slide seven. If MASE is less than one, you beat seasonal naive. If it’s greater than one, you’re worse than doing nothing clever — and you should say so.</p>
-<p>It’s the standard in the M-Competitions, and it has a property the others lack: the number carries its own verdict. An RMSE of eight hundred needs context. A MASE of one point two tells you immediately that you’ve failed.</p>
+</div>
+<p><span class="smaller">A tie on MAE, not on RMSE: five big misses carry 40% of SES’s squared error. When big misses are costly — a stockout — prefer RMSE.</span></p>
+<p>We have our out-of-sample errors, actual minus forecast, one for each week of the test year. So how do we summarize fifty-two of them in a single number?</p>
+<p>There are two classic answers, on the left. MAE is the mean absolute error, where you average the sizes of the misses. RMSE is the root mean squared error, where you square each miss, average the squares, and take the square root. Both come out in the same units as your data, which here means units of food per week. That makes them easy to explain to a manager: “We’re off by about fourteen hundred units a week.”</p>
+<p>Here’s the picture that tells them apart. Each test week’s miss is drawn as a square, with the size of the miss as its side, and all fifty-two squares share a corner. The left panel is SES on the food series, and the right panel is seasonal naive, which predicts the same week last year.</p>
+<p>The dashed square has the <em>average side</em>, and that’s MAE. The filled square has the <em>average area</em>. Its area is the average of the fifty-two squares’ areas, and its side is RMSE.</p>
+<p>Now look at what that does. SES and seasonal naive have almost the same dashed square, with an MAE of thirteen seventy-six against thirteen sixty-five. On MAE, they tie. But SES has a few huge squares out at the edge. The biggest one is the week of Christmas twenty fifteen, when sales fell four thousand six hundred units below its flat forecast. Area grows with the square of the side, so those few big squares dominate the average area. Five weeks carry forty percent of all of SES’s squared error. So the filled square is bigger, with an RMSE of seventeen fifty-four against sixteen sixty. On RMSE, seasonal naive wins.</p>
+<p>Notice, too, that the filled square always contains the dashed one. An average of squares can never be smaller than the square of the average. So RMSE is always at least as big as MAE, and the gap between them tells you how lumpy the misses are.</p>
+<p>So which one should you use? It depends on your cost function. If big misses are especially costly, like a stockout, an understaffed shift or a blown capital reserve, prefer RMSE, because it reflects that asymmetry. If all errors hurt roughly in proportion to their size, MAE is more representative. That’s a business judgment, not a statistical one. Ask what the error actually costs.</p>
 </section>
-<section id="the-golden-rule-always-evaluate-out-of-sample" class="level3" data-number="1.4.2">
-<h3 data-number="1.4.2" class="anchored" data-anchor-id="the-golden-rule-always-evaluate-out-of-sample"><span class="header-section-number">1.4.2</span> The Golden Rule: Always Evaluate Out-of-Sample</h3>
+<section id="comparing-across-series-mape-and-mase" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="comparing-across-series-mape-and-mase"><span class="header-section-number">1.4.2</span> Comparing Across Series: MAPE and MASE</h3>
+<p>RMSE and MAE come in the units of <span class="math inline">\(y_t\)</span>, so they compare models on the <em>same</em> series. To compare <em>across</em> series, scale the errors:</p>
+<p><span class="math display">\[
+\text{MAPE} = \frac{100\%}{H}\sum_{h=1}^{H}\left|\frac{e_{T+h}}{y_{T+h}}\right|
+\qquad\qquad
+\text{MASE} = \frac{\text{MAE}}{\displaystyle\frac{1}{T-m}\sum_{t=m+1}^{T} |y_t - y_{t-m}|}
+\]</span></p>
+<p>The MASE denominator is seasonal naïve’s average miss <strong>on the training data</strong>. <span class="math inline">\(\text{MASE} &lt; 1\)</span>: smaller errors than that; <span class="math inline">\(\text{MASE} &gt; 1\)</span>: <span class="negative">worse</span>. It is one of the M4 Competition’s two accuracy measures <span class="citation" data-cites="Makridakis2020">[@Makridakis2020]</span>.</p>
+<p><span class="neutral smaller">MAPE breaks down when <span class="math inline">\(y_t\)</span> is near zero; MASE does not. MASE <span class="math inline">\(&lt; 1\)</span> is no win over seasonal naïve on the test weeks: on CA_1 FOODS both score 0.59.</span></p>
+<p>Both of those numbers come in units, whether that’s units of food, dollars or patients. That means you can only compare models on the <em>same</em> series. An RMSE of four hundred means nothing next to an RMSE of two, if one series sells forty units a week and the other sells forty thousand. To compare <em>across</em> series, you scale the errors, and there are two ways to do it.</p>
+<p>MAPE is the mean absolute <em>percentage</em> error, where each miss becomes a percentage of the actual value. It’s easy to explain, but it breaks down when the actual value is near zero. Divide by a tiny number, and one week can blow up the whole average. Slow-moving products, with weeks of zero sales, make MAPE useless.</p>
+<p>MASE is the mean absolute <em>scaled</em> error. The top of the fraction is the MAE you already know. The bottom is the yardstick: how far off seasonal naive was, on average, on the <em>training</em> data, when it predicted each week from the same week a year earlier.</p>
+<p>So a MASE below one means your errors are smaller than seasonal naive’s typical miss in the past. Above one, you’re doing worse than that, and you should say so. It’s built on the benchmark idea from slide seven, and it’s one of the two accuracy measures the M4 Competition scored on. It also has a property the others lack, which is that the number carries its own yardstick. An RMSE of eight hundred needs context. A MASE of one point two says you missed by more than last year’s value used to.</p>
+<p>There’s one honest caution, and it comes from our own food series. Both SES <em>and</em> seasonal naive score about zero point five nine there. Why? Because the yardstick was set in the training years, and in twenty twelve the store’s food sales jumped twenty-nine percent. Last year was a terrible guess that year, so the yardstick is generous. A MASE below one does not mean you beat seasonal naive on <em>this</em> test year. To compare two models on the same series, compare their MASEs with each other.</p>
+</section>
+<section id="the-golden-rule-always-evaluate-out-of-sample" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="the-golden-rule-always-evaluate-out-of-sample"><span class="header-section-number">1.4.3</span> The Golden Rule: Always Evaluate Out-of-Sample</h3>
 <p><strong>Never evaluate a forecast model on the data used to fit it.</strong> In-sample fit measures how well the model memorized the past, not how well it predicts the future.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
@@ -713,20 +661,20 @@ window.Quarto = {
 </div>
 </div>
 <div class="warningbox">
-<p><strong>Never randomly shuffle time series observations.</strong> Use <code>TimeSeriesSplit</code> in scikit-learn, never <code>KFold</code>. Shuffling lets future data train the model — data leakage that makes results look excellent and forecast badly.</p>
+<p><strong>Never randomly shuffle time-series observations.</strong> Use <code>TimeSeriesSplit</code> in scikit-learn, never <code>KFold</code>: shuffled or not, <code>KFold</code> lets future data train the model — data leakage that makes results look excellent and forecast badly.</p>
 </div>
-<p>If you take one operational rule from this lecture, take this one. <strong>Never evaluate a forecast model on the data used to fit it.</strong></p>
-<p>In-sample fit measures how well the model memorized the past. It says almost nothing about how well it predicts the future. And the two can point in opposite directions — a model complex enough to fit your history perfectly will usually forecast terribly, because it has learned the noise along with the signal.</p>
-<p>The diagram shows the correct setup. Training set up to time T. Then the forecast origin. Then the test set beyond it. The model sees only the training data. We judge it only on the test data. The split is <em>chronological</em> — the test set is the future.</p>
-<p>Now the warning box, and this is the single most common technical error I see. <strong>Never randomly shuffle time series observations.</strong></p>
-<p>In scikit-learn, use <code>TimeSeriesSplit</code>, never <code>KFold</code>. <code>KFold</code> is the default in most tutorials, and it shuffles. On a time series, that puts future observations into the training set and past observations into validation. The model gets to peek at the answer.</p>
-<p>This is called data leakage, and the reason it’s dangerous is that it doesn’t look like an error. Your cross-validation scores get <em>better</em>. The model looks excellent. Then it goes into production and fails, and nobody can work out why — because the bug was in the evaluation, not the model. So: <code>TimeSeriesSplit</code>. Every time. This will come back in every remaining lecture.</p>
+<p>If you take one operational rule from this lecture, take this one: <strong>never</strong> evaluate a forecast model on the data used to fit it.</p>
+<p>In-sample fit measures how well the model memorized the past. It says almost nothing about how well it predicts the future. The two can even point in opposite directions. A model complex enough to fit your history perfectly will usually forecast terribly, because it has learned the noise along with the signal.</p>
+<p>The diagram shows the correct setup. The training set runs up to time T. Then comes the forecast origin, and the test set lies beyond it. The model sees only the training data, and we judge it only on the test data. The split is <em>chronological</em>, because the test set is the future.</p>
+<p>Now the warning box, and this is the single most common technical error I see. Never randomly shuffle time-series observations.</p>
+<p>In scikit-learn, use <code>TimeSeriesSplit</code>, never <code>KFold</code>. <code>KFold</code> is the default in most tutorials, and shuffled or not, it holds out each block in turn and trains on the others, including the later ones. On a time series, that puts future observations into the training set and past observations into validation. The model gets to peek at the answer, and turning shuffling off does not fix it.</p>
+<p>This is called data leakage, and the reason it’s dangerous is that it doesn’t look like an error. Your cross-validation scores get <em>better</em>, and the model looks excellent. Then it goes into production and fails, and nobody can work out why, because the bug was in the evaluation, not in the model. So use <code>TimeSeriesSplit</code>, every time. This will come back in every remaining lecture.</p>
 </section>
 </section>
 <section id="course-roadmap" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="course-roadmap"><span class="header-section-number">1.5</span> Course Roadmap</h2>
 <p>What we will cover, and how it fits together.</p>
-<p>Last part. Let’s look at where the semester goes.</p>
+<p>For the last part, let’s look at where the semester goes.</p>
 <section id="econ-8310-four-part-structure" class="level3" data-number="1.5.1">
 <h3 data-number="1.5.1" class="anchored" data-anchor-id="econ-8310-four-part-structure"><span class="header-section-number">1.5.1</span> ECON 8310: Four-Part Structure</h3>
 <table class="caption-top table">
@@ -759,13 +707,14 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><span class="neutral smaller">Python throughout: statsmodels, scikit-learn, xgboost, PyTorch, prophet, pyGAM, pymc.</span></p>
-<p>Twelve lectures, four parts.</p>
-<p><strong>Part one, time series models.</strong> Today’s lecture, then ARIMA and VAR in Lecture 2, then generalized additive models in Lecture 3. This is the classical econometric toolkit.</p>
-<p><strong>Part two, tree-based models.</strong> Decision trees, then tree ensembles — random forests and boosted trees together — then regularization and model selection. This is where we cross into machine learning, and where feature engineering starts to matter more than the model.</p>
-<p><strong>Part three, deep learning.</strong> Neural networks in PyTorch, CNN architectures, then RNNs, LSTMs and Transformers. We build these from the components up, not just by calling a library.</p>
-<p><strong>Part four, Bayesian methods.</strong> Foundations, then time series and hierarchical models, then Bayesian linear regression. This is where we stop producing a single number and start producing a full distribution — which is often what the decision actually needed. Python throughout. Statsmodels, scikit-learn, xgboost, PyTorch, prophet, pyGAM, and pymc.</p>
-<p>One note on sequencing: the parts get harder, but not uniformly. If you come from econometrics, part one will feel comfortable and part four will be a genuine shift in thinking. If you come from data science, the reverse. Whichever you are, don’t coast through the familiar half — the methods build on each other, and falling behind in one week makes the next one harder.</p>
+<p><span class="neutral smaller">Lecture 13 closes the course with a synthesis of all four parts. Python throughout: statsmodels, scikit-learn, XGBoost, PyTorch, Prophet, pyGAM, PyMC.</span></p>
+<p>There are twelve method lectures, in four parts, and then a synthesis.</p>
+<p>Part one is time series models. That’s today’s lecture, then ARIMA and VAR in Lecture 2, and then generalized additive models in Lecture 3. This is the classical econometric toolkit.</p>
+<p>Part two is tree-based models. It starts with decision trees, then tree ensembles, meaning random forests and boosted trees together, and then regularization and model selection. This is where we cross into machine learning, and where feature engineering starts to matter more than the model.</p>
+<p>Part three is deep learning: neural networks in PyTorch, then CNN architectures, and then RNNs, LSTMs and Transformers. We build these from the components up, not just by calling a library.</p>
+<p>Part four is Bayesian methods: the foundations, then time series and hierarchical models, and then Bayesian linear regression. This is where we stop producing a single number and start producing a full distribution, which is often what the decision actually needed.</p>
+<p>Then Lecture 13 closes the course with a synthesis of what all four parts measured, side by side. We use Python throughout, with statsmodels, scikit-learn, XGBoost, PyTorch, Prophet, pyGAM, and PyMC.</p>
+<p>One note on sequencing. The parts get harder, but not uniformly. If you come from econometrics, part one will feel comfortable, and part four will be a genuine shift in thinking. If you come from data science, it’s the reverse. Whichever you are, don’t coast through the familiar half. The methods build on each other, and falling behind in one week makes the next one harder.</p>
 </section>
 <section id="tools-and-what-you-will-be-able-to-do" class="level3" data-number="1.5.2">
 <h3 data-number="1.5.2" class="anchored" data-anchor-id="tools-and-what-you-will-be-able-to-do"><span class="header-section-number">1.5.2</span> Tools and What You Will Be Able to Do</h3>
@@ -779,42 +728,42 @@ window.Quarto = {
 <li>Use AI tools effectively to accelerate the analysis</li>
 <li>Avoid the most common forecasting mistakes</li>
 </ul>
-<p>Quickly, the stack. Statsmodels for the classical time series models. Scikit-learn for machine learning models, pipelines, and cross-validation. XGBoost for gradient boosting. PyTorch for neural networks. Prophet and pyGAM for additive models. And pymc for Bayesian work.</p>
-<p>Get these installed before the next class. There’s a test script in the course repository — run it, and if something fails, email me now rather than the night before Assignment 1.</p>
-<p>And here’s what I’m actually promising. By the end of the semester you’ll be able to choose the right method for a given business problem — which is mostly about knowing what each one assumes. Implement and tune it in Python. Evaluate it rigorously out-of-sample. Interpret the result for someone non-technical. Use AI tools effectively to speed the work up. And avoid the most common mistakes, several of which we’ve already named today.</p>
-<p>Notice that only one of those six is about writing code. The code is the easy part now. The judgment is what you’re here for.</p>
+<p>Quickly, here’s the stack. Statsmodels handles the classical time series models, which means ETS, ARIMA and VAR. Scikit-learn covers machine learning models, pipelines, and cross-validation. XGBoost is for gradient boosting, and PyTorch is for neural networks. Prophet and pyGAM handle the additive models, and PyMC handles the Bayesian work.</p>
+<p>Get these installed before the next class. The student quickstart in the course repository lists every package you need. Install them this week, and if something fails, email me now rather than the night before Homework 1.</p>
+<p>And here’s what I’m actually promising. By the end of the semester, you’ll be able to choose the right method for a given business problem, which is mostly about knowing what each method assumes. You’ll be able to implement and tune it in Python, and to evaluate it rigorously out-of-sample. You’ll be able to interpret the result for someone non-technical, and to use AI tools effectively to speed the work up. And you’ll know how to avoid the most common mistakes, several of which we’ve already named today.</p>
+<p>Notice that only one of those six is about writing code. The code is the easy part now, and the judgment is what you’re here for.</p>
 </section>
 <section id="lecture-1-key-takeaways" class="level3" data-number="1.5.3">
 <h3 data-number="1.5.3" class="anchored" data-anchor-id="lecture-1-key-takeaways"><span class="header-section-number">1.5.3</span> Lecture 1: Key Takeaways</h3>
 <div class="keybox">
 <ol type="1">
-<li><p>Forecasting underpins every forward-looking business decision. The optimal point forecast (under squared loss) is the <strong>conditional expectation</strong>.</p></li>
-<li><p><strong>Always beat a benchmark first.</strong> Naïve, seasonal naïve, mean, drift.</p></li>
-<li><p>Exponential smoothing assigns <strong>geometrically declining weights</strong> to past observations. <span class="math inline">\(\alpha\)</span> controls how fast old data is forgotten.</p></li>
-<li><p>SES (level) → Holt (+ trend) → Holt-Winters (+ season). The <strong>ETS framework</strong> unifies all variants; AIC selects automatically.</p></li>
-<li><p><strong>Evaluate out-of-sample only.</strong> RMSE penalizes large errors; MASE benchmarks against seasonal naïve. Never shuffle time series data.</p></li>
+<li><p>Under squared loss the best forecast is the <strong>conditional expectation</strong>.</p></li>
+<li><p><strong>Always beat a benchmark first:</strong> naïve, seasonal naïve, mean, drift.</p></li>
+<li><p>Exponential smoothing weights the past <strong>geometrically</strong>; <span class="math inline">\(\alpha\)</span> sets how fast it forgets.</p></li>
+<li><p>SES → Holt (+ trend) → Holt-Winters (+ season): all <strong>ETS</strong> models, chosen by AIC.</p></li>
+<li><p><strong>Evaluate out-of-sample, never shuffled.</strong> RMSE punishes big misses; MASE compares across series.</p></li>
 </ol>
 </div>
-<p><em>Next: ARIMA &amp; VAR — a regression-based approach to time series with richer autocorrelation structure.</em></p>
-<p>Five things to carry out of today.</p>
-<p><strong>One.</strong> Forecasting underpins every forward-looking business decision, and under squared-error loss the optimal point forecast is the conditional expectation.</p>
-<p><strong>Two.</strong> Always beat a benchmark first. Naive, seasonal naive, mean, drift. If you can’t beat them, you have nothing — and you should say so.</p>
-<p><strong>Three.</strong> Exponential smoothing assigns geometrically declining weights to past observations. Alpha controls how fast old data is forgotten.</p>
-<p><strong>Four.</strong> SES gives you level. Holt adds trend. Holt-Winters adds seasonality. The ETS framework unifies all fifteen variants, and AIC selects among them automatically.</p>
-<p><strong>Five.</strong> Evaluate out-of-sample only. RMSE punishes large errors; MASE benchmarks against seasonal naive. And never shuffle time series data.</p>
-<p>If you remember only two of those, make it number two and number five. Benchmark first, evaluate honestly. Every method in the remaining eleven lectures is judged by those two standards.</p>
+<p><em>Next: ARIMA &amp; VAR — a regression-based approach to time series with rich autocorrelation structure.</em></p>
+<p>Here are five things to carry out of today.</p>
+<p>First, forecasting underpins every forward-looking business decision, and under squared-error loss, the best point forecast is the conditional expectation.</p>
+<p>Second, always beat a benchmark first, whether that’s naive, seasonal naive, mean, or drift. If you can’t beat them, you have nothing, and you should say so.</p>
+<p>Third, exponential smoothing assigns geometrically declining weights to past observations, and alpha controls how fast old data is forgotten.</p>
+<p>Fourth, SES gives you the level, Holt adds the trend, and Holt-Winters adds seasonality. The ETS framework unifies all fifteen variants, and AIC selects among them automatically.</p>
+<p>And last, evaluate out-of-sample only, and never shuffle time series data. RMSE punishes large errors, and MASE scales by seasonal naive’s misses, so it can compare across series.</p>
+<p>If you remember only two of those, make it the second and the last: benchmark first, and evaluate honestly. Every method from here on is judged by those two standards.</p>
 </section>
 <section id="references" class="level3" data-number="1.5.4">
 <h3 data-number="1.5.4" class="anchored" data-anchor-id="references"><span class="header-section-number">1.5.4</span> References</h3>
 
 
-<p>Readings for this week are in the syllabus. For today, that’s chapters one, two, five, and eight of <em>Forecasting: Principles and Practice</em> — either edition works for this material, the chapter numbers are identical.</p>
-<p>Next time: ARIMA and VAR. We’ll relax the idea that the past enters only through a smoothed level, and start modeling the correlation structure of the series directly. See you then.</p>
+<p>The readings for this week are in the syllabus. For today, that’s chapters one, two, five, and eight of <em>Forecasting: Principles and Practice</em>. Either edition works for this material, the R edition or the Python one, because the chapter numbers are identical.</p>
+<p>Next time, in Lecture 2, we turn to ARIMA and VAR, a regression-based approach to time series with a rich autocorrelation structure. We’ll relax the idea that the past enters only through a smoothed level, and start modeling the correlation structure of the series directly. See you then.</p>
 </section>
 </section>
 <section id="timing-guide" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="timing-guide"><span class="header-section-number">1.6</span> Timing guide</h2>
-<p>Measured from the script: <strong>3,880 spoken words</strong>. At 140 wpm — a normal lecture pace — that is <strong>~28 minutes</strong>; 32 if you read deliberately, 26 if you push.</p>
+<p>Measured from the script (2026-10-16, after the benchmark and ETS figures were added): <strong>4,985 spoken words</strong>. At 140 wpm — a normal lecture pace — that is <strong>~36 minutes</strong>; 41 if you read deliberately, 33 if you push.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -828,42 +777,42 @@ window.Quarto = {
 <tr class="odd">
 <td>Opening &amp; why forecasting matters</td>
 <td>1–7</td>
-<td style="text-align: right;">1,410</td>
-<td style="text-align: right;">~10 min</td>
+<td style="text-align: right;">1,583</td>
+<td style="text-align: right;">~11 min</td>
 </tr>
 <tr class="even">
 <td>Exponential smoothing</td>
 <td>8–13</td>
-<td style="text-align: right;">1,291</td>
-<td style="text-align: right;">~9 min</td>
+<td style="text-align: right;">1,832</td>
+<td style="text-align: right;">~13 min</td>
 </tr>
 <tr class="odd">
 <td>Forecast evaluation</td>
-<td>14–16</td>
-<td style="text-align: right;">580</td>
-<td style="text-align: right;">~4 min</td>
+<td>14–17</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">~7 min</td>
 </tr>
 <tr class="even">
 <td>Roadmap &amp; close</td>
-<td>17–21</td>
-<td style="text-align: right;">599</td>
+<td>18–22</td>
+<td style="text-align: right;">597</td>
 <td style="text-align: right;">~4 min</td>
 </tr>
 <tr class="odd">
 <td><strong>Total</strong></td>
 <td></td>
-<td style="text-align: right;"><strong>3,880</strong></td>
-<td style="text-align: right;"><strong>~28 min</strong></td>
+<td style="text-align: right;"><strong>4,985</strong></td>
+<td style="text-align: right;"><strong>~36 min</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Content slides run 90–155 seconds each; section dividers 4–17 seconds.</p>
-<p>If you’re running long, slides 4 and 19 compress most easily — the domain examples and the tool list both survive trimming. Do <strong>not</strong> compress slides 7, 15, or 16; those carry the standards the rest of the course depends on.</p>
+<p>Content slides run 65–165 seconds each; section dividers 4–17 seconds.</p>
+<p>If you’re running long, slides 4 and 20 compress most easily — the domain examples and the tool list both survive trimming. Do <strong>not</strong> compress slides 7, 15, 16, or 17; those carry the standards the rest of the course depends on.</p>
 <p><strong>If you need this longer</strong>, the script is deliberately lean and there are three honest ways to extend it, in rough order of value:</p>
 <ol type="1">
-<li><strong>Work a numeric example on screen.</strong> Slides 10–12 (SES, Holt, Holt-Winters) currently state the update equations without ever turning a crank. Walking through three periods of an SES update by hand adds 4–6 minutes and is where the intuition actually lands.</li>
+<li><strong>Work a numeric example on screen.</strong> Slide 10 turns the SES crank for one real week; slides 11–12 (Holt, Holt-Winters) state their update equations without turning one. Walking through three periods of a Holt update by hand adds 4–6 minutes and is where the intuition actually lands.</li>
 <li><strong>Live-code the ETS fit.</strong> Slide 13 mentions <code>ETSModel</code> in one sentence. Fitting it to a real series on camera, and showing what automatic selection picks, adds 6–10 minutes.</li>
-<li><strong>Demonstrate the leakage failure.</strong> Slide 16 asserts that <code>KFold</code> flatters a model. Showing the inflated CV score next to the honest one makes the warning land far harder than stating it. Adds 4–5 minutes.</li>
+<li><strong>Demonstrate the leakage failure.</strong> Slide 17 asserts that <code>KFold</code> flatters a model. Showing the inflated CV score next to the honest one makes the warning land far harder than stating it. Adds 4–5 minutes.</li>
 </ol>
 <p>All three add <em>demonstration</em>, not more talking — which is the right way to lengthen a video lecture.</p>
 

@@ -218,19 +218,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Transformers</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I — Foundations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Time Series</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -242,13 +242,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III — Bayesian Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis — What the Semester Measured</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
   </div>
 </li>
     </ul>
@@ -266,25 +266,30 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#what-is-stationarity" id="toc-what-is-stationarity" class="nav-link" data-scroll-target="#what-is-stationarity"><span class="header-section-number">2.2.1</span> What Is Stationarity?</a></li>
   <li><a href="#unit-roots-and-differencing" id="toc-unit-roots-and-differencing" class="nav-link" data-scroll-target="#unit-roots-and-differencing"><span class="header-section-number">2.2.2</span> Unit Roots and Differencing</a></li>
-  <li><a href="#why-the-rule-exists-spurious-regression" id="toc-why-the-rule-exists-spurious-regression" class="nav-link" data-scroll-target="#why-the-rule-exists-spurious-regression"><span class="header-section-number">2.2.3</span> Why the Rule Exists: Spurious Regression</a></li>
-  <li><a href="#acf-and-pacf-model-identification" id="toc-acf-and-pacf-model-identification" class="nav-link" data-scroll-target="#acf-and-pacf-model-identification"><span class="header-section-number">2.2.4</span> ACF and PACF: Model Identification</a></li>
-  <li><a href="#what-those-patterns-actually-look-like" id="toc-what-those-patterns-actually-look-like" class="nav-link" data-scroll-target="#what-those-patterns-actually-look-like"><span class="header-section-number">2.2.5</span> What Those Patterns Actually Look Like</a></li>
+  <li><a href="#testing-for-a-unit-root" id="toc-testing-for-a-unit-root" class="nav-link" data-scroll-target="#testing-for-a-unit-root"><span class="header-section-number">2.2.3</span> Testing for a Unit Root</a></li>
+  <li><a href="#why-the-rule-exists-spurious-regression" id="toc-why-the-rule-exists-spurious-regression" class="nav-link" data-scroll-target="#why-the-rule-exists-spurious-regression"><span class="header-section-number">2.2.4</span> Why the Rule Exists: Spurious Regression</a></li>
+  <li><a href="#acf-and-pacf-model-identification" id="toc-acf-and-pacf-model-identification" class="nav-link" data-scroll-target="#acf-and-pacf-model-identification"><span class="header-section-number">2.2.5</span> ACF and PACF: Model Identification</a></li>
+  <li><a href="#what-those-patterns-actually-look-like" id="toc-what-those-patterns-actually-look-like" class="nav-link" data-scroll-target="#what-those-patterns-actually-look-like"><span class="header-section-number">2.2.6</span> What Those Patterns Actually Look Like</a></li>
+  <li><a href="#difference-first-then-read-the-acf" id="toc-difference-first-then-read-the-acf" class="nav-link" data-scroll-target="#difference-first-then-read-the-acf"><span class="header-section-number">2.2.7</span> Difference First, Then Read the ACF</a></li>
   </ul></li>
   <li><a href="#arima-models" id="toc-arima-models" class="nav-link" data-scroll-target="#arima-models"><span class="header-section-number">2.3</span> ARIMA Models</a>
   <ul class="collapse">
   <li><a href="#arimapdq" id="toc-arimapdq" class="nav-link" data-scroll-target="#arimapdq"><span class="header-section-number">2.3.1</span> ARIMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(d\)</span>,<span class="math inline">\(q\)</span>)</a></li>
   <li><a href="#sarima-adding-seasonal-terms" id="toc-sarima-adding-seasonal-terms" class="nav-link" data-scroll-target="#sarima-adding-seasonal-terms"><span class="header-section-number">2.3.2</span> SARIMA: Adding Seasonal Terms</a></li>
+  <li><a href="#sarima-in-practice-a-four-step-workflow" id="toc-sarima-in-practice-a-four-step-workflow" class="nav-link" data-scroll-target="#sarima-in-practice-a-four-step-workflow"><span class="header-section-number">2.3.3</span> SARIMA in Practice: A Four-Step Workflow</a></li>
   </ul></li>
   <li><a href="#var-models" id="toc-var-models" class="nav-link" data-scroll-target="#var-models"><span class="header-section-number">2.4</span> VAR Models</a>
   <ul class="collapse">
   <li><a href="#why-use-multiple-series" id="toc-why-use-multiple-series" class="nav-link" data-scroll-target="#why-use-multiple-series"><span class="header-section-number">2.4.1</span> Why Use Multiple Series?</a></li>
-  <li><a href="#the-varp-model" id="toc-the-varp-model" class="nav-link" data-scroll-target="#the-varp-model"><span class="header-section-number">2.4.2</span> The VAR(<span class="math inline">\(p\)</span>) Model</a></li>
-  <li><a href="#granger-causality-test" id="toc-granger-causality-test" class="nav-link" data-scroll-target="#granger-causality-test"><span class="header-section-number">2.4.3</span> Granger Causality Test</a></li>
-  <li><a href="#arimax-exogenous-variables-with-arima-errors" id="toc-arimax-exogenous-variables-with-arima-errors" class="nav-link" data-scroll-target="#arimax-exogenous-variables-with-arima-errors"><span class="header-section-number">2.4.4</span> ARIMAX: Exogenous Variables with ARIMA Errors</a></li>
+  <li><a href="#var-or-arimax-which-way-does-influence-run" id="toc-var-or-arimax-which-way-does-influence-run" class="nav-link" data-scroll-target="#var-or-arimax-which-way-does-influence-run"><span class="header-section-number">2.4.2</span> VAR or ARIMAX: Which Way Does Influence Run?</a></li>
+  <li><a href="#the-varp-model" id="toc-the-varp-model" class="nav-link" data-scroll-target="#the-varp-model"><span class="header-section-number">2.4.3</span> The VAR(<span class="math inline">\(p\)</span>) Model</a></li>
+  <li><a href="#granger-causality-test" id="toc-granger-causality-test" class="nav-link" data-scroll-target="#granger-causality-test"><span class="header-section-number">2.4.4</span> Granger Causality Test</a></li>
+  <li><a href="#granger-on-real-data-the-covid-window" id="toc-granger-on-real-data-the-covid-window" class="nav-link" data-scroll-target="#granger-on-real-data-the-covid-window"><span class="header-section-number">2.4.5</span> Granger on Real Data: The COVID Window</a></li>
+  <li><a href="#arimax-exogenous-variables-with-arima-errors" id="toc-arimax-exogenous-variables-with-arima-errors" class="nav-link" data-scroll-target="#arimax-exogenous-variables-with-arima-errors"><span class="header-section-number">2.4.6</span> ARIMAX: Exogenous Variables with ARIMA Errors</a></li>
   </ul></li>
   <li><a href="#key-takeaways-and-roadmap" id="toc-key-takeaways-and-roadmap" class="nav-link" data-scroll-target="#key-takeaways-and-roadmap"><span class="header-section-number">2.5</span> Key Takeaways and Roadmap</a>
   <ul class="collapse">
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">2.5.1</span> Key Takeaways</a></li>
+  <li><a href="#lecture-2-key-takeaways" id="toc-lecture-2-key-takeaways" class="nav-link" data-scroll-target="#lecture-2-key-takeaways"><span class="header-section-number">2.5.1</span> Lecture 2: Key Takeaways</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">2.5.2</span> References</a></li>
   </ul></li>
   <li><a href="#timing-guide" id="toc-timing-guide" class="nav-link" data-scroll-target="#timing-guide"><span class="header-section-number">2.6</span> Timing guide</a></li>
@@ -320,82 +325,86 @@ window.Quarto = {
 <li>Stationarity and Differencing</li>
 <li>ARIMA Models</li>
 <li>VAR Models</li>
-<li>Key Takeaways</li>
+<li>Key Takeaways and Roadmap</li>
 </ol>
-<p>Four parts.</p>
-<p>First, stationarity — which is the entry requirement for everything else today. If you skip it, nothing downstream is valid. Then ARIMA and its seasonal cousin SARIMA. Then VAR, for when two series move each other. And we’ll close with the takeaways.</p>
+<p>We’ll take this in four parts.</p>
+<p>First comes stationarity, which is the entry requirement for everything else today. If you skip it, nothing downstream is valid. Second, we’ll cover ARIMA and its seasonal cousin, SARIMA.</p>
+<p>Third comes VAR, for when two series move each other. That section also covers Granger causality and ARIMAX. And we’ll close with the takeaways.</p>
 </section>
 <section id="stationarity-and-differencing" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="stationarity-and-differencing"><span class="header-section-number">2.2</span> Stationarity and Differencing</h2>
 <p>Before fitting any model, the series must have a stable mean and variance.</p>
-<p>Part one. Stationarity.</p>
-<p>Before fitting any model today, the series has to have a stable mean and variance. Let me explain what that means and why it isn’t optional.</p>
+<p>So, part one is stationarity.</p>
+<p>Before we fit any model today, the series has to have a stable mean and a stable variance. Let me explain what that means, and why it isn’t optional.</p>
 <section id="what-is-stationarity" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="what-is-stationarity"><span class="header-section-number">2.2.1</span> What Is Stationarity?</h3>
+<div class="columns">
+<div class="column" style="width:47%;">
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>Weak (Covariance) Stationarity</p>
 </div>
-<p>A time series <span class="math inline">\(\{y_t\}\)</span> is <strong>weakly stationary</strong> if:</p>
+<p><span class="math inline">\(\{y_t\}\)</span> is <strong>weakly stationary</strong> if:</p>
 <ol type="1">
-<li><span class="math inline">\(\mathbb{E}[y_t] = \mu\)</span> — constant mean over time</li>
-<li><span class="math inline">\(\mathrm{Var}(y_t) = \sigma^2 &lt; \infty\)</span> — constant, bounded variance</li>
+<li>constant mean: <span class="math inline">\(\mathbb{E}[y_t] = \mu\)</span></li>
+<li>constant variance: <span class="math inline">\(\mathrm{Var}(y_t) = \sigma^2 &lt; \infty\)</span></li>
 <li><span class="math inline">\(\mathrm{Cov}(y_t, y_{t-k}) = \gamma_k\)</span> depends only on lag <span class="math inline">\(k\)</span>, not on <span class="math inline">\(t\)</span></li>
 </ol>
 </div>
-<p><strong>Why the definition earns its keep:</strong> if the mean drifts, there is no single value to forecast. If the variance grows, prediction intervals widen without bound. Stationarity is what makes the past informative about the future — it is the assumption every model in this lecture rests on.</p>
-<p><strong>The usual culprits</strong> are trending series — GDP, prices, sales — and variance that grows with the level. First-differencing removes a stochastic trend; a log transform stabilizes variance.</p>
-<p><span class="neutral smaller">Rule of thumb: visible trend or growing variance ⟹ likely non-stationary. Test formally with ADF or KPSS.</span></p>
-<p>Three conditions. A series is <strong>weakly stationary</strong> if the mean is constant over time, the variance is constant and finite, and the covariance between two points depends only on how far apart they are — the lag — not on <em>when</em> you are.</p>
-<p>Read that third condition carefully, because it’s the one people skim. It says the relationship between January and February should be the same as the relationship between June and July. The gap matters; the location doesn’t.</p>
+<p><span class="smaller">Conditions 1–2, pictured: the series stays inside a <strong>horizontal band of fixed width</strong>. TX_1 HOUSEHOLD fails; its weekly change passes.</span></p>
+</div><div class="column" style="width:51%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture02_ARIMA_VAR/stationarity_band.svg" class="quarto-figure quarto-figure-center figure-img" height="400"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="smaller">A drifting mean leaves no single value to forecast; a growing variance widens intervals without bound. Differencing removes a stochastic trend; a log stabilizes the variance.</span></p>
+<p>A series is <strong>weakly stationary</strong> when three conditions hold. The mean is constant over time. The variance is constant and finite. And the covariance between two points depends only on how far apart they are, which is the lag, and not on <em>when</em> you are.</p>
+<p>Read that third condition carefully, because it’s the one people skim. It says the relationship between January and February should be the same as the relationship between June and July. The gap matters, and the location doesn’t.</p>
+<p>The first two conditions have a picture, and it’s on the right. This is TX_1 household goods, the series you forecast in Lab 1, last week. The gray line is the data. The thick line is a rolling average over a year, and the shaded band runs two standard deviations either side of it.</p>
+<p>The top panel shows the weekly units. Watch the band. It climbs, and the average goes from about thirty-one hundred units a week to about sixty-five hundred. A constant mean would give you a flat band, and this one is a ramp.</p>
+<p>The bottom panel is the same series as week-to-week changes. Now the band is horizontal and centered on zero, and it keeps roughly the same width the whole way across. That’s what conditions one and two look like: <strong>the series stays inside a horizontal band of fixed width.</strong></p>
+<p>The panel titles carry a number we’ll meet in two slides, from the ADF test. On top it’s minus one point three eight, which is no evidence against a unit root. On the bottom it’s minus eight point five one, which is decisively stationary. So your eye and the test agree.</p>
 <p>Now, why does the definition earn its keep?</p>
-<p>If the mean drifts, there is no single value to forecast toward. Ask “what is the long-run level of this series?” and there’s no answer — it depends when you ask. If the variance grows, prediction intervals widen without bound. Your forecast is technically correct and operationally useless.</p>
-<p>Stationarity is what makes the past informative about the future. Every model today rests on it. When we get to neural networks in Week 7, that assumption is still hiding in there — it’s just less visible.</p>
-<p>The usual culprits are trending series — GDP, prices, sales, almost anything measured in dollars over time — and variance that grows with the level. First-differencing removes a stochastic trend. A log transform stabilizes variance. Often you need both.</p>
-<p>Rule of thumb: visible trend or growing variance means probably not stationary. But test it formally — ADF or KPSS — rather than trusting your eye.</p>
+<p>If the mean drifts, there’s no single value to forecast toward. Ask what the long-run level of this series is, and there’s no answer, because it depends on when you ask. If the variance grows, prediction intervals widen without bound. Your forecast is technically correct and operationally useless.</p>
+<p>Stationarity is what makes the past informative about the future, and every model today rests on it. When we get to neural networks in Lecture 7, five weeks from now, that assumption is still hiding in there. It’s just less visible.</p>
+<p>The usual culprits are trending series, like GDP, prices, sales and almost anything measured in dollars over time, and variance that grows with the level. First-differencing removes a stochastic trend, and you just watched it work. A log transform stabilizes the variance. Often you need both.</p>
 </section>
 <section id="unit-roots-and-differencing" class="level3" data-number="2.2.2">
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="unit-roots-and-differencing"><span class="header-section-number">2.2.2</span> Unit Roots and Differencing</h3>
-<p><strong>AR(1):</strong> <span class="math inline">\(y_t = \phi_1\,y_{t-1} + \varepsilon_t\)</span>. Everything turns on whether <span class="math inline">\(\phi_1\)</span> is below one or exactly one.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 32%">
-<col style="width: 29%">
-<col style="width: 38%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Condition</th>
-<th>Behavior</th>
-<th>Implication</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(\|\phi_1\| &lt; 1\)</span></td>
-<td>Shock decays, reverts to mean</td>
-<td>Stationary AR(1)</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\phi_1 = 1\)</span></td>
-<td>Shock persists <em>permanently</em></td>
-<td>Random walk (unit root)</td>
-</tr>
-</tbody>
-</table>
-<p><strong>First differencing</strong> removes a stochastic trend: <span class="math inline">\(\Delta y_t = y_t - y_{t-1}\)</span>. So <span class="math inline">\(d=0\)</span> means already stationary, <span class="math inline">\(d=1\)</span> means one first difference, and <span class="math inline">\(D=1\)</span> means a seasonal difference, <span class="math inline">\(\Delta_{12}y_t = y_t - y_{t-12}\)</span>.</p>
-<p><strong>Testing:</strong> <strong>ADF</strong> (<span class="math inline">\(H_0\)</span>: unit root) and <strong>KPSS</strong> (<span class="math inline">\(H_0\)</span>: stationary) test <em>opposite</em> nulls — so run both, and be suspicious when they disagree.</p>
-<p><strong>Do not over-difference.</strong> A second difference on an already-stationary series induces negative autocorrelation that you then have to model away — you have manufactured the problem you are now solving. Test <em>after</em> differencing, and stop at <span class="math inline">\(d=1\)</span> once the result is stationary.</p>
-<p>Here’s the sharpest version of the idea. Take a simple AR(1): today equals phi times yesterday, plus noise. Everything turns on whether phi is below one, or exactly one.</p>
-<p>If the absolute value of phi is <strong>less than one</strong>, a shock decays. Something happens, the series is knocked off course, and it works its way back. That’s a stationary AR(1).</p>
-<p>If phi equals <strong>exactly one</strong>, the shock never decays. It’s absorbed permanently into the level of the series. That’s a random walk — a unit root.</p>
-<p>That distinction has real consequences. In a mean-reverting series, a bad quarter is a bad quarter. In a random walk, a bad quarter permanently lowers the level you forecast from, forever. Same data, completely different business implication.</p>
-<p><strong>First differencing</strong> is the fix: model the change rather than the level. So <span class="math inline">\(d\)</span> equals zero means the series was already stationary. <span class="math inline">\(d\)</span> equals one means you took one difference. And capital <span class="math inline">\(D\)</span> equals one means a <em>seasonal</em> difference — this December minus last December.</p>
-<p>For testing, you have ADF and KPSS, and here’s the thing worth remembering: they test <strong>opposite nulls</strong>. ADF’s null hypothesis is that there <em>is</em> a unit root. KPSS’s null is that the series <em>is</em> stationary. So run both. When they agree, you’re confident. When they disagree, be suspicious — you’re probably in a borderline case, and you should look at the plot again.</p>
-<p>And do not over-difference. If you difference an already-stationary series, you induce negative autocorrelation that you then have to model away — you’ve manufactured the very problem you’re now solving. Test <em>after</em> differencing, and stop at <span class="math inline">\(d\)</span> equals one once the result is stationary.</p>
+<p><strong>AR(1):</strong> <span class="math inline">\(y_t = \phi_1\,y_{t-1} + \varepsilon_t\)</span>. Give it one unit shock and watch what is left of it:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture02_ARIMA_VAR/shock_response.svg" class="quarto-figure quarto-figure-center figure-img" height="340"></p>
+</figure>
+</div>
+<p>Below one, each period keeps the same share <span class="math inline">\(\phi_1\)</span>, so the shock halves every <span class="math inline">\(\ln 0.5 / \ln \phi_1\)</span> periods. At <span class="math inline">\(\phi_1 = 1\)</span>, a <strong>unit root</strong>, it never fades: a random walk. <strong>Differencing</strong>, <span class="math inline">\(\Delta y_t = y_t - y_{t-1}\)</span>, removes it. <span class="math inline">\(d\)</span> counts first differences; <span class="math inline">\(D\)</span> counts seasonal ones, <span class="math inline">\(\Delta_{12}y_t = y_t - y_{t-12}\)</span>.</p>
+<p>Here’s the sharpest version of the idea. Take a simple AR one: today equals phi times yesterday, plus noise. Everything turns on whether phi is below one, or exactly one.</p>
+<p>The picture shows what that means. Each line starts with one unit shock at time zero, and tracks how much of it is left, period by period.</p>
+<p>The blue line is phi equal to one half. Every period keeps half of what was there, so the shock halves after one period, then halves again, and by period five it’s essentially gone.</p>
+<p>The orange line is phi equal to zero point nine. The rule is the same, and every period keeps the same share, but the share is bigger, so the decline is slower. It takes about six point six periods to lose half the shock. That’s the half-life, and the slide gives the formula for it: the log of one half, divided by the log of phi. It’s the same staircase every time, just with a different step.</p>
+<p>Now look at the red line. Here phi equals <strong>exactly one</strong>, so every period keeps <em>all</em> of the shock. It never halves, and it never fades. It’s absorbed permanently into the level of the series. That’s a random walk, a series with a unit root, and that flat red line is what “permanent” means.</p>
+<p>That distinction has real consequences. In a mean-reverting series, a bad quarter is just a bad quarter. In a random walk, a bad quarter permanently lowers the level you forecast from. It’s the same data, with a completely different business implication.</p>
+<p>The fix is <strong>first differencing</strong>, which means modeling the change rather than the level. Difference a random walk, and the shock shows up exactly once, in the period it happened, and then it’s gone from the changes. So d equal to zero means the series was already stationary, and d equal to one means you took one difference. Capital D equal to one means a <em>seasonal</em> difference, such as this December minus last December.</p>
 </section>
-<section id="why-the-rule-exists-spurious-regression" class="level3" data-number="2.2.3">
-<h3 data-number="2.2.3" class="anchored" data-anchor-id="why-the-rule-exists-spurious-regression"><span class="header-section-number">2.2.3</span> Why the Rule Exists: Spurious Regression</h3>
+<section id="testing-for-a-unit-root" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="testing-for-a-unit-root"><span class="header-section-number">2.2.3</span> Testing for a Unit Root</h3>
+<p>Rule of thumb: a visible trend or growing variance means the series is likely non-stationary. Then test formally.</p>
+<p><strong>ADF</strong> (<span class="math inline">\(H_0\)</span>: unit root) and <strong>KPSS</strong> (<span class="math inline">\(H_0\)</span>: stationary) test <em>opposite</em> nulls, so run both, and be suspicious when they disagree.</p>
+<div class="warningbox">
+<p><strong>Do not over-difference.</strong> Differencing an already-stationary series induces negative autocorrelation that you then have to model away. Difference, re-test, and stop at <span class="math inline">\(d = 1\)</span> once the result is stationary.</p>
+</div>
+<p><span class="neutral smaller">Lab 1’s TX_1 HOUSEHOLD: ADF −1.38 on the levels (a unit root), −8.51 after one difference (stationary). So <span class="math inline">\(d = 1\)</span>.</span></p>
+<p>So how do you know which line you’re on?</p>
+<p>Start with a rule of thumb. A visible trend or a growing variance means the series probably isn’t stationary. But a phi of zero point nine five and a phi of exactly one look almost identical over a few years of data, so test it formally rather than trusting your eye.</p>
+<p>You have two tests, ADF and KPSS, and here’s the thing worth remembering: they test <strong>opposite nulls</strong>. The null hypothesis of the ADF test is that there <em>is</em> a unit root. The null of the KPSS test is that the series <em>is</em> stationary. So run both. When they agree, you can be confident. When they disagree, be suspicious, because you’re probably in a borderline case, and you should look at the plot again.</p>
+<p>And don’t over-difference. If you difference a series that’s already stationary, you induce negative autocorrelation that you then have to model away. You’ve manufactured the very problem you’re now solving. So test again <em>after</em> differencing, and stop at d equal to one once the result is stationary.</p>
+<p>The line at the bottom shows what a clean case looks like, on the series from the picture on slide four, TX_1 household goods. The ADF statistic on the levels is minus one point three eight, which is no evidence against a unit root. After one difference it’s minus eight point five one, which is decisively stationary. So d equals one, and you stop there. We’ll read that same series’ ACF in a few slides.</p>
+</section>
+<section id="why-the-rule-exists-spurious-regression" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4" class="anchored" data-anchor-id="why-the-rule-exists-spurious-regression"><span class="header-section-number">2.2.4</span> Why the Rule Exists: Spurious Regression</h3>
 <p>Differencing is not bookkeeping. Skip it and the statistics actively lie to you.</p>
 <div style="text-align:center">
 <svg viewbox="0 0 380 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;height:auto" role="img" aria-label="Two independent random walks that appear to trend together">
@@ -406,22 +415,22 @@ window.Quarto = {
 <div class="warningbox">
 <p><span class="citation" data-cites="GrangerNewbold1974">@GrangerNewbold1974</span> showed this rejects “no relationship” about <strong>three-quarters</strong> of the time at the 5% level. The regression is not finding a relationship — it is finding that both series wander. <strong>Difference first.</strong></p>
 </div>
-<p>Before we go on, I want to show you <em>why</em> that differencing rule exists — because told as a rule it sounds like bookkeeping, and it is not.</p>
-<p>Look at these two series. Both trending up. They look related. If you saw this in a business deck you’d assume one drives the other.</p>
-<p>They have <strong>nothing to do with each other.</strong> Both are random walks I generated independently. Different random seeds, no shared shocks, no common cause. There is no relationship to find.</p>
+<p>Before we go on, I want to show you <em>why</em> that differencing rule exists. Told as a rule, it sounds like bookkeeping, and it isn’t.</p>
+<p>Look at these two series. Both of them trend up, and they look related. If you saw this in a business deck, you’d assume one drives the other.</p>
+<p>In fact they have <strong>nothing to do with each other.</strong> Both are random walks that I generated independently, with different random seeds, no shared shocks and no common cause. There’s no relationship to find.</p>
 <p>Now look at the two numbers on the slide, because they’re the whole lesson.</p>
-<p>The correlation of their <em>changes</em> — week to week — is <strong>minus zero point one three</strong>. Essentially zero. That’s the truth: these series are independent.</p>
-<p>The correlation of their <em>levels</em> is <strong>plus zero point six two</strong>. And the levels are what you’d hand to a regression.</p>
-<p>Granger and Newbold demonstrated this in 1974. Regress two independent random walks on each other, and you reject the null of no relationship roughly <strong>three-quarters of the time</strong> at the five percent level. Not five percent, as the test promises. Seventy-five.</p>
-<p>Think about what that means. Your t-statistic is large. Your R-squared is high. Every diagnostic you were taught to check looks excellent — and the relationship does not exist.</p>
+<p>The correlation of their week-to-week <em>changes</em> is minus zero point one three. That’s essentially zero, and it’s the truth: these series are independent.</p>
+<p>The correlation of their <em>levels</em> is plus zero point six two. And the levels are what you’d hand to a regression.</p>
+<p>Granger and Newbold demonstrated this in nineteen seventy-four. Regress two independent random walks on each other, and you reject the null of no relationship roughly <strong>three-quarters of the time</strong> at the five percent level. That’s not the five percent the test promises. It’s seventy-five percent.</p>
+<p>Think about what that means. Your t-statistic is large, your R-squared is high, and every diagnostic you were taught to check looks excellent. And yet the relationship doesn’t exist.</p>
 <p>The regression isn’t detecting a relationship between the series. It’s detecting that both of them wander. Two things that drift will drift <em>somewhere</em>, and over any finite sample they’ll appear to drift together or apart, and the regression will happily report that as signal.</p>
-<p>This is why economics has a long history of embarrassing published findings between non-stationary series. And it’s why the rule is: <strong>difference first, then regress.</strong></p>
-<p>Once you difference, you’re modeling changes rather than levels — and the spurious correlation goes away, because the changes really are independent. Minus zero point one three.</p>
+<p>This is why economics has a long history of embarrassing published findings between non-stationary series, and it’s why the rule is to <strong>difference first, then regress.</strong></p>
+<p>Once you difference, you’re modeling changes rather than levels, and the spurious correlation goes away, because the changes really are independent. That’s the minus zero point one three.</p>
 </section>
-<section id="acf-and-pacf-model-identification" class="level3" data-number="2.2.4">
-<h3 data-number="2.2.4" class="anchored" data-anchor-id="acf-and-pacf-model-identification"><span class="header-section-number">2.2.4</span> ACF and PACF: Model Identification</h3>
-<p>The <strong>autocorrelation function</strong>, <span class="math inline">\(\rho_k = \mathrm{Corr}(y_t, y_{t-k})\)</span>, measures how <span class="math inline">\(y_t\)</span> relates to its own past. The <strong>partial</strong> autocorrelation measures the same thing while controlling for the lags in between — which is what separates a direct effect from one inherited through intermediate lags.</p>
-<p>Read them together and they identify the model:</p>
+<section id="acf-and-pacf-model-identification" class="level3" data-number="2.2.5">
+<h3 data-number="2.2.5" class="anchored" data-anchor-id="acf-and-pacf-model-identification"><span class="header-section-number">2.2.5</span> ACF and PACF: Model Identification</h3>
+<p>The <strong>autocorrelation function</strong>, <span class="math inline">\(\rho_k = \mathrm{Corr}(y_t, y_{t-k})\)</span>, measures how <span class="math inline">\(y_t\)</span> relates to its own past. The <strong>partial</strong> autocorrelation controls for the lags in between, which separates a direct effect from one inherited through them.</p>
+<p>Read together, they identify the model:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 38%">
@@ -458,68 +467,98 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><strong>Always unit-root test and difference <em>before</em> reading either plot.</strong> The ACF of a non-stationary series decays slowly no matter what the underlying process is, so it tells you nothing about <span class="math inline">\(p\)</span> or <span class="math inline">\(q\)</span> — only that you have not differenced yet.</p>
-<p>Two diagnostic plots, and together they tell you what model to fit.</p>
-<p>The <strong>autocorrelation function</strong> — the ACF — is the correlation between <span class="math inline">\(y_t\)</span> and <span class="math inline">\(y_{t-k}\)</span>. Straightforward: how does today relate to <span class="math inline">\(k\)</span> periods ago?</p>
-<p>The <strong>partial</strong> autocorrelation asks the same question but controls for everything in between. And that distinction matters more than it sounds. If today correlates with three days ago purely <em>because</em> today correlates with yesterday and yesterday correlates with three days ago, the ACF will show it and the PACF will not. The PACF isolates the direct link.</p>
+<p>There are two diagnostic plots here, and together they tell you what model to fit.</p>
+<p>The <strong>autocorrelation function</strong>, or ACF, is the correlation between y at time t and y at time t minus k. It’s straightforward: how does today relate to k periods ago?</p>
+<p>The <strong>partial</strong> autocorrelation function, the PACF, asks the same question but controls for every lag in between, and that distinction matters more than it sounds. Suppose today correlates with three days ago purely <em>because</em> today correlates with yesterday, and yesterday correlates with three days ago. Then the ACF will show that link, and the PACF won’t. The PACF isolates the direct link.</p>
 <p>Now the table, which is the practical payoff.</p>
-<p>For an <strong>AR(p)</strong> process, the ACF tails off geometrically, and the PACF <strong>cuts off</strong> sharply after lag <span class="math inline">\(p\)</span>. So if the PACF has two clear spikes and then nothing, you’re looking at an AR(2).</p>
-<p>For an <strong>MA(q)</strong> it’s the mirror image: the ACF cuts off after lag <span class="math inline">\(q\)</span>, the PACF tails off.</p>
-<p>For an <strong>ARMA</strong>, both tail off — which is less informative, and in practice is why people reach for automatic order selection.</p>
-<p>And for a <strong>random walk</strong>, the ACF decays very slowly and the PACF has one big spike at lag one. That pattern is your warning sign.</p>
-<p>One rule, and it is absolute. <strong>Always unit-root test and difference before reading either plot.</strong> The ACF of a non-stationary series decays slowly no matter what the underlying process is. So a slowly-decaying ACF tells you nothing about <span class="math inline">\(p\)</span> or <span class="math inline">\(q\)</span>. It only tells you that you haven’t differenced yet. Students lose a lot of time reading tea leaves in the ACF of an undifferenced series. Don’t.</p>
+<p>For an AR process of order p, the ACF tails off geometrically, and the PACF <strong>cuts off</strong> sharply after lag p.&nbsp;So if the PACF has two clear spikes and then nothing, you’re looking at an AR two.</p>
+<p>For an MA process of order q, it’s the mirror image: the ACF cuts off after lag q, and the PACF tails off.</p>
+<p>For an ARMA, both of them tail off. That’s less informative, and in practice it’s why people reach for automatic order selection.</p>
+<p>And for a random walk, the ACF decays very slowly, and the PACF has one big spike at lag one. That pattern is your warning sign, and in two slides you’ll see it on real data.</p>
 </section>
-<section id="what-those-patterns-actually-look-like" class="level3" data-number="2.2.5">
-<h3 data-number="2.2.5" class="anchored" data-anchor-id="what-those-patterns-actually-look-like"><span class="header-section-number">2.2.5</span> What Those Patterns Actually Look Like</h3>
-<div style="text-align:center">
-<svg viewbox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;height:auto" role="img" aria-label="ACF and PACF patterns for AR(1) and MA(1) processes">
-<g transform="translate(15,22)"> <text x="75.0" y="-6" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">AR(1): ACF tails off</text> <line x1="0" y1="19.2" x2="150" y2="19.2" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="44.8" x2="150" y2="44.8" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="32.0" x2="150" y2="32.0" stroke="currentColor" stroke-opacity=".55"></line> <line x1="0" y1="4" x2="0" y2="60" stroke="currentColor" stroke-opacity=".55"></line> <line x1="14" y1="32.0" x2="14" y2="6.5" stroke="#D71920" stroke-width="2.4"></line> <circle cx="14" cy="6.5" r="2.2" fill="#D71920"></circle> <line x1="29" y1="32.0" x2="29" y2="14.1" stroke="#D71920" stroke-width="2.4"></line> <circle cx="29" cy="14.1" r="2.2" fill="#D71920"></circle> <line x1="44" y1="32.0" x2="44" y2="19.5" stroke="#D71920" stroke-width="2.4"></line> <circle cx="44" cy="19.5" r="2.2" fill="#D71920"></circle> <line x1="59" y1="32.0" x2="59" y2="23.2" stroke="#D71920" stroke-width="2.4"></line> <circle cx="59" cy="23.2" r="2.2" fill="#D71920"></circle> <line x1="74" y1="32.0" x2="74" y2="25.8" stroke="#D71920" stroke-width="2.4"></line> <circle cx="74" cy="25.8" r="2.2" fill="#D71920"></circle> <line x1="89" y1="32.0" x2="89" y2="27.6" stroke="#D71920" stroke-width="2.4"></line> <circle cx="89" cy="27.6" r="2.2" fill="#D71920"></circle> <line x1="104" y1="32.0" x2="104" y2="28.9" stroke="#D71920" stroke-width="2.4"></line> <circle cx="104" cy="28.9" r="2.2" fill="#D71920"></circle> <line x1="119" y1="32.0" x2="119" y2="29.9" stroke="#D71920" stroke-width="2.4"></line> <circle cx="119" cy="29.9" r="2.2" fill="#D71920"></circle> </g> <g transform="translate(195,22)"> <text x="75.0" y="-6" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">AR(1): PACF cuts off at 1</text> <line x1="0" y1="19.2" x2="150" y2="19.2" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="44.8" x2="150" y2="44.8" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="32.0" x2="150" y2="32.0" stroke="currentColor" stroke-opacity=".55"></line> <line x1="0" y1="4" x2="0" y2="60" stroke="currentColor" stroke-opacity=".55"></line> <line x1="14" y1="32.0" x2="14" y2="6.5" stroke="#D71920" stroke-width="2.4"></line> <circle cx="14" cy="6.5" r="2.2" fill="#D71920"></circle> <line x1="29" y1="32.0" x2="29" y2="30.4" stroke="#D71920" stroke-width="2.4"></line> <circle cx="29" cy="30.4" r="2.2" fill="#D71920"></circle> <line x1="44" y1="32.0" x2="44" y2="33.0" stroke="#D71920" stroke-width="2.4"></line> <circle cx="44" cy="33.0" r="2.2" fill="#D71920"></circle> <line x1="59" y1="32.0" x2="59" y2="30.7" stroke="#D71920" stroke-width="2.4"></line> <circle cx="59" cy="30.7" r="2.2" fill="#D71920"></circle> <line x1="74" y1="32.0" x2="74" y2="32.8" stroke="#D71920" stroke-width="2.4"></line> <circle cx="74" cy="32.8" r="2.2" fill="#D71920"></circle> <line x1="89" y1="32.0" x2="89" y2="30.7" stroke="#D71920" stroke-width="2.4"></line> <circle cx="89" cy="30.7" r="2.2" fill="#D71920"></circle> <line x1="104" y1="32.0" x2="104" y2="31.5" stroke="#D71920" stroke-width="2.4"></line> <circle cx="104" cy="31.5" r="2.2" fill="#D71920"></circle> <line x1="119" y1="32.0" x2="119" y2="33.0" stroke="#D71920" stroke-width="2.4"></line> <circle cx="119" cy="33.0" r="2.2" fill="#D71920"></circle> </g> <g transform="translate(15,130)"> <text x="75.0" y="-6" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">MA(1): ACF cuts off at 1</text> <line x1="0" y1="19.2" x2="150" y2="19.2" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="44.8" x2="150" y2="44.8" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="32.0" x2="150" y2="32.0" stroke="currentColor" stroke-opacity=".55"></line> <line x1="0" y1="4" x2="0" y2="60" stroke="currentColor" stroke-opacity=".55"></line> <line x1="14" y1="32.0" x2="14" y2="7.6" stroke="#D71920" stroke-width="2.4"></line> <circle cx="14" cy="7.6" r="2.2" fill="#D71920"></circle> <line x1="29" y1="32.0" x2="29" y2="30.7" stroke="#D71920" stroke-width="2.4"></line> <circle cx="29" cy="30.7" r="2.2" fill="#D71920"></circle> <line x1="44" y1="32.0" x2="44" y2="32.8" stroke="#D71920" stroke-width="2.4"></line> <circle cx="44" cy="32.8" r="2.2" fill="#D71920"></circle> <line x1="59" y1="32.0" x2="59" y2="30.4" stroke="#D71920" stroke-width="2.4"></line> <circle cx="59" cy="30.4" r="2.2" fill="#D71920"></circle> <line x1="74" y1="32.0" x2="74" y2="31.5" stroke="#D71920" stroke-width="2.4"></line> <circle cx="74" cy="31.5" r="2.2" fill="#D71920"></circle> <line x1="89" y1="32.0" x2="89" y2="33.0" stroke="#D71920" stroke-width="2.4"></line> <circle cx="89" cy="33.0" r="2.2" fill="#D71920"></circle> <line x1="104" y1="32.0" x2="104" y2="31.2" stroke="#D71920" stroke-width="2.4"></line> <circle cx="104" cy="31.2" r="2.2" fill="#D71920"></circle> <line x1="119" y1="32.0" x2="119" y2="31.5" stroke="#D71920" stroke-width="2.4"></line> <circle cx="119" cy="31.5" r="2.2" fill="#D71920"></circle> </g> <g transform="translate(195,130)"> <text x="75.0" y="-6" font-size="10" font-weight="600" text-anchor="middle" fill="currentColor">MA(1): PACF tails off</text> <line x1="0" y1="19.2" x2="150" y2="19.2" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="44.8" x2="150" y2="44.8" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 3"></line> <line x1="0" y1="32.0" x2="150" y2="32.0" stroke="currentColor" stroke-opacity=".55"></line> <line x1="0" y1="4" x2="0" y2="60" stroke="currentColor" stroke-opacity=".55"></line> <line x1="14" y1="32.0" x2="14" y2="7.6" stroke="#D71920" stroke-width="2.4"></line> <circle cx="14" cy="7.6" r="2.2" fill="#D71920"></circle> <line x1="29" y1="32.0" x2="29" y2="46.6" stroke="#D71920" stroke-width="2.4"></line> <circle cx="29" cy="46.6" r="2.2" fill="#D71920"></circle> <line x1="44" y1="32.0" x2="44" y2="22.6" stroke="#D71920" stroke-width="2.4"></line> <circle cx="44" cy="22.6" r="2.2" fill="#D71920"></circle> <line x1="59" y1="32.0" x2="59" y2="38.0" stroke="#D71920" stroke-width="2.4"></line> <circle cx="59" cy="38.0" r="2.2" fill="#D71920"></circle> <line x1="74" y1="32.0" x2="74" y2="28.1" stroke="#D71920" stroke-width="2.4"></line> <circle cx="74" cy="28.1" r="2.2" fill="#D71920"></circle> <line x1="89" y1="32.0" x2="89" y2="34.6" stroke="#D71920" stroke-width="2.4"></line> <circle cx="89" cy="34.6" r="2.2" fill="#D71920"></circle> <line x1="104" y1="32.0" x2="104" y2="30.4" stroke="#D71920" stroke-width="2.4"></line> <circle cx="104" cy="30.4" r="2.2" fill="#D71920"></circle> <line x1="119" y1="32.0" x2="119" y2="33.0" stroke="#D71920" stroke-width="2.4"></line> <circle cx="119" cy="33.0" r="2.2" fill="#D71920"></circle> </g>
-</svg>
+<section id="what-those-patterns-actually-look-like" class="level3" data-number="2.2.6">
+<h3 data-number="2.2.6" class="anchored" data-anchor-id="what-those-patterns-actually-look-like"><span class="header-section-number">2.2.6</span> What Those Patterns Actually Look Like</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture02_ARIMA_VAR/acf_theory.svg" class="quarto-figure quarto-figure-center figure-img" height="450"></p>
+</figure>
 </div>
-<p>Read the pair, never one alone. The <span class="positive">sharp cut-off</span> tells you the order; the <em>slow decay</em> tells you which side it belongs on. Dashed lines are the significance bands — spikes inside them are noise, not signal.</p>
+<p>Exact values, not a sample. Read the pair: the <span class="positive">sharp cut-off</span> gives the order, the <em>slow decay</em> says which side it is on. The AR(1) ACF is a staircase: each lag keeps <span class="math inline">\(\phi\)</span> of the one before.</p>
 <p>Now let’s actually look at them, because “tails off” and “cuts off” mean very little until you’ve seen the shapes.</p>
-<p>Four panels. Top row is an AR(1). Bottom row is an MA(1). Left column is the ACF, right column the PACF.</p>
-<p>Top left — the ACF of an AR(1). See the geometric decay? Each bar is a constant fraction of the one before it. It fades out rather than stopping. That’s “tails off.”</p>
-<p>Top right — the PACF of the same process. One spike at lag one, and then essentially nothing. The bars after it sit inside the dashed lines, which are the significance bands. Anything in there is noise. That’s “cuts off,” and the lag where it cuts off is your <span class="math inline">\(p\)</span>.</p>
-<p>Bottom row, the MA(1), and it’s the mirror image. The ACF has one spike then stops. The PACF decays — and notice it alternates sign, flipping above and below the axis. That alternating decay is characteristic of an MA process, and it’s a pattern you’ll start to recognize. So the diagnostic is: <strong>find the one that cuts off sharply.</strong></p>
-<p>If the PACF cuts off, you have an AR, and the cut-off lag gives you <span class="math inline">\(p\)</span>. If the ACF cuts off, you have an MA, and it gives you <span class="math inline">\(q\)</span>. If neither cuts off — both just fade — you have a mixed ARMA, and that’s when you stop squinting at plots and let <code>auto_arima</code> search.</p>
-<p>And the dashed bands matter. A bar poking slightly outside them at lag seven is almost certainly noise. With twenty lags plotted, you expect one of them to breach the band by chance. Don’t build a model around it.</p>
+<p>There are four panels, laid out like the table you just saw. The top row is an AR one with a phi of zero point seven, and the bottom row is an MA one with a theta of zero point six. The left column is the ACF, and the right column is the PACF. These are exact values, computed from the models themselves, so they’re what you’d see with infinitely long data. Real data adds noise, and that’s the next slide.</p>
+<p>Start at the top left, with the ACF of the AR one. Lag one is zero point seven, which is phi. Lag two is zero point seven times zero point seven, and lag three multiplies by zero point seven again. Each bar keeps the same share of the one before it, which is the same staircase you just saw for a shock. It fades out rather than stopping, and that’s what “tails off” means.</p>
+<p>At the top right is the PACF of the same process. There’s one spike at lag one, and then exactly nothing. That’s what “cuts off” means, and the lag where it cuts off is your p.</p>
+<p>The bottom row is the MA one, and it’s the mirror image. The ACF has one spike and then stops. Notice how short that spike is, at zero point four four. That’s not an accident of the drawing. No MA one, whatever its theta, can have a lag-one autocorrelation above one half, and that’s the dashed line. So if you see a lag-one spike of zero point eight followed by nothing, it isn’t a clean MA one.</p>
+<p>The PACF decays, and notice that it alternates sign, flipping above and below the axis. That happens because theta here is greater than zero. With a negative theta, the PACF decays on one side, with every bar negative, and simple exponential smoothing, which comes up on the very next slide, has a negative theta. So the decay is the MA signature, and the sign flips are not. So the diagnostic is to <strong>find the one that cuts off sharply.</strong></p>
+<p>If the PACF cuts off, you have an AR, and the cut-off lag gives you p.&nbsp;If the ACF cuts off, you have an MA, and it gives you q. If neither cuts off, and both just fade, you have a mixed ARMA, and that’s when you stop squinting at plots and let <code>auto_arima</code> search.</p>
+</section>
+<section id="difference-first-then-read-the-acf" class="level3" data-number="2.2.7">
+<h3 data-number="2.2.7" class="anchored" data-anchor-id="difference-first-then-read-the-acf"><span class="header-section-number">2.2.7</span> Difference First, Then Read the ACF</h3>
+<p>Lab 1’s TX_1 HOUSEHOLD series, before and after one difference:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture02_ARIMA_VAR/acf_levels_vs_diff.svg" class="quarto-figure quarto-figure-center figure-img" height="340"></p>
+</figure>
+</div>
+<p>The levels’ ACF crawls down whatever the process is: it only says you have not differenced yet. The change has one negative spike at lag 1, the MA(1) signature. So ARIMA(0,1,1), which is simple exponential smoothing: Lab 1’s <span class="math inline">\(\alpha = 0.62\)</span> implies <span class="math inline">\(\rho_1 = -0.33\)</span>; the data show <span class="math inline">\(-0.29\)</span>.</p>
+<p>Now for real data. This is the TX_1 household series from Lab 1, the one whose ADF numbers you saw a few slides ago.</p>
+<p>This is the ACF of the levels. It’s zero point nine four at lag one, and still zero point five eight half a year later. It crawls down. And here’s the thing: it would crawl down like that whatever the underlying process was. A slowly decaying ACF tells you nothing about p or q. It only tells you that you haven’t differenced yet.</p>
+<p>So here’s one rule, and it’s absolute: <strong>always run a unit-root test and difference before you read either plot.</strong> Students lose a lot of time reading tea leaves in the ACF of an undifferenced series. Don’t.</p>
+<p>Now look at the same series after one difference, which is the week-to-week change. It’s a completely different picture. There’s one clear negative spike at lag one, at minus zero point two nine, and nothing else as big as zero point one six.</p>
+<p>The shaded band is what pure noise would show. Several later bars poke just past its edge, which is more than chance alone would give you, so there’s a little structure left that a fuller model might chase. But none of them comes close to the spike at lag one. Don’t build a model around a bar that barely pokes out at lag twenty-two.</p>
+<p>So what does one spike at lag one, in the ACF of the change, tell you? Look back at the previous slide: that’s the MA one signature. It’s a moving average of order one, on the differenced series, which makes this an ARIMA zero, one, one.</p>
+<p>And here’s why that’s satisfying. An ARIMA zero, one, one is simple exponential smoothing, and you’ll see that at the start of the next section. In Lab 1, SES on this very series chose an alpha of zero point six two. That alpha implies a lag-one autocorrelation of minus zero point three three in the differences, and the data show minus zero point two nine. So two different methods, from two different lectures, describe the same series the same way.</p>
 </section>
 </section>
 <section id="arima-models" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="arima-models"><span class="header-section-number">2.3</span> ARIMA Models</h2>
 <p>Combine differencing with AR and MA components into one unified model.</p>
-<p>Part two. ARIMA — combining differencing with the AR and MA components into one model.</p>
+<p>That brings us to part two, ARIMA, which combines differencing with the AR and MA components in a single model.</p>
 <section id="arimapdq" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="arimapdq"><span class="header-section-number">2.3.1</span> ARIMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(d\)</span>,<span class="math inline">\(q\)</span>)</h3>
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>ARIMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(d\)</span>,<span class="math inline">\(q\)</span>) Model</p>
 </div>
-<p>Apply an ARMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(q\)</span>) to the <span class="math inline">\(d\)</span>-times differenced series:</p>
-<p><span class="math display">\[y_t = c + \sum_{i=1}^{p}\phi_i y_{t-i} + \varepsilon_t + \sum_{j=1}^{q}\theta_j\varepsilon_{t-j}\]</span></p>
+<p>Difference the series <span class="math inline">\(d\)</span> times, <span class="math inline">\(y'_t = \Delta^d y_t\)</span>, then fit an ARMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(q\)</span>) to <span class="math inline">\(y'_t\)</span>:</p>
+<p><span class="math display">\[y'_t = c + \sum_{i=1}^{p}\phi_i\, y'_{t-i} + \varepsilon_t + \sum_{j=1}^{q}\theta_j\,\varepsilon_{t-j}\]</span></p>
 </div>
-<p><span class="math inline">\(p\)</span> is the number of AR lags, <span class="math inline">\(d\)</span> the number of differences, <span class="math inline">\(q\)</span> the number of MA lags. Several familiar models are just corners of this space: <strong>ARIMA(0,1,0)</strong> is a random walk, <strong>ARIMA(1,0,0)</strong> is an AR(1), and <strong>ARIMA(0,1,1)</strong> is algebraically equivalent to simple exponential smoothing from Lecture 1.</p>
-<p><strong>A forecast by hand.</strong> Take ARIMA(1,1,0) with <span class="math inline">\(\hat{\phi}_1 = 0.5\)</span>. If <span class="math inline">\(y_{100} = 120\)</span> and <span class="math inline">\(y_{99} = 118\)</span>, then <span class="math inline">\(\Delta y_{100} = 2\)</span>, and</p>
-<p><span class="math display">\[\hat{y}_{101|100} = 120 + 0.5 \times 2 = \mathbf{121}.\]</span></p>
-<p><strong>In Python:</strong> <code>pmdarima.auto_arima()</code> searches orders automatically; <code>statsmodels.SARIMAX</code> fits any order you specify.</p>
-<p>Here it is. Take the series, difference it <span class="math inline">\(d\)</span> times, then fit an ARMA with <span class="math inline">\(p\)</span> autoregressive lags and <span class="math inline">\(q\)</span> moving-average lags. That’s what the three letters mean. <span class="math inline">\(p\)</span> is AR lags, <span class="math inline">\(d\)</span> is differences, <span class="math inline">\(q\)</span> is MA lags.</p>
+<p>Familiar models are corners of this space: <strong>ARIMA(0,1,0)</strong> is a random walk, <strong>ARIMA(1,0,0)</strong> an AR(1), and <strong>ARIMA(0,1,1)</strong> simple exponential smoothing.</p>
+<p><strong>A forecast by hand.</strong> ARIMA(1,1,0) with <span class="math inline">\(\hat{\phi}_1 = 0.5\)</span>, <span class="math inline">\(y_{100} = 120\)</span> and <span class="math inline">\(y_{99} = 118\)</span>. The last change was 2, so the next is half of it: <span class="math inline">\(\hat{y}_{101|100} = 120 + 0.5 \times 2 = \mathbf{121}\)</span>.</p>
+<p><span class="neutral smaller"><strong>Python:</strong> <code>pmdarima.auto_arima()</code> searches orders; <code>statsmodels.SARIMAX</code> fits the order you choose.</span></p>
+<p>Here it is. Take the series and difference it d times, and call the result y-prime. Then fit an ARMA with p autoregressive lags and q moving-average lags to y-prime, not to the original series. That’s why the y’s in the box carry primes.</p>
+<p>So that’s what the three letters mean: p is the number of AR lags, d is the number of differences, and q is the number of MA lags.</p>
 <p>What I like about this framework is how much of what you already know turns out to live inside it.</p>
-<p><strong>ARIMA(0,1,0)</strong> — no AR, one difference, no MA — is a random walk. That’s the naive forecast from Lecture 1. <strong>ARIMA(1,0,0)</strong> is a plain AR(1).</p>
-<p>And <strong>ARIMA(0,1,1)</strong> is algebraically equivalent to simple exponential smoothing. The model we spent twenty minutes on last week is a single point in this space.</p>
+<p>An ARIMA zero, one, zero, with no AR terms, one difference and no MA terms, is a random walk. That’s the naive forecast from Lecture 1, last week. An ARIMA one, zero, zero is a plain AR one.</p>
+<p>And an ARIMA zero, one, one is algebraically equivalent to simple exponential smoothing. The model we spent twenty minutes on last week is a single point in this space.</p>
 <p>So ARIMA isn’t a competitor to what we did in Lecture 1. It’s a larger room that contains it.</p>
 <p>Let’s do one by hand, because the mechanics are less mysterious once you’ve turned the crank.</p>
-<p>ARIMA(1,1,0) with phi-hat of one-half. We have <span class="math inline">\(y_{100} = 120\)</span> and <span class="math inline">\(y_{99} = 118\)</span>. So the change last period, delta-<span class="math inline">\(y_{100}\)</span>, is 2.</p>
-<p>The model says the next change is half of the last change: half of 2 is 1. Add that to where we are: 120 plus 1 equals <strong>121</strong>. That’s it. Differencing means we model the <em>change</em>, then add it back to the level.</p>
-<p>A word on where this comes from, because the name will follow you. Box and Jenkins formalized this in 1970 as a three-stage cycle: <strong>identify</strong> a candidate order from the ACF and PACF, <strong>estimate</strong> the parameters, then <strong>check</strong> the residuals — and if the residuals fail, go back to identification. It is a loop, not a pipeline. Half a century later that loop is still the methodology, and it’s why every ARIMA workflow you’ll see has the same three stages.</p>
-<p>In Python, <code>auto_arima</code> from pmdarima automates the identify step. It searches a grid of orders and returns whichever minimizes AIC — usually stepwise, so it doesn’t try all of them.</p>
-<p>Use it. But understand its failure mode: it optimizes a number, and it has no idea what your data means. I’ve seen it return an ARIMA(5,2,4) on a series that visibly needs one difference and an AR(1) — technically the lowest AIC on that sample, and complete nonsense out of sample. AIC rewards fit with a complexity penalty, and on a short noisy series the penalty isn’t strong enough to stop it.</p>
-<p>So: run the search, then look at the ACF and PACF anyway, and ask whether the answer is sensible. If <code>auto_arima</code> returns a second difference and your ADF test said one was enough, trust the test.</p>
+<p>Take an ARIMA one, one, zero with an estimated phi of one half. We have y at period one hundred equal to one hundred twenty, and y at period ninety-nine equal to one hundred eighteen. So the change last period was two.</p>
+<p>The model says the next change is half of the last change, and half of two is one. Add that to where we are, and one hundred twenty plus one gives <strong>one hundred twenty-one</strong>.</p>
+<p>That’s all there is to it. Differencing means we model the <em>change</em>, and then add it back to the level.</p>
+<p>A word on where this comes from, because the name will follow you. Box and Jenkins formalized this in nineteen seventy as a three-stage cycle. First you identify a candidate order from the ACF and PACF. Then you estimate the parameters. Then you check the residuals, and if the residuals fail, you go back to identification. It’s a <strong>loop</strong>, not a pipeline. Half a century later that loop is still the methodology, and it’s why every ARIMA workflow you’ll see has the same three stages.</p>
+<p>In Python, <code>auto_arima</code> from the pmdarima package automates the identify step. It picks d first, with a unit-root test, which is KPSS by default. Then it searches a grid of p and q and returns whichever combination minimizes AIC, usually stepwise, so it doesn’t try all of them. AIC can’t choose d itself, because models with different differencing are fit to different data, so their AICs don’t compare. Once you’ve settled on an order, <code>SARIMAX</code> in statsmodels fits it.</p>
+<p>Use <code>auto_arima</code>. But understand its failure mode: it optimizes a number, and it has no idea what your data means. I’ve seen it return an ARIMA five, two, four on a series that visibly needs one difference and an AR one. Its unit-root step chose the second difference, and then AIC over-fitted p and q. That model had the lowest AIC on that sample, and it was complete nonsense out of sample. AIC rewards fit with a complexity penalty, and on a short, noisy series the penalty isn’t strong enough to stop it.</p>
+<p>So run the search, then look at the ACF and PACF anyway, and ask whether the answer is sensible. If <code>auto_arima</code> returns a second difference and your ADF test said one was enough, trust the test.</p>
 </section>
 <section id="sarima-adding-seasonal-terms" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="sarima-adding-seasonal-terms"><span class="header-section-number">2.3.2</span> SARIMA: Adding Seasonal Terms</h3>
-<p>For monthly or quarterly data, autocorrelation often appears at lags <span class="math inline">\(m, 2m, 3m, \ldots\)</span> SARIMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(d\)</span>,<span class="math inline">\(q\)</span>)(<span class="math inline">\(P\)</span>,<span class="math inline">\(D\)</span>,<span class="math inline">\(Q\)</span>)[<span class="math inline">\(m\)</span>] adds seasonal AR and MA polynomials alongside the non-seasonal ones.</p>
-<p>The useful mental model is <strong>two ARIMA models running at different time scales</strong>: the non-seasonal part <span class="math inline">\((p,d,q)\)</span> captures week-to-week dynamics, while the seasonal part <span class="math inline">\((P,D,Q)[m]\)</span> captures the year-over-year pattern at lag <span class="math inline">\(m\)</span>.</p>
+<p>Seasonal data also correlate at lags <span class="math inline">\(m, 2m, 3m, \ldots\)</span>, and SARIMA adds AR and MA terms there: <strong>two ARIMA models at different time scales</strong>, <span class="math inline">\((p,d,q)\)</span> for the short run and <span class="math inline">\((P,D,Q)[m]\)</span> for the season.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture02_ARIMA_VAR/sarima_acf.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><span class="smaller">CA_1 FOODS is daily, so <span class="math inline">\(m = 7\)</span> here (monthly data use <span class="math inline">\(m = 12\)</span>). One seasonal difference, <span class="math inline">\(D = 1\)</span>, removes the peaks; the spike left at lag 7 points to one seasonal MA term, <span class="math inline">\(Q = 1\)</span>.</span></p>
+<p>For seasonal data, autocorrelation shows up not just at lags one and two, but at lag m, two m, three m and so on, which are the seasonal lags. December relates to last December.</p>
+<p>SARIMA handles this by adding a second set of AR and MA polynomials that operate at the seasonal frequency. The notation gets heavy, with p, d and q in lowercase, then capital P, D and Q, and then m in brackets, but the idea is simple.</p>
+<p>Think of it as <strong>two ARIMA models</strong> running at different time scales. The lowercase part handles the short-run dynamics, and the uppercase part handles the season. They’re fitted together.</p>
+<p>Here’s what a seasonal lag looks like in real data. This is CA_1 FOODS, the series from Lecture 1, but daily this time, with its autocorrelation out to five weeks. The red spikes are at lags seven, fourteen, twenty-one and twenty-eight, and they’re the tallest on the chart, at about zero point seven three to zero point eight. Today looks like the same weekday last week, and the week before that. That’s the weekly season. So here m is seven, not the twelve you’d use for monthly data. It’s the same idea with a different calendar.</p>
+<p>Now the right panel. This is the same series after one <strong>seasonal difference</strong>, which is today minus the same day last week. That’s capital D equal to one. The tall weekly peaks are gone. What’s left at lag seven is a single negative spike, at minus zero point four one. One spike at a single lag is the MA signature you saw on slide nine, and when it sits at lag m, it’s a <em>seasonal</em> MA term. So capital Q equals one.</p>
+<p>And the bump near lag thirty? That’s not noise. California’s SNAP benefits land on the first ten days of every month, and food sales jump when they do, so there’s a monthly rhythm hiding inside a daily series. Take the SNAP days out first, and that bump drops from about zero point three to about zero point one. A seasonal ARIMA with m equal to seven isn’t built for a monthly calendar. That needs a regressor you supply, like the holiday terms in the Prophet model next week, in Lecture 3.</p>
+</section>
+<section id="sarima-in-practice-a-four-step-workflow" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="sarima-in-practice-a-four-step-workflow"><span class="header-section-number">2.3.3</span> SARIMA in Practice: A Four-Step Workflow</h3>
 <p><strong>Practical workflow:</strong></p>
 <ol type="1">
 <li>ADF / KPSS → choose <span class="math inline">\(d\)</span></li>
@@ -527,27 +566,37 @@ window.Quarto = {
 <li>ACF / PACF on the differenced series → guide <span class="math inline">\(p, q, P, Q\)</span></li>
 <li>Minimize AIC, then check the residual ACF with a Ljung-Box test</li>
 </ol>
-<p><span class="neutral smaller">For monthly retail data with trend and December seasonality, SARIMA(1,1,1)(0,1,1)[12] is a strong starting point — and a good default to beat before trying anything more elaborate.</span></p>
-<p>For monthly or quarterly data, autocorrelation shows up not just at lags one and two, but at lag <span class="math inline">\(m\)</span>, two-<span class="math inline">\(m\)</span>, three-<span class="math inline">\(m\)</span> — the seasonal lags. December relates to last December.</p>
-<p>SARIMA handles this by adding a second set of AR and MA polynomials operating at the seasonal frequency. The notation gets heavy — <span class="math inline">\(p\)</span>, <span class="math inline">\(d\)</span>, <span class="math inline">\(q\)</span> in lowercase, then capital <span class="math inline">\(P\)</span>, <span class="math inline">\(D\)</span>, <span class="math inline">\(Q\)</span>, then <span class="math inline">\(m\)</span> in brackets — but the idea is simple.</p>
-<p><strong>Think of it as two ARIMA models running at different time scales.</strong> The lowercase part handles week-to-week dynamics. The uppercase part handles year-over-year. They’re fitted together. The practical workflow is four steps.</p>
-<p>ADF and KPSS to choose <span class="math inline">\(d\)</span>. A seasonal unit root test to choose capital <span class="math inline">\(D\)</span>. Then ACF and PACF on the differenced series to guide the four order parameters. Then minimize AIC and check the residual ACF with a Ljung-Box test. That last step is the one people skip, so let me explain what it’s actually doing.</p>
-<p>The Ljung-Box test asks: <strong>are the residuals white noise?</strong> It takes the autocorrelations of the residuals across the first several lags and tests whether they are <em>jointly</em> zero.</p>
-<p>The null hypothesis is that they are — that nothing is left. So here, unusually, you <em>want</em> a large p-value. Failing to reject is the good outcome. That trips people up, because in most tests you’re hunting for significance.</p>
-<p>And think about why it matters. If your residuals still have autocorrelation, there’s structure in the data your model hasn’t captured. Today’s error tells you something about tomorrow’s error — which means your forecast is leaving information on the table, and your prediction intervals are too narrow, because they assume the errors are independent.</p>
-<p>So a model can have a great AIC and still fail Ljung-Box. AIC compares models to each other. Ljung-Box asks whether <em>this</em> model is adequate on its own terms. They’re different questions, and you want both answered.</p>
-<p>For monthly retail data with trend and December seasonality, SARIMA(1,1,1)(0,1,1)[12] is a strong starting point. Not because it’s optimal, but because it’s a good default to beat before you try anything more elaborate.</p>
+<p><strong>Ljung-Box</strong> (<span class="math inline">\(H_0\)</span>: the residuals are white noise) is the one people skip. Here a <em>large</em> <span class="math inline">\(p\)</span>-value is the good outcome: nothing left to model.</p>
+<p><span class="neutral smaller">Monthly retail: start from SARIMA(1,1,1)(0,1,1)[12] and make anything fancier beat it.</span></p>
+<p>In practice, the workflow has four steps.</p>
+<p>First, use ADF and KPSS to choose d.&nbsp;Second, use a seasonal unit-root test to choose capital D. Third, read the ACF and PACF of the differenced series to guide the four order parameters, which is exactly what we just did by eye on the daily series. And fourth, minimize AIC, then check the residual ACF with a Ljung-Box test. That last step is the one people skip, so let me explain what it’s actually doing.</p>
+<p>The Ljung-Box test asks whether the residuals are <strong>white noise</strong>. It takes the autocorrelations of the residuals across the first several lags and tests whether they’re <em>jointly</em> zero.</p>
+<p>The null hypothesis is that they are, meaning nothing is left to model. So here, unusually, you <em>want</em> a large p-value. Failing to reject is the good outcome. That trips people up, because in most tests you’re hunting for significance.</p>
+<p>And think about why it matters. If your residuals still have autocorrelation, there’s structure in the data that your model hasn’t captured. Today’s error tells you something about tomorrow’s error. That means your forecast is leaving information on the table, and your prediction intervals are too narrow, because they assume the errors are independent.</p>
+<p>So a model can have a great AIC and still fail the Ljung-Box test. AIC compares models to each other. Ljung-Box asks whether <em>this</em> model is adequate on its own terms. They’re different questions, and you want both of them answered.</p>
+<p>For monthly retail data with a trend and a December season, a SARIMA with order one, one, one and seasonal order zero, one, one, at a period of twelve, is a strong starting point. Notice the seasonal part: one seasonal difference and one seasonal MA term, the same zero, one, one you just read off the daily chart. It’s not there because it’s optimal. It’s there because it’s a good default to beat before you try anything more elaborate.</p>
 </section>
 </section>
 <section id="var-models" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="var-models"><span class="header-section-number">2.4</span> VAR Models</h2>
 <p>When two series influence each other, model them together symmetrically.</p>
-<p>Part three. VAR — when two series influence each other, model them together.</p>
+<p>Part three is VAR. When two series influence each other, you model them together.</p>
 <section id="why-use-multiple-series" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="why-use-multiple-series"><span class="header-section-number">2.4.1</span> Why Use Multiple Series?</h3>
-<p>Every model so far — ETS, ARIMA — uses only <span class="math inline">\(y_t\)</span>’s own history. But business variables are linked: consumer sentiment today moves retail spending next month, interest rates move housing starts within two quarters, advertising spend moves sales over the following weeks.</p>
-<p>The principle underneath all of it: <strong>if <span class="math inline">\(x_t\)</span> carries information about <span class="math inline">\(y_{t+h}\)</span> that is not already in <span class="math inline">\(y_t\)</span>’s own history, including <span class="math inline">\(x_t\)</span> reduces forecast error.</strong> <strong>Granger causality</strong> <span class="citation" data-cites="Granger1969">[@Granger1969]</span> is the formal test of exactly that claim, and we get to it in two slides.</p>
-<p>That leaves a modeling choice, and it turns on whether the influence runs one way or both:</p>
+<p>Every model so far — ETS, ARIMA — uses only <span class="math inline">\(y_t\)</span>’s own history. But business variables are linked: consumer sentiment today moves retail spending next month, and advertising moves sales over the following weeks.</p>
+<div class="keybox">
+<p>If <span class="math inline">\(x_t\)</span> carries information about <span class="math inline">\(y_{t+h}\)</span> that is not already in <span class="math inline">\(y_t\)</span>’s own history, including <span class="math inline">\(x_t\)</span> reduces forecast error.</p>
+</div>
+<p><strong>Granger causality</strong> <span class="citation" data-cites="Granger1969">[@Granger1969]</span> is the formal test of exactly that claim. It comes right after the VAR.</p>
+<p>Everything so far, all of Lecture 1 and everything today, uses only the series’ own history. We’ve been predicting y from past y.</p>
+<p>But business variables are linked, and often the link runs forward in time. Consumer sentiment today moves retail spending next month. Interest rates today move housing starts within two quarters. Advertising spend this week moves sales over the following few weeks.</p>
+<p>The principle underneath all of it is in the box: <strong>if x today carries information about y h periods ahead that isn’t already in y’s own history, then including x reduces forecast error.</strong></p>
+<p>Notice the qualifier, “not already in y’s own history.” It’s doing real work. If x is just a lagged reflection of y, it adds nothing. It has to bring genuinely new information.</p>
+<p>Granger causality is the formal test of exactly that claim, and we’ll get to it right after the VAR.</p>
+</section>
+<section id="var-or-arimax-which-way-does-influence-run" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="var-or-arimax-which-way-does-influence-run"><span class="header-section-number">2.4.2</span> VAR or ARIMAX: Which Way Does Influence Run?</h3>
+<p>The modeling choice turns on whether the influence runs one way or both:</p>
 <div class="columns">
 <div class="column" style="width:48%;">
 <p><strong>VAR — symmetric</strong></p>
@@ -555,6 +604,7 @@ window.Quarto = {
 <li>Every variable predicts every other</li>
 <li>Use when influence runs both ways</li>
 <li>No variable is privileged</li>
+<li>Example: retail sales and unemployment (the lab)</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <p><strong>ARIMAX — one direction</strong></p>
@@ -562,121 +612,130 @@ window.Quarto = {
 <li><span class="math inline">\(x_t\)</span> drives <span class="math inline">\(y_t\)</span>, not the reverse</li>
 <li>Use when the causal story is clear</li>
 <li>Needs a forecast of <span class="math inline">\(x_t\)</span> itself</li>
+<li>Example: advertising → sales</li>
 </ul>
 </div>
 </div>
-<p>Everything so far — all of Lecture 1, everything today — uses only the series’ own history. <span class="math inline">\(y\)</span> predicted from past <span class="math inline">\(y\)</span>.</p>
-<p>But business variables are linked, and often the link runs forward in time. Consumer sentiment today moves retail spending next month. Interest rates today move housing starts within two quarters. Advertising spend this week moves sales over the following few.</p>
-<p>The principle underneath all of it is this: <strong>if <span class="math inline">\(x_t\)</span> carries information about <span class="math inline">\(y_{t+h}\)</span> that is not already in <span class="math inline">\(y_t\)</span>’s own history, then including <span class="math inline">\(x_t\)</span> reduces forecast error.</strong></p>
-<p>Note the qualifier — “not already in <span class="math inline">\(y\)</span>’s own history.” That’s doing real work. If <span class="math inline">\(x\)</span> is just a lagged reflection of <span class="math inline">\(y\)</span>, it adds nothing. It has to bring genuinely new information.</p>
-<p>Granger causality is the formal test of exactly that claim, and we get to it in two slides. That leaves you a modeling choice, and it turns on whether influence runs one way or both.</p>
-<p><strong>VAR</strong> treats everything symmetrically. Every variable predicts every other variable. No variable is privileged. Use it when the influence genuinely runs in both directions.</p>
-<p><strong>ARIMAX</strong> is one-directional. <span class="math inline">\(x\)</span> drives <span class="math inline">\(y\)</span>, and not the reverse. Use it when the causal story is clear — but note the third bullet, because it’s the catch we’ll come back to: ARIMAX needs a forecast of <span class="math inline">\(x\)</span> itself.</p>
+<p>That leaves you with a modeling choice, and it turns on whether the influence runs one way or both ways.</p>
+<p>A VAR treats everything <strong>symmetrically</strong>. Every variable predicts every other variable, and no variable is privileged. Use it when the influence genuinely runs in both directions.</p>
+<p>An ARIMAX model runs in one direction. Here x drives y, and not the reverse. Use it when the causal story is clear. But notice the third point in that column, because it’s the catch we’ll come back to: ARIMAX needs a forecast of x itself.</p>
+<p>The last line of each column gives the example you’ll meet. Retail sales and unemployment plausibly move each other, so that’s a VAR question, and it’s the one you test in the lab. Advertising drives sales and not the other way around, so that’s ARIMAX.</p>
 </section>
-<section id="the-varp-model" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="the-varp-model"><span class="header-section-number">2.4.2</span> The VAR(<span class="math inline">\(p\)</span>) Model</h3>
-<p>For two stationary series <span class="math inline">\(y_{1t}\)</span> and <span class="math inline">\(y_{2t}\)</span>, each equation regresses on the lags of <em>both</em>:</p>
+<section id="the-varp-model" class="level3" data-number="2.4.3">
+<h3 data-number="2.4.3" class="anchored" data-anchor-id="the-varp-model"><span class="header-section-number">2.4.3</span> The VAR(<span class="math inline">\(p\)</span>) Model</h3>
+<p>For two stationary series and <span class="math inline">\(p = 1\)</span>, each equation regresses on the lags of <em>both</em>:</p>
 <p><span class="math display">\[\begin{cases} y_{1t} = c_1 + a_{11}\,y_{1,t-1} + a_{12}\,y_{2,t-1} + \varepsilon_{1t}\\ y_{2t} = c_2 + a_{21}\,y_{1,t-1} + a_{22}\,y_{2,t-1} + \varepsilon_{2t} \end{cases}\]</span></p>
-<p>The cross terms are where the value is: <span class="math inline">\(a_{12}\)</span> is how much <span class="math inline">\(y_{2,t-1}\)</span> predicts <span class="math inline">\(y_{1t}\)</span>, which is precisely what a univariate AR throws away. If <span class="math inline">\(a_{12} = a_{21} = 0\)</span>, the system collapses back into two separate AR models and you have learned that too. Each equation is estimated by OLS; the order <span class="math inline">\(p\)</span> is chosen by BIC.</p>
+<p>The cross terms carry the value: <span class="math inline">\(a_{12}\)</span> is how much <span class="math inline">\(y_{2,t-1}\)</span> predicts <span class="math inline">\(y_{1t}\)</span>, what a univariate AR throws away. If <span class="math inline">\(a_{12} = a_{21} = 0\)</span>, it is two separate ARs.</p>
 <div class="warningbox">
-<p><strong>Parameter explosion.</strong> A VAR(<span class="math inline">\(p\)</span>) with <span class="math inline">\(k\)</span> variables has <span class="math inline">\(k^2 p\)</span> coefficients. At <span class="math inline">\(k=5\)</span> and <span class="math inline">\(p=4\)</span> that is <strong>100 coefficients</strong> — typically more than a monthly business series has observations. Keep <span class="math inline">\(k \leq 4\)</span> unless you are using a LASSO-VAR.</p>
+<p><strong>Parameter explosion.</strong> <span class="math inline">\(k\)</span> variables and <span class="math inline">\(p\)</span> lags make <span class="math inline">\(k^2 p\)</span> coefficients: at <span class="math inline">\(k=5\)</span>, <span class="math inline">\(p=4\)</span>, <strong>100</strong>: 21 per equation, from about 116 months in ten years. Keep <span class="math inline">\(k \leq 4\)</span>, or use a LASSO-VAR.</p>
 </div>
-<p><span class="neutral smaller"><strong>Python:</strong> <code>statsmodels.tsa.api.VAR</code>; <code>var.fit(maxlags=p, ic='bic')</code> selects the order.</span></p>
-<p>Here’s the structure for two series. Two equations, and each one regresses on the lags of <em>both</em> variables.</p>
-<p>Look at where the value is: the <strong>cross terms</strong>. <span class="math inline">\(a_{12}\)</span> is how much <span class="math inline">\(y_2\)</span> yesterday predicts <span class="math inline">\(y_1\)</span> today. That coefficient is precisely what a univariate AR throws away — it has no place to put it.</p>
-<p>And here’s the elegant part. If <span class="math inline">\(a_{12}\)</span> and <span class="math inline">\(a_{21}\)</span> both come back at zero, the system collapses into two separate AR models. You’ve learned something: these series don’t inform each other. That’s a finding, not a failure.</p>
-<p>Each equation is estimated by ordinary least squares — it really is just regression — and the order <span class="math inline">\(p\)</span> is chosen by BIC. It’s worth knowing why this model exists, because it was a reaction to something.</p>
-<p>Christopher Sims proposed VAR in 1980, in a paper arguing that the large structural macroeconomic models of the day rested on assumptions nobody could defend. To identify those models, economists had to declare in advance which variables affected which — and Sims argued those restrictions were, in his word, incredible. Not wrong. Unbelievable.</p>
-<p>His alternative: stop pretending you know the structure. Let every variable depend on the lagged values of every variable, symmetrically, and let the data speak. He shared the Nobel Prize for it in 2011.</p>
-<p>I mention this because it frames what a VAR is <em>for</em>. It is deliberately agnostic. That’s its strength — you impose almost nothing — and it’s also why it can’t answer causal questions on its own, and why the parameter count explodes. You traded assumptions for parameters.</p>
-<p>Now the warning, and this one bites people in practice.</p>
-<p><strong>Parameter explosion.</strong> A VAR with <span class="math inline">\(k\)</span> variables and <span class="math inline">\(p\)</span> lags has <span class="math inline">\(k\)</span>-squared times <span class="math inline">\(p\)</span> coefficients. It’s quadratic in the number of variables.</p>
-<p>Five variables, four lags: one hundred coefficients.</p>
-<p>Sit with that number. A monthly business series over ten years gives you a hundred and twenty observations. You’d be estimating a hundred parameters from a hundred and twenty data points. That model will fit your sample beautifully and forecast like a coin flip.</p>
-<p>So keep <span class="math inline">\(k\)</span> at four or fewer, unless you’re using a regularized LASSO-VAR — which is the kind of thing Lecture 6 gives you the tools for.</p>
+<p><span class="neutral smaller"><strong>Python:</strong> <code>statsmodels.tsa.api.VAR</code>; <code>var.fit(maxlags=p, ic='bic')</code> picks <span class="math inline">\(p\)</span> by BIC.</span></p>
+<p>Here’s the structure for two series, written out for one lag, so p equals one. There are two equations, and each one regresses on the lags of <em>both</em> variables. More lags just add more of the same terms.</p>
+<p>Look at where the value is, in the <strong>cross terms</strong>. The coefficient a-one-two is how much y-two last period predicts y-one this period. That coefficient is precisely what a univariate AR throws away, because it has no place to put it.</p>
+<p>And here’s the elegant part. If a-one-two and a-two-one both come back at zero, the system collapses into two separate AR models. Then you’ve learned something: these series don’t inform each other. That’s a finding, not a failure.</p>
+<p>Each equation is estimated by ordinary least squares, so it really is just regression, and the statsmodels fit chooses the order p by BIC. It’s worth knowing why this model exists, because it was a reaction to something.</p>
+<p>Christopher Sims proposed the VAR in nineteen eighty, in a paper arguing that the large structural macroeconomic models of the day rested on assumptions nobody could defend. To identify those models, economists had to declare in advance which variables affected which, and Sims argued those restrictions were, in his word, incredible. He didn’t mean wrong. He meant unbelievable.</p>
+<p>His alternative was to stop pretending you know the structure. Let every variable depend on the lagged values of every variable, symmetrically, and let the data speak. He shared the Nobel Prize for it in twenty eleven.</p>
+<p>I mention this because it frames what a VAR is <em>for</em>. It’s deliberately agnostic. That’s its strength, because you impose almost nothing, and it’s also why it can’t answer causal questions on its own, and why the parameter count explodes. You’ve traded assumptions for parameters.</p>
+<p>That brings us to the warning, and this one bites people in practice. It’s called <strong>parameter explosion</strong>. A VAR with k variables and p lags has k-squared times p coefficients, so the count is quadratic in the number of variables. With five variables and four lags, that’s one hundred coefficients.</p>
+<p>Sit with that number, one equation at a time. A monthly business series over ten years gives you one hundred twenty observations per variable, or one hundred sixteen once four are spent on the lags. Each equation fits twenty slopes plus an intercept. That’s twenty-one coefficients from one hundred sixteen rows, or one coefficient for every five or six observations, in every equation. Add a sixth variable and it’s twenty-five per equation. That model will fit your sample beautifully and forecast far worse than it fits.</p>
+<p>So keep k at four or fewer, unless you’re using a regularized LASSO-VAR, which is the kind of thing Lecture 6, on regularization, gives you the tools for.</p>
 </section>
-<section id="granger-causality-test" class="level3" data-number="2.4.3">
-<h3 data-number="2.4.3" class="anchored" data-anchor-id="granger-causality-test"><span class="header-section-number">2.4.3</span> Granger Causality Test</h3>
+<section id="granger-causality-test" class="level3" data-number="2.4.4">
+<h3 data-number="2.4.4" class="anchored" data-anchor-id="granger-causality-test"><span class="header-section-number">2.4.4</span> Granger Causality Test</h3>
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>Granger Causality</p>
 </div>
 <p><span class="math inline">\(x_t\)</span> <strong>Granger-causes</strong> <span class="math inline">\(y_t\)</span> if past values of <span class="math inline">\(x_t\)</span> help predict <span class="math inline">\(y_t\)</span> <em>beyond what <span class="math inline">\(y_t\)</span>’s own past already explains</em>.</p>
 </div>
-<p><strong>The test:</strong> fit the <span class="math inline">\(y\)</span>-equation with and without the <span class="math inline">\(x\)</span>-lags, then run an <span class="math inline">\(F\)</span>-test of <span class="math inline">\(H_0\)</span>: all <span class="math inline">\(x\)</span>-lag coefficients are zero. Rejecting means <span class="math inline">\(x_t\)</span> Granger-causes <span class="math inline">\(y_t\)</span>.</p>
-<p><strong>A concrete question.</strong> Does unemployment (<code>UNRATE</code>) Granger-cause retail sales (<code>RSXFS</code>)? <strong>We run exactly this in the lab</strong> — and the answer is instructive: it fires <em>both</em> ways, and which direction looks stronger depends on whether COVID is in the sample.</p>
-<p><strong>Granger causality is not structural causality.</strong> It tests <em>predictive content</em>, not whether <span class="math inline">\(x\)</span> mechanically brings <span class="math inline">\(y\)</span> about — a rooster reliably predicts sunrise. Report it as “predictive of,” never “causes.”</p>
-<p><span class="neutral smaller">Impulse response functions trace how a shock propagates through the system over time.</span></p>
-<p>The formal definition: <span class="math inline">\(x\)</span> <strong>Granger-causes</strong> <span class="math inline">\(y\)</span> if past values of <span class="math inline">\(x\)</span> help predict <span class="math inline">\(y\)</span> beyond what <span class="math inline">\(y\)</span>’s own past already explains.</p>
-<p>That final clause is the whole test. Not “does <span class="math inline">\(x\)</span> predict <span class="math inline">\(y\)</span>” — but “does <span class="math inline">\(x\)</span> add anything once we’ve already used <span class="math inline">\(y\)</span>’s own history?”</p>
-<p>The procedure is a straightforward F-test. Fit the <span class="math inline">\(y\)</span>-equation with the <span class="math inline">\(x\)</span>-lags and without them. Test whether all the <span class="math inline">\(x\)</span>-lag coefficients are jointly zero. Reject, and <span class="math inline">\(x\)</span> Granger-causes <span class="math inline">\(y\)</span>.</p>
-<p>Here’s a concrete question we run in the lab: does unemployment Granger-cause retail sales? The null is that every unemployment lag is zero in the retail equation. And notice we’re using macroeconomic series here rather than store sales. That’s deliberate.</p>
-<p>Two Walmart stores in the same state absolutely <em>do</em> move together — you’ll find a significant Granger test between them in the homework. The problem is that finding tells you almost nothing, because both stores are responding to the same regional promotions and the same weather. The test fires, and you still cannot say which one drives the other.</p>
-<p>Now, I ran the unemployment question before writing this slide, and I want to tell you what came back, because it is better than the tidy answer I expected.</p>
-<p>On the full sample, 1992 to today, the test is significant — and unemployment looks like the stronger driver. Exactly the story everyone expects. People lose jobs, people stop spending.</p>
-<p>Then drop the COVID window and rerun. The intuitive direction weakens sharply. Restrict to before 2020 and it <strong>disappears entirely</strong> — not significant at any lag. Meanwhile the <em>reverse</em> direction — retail sales predicting unemployment — is rock solid in every single sample.</p>
-<p>Sit with that, because there are two lessons in it and both are worth more than the tidy answer would have been.</p>
-<p>The first is economic, and it’s obvious in hindsight: retail sales are a coincident-to-leading indicator, and unemployment is a lagging one. Spending falls first. Layoffs follow. The data was telling us the sequence, and my intuition had it backwards.</p>
-<p>The second is methodological, and it’s the one I want you to carry into your own work. On the full sample you would have reported a strong, intuitive, publishable finding. It was being driven by one enormous shared shock. One episode, in a thirty-four-year sample, flipping the headline result. You’ll do all three windows yourself in the lab.</p>
-<p>Now the caveat, and I want you to take it seriously because it is the single most abused result in applied forecasting. <strong>Granger causality is not structural causality.</strong> It tests <em>predictive content</em>. It does not establish that <span class="math inline">\(x\)</span> mechanically brings <span class="math inline">\(y\)</span> about. A rooster reliably predicts sunrise. The rooster Granger-causes the sunrise. The rooster does not cause the sunrise.</p>
-<p>So report it as “predictive of.” Never “causes.” Say it the careful way and you will never have to walk a claim back in front of a room of executives.</p>
-<p>One more thing before we leave ARIMA and VAR, and it’s something these models give you that we’ve barely mentioned: <strong>prediction intervals</strong>.</p>
-<p>Everything we’ve produced so far is a point forecast — a single number. But every one of these models also produces a distribution, and <code>statsmodels</code> will hand you an eighty or ninety-five percent interval alongside the point.</p>
-<p>Use them. A forecast of forty thousand units means one thing if the interval is thirty-nine to forty-one, and something completely different if it’s twenty-five to fifty-five. Same point forecast. Entirely different inventory decision.</p>
-<p>And notice how the intervals behave as the horizon grows: they <strong>widen</strong>, and for a differenced series they widen without bound. That is the model being honest. It’s telling you that a random walk has no long-run level to forecast toward, so far enough out, it genuinely does not know.</p>
-<p>A point forecast hides that. An interval shows it. When we get to Bayesian methods in Week 10, we stop treating the interval as an add-on and make the whole distribution the output.</p>
+<p><strong>The test:</strong> fit the <span class="math inline">\(y\)</span>-equation with and without the <span class="math inline">\(x\)</span>-lags; an <span class="math inline">\(F\)</span>-test of <span class="math inline">\(H_0\)</span>: all <span class="math inline">\(x\)</span>-lag coefficients are zero.</p>
+<p><strong>Not structural causality.</strong> It tests predictive content: umbrella sales Granger-cause rain, because shoppers read the forecast. Say “predictive of,” never “causes.”</p>
+<p>Here’s the formal definition. x <strong>Granger-causes</strong> y if past values of x help predict y beyond what y’s own past already explains.</p>
+<p>That final clause is the whole test. The question isn’t whether x predicts y. It’s whether x adds anything once we’ve already used y’s own history.</p>
+<p>The procedure is a straightforward F-test. You fit the y equation with the x lags and without them, and you test whether all the x-lag coefficients are jointly zero. If you reject, x Granger-causes y.</p>
+<p>Now the caveat, and I want you to take it seriously, because it’s the single most abused result in applied forecasting: <strong>Granger causality is not structural causality.</strong> It tests <em>predictive content</em>. It doesn’t establish that x mechanically brings y about.</p>
+<p>Here’s an example. Umbrella sales Granger-cause rain. Shoppers read the forecast, and they buy umbrellas when it says rain, so yesterday’s umbrella sales carry information that rain’s own past doesn’t. But umbrellas don’t cause rain.</p>
+<p>So report it as “predictive of,” and never as “causes.” Say it the careful way, and you’ll never have to walk a claim back in front of a room of executives.</p>
 </section>
-<section id="arimax-exogenous-variables-with-arima-errors" class="level3" data-number="2.4.4">
-<h3 data-number="2.4.4" class="anchored" data-anchor-id="arimax-exogenous-variables-with-arima-errors"><span class="header-section-number">2.4.4</span> ARIMAX: Exogenous Variables with ARIMA Errors</h3>
-<p>When one variable clearly <em>drives</em> another rather than the relationship being symmetric, use ARIMAX.</p>
+<section id="granger-on-real-data-the-covid-window" class="level3" data-number="2.4.5">
+<h3 data-number="2.4.5" class="anchored" data-anchor-id="granger-on-real-data-the-covid-window"><span class="header-section-number">2.4.5</span> Granger on Real Data: The COVID Window</h3>
+<p><strong>Does unemployment Granger-cause retail sales?</strong> Lab 2’s monthly FRED data:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture02_ARIMA_VAR/granger_covid.svg" class="quarto-figure quarto-figure-center figure-img" height="390"></p>
+</figure>
+</div>
+<p><span class="smaller">Both directions are significant in both samples; one shock decides which looks stronger. With COVID: unemployment → retail. Without its 17 months: retail → unemployment.</span></p>
+<p>Here’s a concrete question we run in the lab: does unemployment Granger-cause retail sales? The null is that every unemployment lag is zero in the retail equation.</p>
+<p>Notice that we’re using macroeconomic series from FRED here, rather than store sales. That’s deliberate.</p>
+<p>Two Walmart stores in the same state absolutely <em>do</em> move together, and you’ll find a significant Granger test between them in the second part of Homework 1. The problem is that the finding tells you almost nothing, because both stores are responding to the same regional promotions and the same weather. The test fires, and you still can’t say which one drives the other.</p>
+<p>These are the two series the lab tests. Monthly retail sales growth is on top, and the monthly change in the unemployment rate is below, from nineteen ninety-two to today. For almost thirty years, both of them wiggle in a narrow band. Then comes the pink strip, from February twenty twenty to June twenty twenty-one. Retail growth swings sixteen times its pre-COVID standard deviation. The unemployment rate jumps by more than ten points in a single month, April twenty twenty, which is sixty-eight times its pre-COVID standard deviation.</p>
+<p>Now, I ran the test before writing this slide, and what came back is better than the tidy answer I expected. Each line is one direction. The two points on each line are the F-statistic with COVID in the sample, and with those seventeen months taken out. The dashed line is the five percent critical value, at about two point four.</p>
+<p>On the full sample, both directions are significant, and unemployment looks like the stronger driver, at eighteen point two against twelve point eight. That’s exactly the story everyone expects. People lose jobs, so people stop spending.</p>
+<p>Then drop the COVID window and rerun the test. The intuitive direction collapses to two point four two, right on the line. It’s still significant, but only just. Meanwhile retail predicting unemployment holds up, slipping only to about ten. So the lines cross. Both directions are significant in both samples, and what the one shock decides is which of them looks stronger. In the lab, when you restrict the sample to the years before twenty twenty, you’ll see where that decline ends up.</p>
+<p>Sit with that, because there are two lessons in it, and both are worth more than the tidy answer would have been.</p>
+<p>The first lesson is economic, and it’s obvious in hindsight. Retail sales are a coincident-to-leading indicator, and unemployment is a lagging one. Spending falls first, and layoffs follow. That’s a story consistent with the data, and notice that I’m still saying <em>predicts</em>, not <em>causes</em>. The test tells us about sequence, not mechanism.</p>
+<p>The second lesson is methodological, and it’s the one I want you to carry into your own work. On the full sample, you would have reported a strong, intuitive, publishable finding, and it was being driven by one enormous shared shock. One episode, seventeen months in a thirty-four-year sample, was enough to flip the headline result. You’ll run all three windows yourself in the lab.</p>
+<p>Before we leave ARIMA and VAR, there’s one more thing these models give you that we’ve barely mentioned, and that’s <strong>prediction intervals</strong>.</p>
+<p>Everything we’ve produced so far is a point forecast, a single number. But every one of these models also produces a distribution, and <code>statsmodels</code> will hand you an eighty or ninety-five percent interval alongside the point.</p>
+<p>Use them. A forecast of forty thousand units means one thing if the interval runs from thirty-nine to forty-one thousand, and something completely different if it runs from twenty-five to fifty-five thousand. It’s the same point forecast, with an entirely different inventory decision.</p>
+<p>And notice how the intervals behave as the horizon grows. They <strong>widen</strong>, and for a differenced series they widen without bound. That’s the model being honest. It’s telling you that a random walk has no long-run level to forecast toward, so far enough out, it genuinely doesn’t know.</p>
+<p>A point forecast hides that, and an interval shows it. When we get to Bayesian methods in Lecture 10, which is Week 11, we’ll stop treating the interval as an add-on and make the whole distribution the output.</p>
+</section>
+<section id="arimax-exogenous-variables-with-arima-errors" class="level3" data-number="2.4.6">
+<h3 data-number="2.4.6" class="anchored" data-anchor-id="arimax-exogenous-variables-with-arima-errors"><span class="header-section-number">2.4.6</span> ARIMAX: Exogenous Variables with ARIMA Errors</h3>
+<p>When one variable clearly <em>drives</em> another, use ARIMAX.</p>
 <div class="definitionbox">
 <div class="definitionbox-title">
 <p>ARIMAX Model</p>
 </div>
 <p><span class="math display">\[y_t = \mathbf{x}_t'\boldsymbol{\beta} + \eta_t, \qquad \eta_t \sim \mathrm{ARIMA}(p,d,q)\]</span></p>
-<p><span class="math inline">\(\mathbf{x}_t\)</span> are exogenous regressors; <span class="math inline">\(\eta_t\)</span> absorbs whatever autocorrelation is left in the residuals.</p>
+<p><span class="math inline">\(\mathbf{x}_t\)</span> are exogenous regressors; <span class="math inline">\(\eta_t\)</span> absorbs the autocorrelation left in the residuals.</p>
 </div>
-<p><strong>Use it when</strong> the causal direction is clear (advertising → sales), you already have <span class="math inline">\(x_t\)</span> or can forecast it, and adding <span class="math inline">\(x_t\)</span> actually reduces cross-validated forecast error — check that last one rather than assuming it.</p>
-<p><strong>The catch that surprises people:</strong> to forecast <span class="math inline">\(y_{t+h}\)</span> you need <span class="math inline">\(x_{t+h}\)</span> — a forecast of your own predictor. If that is unavailable, ARIMAX buys you nothing at forecast time and you should use a VAR instead, which generates its own.</p>
+<p><strong>Use it when</strong> the direction is clear (advertising → sales), you have <span class="math inline">\(x_t\)</span> or can forecast it, and adding it cuts cross-validated error. Check that last one.</p>
+<p><strong>The catch:</strong> forecasting <span class="math inline">\(y_{t+h}\)</span> needs <span class="math inline">\(x_{t+h}\)</span>, a forecast of your own predictor. Without one, use a VAR, which forecasts every series it contains.</p>
 <p><span class="neutral smaller"><strong>Python:</strong> <code>SARIMAX(y, exog=X, order=(p,d,q)).fit()</code></span></p>
-<p>Last model today. When one variable clearly <em>drives</em> another rather than the relationship being symmetric, use ARIMAX.</p>
-<p>The structure: regress <span class="math inline">\(y\)</span> on your exogenous predictors in the usual way, and then let the <em>errors</em> follow an ARIMA process. That second part is what makes it more than ordinary regression. Regression on time series data almost always leaves autocorrelated residuals, and ARIMAX gives that autocorrelation somewhere legitimate to live instead of quietly breaking your standard errors.</p>
-<p>Use it when three things hold. The causal direction is clear — advertising drives sales, not the other way. You already have <span class="math inline">\(x\)</span>, or can forecast it. And adding <span class="math inline">\(x\)</span> actually reduces cross-validated forecast error — check that, rather than assuming it. Adding a predictor does not automatically help. And now the catch that surprises people.</p>
-<p>To forecast <span class="math inline">\(y\)</span> at time <span class="math inline">\(t+h\)</span>, you need <span class="math inline">\(x\)</span> at time <span class="math inline">\(t+h\)</span>. A forecast of your own predictor.</p>
-<p>Think about what that means operationally. You build a beautiful model of sales driven by unemployment. It fits wonderfully. Then someone asks for next quarter’s sales — and you realize you first need next quarter’s unemployment, which is its own forecasting problem, with its own error, which now propagates into yours.</p>
-<p>If you can’t forecast <span class="math inline">\(x\)</span>, ARIMAX buys you nothing at forecast time. Use a VAR instead, because a VAR generates forecasts for all its variables simultaneously. It solves the problem by construction.</p>
+<p>Here’s the last model for today. When one variable clearly <em>drives</em> another, rather than the two influencing each other symmetrically, use ARIMAX.</p>
+<p>The structure works like this. You regress y on your exogenous predictors in the usual way, and then you let the <em>errors</em> follow an ARIMA process. That second part is what makes it more than ordinary regression. Regression on time-series data almost always leaves autocorrelated residuals, and ARIMAX gives that autocorrelation somewhere legitimate to live, instead of letting it quietly break your standard errors.</p>
+<p>Use it when three things hold. The causal direction is clear, the way advertising drives sales and not the other way around. You already have x, or you can forecast it. And adding x actually reduces cross-validated forecast error. Check that last one rather than assuming it, because adding a predictor doesn’t automatically help. In code, it’s the same <code>SARIMAX</code> class from earlier, with your predictors passed in as <code>exog</code>.</p>
+<p>Now for the catch that surprises people.</p>
+<p>To forecast y at time t plus h, you need x at time t plus h. In other words, you need a forecast of your own predictor.</p>
+<p>Think about what that means operationally. You build a beautiful model of sales driven by unemployment, and it fits wonderfully. Then someone asks for next quarter’s sales, and you realize you first need next quarter’s unemployment. That’s its own forecasting problem, with its own error, and that error now propagates into yours.</p>
+<p>If you can’t forecast x, ARIMAX buys you nothing at forecast time. Use a VAR instead, because a VAR generates forecasts for all of its variables at once. It solves the problem by construction.</p>
 </section>
 </section>
 <section id="key-takeaways-and-roadmap" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="key-takeaways-and-roadmap"><span class="header-section-number">2.5</span> Key Takeaways and Roadmap</h2>
-<p>Stationarity, ARIMA, VAR, and ARIMAX form the classical time series toolkit.</p>
-<p>Let’s pull it together.</p>
-<section id="key-takeaways" class="level3" data-number="2.5.1">
-<h3 data-number="2.5.1" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">2.5.1</span> Key Takeaways</h3>
+<p>Stationarity, ARIMA, VAR, and ARIMAX form the classical time-series toolkit.</p>
+<p>Let’s pull it together. Stationarity, ARIMA, VAR and ARIMAX make up the classical time-series toolkit.</p>
+<section id="lecture-2-key-takeaways" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="lecture-2-key-takeaways"><span class="header-section-number">2.5.1</span> Lecture 2: Key Takeaways</h3>
 <div class="keybox">
 <ol type="1">
-<li><p><strong>Stationarity</strong> is required before fitting time series models. Test with ADF (<span class="math inline">\(H_0\)</span>: unit root) and KPSS (<span class="math inline">\(H_0\)</span>: stationary). First-differencing removes a stochastic trend.</p></li>
-<li><p><strong>ACF</strong> identifies MA order; <strong>PACF</strong> identifies AR order. Always inspect after differencing.</p></li>
-<li><p><strong>ARIMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(d\)</span>,<span class="math inline">\(q\)</span>)</strong> combines differencing with AR/MA. SARIMA adds seasonal polynomials. Use <code>auto_arima</code> for automatic selection.</p></li>
-<li><p><strong>VAR</strong> models all variables symmetrically and captures cross-variable dynamics. Keep <span class="math inline">\(k \leq 4\)</span>. Use <strong>Granger causality</strong> to test predictive content.</p></li>
-<li><p><strong>ARIMAX</strong> adds exogenous predictors to ARIMA. Use when causal direction is clear and <span class="math inline">\(x_t\)</span> is forecastable.</p></li>
+<li><p><strong>Stationarity first:</strong> test with ADF and KPSS (opposite nulls); difference away a unit root.</p></li>
+<li><p><strong>ACF</strong> gives the MA order, <strong>PACF</strong> the AR order — read after differencing.</p></li>
+<li><p><strong>ARIMA(<span class="math inline">\(p\)</span>,<span class="math inline">\(d\)</span>,<span class="math inline">\(q\)</span>)</strong> is an ARMA on the differenced series; SARIMA adds seasonal terms; <code>auto_arima</code> searches.</p></li>
+<li><p><strong>VAR</strong> treats series symmetrically; keep <span class="math inline">\(k \leq 4\)</span>. <strong>Granger</strong> tests predictive content, not causation.</p></li>
+<li><p><strong>ARIMAX</strong> adds exogenous predictors, if you can forecast them.</p></li>
 </ol>
 </div>
 <p><em>Next: Generalized Additive Models (GAMs) — flexible, interpretable nonlinear forecasting with Prophet and pyGAM.</em></p>
-<p>Five things.</p>
-<p><strong>One.</strong> Stationarity is required before fitting anything today. Test with ADF and KPSS — opposite nulls, so run both. First-differencing removes a stochastic trend. <strong>Two.</strong> ACF identifies MA order, PACF identifies AR order. Always inspect <em>after</em> differencing, never before.</p>
-<p><strong>Three.</strong> ARIMA combines differencing with AR and MA components, and it contains the naive forecast and simple exponential smoothing as special cases. SARIMA adds seasonal polynomials. Use <code>auto_arima</code>, but keep your eyes open.</p>
-<p><strong>Four.</strong> VAR models all variables symmetrically and captures the cross-dynamics a univariate model discards. Keep <span class="math inline">\(k\)</span> at four or fewer. Granger causality tests predictive content — and predictive content only.</p>
-<p><strong>Five.</strong> ARIMAX adds exogenous predictors. Use it when the causal direction is clear and <span class="math inline">\(x\)</span> is genuinely forecastable.</p>
-<p>If you take one thing: <strong>stationarity first.</strong> Almost every ARIMA mistake I see traces back to someone reading an ACF they should never have looked at.</p>
+<p>There are five things to take away from today.</p>
+<p>The first is that stationarity comes before you fit anything. Test with ADF and KPSS, which have opposite nulls, so run both. And if there’s a unit root, difference it away, because first-differencing removes a stochastic trend.</p>
+<p>The second is that the ACF identifies the MA order, and the PACF identifies the AR order. Always inspect them <em>after</em> differencing, never before.</p>
+<p>The third is that ARIMA combines differencing with AR and MA components, and it contains the naive forecast and simple exponential smoothing as special cases. SARIMA adds seasonal polynomials. Use <code>auto_arima</code> to search, but keep your eyes open.</p>
+<p>The fourth is that a VAR models all of its variables symmetrically, and captures the cross-dynamics that a univariate model discards. Keep k at four or fewer. And Granger causality tests predictive content, and predictive content only.</p>
+<p>The last one is that ARIMAX adds exogenous predictors. Use it when the causal direction is clear and x is genuinely forecastable.</p>
+<p>If you take only one thing away, make it <strong>stationarity first.</strong> Almost every ARIMA mistake I see traces back to someone reading an ACF they should never have looked at.</p>
 </section>
 <section id="references" class="level3" data-number="2.5.2">
 <h3 data-number="2.5.2" class="anchored" data-anchor-id="references"><span class="header-section-number">2.5.2</span> References</h3>
 <div id="refs" role="list" style="display: none">
 
 </div>
-<p>Readings are in the syllabus — Chapter 9 for ARIMA, Chapter 10 for dynamic regression, and section 12.3 for VAR. Either edition works; the chapter numbers are the same.</p>
-<p>Next week: Generalized Additive Models. We keep the interpretability we’ve had so far, but give up the assumption that effects have to be straight lines. See you then.</p>
+<p>The readings are in the syllabus: Chapter 9 for ARIMA, sections of Chapter 10 for dynamic regression, and section twelve point three for VAR. Either edition of the textbook works, because the chapter numbers are the same.</p>
+<p>Next week, in Lecture 3, we turn to generalized additive models, and we’ll fit them with Prophet and pyGAM. We keep the interpretability we’ve had so far, but we give up the assumption that effects have to be straight lines. See you then.</p>
 </section>
 </section>
 <section id="timing-guide" class="level2" data-number="2.6">
@@ -692,27 +751,27 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Opening &amp; stationarity</td>
-<td>1–8</td>
-<td style="text-align: right;">~14 min</td>
+<td>1–10</td>
+<td style="text-align: right;">~17 min</td>
 </tr>
 <tr class="even">
 <td>ARIMA &amp; SARIMA</td>
-<td>9–11</td>
-<td style="text-align: right;">~6 min</td>
+<td>11–14</td>
+<td style="text-align: right;">~8 min</td>
 </tr>
 <tr class="odd">
 <td>VAR, Granger, ARIMAX</td>
-<td>12–16</td>
-<td style="text-align: right;">~15 min</td>
+<td>15–21</td>
+<td style="text-align: right;">~16 min</td>
 </tr>
 <tr class="even">
 <td>Close</td>
-<td>17–19</td>
+<td>22–24</td>
 <td style="text-align: right;">~3 min</td>
 </tr>
 </tbody>
 </table>
-<p>If you need to compress, slide 9’s four-step workflow survives trimming. Do <strong>not</strong> compress slides 5, 6, or 13 — the differencing rule, the “difference before you read the ACF” rule, and the Granger caveat are the three things students most reliably get wrong.</p>
+<p>If you need to compress, slide 14’s four-step workflow survives trimming. Do <strong>not</strong> compress slides 5, 10, 19, or 20 — the differencing rule, the “difference before you read the ACF” rule, and the Granger caveat are the three things students most reliably get wrong.</p>
 
 
 </section>
