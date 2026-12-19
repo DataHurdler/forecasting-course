@@ -30,7 +30,8 @@ book:
         - chapters/HW01_Part1_ETS.qmd
         - chapters/HW01_Part2_ARIMA_VAR.qmd
         - chapters/HW02_GAMs.qmd
-        - chapters/HW03_Trees_RF.qmd
+        - chapters/HW03_Part1_Trees.qmd
+        - chapters/HW03_Part2_Forests.qmd
         - chapters/HW04_XGBoost_Regularization.qmd
         - chapters/HW05_Part1_FFN_CNN.qmd
         - chapters/HW05_Part2_Sequence.qmd
