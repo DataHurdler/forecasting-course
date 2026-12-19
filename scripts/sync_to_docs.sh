@@ -155,7 +155,7 @@ sync_figures() {
 
 case "$TARGET" in
   all)      sync_slides; sync_labs; sync_homework; sync_documents; sync_books; sync_figures ;;
-  books)    sync_books ;;
+  books)    sync_books; sync_figures ;;   # the book's figures load from docs/Figures
   slides)   sync_slides; sync_figures ;;
   labs)     sync_labs ;;
   homework) sync_homework ;;

@@ -184,6 +184,10 @@ def parse_mirror(path: pathlib.Path):
         # Drop the slide-separating horizontal rules; they are RevealJS pagination,
         # not content, and in running prose they read as section breaks.
         body = "\n".join(l for l in b if not re.match(r'^\s*---\s*$', l)).strip()
+        # The mirror sits one level below the repo root (Quarto/), a chapter two
+        # (book/chapters/), so a figure path copied verbatim points at book/Figures,
+        # which does not exist. One more ../ reaches the published docs/Figures.
+        body = body.replace("](../Figures/", "](../../Figures/").replace('src="../Figures/', 'src="../../Figures/')
         cleaned.append((lv, t, body))
     return cleaned
 
