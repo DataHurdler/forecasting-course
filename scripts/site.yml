@@ -349,3 +349,5 @@ unlinked:
     why: linked from the prose of the "course as a book" section, not from a data table
   - path: workbook/index.html
     why: linked from the prose of the workbook section, not from a data table
+  - path: archive/2026fall/index.html
+    why: the frozen Fall 2026 copy (scripts/archive_term.py); its own index links everything in it

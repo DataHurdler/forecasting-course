@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Regularization &amp; Model Selection – Business Forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/Lecture07_NeuralNets.html" rel="next">
+<link href="../chapters/Lecture05_TreeEnsembles.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1b08d31956f1824f457e0b6984faaea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Lecture06_Regularization.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Business Forecasting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture01_ETS_Eval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction, Exponential Smoothing &amp; Forecast Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture02_ARIMA_VAR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ARIMA, VAR &amp; Multivariate Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture03_GAMs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture04_DecisionTrees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Decision Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture05_TreeEnsembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Tree Ensembles: Random Forests &amp; Boosted Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture06_Regularization.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture07_NeuralNets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture08_CNNs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CNN Architectures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part1_RNN_LSTM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNNs and LSTMs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Hierarchical Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#lecture-outline" id="toc-lecture-outline" class="nav-link active" data-scroll-target="#lecture-outline"><span class="header-section-number">6.1</span> Lecture Outline</a></li>
+  <li><a href="#the-problem-too-many-predictors" id="toc-the-problem-too-many-predictors" class="nav-link" data-scroll-target="#the-problem-too-many-predictors"><span class="header-section-number">6.2</span> The Problem: Too Many Predictors</a>
+  <ul class="collapse">
+  <li><a href="#why-regularize" id="toc-why-regularize" class="nav-link" data-scroll-target="#why-regularize"><span class="header-section-number">6.2.1</span> Why Regularize?</a></li>
+  <li><a href="#regularization-fit-plus-a-penalty" id="toc-regularization-fit-plus-a-penalty" class="nav-link" data-scroll-target="#regularization-fit-plus-a-penalty"><span class="header-section-number">6.2.2</span> Regularization: Fit Plus a Penalty</a></li>
+  <li><a href="#subset-selection-the-classical-answer" id="toc-subset-selection-the-classical-answer" class="nav-link" data-scroll-target="#subset-selection-the-classical-answer"><span class="header-section-number">6.2.3</span> Subset Selection: The Classical Answer</a></li>
+  </ul></li>
+  <li><a href="#shrinkage-methods" id="toc-shrinkage-methods" class="nav-link" data-scroll-target="#shrinkage-methods"><span class="header-section-number">6.3</span> Shrinkage Methods</a>
+  <ul class="collapse">
+  <li><a href="#ridge-regression-ell_2" id="toc-ridge-regression-ell_2" class="nav-link" data-scroll-target="#ridge-regression-ell_2"><span class="header-section-number">6.3.1</span> Ridge Regression (<span class="math inline">\(\ell_2\)</span>)</a></li>
+  <li><a href="#lasso-ell_1" id="toc-lasso-ell_1" class="nav-link" data-scroll-target="#lasso-ell_1"><span class="header-section-number">6.3.2</span> LASSO (<span class="math inline">\(\ell_1\)</span>)</a></li>
+  <li><a href="#why-lasso-zeros-out-and-ridge-does-not" id="toc-why-lasso-zeros-out-and-ridge-does-not" class="nav-link" data-scroll-target="#why-lasso-zeros-out-and-ridge-does-not"><span class="header-section-number">6.3.3</span> Why LASSO Zeros Out and Ridge Does Not</a></li>
+  <li><a href="#elastic-net-both-penalties-at-once" id="toc-elastic-net-both-penalties-at-once" class="nav-link" data-scroll-target="#elastic-net-both-penalties-at-once"><span class="header-section-number">6.3.4</span> Elastic Net: Both Penalties at Once</a></li>
+  <li><a href="#the-grouping-effect-drawn" id="toc-the-grouping-effect-drawn" class="nav-link" data-scroll-target="#the-grouping-effect-drawn"><span class="header-section-number">6.3.5</span> The Grouping Effect, Drawn</a></li>
+  </ul></li>
+  <li><a href="#choosing-the-penalty" id="toc-choosing-the-penalty" class="nav-link" data-scroll-target="#choosing-the-penalty"><span class="header-section-number">6.4</span> Choosing the Penalty</a>
+  <ul class="collapse">
+  <li><a href="#the-regularization-path" id="toc-the-regularization-path" class="nav-link" data-scroll-target="#the-regularization-path"><span class="header-section-number">6.4.1</span> The Regularization Path</a></li>
+  <li><a href="#choosing-lambda-by-cross-validation" id="toc-choosing-lambda-by-cross-validation" class="nav-link" data-scroll-target="#choosing-lambda-by-cross-validation"><span class="header-section-number">6.4.2</span> Choosing <span class="math inline">\(\lambda\)</span> by Cross-Validation</a></li>
+  </ul></li>
+  <li><a href="#in-practice" id="toc-in-practice" class="nav-link" data-scroll-target="#in-practice"><span class="header-section-number">6.5</span> In Practice</a>
+  <ul class="collapse">
+  <li><a href="#regularization-in-python" id="toc-regularization-in-python" class="nav-link" data-scroll-target="#regularization-in-python"><span class="header-section-number">6.5.1</span> Regularization in Python</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways-and-roadmap" id="toc-key-takeaways-and-roadmap" class="nav-link" data-scroll-target="#key-takeaways-and-roadmap"><span class="header-section-number">6.6</span> Key Takeaways and Roadmap</a>
+  <ul class="collapse">
+  <li><a href="#linear-methods-which-one-when" id="toc-linear-methods-which-one-when" class="nav-link" data-scroll-target="#linear-methods-which-one-when"><span class="header-section-number">6.6.1</span> Linear Methods: Which One When</a></li>
+  <li><a href="#lecture-6-key-takeaways" id="toc-lecture-6-key-takeaways" class="nav-link" data-scroll-target="#lecture-6-key-takeaways"><span class="header-section-number">6.6.2</span> Lecture 6: Key Takeaways</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">6.6.3</span> References</a></li>
+  </ul></li>
+  <li><a href="#timing-guide" id="toc-timing-guide" class="nav-link" data-scroll-target="#timing-guide"><span class="header-section-number">6.7</span> Timing guide</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Lecture 6 of ECON 8310.</em></p>
+<section id="lecture-outline" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="lecture-outline"><span class="header-section-number">6.1</span> Lecture Outline</h2>
+<ol type="1">
+<li>The Problem: Too Many Predictors</li>
+<li>Shrinkage Methods</li>
+<li>Choosing the Penalty</li>
+<li>In Practice</li>
+<li>Key Takeaways and Roadmap</li>
+</ol>
+<p>We’ll take this in five parts. First comes the problem, which is why too many predictors break ordinary least squares. Second come the shrinkage methods: Ridge, LASSO, and Elastic Net. Third is choosing the penalty, which is where most people go wrong. Fourth is how to do all of this in practice, in Python. And last come the key takeaways and the road ahead, including a map of which method to reach for when.</p>
+</section>
+<section id="the-problem-too-many-predictors" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="the-problem-too-many-predictors"><span class="header-section-number">6.2</span> The Problem: Too Many Predictors</h2>
+<p>Feature engineering gives us more predictors than we can safely estimate. Something has to decide which ones survive.</p>
+<p>Let’s begin with part one, the problem of too many predictors. Feature engineering gives us more predictors than we can safely estimate, so something has to decide which ones survive.</p>
+<section id="why-regularize" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="why-regularize"><span class="header-section-number">6.2.1</span> Why Regularize?</h3>
+<p>OLS minimizes <span class="math inline">\(\sum_{i}(y_i - \mathbf{x}_i'\boldsymbol{\beta})^2\)</span> and nothing else. Lab 6 hands it <span class="math inline">\(k = 62\)</span> predictors, then shrinks the training window:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture06_Regularization/n_over_k.svg" class="quarto-figure quarto-figure-center figure-img" height="340"></p>
+</figure>
+</div>
+<p><span class="smaller">Same features, same test year. OLS goes from 280 to 3.6 million. Ridge, one line changed, ends at 770, a little worse than the benchmark.</span></p>
+<p>Start with what OLS actually does. It minimizes the sum of squared residuals, and nothing else. It has no opinion about how many predictors you handed it, or about how large the coefficients get.</p>
+<p>So let’s hand it a lot. Lab 6 builds the feature set an analyst would actually build for daily sales: twenty-eight lags, rolling means, Fourier terms, and day-of-week dummies. It ends up with sixty-two predictors without anyone setting out to build that many. Then it fits OLS on shorter and shorter training windows, and it scores every fit on the same test year.</p>
+<p>Across the bottom is the number of training rows per predictor, n over k. On the left it’s nineteen and a half, which is twelve hundred and ten rows for sixty-two predictors. As you move right, the window shrinks to four hundred rows, then two hundred, then a hundred and twenty, and then eighty. By the right edge, there’s barely more than one row per predictor.</p>
+<p>Up the side is the test RMSE, and notice that the scale is logarithmic. Each gridline is ten times the one below it.</p>
+<p>OLS is in red. With plenty of data it’s fine, at two hundred eighty. At six and a half rows per predictor, it’s already above two thousand. At three, it’s nearly six thousand. And at under two rows per predictor, it’s <strong>three point six million</strong>, on a series that sells nearly three thousand units a day.</p>
+<p>Nothing about the problem changed. It’s the same features, the same target, and the same test year. Only the ratio of rows to parameters changed.</p>
+<p>Now look at Ridge, in blue. It uses the same features, with one line of code changed. It starts at two seventy-eight, and at the right edge it’s at seven hundred seventy. That’s a little worse than the dashed benchmark, same day last year, at six twenty-five, but it’s in the same world. Ridge degrades gracefully across the whole range.</p>
+<p>That gap, between a red line that leaves the chart and a blue line that barely moves, is what this lecture is about. You’ll reproduce every point of it yourself in Lab 6.</p>
+</section>
+<section id="regularization-fit-plus-a-penalty" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="regularization-fit-plus-a-penalty"><span class="header-section-number">6.2.2</span> Regularization: Fit Plus a Penalty</h3>
+<p>Three things go wrong as <span class="math inline">\(k\)</span> approaches <span class="math inline">\(n\)</span>. The variance of <span class="math inline">\(\hat{\boldsymbol{\beta}}\)</span> grows with <span class="math inline">\(k\)</span>. Correlated predictors get huge coefficients of opposite sign. Past <span class="math inline">\(k &gt; n\)</span> there is no unique solution.</p>
+<p><strong>Regularization</strong> adds a penalty on coefficient size:</p>
+<p><span class="math display">\[
+\underbrace{\sum_i (y_i - \hat{y}_i)^2}_{\text{fit}}
++ \underbrace{\lambda \cdot \text{Penalty}(\boldsymbol{\beta})}_{\text{complexity}}
+\]</span></p>
+<p>You accept a little bias for a large cut in variance. For a forecast, that trade is almost always worth making.</p>
+<p>So why does OLS blow up like that? Three things go wrong, and they’re worth separating, because they have different fixes.</p>
+<p>The situation isn’t exotic, either. A weekly model with lags, calendar dummies, promotions, and a couple of macro series easily carries sixty predictors, and three years of weekly history is only a hundred and fifty-six observations. That’s the right-hand side of the chart you just saw.</p>
+<p>The first problem is that variance grows with k. Every predictor you add gives the model another dimension in which to chase noise. All of the coefficients get estimated less precisely, including the ones you cared about.</p>
+<p>The second problem is that correlated predictors produce unstable coefficients, and this is the one you’ll actually see in your output. Put lag one and lag two in the same model. They move together, almost by construction, so OLS can’t tell which one deserves the credit. You get a coefficient of plus eight hundred on one and minus seven hundred and forty on the other, and they nearly cancel. The fit is fine, but the individual numbers are nonsense. If you report them to a stakeholder, you’re reporting noise with a decimal point on it.</p>
+<p>The third problem is that once k exceeds n, there’s no unique solution at all. It isn’t that the estimate is bad. There is no estimate. Infinitely many coefficient vectors fit the training data perfectly.</p>
+<p>Regularization’s answer is to stop minimizing fit alone, and to minimize fit <em>plus a penalty on the size of the coefficients</em>.</p>
+<p>Look at the shape of that expression on the slide, because you’ve seen it before. There’s fit on the left, a complexity penalty on the right, and lambda setting the exchange rate between them.</p>
+<p>That’s the GAM smoothing penalty from Lecture 3. It’s also cost-complexity pruning from Lecture 4. It’s the same skeleton with a different penalty, and by the end of today I’ll show you that it’s been hiding in one more place you didn’t expect.</p>
+<p>And the bargain is always the same: you accept a little bias to buy a large reduction in variance. For a forecast, where all you care about is the error on data you haven’t seen, that trade is almost always worth making.</p>
+</section>
+<section id="subset-selection-the-classical-answer" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="subset-selection-the-classical-answer"><span class="header-section-number">6.2.3</span> Subset Selection: The Classical Answer</h3>
+<p>The classical approach <em>counts</em> predictors rather than shrinking them <span class="citation" data-cites="Guyon2003">[@Guyon2003]</span>.</p>
+<p><strong>Best subset</strong> fits all <span class="math inline">\(2^k\)</span> models: exact, and hopeless past <span class="math inline">\(k \approx 30\)</span>. <strong>Stepwise</strong> adds or drops one predictor at a time: greedy, so it can miss the best combination. AIC, BIC or CV picks the winner <span class="citation" data-cites="Hyndman2021">[@Hyndman2021, §7.5]</span>.</p>
+<div class="warningbox">
+<p>Subset selection is <strong>discrete</strong>: a predictor is in or out, and small changes in the data flip it. The <em>selected model</em> is itself high-variance — the instability has moved somewhere harder to see.</p>
+</div>
+<p><span class="neutral smaller">Shrinkage replaces in-or-out with a continuous dial.</span></p>
+<p>Before shrinkage, the standard approach was to <em>count</em> predictors rather than shrink them. It’s worth understanding properly, both because you’ll meet it and because the way it fails is instructive.</p>
+<p>Best subset selection fits every possible model, all two-to-the-k of them, and picks the winner. It’s exact. It’s also computationally hopeless past about thirty predictors, since two to the thirtieth power is over a billion models.</p>
+<p>Stepwise selection is its practical cousin. You add the strongest predictor, or drop the weakest one, one at a time. It’s tractable, and you’ll notice that it’s the same greedy logic as CART, from Lecture 4, with the same weakness. It can miss the best combination entirely, because it never reconsiders an earlier decision.</p>
+<p>Either way, you need a criterion to compare models of different sizes, such as adjusted R-squared, AIC and its corrected version AICc, BIC, or cross-validation.</p>
+<p>Now look at the warning box, because it holds the real objection, and it’s a subtle one. Subset selection is <strong>discrete</strong>. A predictor is either in or out, and there’s no middle ground.</p>
+<p>That means small changes in the data flip predictors in and out of the model. Add three weeks of data, rerun it, and you get a different set of variables, sometimes a substantially different set. So the <em>selected model</em> is itself a high-variance object.</p>
+<p>Stay with that for a moment, because it’s easy to miss. You adopted subset selection to reduce variance. And you did reduce the variance of the coefficients, given the model you picked. But you introduced variance in <em>which model you chose</em>, and that variance is invisible. It doesn’t show up in any standard error your software prints. You haven’t removed the instability. You’ve moved it somewhere harder to see.</p>
+<p>This is the approach in section seven point five of FPP, Forecasting: Principles and Practice, which is your reading this week along with chapter six of ISLP. It’s still taught, and it’s still reasonable when you have a handful of candidate predictors and you need a story you can defend. Shrinkage replaces the in-or-out switch with a continuous dial, which is more stable and easier to tune.</p>
+</section>
+</section>
+<section id="shrinkage-methods" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="shrinkage-methods"><span class="header-section-number">6.3</span> Shrinkage Methods</h2>
+<p>Keep every predictor, but pull its coefficient toward zero.</p>
+<p>That brings us to part two, the shrinkage methods. The core idea fits in one line: keep every predictor, but pull its coefficient toward zero.</p>
+<section id="ridge-regression-ell_2" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="ridge-regression-ell_2"><span class="header-section-number">6.3.1</span> Ridge Regression (<span class="math inline">\(\ell_2\)</span>)</h3>
+<div class="definitionbox">
+<div class="definitionbox-title">
+<p>Ridge <span class="citation" data-cites="HoerlKennard1970">[@HoerlKennard1970]</span></p>
+</div>
+<p><span class="math display">\[
+\hat{\boldsymbol{\beta}}^{\text{ridge}} = \arg\min_{\boldsymbol{\beta}}
+\sum_{i=1}^{n}(y_i - \mathbf{x}_i'\boldsymbol{\beta})^2
++ \lambda \sum_{j=1}^{k} \beta_j^2
+\]</span></p>
+</div>
+<p>Ridge shrinks every coefficient toward zero and sets none exactly to zero: <span class="math inline">\(\lambda = 0\)</span> is OLS, and <span class="math inline">\(\lambda \to \infty\)</span> sends every <span class="math inline">\(\beta_j \to 0\)</span>. Two correlated predictors split the effect between them instead of fighting over it.</p>
+<p><strong>Use it when</strong> most predictors carry a little signal and you want to keep them all.</p>
+<p><strong>Standardize first.</strong> The penalty is not scale-invariant: the same predictor in dollars and in thousands of dollars is penalized differently, and the units decide what survives.</p>
+<p>Ridge adds lambda times the sum of the squared coefficients.</p>
+<p>Think about what that does. Squaring means large coefficients are punished disproportionately. A coefficient of ten contributes a hundred to the penalty, while ten coefficients of one contribute ten in total. So Ridge has a strong preference for spreading an effect around rather than concentrating it.</p>
+<p>At lambda equals zero, you have OLS exactly. As lambda goes to infinity, every coefficient goes to zero. Everything useful happens in between.</p>
+<p>Ridge shrinks every coefficient toward zero, but it sets <strong>none</strong> of them exactly to zero. Hold on to that, because it’s the whole contrast with the next slide.</p>
+<p>Its particular strength is exactly the failure I described on slide five. Remember the plus eight hundred and the minus seven hundred and forty? Ridge won’t do that. Rather than letting two collinear variables fight over the same coefficient, it splits the effect between them, so you get something like plus thirty and plus twenty-eight instead. That’s far more stable, and far more honest about what the data can actually distinguish.</p>
+<p>So use Ridge when you believe most of your predictors carry a little signal, and you want to keep them all.</p>
+<p>Now the practical warning, and I want to be emphatic about it, because it’s the single most common implementation error with any of these methods. <strong>Standardize first.</strong></p>
+<p>The penalty isn’t scale-invariant. Lambda times beta squared depends entirely on what units beta is measured in. Measure a predictor in dollars, and its coefficient is small, so it’s barely penalized. Measure the same predictor in thousands of dollars, and its coefficient is a thousand times larger, so it’s penalized a million times harder. It’s the same variable, carrying the same information, and it gets completely different treatment.</p>
+<p>Get this wrong, and your <em>units</em> decide which variables survive, not your data. We’ll see the right way to do it on the code slide, and it isn’t what most people do first.</p>
+</section>
+<section id="lasso-ell_1" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="lasso-ell_1"><span class="header-section-number">6.3.2</span> LASSO (<span class="math inline">\(\ell_1\)</span>)</h3>
+<div class="definitionbox">
+<div class="definitionbox-title">
+<p>LASSO <span class="citation" data-cites="Tibshirani1996">[@Tibshirani1996]</span></p>
+</div>
+<p><span class="math display">\[
+\hat{\boldsymbol{\beta}}^{\text{lasso}} = \arg\min_{\boldsymbol{\beta}}
+\sum_{i=1}^{n}(y_i - \mathbf{x}_i'\boldsymbol{\beta})^2
++ \lambda \sum_{j=1}^{k} |\beta_j|
+\]</span></p>
+</div>
+<p>Swap the square for an absolute value and LASSO sets some coefficients <strong>exactly</strong> to zero: selection and estimation in one step, and a sparse model you can read aloud to a stakeholder.</p>
+<p><strong>Use it when</strong> only a handful of predictors genuinely matter and you want the model to say which.</p>
+<p><strong>But be careful what you conclude.</strong> Among highly correlated predictors LASSO keeps <em>one</em>, more or less arbitrarily. The survivor is not “the important one”; it won a coin toss between near-identical variables.</p>
+<p>Now swap the squared penalty for an absolute one, so you take the sum of absolute values instead of the sum of squares.</p>
+<p>That looks like a small change, but it isn’t. The behavior changes in kind, not just in degree.</p>
+<p>LASSO sets some coefficients <strong>exactly</strong> to zero. They aren’t just small. They’re zero. That means it performs selection and estimation in a single step, and it leaves you with a sparse model you can actually read aloud to a stakeholder.</p>
+<p>That last part matters more than it sounds. A model with eight nonzero coefficients is something you can put on a slide and defend in a meeting. A model with sixty small ones is not, even if its RMSE is a hair better.</p>
+<p>So use LASSO when you believe only a handful of predictors genuinely matter, and you want the model to tell you which ones. But be very careful about what you conclude, because this is where LASSO gets misused.</p>
+<p>Among a group of highly correlated predictors, LASSO keeps <strong>one</strong>, more or less arbitrarily, and zeros out the rest.</p>
+<p>So suppose lag one, lag two, and lag four are all correlated and all genuinely informative, and LASSO keeps lag four. It’s tempting, and I’ve seen this in professional work, to report that lag four is “the important lag.”</p>
+<p>It isn’t. It’s the one that happened to win a coin toss between near-identical variables. Rerun it on slightly different data, and lag one wins instead.</p>
+<p>The variable that survived isn’t the important one. It’s the survivor. Those are different claims, and only one of them is supported.</p>
+</section>
+<section id="why-lasso-zeros-out-and-ridge-does-not" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="why-lasso-zeros-out-and-ridge-does-not"><span class="header-section-number">6.3.3</span> Why LASSO Zeros Out and Ridge Does Not</h3>
+<p>Both minimize squared error subject to a budget <span class="math inline">\(t\)</span>: <span class="math inline">\(\sum_j \beta_j^2 \le t\)</span> or <span class="math inline">\(\sum_j |\beta_j| \le t\)</span>. Ellipses of equal error grow from OLS until they touch the budget. Lab 6’s lag7 and lag14, standardized:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture06_Regularization/diamond_and_disc.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><span class="smaller">The disc has no corners, so Ridge keeps both. The diamond’s corner zeros lag14, but only while <span class="math inline">\(t &lt; 0.16\)</span>, a fifth of OLS’s <span class="math inline">\(\sum_j |\hat{\beta}_j| = 0.84\)</span>: these lags are nearly interchangeable, so the ellipses run almost along its face. A zero means “not worth its budget here,” not “proven irrelevant” <span class="citation" data-cites="James2021">[@James2021, §6.2]</span>.</span></p>
+<p>So why does one zero out while the other doesn’t? The geometry answers it, and today we’ll draw it on our own data rather than on a cartoon.</p>
+<p>Both methods can be written the same way: minimize squared error subject to a <em>budget</em> on coefficient size. You can spend the budget however you like, but you can’t exceed it. Every lambda in the penalty form corresponds to some budget t, so this is the same problem stated the other way around. The <strong>shape</strong> of that budget is the entire difference.</p>
+<p>This is Lab 6’s data cut down to two predictors so that we can draw it: daily units regressed on lag seven and lag fourteen, with everything standardized. The horizontal axis is the coefficient on lag seven, and the vertical axis is the coefficient on lag fourteen. The black dot at the top right is OLS, at about point five on lag seven and point three four on lag fourteen.</p>
+<p>The gray rings around it are ellipses of equal squared error. Every point on one ring fits the data equally well, and the fit gets worse as the rings grow outward. They’re tilted because the two lags are correlated, at about point seven five.</p>
+<p>On the left is Ridge. A budget on the sum of squared coefficients is a <strong>disc</strong> in two dimensions, smooth and without corners. Grow the ellipses out from OLS until one first touches the disc. That’s the black curve, and the touch point is the blue dot, at about point oh seven on <em>each</em> lag. Both lags are kept. The blue line shows where the solution goes as you loosen the budget, all the way out to OLS, and it never touches an axis. So Ridge coefficients get small, but they don’t get to zero.</p>
+<p>On the right is LASSO. A budget on the sum of absolute values is a <strong>diamond</strong>, and a diamond has corners sitting exactly on the axes. The ellipses are the same, but now the touch point is the corner, where lag fourteen is exactly zero. Follow the red line. As the budget grows, the solution slides out along the lag-seven axis with lag fourteen pinned at zero, until t reaches about point one six. Only then does lag fourteen enter, and the solution heads straight for OLS.</p>
+<p>That’s the whole mechanism. A corner is a point where one coefficient is zero.</p>
+<p>Now look closely at the black curve on the right, because I want to be honest about it. It runs almost exactly along the diamond’s face. The corner wins here, but only just, and only while the budget is small: below point one six, which is about a fifth of OLS’s own total of point eight four. The reason is that lag seven and lag fourteen are nearly interchangeable. Their correlations with sales are point seven five and point seven two, so lag seven wins by a hair. That’s the coin toss from the previous slide, drawn.</p>
+<p>So the textbook line, that the contours are likely to hit a corner first, needs a qualifier. Corners win when the budget is tight. Loosen it, and LASSO keeps both. That leads to the point about interpretation that I most want you to take from this slide.</p>
+<p>The sparsity of LASSO is a <strong>geometric accident</strong> of the L-one ball having corners. It isn’t a statistical test of significance.</p>
+<p>When LASSO zeros a coefficient, it’s saying, “This predictor isn’t worth its share of the budget at this lambda.” It is <em>not</em> saying, “This predictor has been proven irrelevant.” There’s no null hypothesis anywhere in what we just did, and no p-value.</p>
+<p>I labor this because LASSO output gets read as if it were a significance table, in papers and in business reports, and it isn’t one. James and his co-authors work through the geometry carefully in section six point two of ISLP, for any number of predictors.</p>
+</section>
+<section id="elastic-net-both-penalties-at-once" class="level3" data-number="6.3.4">
+<h3 data-number="6.3.4" class="anchored" data-anchor-id="elastic-net-both-penalties-at-once"><span class="header-section-number">6.3.4</span> Elastic Net: Both Penalties at Once</h3>
+<div class="definitionbox">
+<div class="definitionbox-title">
+<p>Elastic Net <span class="citation" data-cites="ZouHastie2005">[@ZouHastie2005]</span></p>
+</div>
+<p><span class="math display">\[
+\sum_{i=1}^{n}(y_i - \mathbf{x}_i'\boldsymbol{\beta})^2 + \lambda \left[ \alpha \sum_j |\beta_j|
++ (1-\alpha) \sum_j \beta_j^2 \right]
+\]</span></p>
+<p><span class="math inline">\(\lambda\)</span> sets the total penalty; <span class="math inline">\(\alpha \in [0,1]\)</span> sets the mix (<span class="math inline">\(\alpha=1\)</span> is LASSO, <span class="math inline">\(\alpha=0\)</span> is Ridge).</p>
+</div>
+<p>The mix keeps LASSO’s ability to zero out predictors while adding Ridge’s <strong>grouping effect</strong>: correlated predictors now enter or leave together instead of one surviving arbitrarily.</p>
+<p><strong>This is usually the right default for forecasting.</strong> Lagged predictors are correlated almost by construction — <span class="math inline">\(y_{t-1}\)</span> and <span class="math inline">\(y_{t-2}\)</span> move together — which is precisely the situation where pure LASSO picks a winner at random and pure Ridge refuses to simplify.</p>
+<p>Elastic Net asks why you should have to choose, and it uses both penalties.</p>
+<p>That gives you two knobs now, so keep them straight. <strong>Lambda</strong> sets the total amount of penalty. <strong>Alpha</strong> sets the mix between the two types. Alpha equals one is pure LASSO, alpha equals zero is pure Ridge, and anything in between is a blend.</p>
+<p>What you get is LASSO’s ability to zero predictors out, plus Ridge’s <strong>grouping effect</strong>: correlated predictors now enter or leave the model <em>together</em>, instead of one surviving arbitrarily. That’s the direct fix for the coin-toss problem from two slides back.</p>
+<p>For forecasting, this is usually the <strong>right default</strong>, and the reason is structural rather than a matter of taste.</p>
+<p>Our predictors are lagged values of the same series. Lag one and lag two are correlated almost by construction, because they’re the same series shifted by one period.</p>
+<p>That’s precisely the situation where pure LASSO picks a winner at random and pure Ridge refuses to simplify anything. Elastic Net is built for it.</p>
+<p>So if you want a default for the homework, start with Elastic Net, tune the mix, and let the data tell you how far toward LASSO or toward Ridge it wants to sit.</p>
+</section>
+<section id="the-grouping-effect-drawn" class="level3" data-number="6.3.5">
+<h3 data-number="6.3.5" class="anchored" data-anchor-id="the-grouping-effect-drawn"><span class="header-section-number">6.3.5</span> The Grouping Effect, Drawn</h3>
+<p>The diamond again, beside the elastic-net ball at <span class="math inline">\(\alpha = 0.5\)</span>, on the same ellipses and with the same reach along the axes:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture06_Regularization/elastic_net.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><span class="smaller">The ball is pointed only on the axes and curved everywhere else. At this budget the bend is slight, yet it moves the touch point off the corner. Its corner still zeros lag14, but only while the reach is below 0.02, against LASSO’s 0.16.</span></p>
+<p>Here’s the grouping effect, on the same picture as before.</p>
+<p>On the left is the diamond from slide ten, unchanged. It has the same lag seven and lag fourteen, the same ellipses, and the same budget. The ellipse touches the corner, and lag fourteen is exactly zero.</p>
+<p>On the right is the elastic-net ball, with the mix alpha at one half, so it’s half LASSO and half Ridge. I’ve drawn it with the same reach along each axis, point one, so that the two shapes are directly comparable.</p>
+<p>It’s still pointed where it meets the axes. That’s the LASSO half, and it’s why Elastic Net can still zero things out. Everywhere else the edge is curved, and that’s the Ridge half.</p>
+<p>Now be honest about what you can see. At a budget this small, the curve is slight, and the ball looks almost exactly like the diamond. When the coefficients are this small, the squared term is tiny next to the absolute one.</p>
+<p>And yet look at where the ellipse touches it. It isn’t the corner but the face, at point oh seven on lag seven and point oh four on lag fourteen. Both lags are kept.</p>
+<p>Why does such a small bend matter so much? Because of what we saw on the diamond slide. These two lags are nearly interchangeable, so the ellipses run almost parallel to the face, and the corner only won by a hair. Blunt the corner even slightly, and the hair goes the other way.</p>
+<p>Follow the green line. The corner still holds for the very smallest budgets, so the solution starts out along the lag-seven axis, but only out to about point oh two, against point one six for LASSO. After that, both lags travel together toward OLS.</p>
+<p>That’s the grouping effect: correlated predictors enter together, instead of one of them winning a coin toss. And it’s why I’d start the homework with Elastic Net.</p>
+</section>
+</section>
+<section id="choosing-the-penalty" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="choosing-the-penalty"><span class="header-section-number">6.4</span> Choosing the Penalty</h2>
+<p><span class="math inline">\(\lambda\)</span> is not estimated from the model. It is tuned — and how you tune it decides whether the model generalizes.</p>
+<p>That brings us to part three, choosing the penalty, and this is the part people rush. Lambda isn’t estimated from the model. It’s <em>tuned</em>, and how you tune it decides whether the model generalizes.</p>
+<section id="the-regularization-path" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="the-regularization-path"><span class="header-section-number">6.4.1</span> The Regularization Path</h3>
+<p>Fit across a grid of <span class="math inline">\(\lambda\)</span> and trace each coefficient: Lab 6’s LASSO, all 62 features. They shrink, then drop to zero one at a time, until only the mean forecast is left.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture06_Regularization/lasso_path.svg" class="quarto-figure quarto-figure-center figure-img" height="320"></p>
+</figure>
+</div>
+<p><span class="smaller"><strong>The order in which predictors leave is the useful output.</strong> Seven of the last eight are multiples of 7: the model also had day-of-week dummies, yet under heavy penalty it kept the weekly lags and dropped the dummies. Report that ordering, not one model’s coefficient table.</span></p>
+<p>The regularization path is the best diagnostic these methods give you, and it’s underused.</p>
+<p>The idea is to fit the model across a whole grid of lambda values, and trace each coefficient as it moves. This is that picture for Lab 6’s LASSO, with all sixty-two features and every coefficient on a standardized scale.</p>
+<p>Penalty strength runs from left to right, on a log scale. One warning about the label: scikit-learn calls lambda <code>alpha</code>, but it’s the same thing.</p>
+<p>Read it from left to right. At <strong>small lambda</strong>, on the left, the coefficients sit near their OLS values. Fifty-six of the sixty-two are nonzero, and the biggest ones are day-of-week dummies and yesterday’s sales. As <strong>lambda grows</strong>, they shrink, and under LASSO they drop to zero one at a time. You can see the gray lines collapsing onto the zero line at around one to one and a half on the axis. At <strong>large lambda</strong>, only a few are left. And past about two point seven, everything is gone, and you’re left with the intercept, which is just the mean forecast.</p>
+<p>Now the colors. Every red line is a lag that’s a multiple of seven days: one week back, two weeks back, and so on out to eight weeks, plus fifty-two weeks. The list on the right is the order they left in, with the last to leave at the top. Lag seven and lag twenty-eight leave together, then lag thirty-five, lag three sixty-four, and lag fourteen. Then yesterday and lag twenty-one leave together, and then lag fifty-six.</p>
+<p>Seven of the last eight are multiples of seven. And the model had another way to describe the week: seven day-of-week dummies, which carry some of the biggest coefficients at the weakest penalty. Under increasing penalty, it dropped every one of those dummies, kept the lags that line up with the day of the week, and discarded the lags that don’t. The order in which predictors leave is the <strong>useful output</strong>.</p>
+<p>Think about what that ordering means. A predictor that survives until very high lambda is one that keeps earning its place as the penalty becomes punishing. The last survivors are the ones that hold up under the most pressure.</p>
+<p>You’ve already watched a tiny version of this. On the diamond, as you shrink the budget, lag fourteen is the first to go, and lag seven is the last one standing.</p>
+<p>That ordering is far more stable across resamples than any single model’s coefficient table. Move your training window a few weeks, and the exact coefficients at your chosen lambda will shift. The order in which they drop out mostly won’t.</p>
+<p>So when you report, in the homework and in your final project, report the ordering. Saying that under increasing penalty the last predictors standing were the weekly lags is a much stronger claim than quoting a coefficient on lag seven of, say, one hundred twenty-four, a number that moves with every choice of lambda. The ordering is more honest about what the data supports, and it’s the version that survives someone rerunning your analysis.</p>
+</section>
+<section id="choosing-lambda-by-cross-validation" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="choosing-lambda-by-cross-validation"><span class="header-section-number">6.4.2</span> Choosing <span class="math inline">\(\lambda\)</span> by Cross-Validation</h3>
+<ol type="1">
+<li>Define a grid of <span class="math inline">\(\lambda\)</span>, usually log-spaced</li>
+<li>For each <span class="math inline">\(\lambda\)</span>, run walk-forward CV, recording the mean validation RMSE</li>
+<li>Pick the <span class="math inline">\(\lambda\)</span> minimizing CV error, then refit on all training data</li>
+</ol>
+<p><strong>The one-standard-error rule:</strong> take the <em>largest</em> <span class="math inline">\(\lambda\)</span> whose CV error is within one standard error of the minimum. You give up almost no accuracy for a simpler model.</p>
+<div class="warningbox">
+<p><strong>Default to <code>TimeSeriesSplit</code></strong>, as in Lecture 1. Random <code>KFold</code> trains on the future to validate the past: valid for a pure autoregression with uncorrelated errors <span class="citation" data-cites="Bergmeir2018">[@Bergmeir2018]</span>, not under trend or serial correlation.</p>
+</div>
+<p>So how do you pick lambda? You tune it, in three steps.</p>
+<p>First, define a grid of values, usually spaced on a log scale. Lambda matters multiplicatively, so you want to try point zero one, point one, one, and ten, not one through ten. Second, for each lambda, run walk-forward cross-validation and record the mean validation RMSE. Third, pick the lambda that minimizes the cross-validation error, and then refit on all the training data.</p>
+<p>Next is the <strong>one-standard-error rule</strong>, which is worth knowing and takes ten seconds to apply.</p>
+<p>Instead of taking the outright minimum, you take the <strong>largest</strong> lambda whose cross-validation error is within one standard error of that minimum.</p>
+<p>Here’s the reasoning. The cross-validation curve is usually flat near its bottom, and the exact location of the minimum is itself noisy. Rerun with a different split, and it moves. Anything within one standard error is statistically indistinguishable from the best. So among all of those equally good options, you take the one with the most regularization. You get a simpler model, and you give up essentially no accuracy for it.</p>
+<p>And now the warning box. It’s the same warning you’ve heard from me since Lecture 1, with one honest qualification this time. The box says to <strong>default</strong> to <code>TimeSeriesSplit</code>.</p>
+<p>Random folds put future observations in the training set and past observations in validation. You’re letting the model see the future in order to predict the past.</p>
+<p>Here’s the qualification, and it comes from the paper cited on the slide. Bergmeir, Hyndman and Koo show that for a purely autoregressive model whose errors are uncorrelated, ordinary K-fold is actually valid, because each row carries its own lags with it. On Lab 6’s lag regression, shuffled K-fold does no harm.</p>
+<p>But that guarantee is gone once the series trends, or once the errors are correlated from one period to the next, and with business data you rarely know in advance which case you’re in. When it fails, it fails silently. There’s no crash and no warning. Your cross-validation error just looks better than it should, and the forecast disappoints in production.</p>
+<p>So default to <code>TimeSeriesSplit</code>, as in Lecture 1, and as in the walk-forward evaluation you ran in Lab 2. A walk-forward split can’t train on the future, whatever the errors do.</p>
+</section>
+</section>
+<section id="in-practice" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="in-practice"><span class="header-section-number">6.5</span> In Practice</h2>
+<p>Standardize, tune on a time-aware split, and read the path.</p>
+<p>That brings us to part four, putting it into practice. It comes down to three things: standardize, tune on a time-aware split, and read the path.</p>
+<section id="regularization-in-python" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="regularization-in-python"><span class="header-section-number">6.5.1</span> Regularization in Python</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Code Template</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> ElasticNetCV</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> TimeSeriesSplit</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> make_pipeline(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    StandardScaler(),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ElasticNetCV(l1_ratio<span class="op">=</span>[<span class="fl">.1</span>, <span class="fl">.5</span>, <span class="fl">.7</span>, <span class="fl">.9</span>, <span class="fl">.95</span>, <span class="dv">1</span>],</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                 cv<span class="op">=</span>TimeSeriesSplit(<span class="dv">5</span>), random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>).fit(X_tr, y_tr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><code>make_pipeline</code> is the part that matters: it keeps standardization <em>inside</em> each CV fold. Scale on the full sample and you have leaked the validation set into training, and your CV error is optimistic.</p>
+<p><code>l1_ratio</code> is the Ridge/LASSO mix; it equals <span class="math inline">\(\alpha\)</span> only at 0 and 1, since <code>sklearn</code> halves the <span class="math inline">\(\ell_2\)</span> term. <code>...CV</code> tunes <span class="math inline">\(\lambda\)</span>, which <code>sklearn</code> calls <code>alpha</code>.</p>
+<p>The code is short, and one line of it is doing something important that’s easy to miss.</p>
+<p>We import <code>ElasticNetCV</code>, <code>make_pipeline</code>, <code>StandardScaler</code>, and <code>TimeSeriesSplit</code>. Then we build a pipeline, which is a scaler followed by Elastic Net, with a list of candidate <code>l1_ratio</code> values and <code>TimeSeriesSplit</code> for the cross-validation. Then we fit it. The part that matters is <code>make_pipeline</code>, and I want to explain <strong>why</strong>, rather than just assert it.</p>
+<p>The obvious thing to do, and what almost everyone does the first time, is to standardize your whole dataset once, up front, and then run cross-validation on the scaled data. That’s leakage.</p>
+<p>Here’s why. <code>StandardScaler</code> computes a mean and a standard deviation. If you compute those on the full sample, they include the validation folds. So every training fold has been scaled using information from data it isn’t supposed to have seen.</p>
+<p>It’s a small leak, and it won’t wreck you the way random K-fold can. But it’s real, it biases your cross-validation error in the optimistic direction, and it’s completely avoidable.</p>
+<p>Wrapping the scaler in a pipeline fixes it. The pipeline refits the scaler <em>inside each fold</em>, using only that fold’s training data. It’s one function call, and the leak is gone. There are two smaller notes.</p>
+<p>First, <code>l1_ratio</code> plays the role of alpha, the mix between Ridge and LASSO. Give it a list, and the cross-validation searches over the mix and the penalty strength together. There’s one piece of small print: <code>sklearn</code> puts a half in front of the squared term, so <code>l1_ratio</code> and the slide’s alpha agree only at zero and one. An <code>l1_ratio</code> of one half is our alpha of two thirds, which is a little more LASSO than it sounds.</p>
+<p>Second, there’s a naming trap that will bite you: <strong><code>sklearn</code> calls the penalty strength <code>alpha</code>, not <code>lambda</code>.</strong> That’s unfortunate, because in the textbook notation, and on the slide behind me, alpha is the <em>mix</em>. So <code>sklearn</code>’s <code>alpha</code> is the textbook’s lambda, and <code>sklearn</code>’s <code>l1_ratio</code> is, near enough, the textbook’s alpha.</p>
+<p>Read the docstring, not your memory.</p>
+</section>
+</section>
+<section id="key-takeaways-and-roadmap" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="key-takeaways-and-roadmap"><span class="header-section-number">6.6</span> Key Takeaways and Roadmap</h2>
+<p>Shrinkage is the linear-model counterpart to what trees do by pruning.</p>
+<p>That brings us to the last part, the key takeaways and the road ahead. Here’s the line this whole lecture has been building toward: shrinkage is the linear-model counterpart to what trees do by pruning.</p>
+<section id="linear-methods-which-one-when" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="linear-methods-which-one-when"><span class="header-section-number">6.6.1</span> Linear Methods: Which One When</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Penalty</th>
+<th>Zeros out?</th>
+<th>Best when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OLS</td>
+<td>none</td>
+<td>no</td>
+<td><span class="math inline">\(k \ll n\)</span>, predictors uncorrelated</td>
+</tr>
+<tr class="even">
+<td>Stepwise</td>
+<td>discrete</td>
+<td>yes</td>
+<td>Few candidate predictors, need a story</td>
+</tr>
+<tr class="odd">
+<td>Ridge</td>
+<td><span class="math inline">\(\ell_2\)</span></td>
+<td>no</td>
+<td>Many predictors, all mildly useful</td>
+</tr>
+<tr class="even">
+<td>LASSO</td>
+<td><span class="math inline">\(\ell_1\)</span></td>
+<td>yes</td>
+<td>Few predictors truly matter</td>
+</tr>
+<tr class="odd">
+<td>Elastic Net</td>
+<td>both</td>
+<td>yes</td>
+<td>Many <em>correlated</em> predictors</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Connection to Lecture 5.</strong> Trees and shrinkage solve the same problem in different geometries. XGBoost’s <code>reg_lambda</code> is literally a Ridge penalty on leaf weights (<code>reg_alpha</code> is the LASSO one), and <code>gamma</code> charges a fixed price per leaf, like pruning’s <span class="math inline">\(\alpha\)</span> in Lecture 4. Regularization is how every flexible model is kept honest.</p>
+<p>This table is your decision guide, and it’s the thing to photograph.</p>
+<p>Use OLS when k is much smaller than n and the predictors are uncorrelated. That’s a real situation, just not a common one in forecasting. Use stepwise selection when you have few candidates and you need a story you can tell.</p>
+<p>Use Ridge when you have many predictors that are all mildly useful, and use LASSO when you believe only a few predictors truly matter. Use Elastic Net when you have many <em>correlated</em> predictors, which, as we said, describes most forecasting problems.</p>
+<p>Now for the connection to Lecture 5, last week, on tree ensembles, which is the point of the whole lecture. Trees and shrinkage look like completely different technologies, but they solve the same problem in different geometries.</p>
+<p>Look at XGBoost’s hyperparameters, the ones on last week’s hyperparameter slide. <code>reg_lambda</code> is <strong>literally a Ridge penalty on the leaf weights</strong>. It has the same L-two form, applied to leaf values instead of regression coefficients. If you want the LASSO version, XGBoost has that too: <code>reg_alpha</code> is an L-one penalty on the same leaf weights. And <code>gamma</code> is a different kind of charge, a fixed price for every leaf, however small its weight. That’s the alpha from cost-complexity pruning in Lecture 4, back again.</p>
+<p>You were doing regularization last week, even though nobody called it that. So regularization isn’t a linear-model topic. It’s <strong>how every flexible model is kept honest</strong>.</p>
+<p>You’ve now met it four times: the GAM smoothing penalty in Lecture 3, cost-complexity pruning in Lecture 4, shrinkage on trees in Lecture 5, and Ridge and LASSO today.</p>
+<p>Next week, in Lecture 7, it appears a fifth time, in neural networks, as weight decay. Weight decay is Ridge: the same L-two penalty, applied to the network’s weights under a different name.</p>
+<p>If you take one thing from the first half of this course, take that. The methods multiply, but the underlying ideas don’t.</p>
+</section>
+<section id="lecture-6-key-takeaways" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="lecture-6-key-takeaways"><span class="header-section-number">6.6.2</span> Lecture 6: Key Takeaways</h3>
+<div class="keybox">
+<ol type="1">
+<li><p>With many predictors OLS overfits; past <span class="math inline">\(k &gt; n\)</span> it has no unique solution.</p></li>
+<li><p><strong>Subset selection</strong> is discrete, greedy and unstable.</p></li>
+<li><p><strong>Shrinkage</strong> is a dial. Ridge shrinks all; LASSO’s corners zero some, at small enough budgets; Elastic Net keeps correlated predictors together.</p></li>
+<li><p><strong>Standardize</strong> inside each CV fold, and <strong>tune <span class="math inline">\(\lambda\)</span></strong> with <code>TimeSeriesSplit</code>, never random <span class="math inline">\(K\)</span>-fold.</p></li>
+<li><p>The <strong>regularization path</strong>, the order predictors drop out, is more stable than any one coefficient table.</p></li>
+</ol>
+</div>
+<p><em>Next: neural networks, where the fit-plus-penalty skeleton of Lectures 3–6 returns as weight decay.</em></p>
+<p>Let me leave you with five takeaways.</p>
+<p>The first is that with many predictors, OLS overfits. Coefficient variance grows with k, and once k exceeds n, there’s no unique solution at all.</p>
+<p>The second is that subset selection counts predictors in or out. It’s discrete, greedy, and unstable: small changes in the data flip the selected model, and that instability is invisible in your output.</p>
+<p>The third is that shrinkage replaces the switch with a dial. Ridge shrinks everything smoothly. LASSO shrinks and also zeros some coefficients out, through the corners of the diamond, and only when the budget is tight enough. Elastic Net does both, and it keeps correlated predictors together.</p>
+<p>The fourth is to standardize first, inside each cross-validation fold, because none of these penalties is scale-invariant. And lambda is tuned, not estimated, with <code>TimeSeriesSplit</code> and never with random K-fold.</p>
+<p>The last one is that the regularization path, meaning the order in which predictors drop out, is a more stable finding than any single coefficient table. Report it.</p>
+<p>That closes the first half of the course. Everything so far has been either a model you specify and estimate, or an algorithm that partitions your data. Both are things you can, with some effort, look inside and explain.</p>
+<p>Next week, in Lecture 7, we start neural networks, and that changes. We’ll trade a good deal of interpretability for flexibility, and the same fit-plus-penalty skeleton comes with us, this time under the name weight decay.</p>
+<p>Homework 4 is where today’s material and last week’s meet. It has you tune XGBoost, read a LASSO regularization path, and compare Elastic Net against LASSO and Ridge. Build the path plot, because it’s the fastest way to develop intuition for what lambda is actually doing.</p>
+<p>Homework 4 also has you sweep <code>reg_lambda</code> in its own small XGBoost search, so watch what it does. It’s the cheapest way to see, with your own hands, that the two halves of that assignment are the same idea.</p>
+</section>
+<section id="references" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="references"><span class="header-section-number">6.6.3</span> References</h3>
+<div id="refs" role="list" style="display: none">
+
+</div>
+<p>The references are on the slide, and there are two I’d single out.</p>
+<p>Tibshirani, nineteen ninety-six, is the original LASSO paper, and it’s unusually readable for a foundational statistics paper. It’s worth an hour if you’re curious where this came from.</p>
+<p>Zou and Hastie, two thousand five, introduces Elastic Net, and its motivating section is essentially the correlated-predictor problem we spent this lecture on.</p>
+<p>For the homework, chapter six of ISLP is the one to read. It covers this material at exactly the level you need, with Python code alongside. See you next week for neural networks.</p>
+</section>
+</section>
+<section id="timing-guide" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="timing-guide"><span class="header-section-number">6.7</span> Timing guide</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Segment</th>
+<th>Slides</th>
+<th style="text-align: right;">Target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Opening &amp; the problem</td>
+<td>1–6</td>
+<td style="text-align: right;">~8 min</td>
+</tr>
+<tr class="even">
+<td>Ridge, LASSO, geometry</td>
+<td>7–12</td>
+<td style="text-align: right;">~11 min</td>
+</tr>
+<tr class="odd">
+<td>Choosing lambda</td>
+<td>13–15</td>
+<td style="text-align: right;">~6 min</td>
+</tr>
+<tr class="even">
+<td>Python &amp; the synthesis</td>
+<td>16–21</td>
+<td style="text-align: right;">~6 min</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>~31 min</strong></td>
+</tr>
+</tbody>
+</table>
+<p>If you must compress, slide 19’s method table survives trimming — it’s a reference students will photograph rather than absorb live. Do <strong>not</strong> compress slides 10 or 14: the ℓ₁-corner figure and the regularization path are the two things that make the rest more than a list of estimators.</p>
+<p>Slide 19’s XGBoost connection is the payoff for the whole first half of the course. If you are running long, cut elsewhere and protect it.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/Lecture05_TreeEnsembles.html" class="pagination-link" aria-label="Tree Ensembles: Random Forests &amp; Boosted Trees">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Tree Ensembles: Random Forests &amp; Boosted Trees</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/Lecture07_NeuralNets.html" class="pagination-link" aria-label="Introduction to Neural Networks">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

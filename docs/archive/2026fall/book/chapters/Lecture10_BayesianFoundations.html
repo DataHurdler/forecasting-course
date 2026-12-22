@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Bayesian Statistics I: Foundations – Business Forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/Lecture11_Part1_BayesianTS.html" rel="next">
+<link href="../chapters/Lecture09_Part2_Transformers.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1b08d31956f1824f457e0b6984faaea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Lecture10_BayesianFoundations.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Business Forecasting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture01_ETS_Eval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction, Exponential Smoothing &amp; Forecast Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture02_ARIMA_VAR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ARIMA, VAR &amp; Multivariate Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture03_GAMs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture04_DecisionTrees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Decision Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture05_TreeEnsembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Tree Ensembles: Random Forests &amp; Boosted Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture06_Regularization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture07_NeuralNets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture08_CNNs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CNN Architectures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part1_RNN_LSTM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNNs and LSTMs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Hierarchical Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#lecture-outline" id="toc-lecture-outline" class="nav-link active" data-scroll-target="#lecture-outline"><span class="header-section-number">11.1</span> Lecture Outline</a></li>
+  <li><a href="#why-bayesian-thinking" id="toc-why-bayesian-thinking" class="nav-link" data-scroll-target="#why-bayesian-thinking"><span class="header-section-number">11.2</span> Why Bayesian Thinking?</a>
+  <ul class="collapse">
+  <li><a href="#frequentist-vs.-bayesian-what-is-random" id="toc-frequentist-vs.-bayesian-what-is-random" class="nav-link" data-scroll-target="#frequentist-vs.-bayesian-what-is-random"><span class="header-section-number">11.2.1</span> Frequentist vs.&nbsp;Bayesian: What Is Random?</a></li>
+  <li><a href="#what-this-buys-you-in-a-meeting" id="toc-what-this-buys-you-in-a-meeting" class="nav-link" data-scroll-target="#what-this-buys-you-in-a-meeting"><span class="header-section-number">11.2.2</span> What This Buys You in a Meeting</a></li>
+  </ul></li>
+  <li><a href="#bayes-theorem" id="toc-bayes-theorem" class="nav-link" data-scroll-target="#bayes-theorem"><span class="header-section-number">11.3</span> Bayes’ Theorem</a>
+  <ul class="collapse">
+  <li><a href="#bayes-theorem-gelman2013" id="toc-bayes-theorem-gelman2013" class="nav-link" data-scroll-target="#bayes-theorem-gelman2013"><span class="header-section-number">11.3.1</span> Bayes’ Theorem <span class="citation" data-cites="Gelman2013">[@Gelman2013]</span></a></li>
+  <li><a href="#bayes-theorem-drawn" id="toc-bayes-theorem-drawn" class="nav-link" data-scroll-target="#bayes-theorem-drawn"><span class="header-section-number">11.3.2</span> Bayes’ Theorem, Drawn</a></li>
+  <li><a href="#the-update-in-pictures" id="toc-the-update-in-pictures" class="nav-link" data-scroll-target="#the-update-in-pictures"><span class="header-section-number">11.3.3</span> The Update, in Pictures</a></li>
+  </ul></li>
+  <li><a href="#prior-distributions" id="toc-prior-distributions" class="nav-link" data-scroll-target="#prior-distributions"><span class="header-section-number">11.4</span> Prior Distributions</a>
+  <ul class="collapse">
+  <li><a href="#priors-you-will-actually-use" id="toc-priors-you-will-actually-use" class="nav-link" data-scroll-target="#priors-you-will-actually-use"><span class="header-section-number">11.4.1</span> Priors You Will Actually Use</a></li>
+  <li><a href="#choosing-a-prior-you-can-defend" id="toc-choosing-a-prior-you-can-defend" class="nav-link" data-scroll-target="#choosing-a-prior-you-can-defend"><span class="header-section-number">11.4.2</span> Choosing a Prior You Can Defend</a></li>
+  </ul></li>
+  <li><a href="#posterior-inference-with-pymc" id="toc-posterior-inference-with-pymc" class="nav-link" data-scroll-target="#posterior-inference-with-pymc"><span class="header-section-number">11.5</span> Posterior Inference with PyMC</a>
+  <ul class="collapse">
+  <li><a href="#mcmc-the-big-idea" id="toc-mcmc-the-big-idea" class="nav-link" data-scroll-target="#mcmc-the-big-idea"><span class="header-section-number">11.5.1</span> MCMC: The Big Idea</a></li>
+  <li><a href="#the-samples-are-the-answer" id="toc-the-samples-are-the-answer" class="nav-link" data-scroll-target="#the-samples-are-the-answer"><span class="header-section-number">11.5.2</span> The Samples Are the Answer</a></li>
+  <li><a href="#pymc-a-first-model" id="toc-pymc-a-first-model" class="nav-link" data-scroll-target="#pymc-a-first-model"><span class="header-section-number">11.5.3</span> PyMC: A First Model</a></li>
+  <li><a href="#did-the-sampler-actually-work-martinkumarlao2021" id="toc-did-the-sampler-actually-work-martinkumarlao2021" class="nav-link" data-scroll-target="#did-the-sampler-actually-work-martinkumarlao2021"><span class="header-section-number">11.5.4</span> Did the Sampler Actually Work? <span class="citation" data-cites="MartinKumarLao2021">[@MartinKumarLao2021]</span></a></li>
+  <li><a href="#prior-predictive-checks-mcelreath2020" id="toc-prior-predictive-checks-mcelreath2020" class="nav-link" data-scroll-target="#prior-predictive-checks-mcelreath2020"><span class="header-section-number">11.5.5</span> Prior Predictive Checks <span class="citation" data-cites="McElreath2020">[@McElreath2020]</span></a></li>
+  <li><a href="#three-priors-three-predictions" id="toc-three-priors-three-predictions" class="nav-link" data-scroll-target="#three-priors-three-predictions"><span class="header-section-number">11.5.6</span> Three Priors, Three Predictions</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">11.6</span> Key Takeaways</a>
+  <ul class="collapse">
+  <li><a href="#lecture-10-key-takeaways" id="toc-lecture-10-key-takeaways" class="nav-link" data-scroll-target="#lecture-10-key-takeaways"><span class="header-section-number">11.6.1</span> Lecture 10: Key Takeaways</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">11.6.2</span> References</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Lecture 10 of ECON 8310.</em></p>
+<section id="lecture-outline" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="lecture-outline"><span class="header-section-number">11.1</span> Lecture Outline</h2>
+<ol type="1">
+<li>Why Bayesian Thinking?</li>
+<li>Bayes’ Theorem</li>
+<li>Prior Distributions</li>
+<li>Posterior Inference with PyMC</li>
+<li>Key Takeaways</li>
+</ol>
+<p>We’ll take this in five parts. First, why you’d think this way at all, and I’ll make that argument in business terms rather than philosophical ones. Second, Bayes’ theorem, which is a single equation and a lot simpler than its reputation. Third, priors, which are the part people object to. Fourth, PyMC and, just as important, how to tell whether the answer you got is trustworthy. And we’ll finish with the takeaways.</p>
+</section>
+<section id="why-bayesian-thinking" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="why-bayesian-thinking"><span class="header-section-number">11.2</span> Why Bayesian Thinking?</h2>
+<p>A different answer to the question of what a forecast should tell you.</p>
+<p>This first section is about a different answer to the question of what a forecast should tell you.</p>
+<section id="frequentist-vs.-bayesian-what-is-random" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="frequentist-vs.-bayesian-what-is-random"><span class="header-section-number">11.2.1</span> Frequentist vs.&nbsp;Bayesian: What Is Random?</h3>
+<p>The whole difference is which thing you treat as uncertain.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Frequentist</th>
+<th>Bayesian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The parameter</td>
+<td>A fixed, unknown constant</td>
+<td>A quantity you are uncertain about</td>
+</tr>
+<tr class="even">
+<td>The data</td>
+<td>Random — one draw of many possible samples</td>
+<td>Fixed — it is what you observed</td>
+</tr>
+<tr class="odd">
+<td>The answer</td>
+<td>A point estimate and a standard error</td>
+<td>A full distribution over values</td>
+</tr>
+<tr class="even">
+<td>Prior belief</td>
+<td>No formal place for it</td>
+<td>Stated explicitly, and updated</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else follows from that first row. If the parameter is fixed, you can only describe how your <em>estimate</em> would vary across hypothetical repeated samples. If the parameter is uncertain, you can describe your uncertainty about <em>it</em> directly — which is almost always the question someone actually asked.</p>
+<p>The whole difference between the two frameworks comes down to which thing you treat as uncertain. Everything else follows from that.</p>
+<p>Start with the parameter. For a frequentist, it’s a fixed but unknown constant. There’s one true value, and you just don’t know it. For a Bayesian, it’s a quantity you’re uncertain about, and you describe that uncertainty with a distribution.</p>
+<p>Next comes the data. For a frequentist, the data is random: your sample is one draw out of many samples you could have gotten. For a Bayesian, the data is <em>fixed</em>. It’s what you observed, and it’s sitting on your disk.</p>
+<p>Then there’s the answer. The frequentist gives you a point estimate and a standard error, and the Bayesian gives you a full distribution over values.</p>
+<p>And last, there’s prior belief. The frequentist framework has no formal place for it, while the Bayesian one states it explicitly and then updates it. Everything else follows from that first row, so let me make it concrete.</p>
+<p>If the parameter is fixed and the data is random, then all you can describe is how your <em>estimate</em> would vary across hypothetical repeated samples, samples you never actually took. If the parameter is uncertain, you can describe your uncertainty about <em>it</em>, directly. And that second thing is almost always what someone actually asked you. I want to head off a misconception now, because it causes a lot of confusion later.</p>
+<p>These aren’t rival theories of probability where one is right and the other is a mistake. They answer different questions, and each framework answers its own question well. Frequentist methods give you guarantees about <em>procedures</em> repeated over the long run, which is exactly right for quality control on a production line.</p>
+<p>Bayesian methods give you a statement about <em>this</em> parameter, given <em>this</em> data, which is what you need when you have one dataset and one decision to make on Thursday.</p>
+<p>Most forecasting sits in that second category. That’s the reason for this lecture and the Bayesian lectures that follow it. It isn’t that the last ten weeks were wrong.</p>
+</section>
+<section id="what-this-buys-you-in-a-meeting" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="what-this-buys-you-in-a-meeting"><span class="header-section-number">11.2.2</span> What This Buys You in a Meeting</h3>
+<p>A 95% <strong>confidence</strong> interval of <span class="math inline">\([0.02,\ 0.08]\)</span> does <em>not</em> mean a 95% chance the parameter is in it. It means the <em>procedure</em> catches the true value in 95% of repeated samples.</p>
+<p>A 95% <strong>credible</strong> interval <em>does</em> mean that, given your model and data.</p>
+<div class="keybox">
+<p>One you can say to a decision-maker; the other you keep correcting.</p>
+</div>
+<p>A full distribution also answers a planner’s question: <em>what is the chance we stock out if we order 400 units?</em></p>
+<p><span class="neutral smaller">The cost: you must state a prior, and defend it.</span></p>
+<p>Here’s the sharpest version of the difference.</p>
+<p>Suppose you report a ninety-five percent <strong>confidence</strong> interval that runs from zero point zero two to zero point zero eight. That does <em>not</em> mean there’s a ninety-five percent chance the parameter lies in that range. It means that intervals built this way would contain the true value ninety-five percent of the time, across repeated samples. That’s a statement about the <em>procedure</em>, not about your parameter.</p>
+<p>A ninety-five percent <strong>credible</strong> interval from zero point zero two to zero point zero eight <em>does</em> mean there’s a ninety-five percent probability that the parameter lies in that range, given your model and your data.</p>
+<p>Now, I know that sounds like a technicality only statisticians care about. It isn’t.</p>
+<p>It’s the difference between a sentence you can say out loud to a decision-maker and a sentence you have to keep correcting. Everyone in every meeting you’ve ever been in reads a confidence interval as if it were a credible interval. The Bayesian version is the one that means what everybody already thinks it means.</p>
+<p>And there’s a second, larger payoff. Because the answer is a full distribution, you can question it directly.</p>
+<p>What’s the probability that the promotion lifts demand by more than five percent? Count the posterior samples above five percent. What’s the chance we stock out if we order four hundred units? Count the samples above four hundred.</p>
+<p>Those are the questions a planner actually has. A point estimate with a standard error doesn’t answer them, and that isn’t because it’s inaccurate. It’s because it isn’t that kind of object.</p>
+<p>The cost is that you have to state a prior, and defend it. That’s what the rest of the lecture is about.</p>
+</section>
+</section>
+<section id="bayes-theorem" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="bayes-theorem"><span class="header-section-number">11.3</span> Bayes’ Theorem</h2>
+<p>One equation, and it is a bookkeeping rule rather than a philosophy.</p>
+<p>Here’s the equation. Theta is the unknown, whatever you’re uncertain about, and D is the data. The posterior equals the likelihood times the prior, divided by the evidence.</p>
+<p>Read it as a sentence, and it stops being intimidating. <strong>What I believe after seeing the data</strong> equals how well each parameter value explains the data, times what I believed beforehand, rescaled so that it all sums to one. That’s all it is: a bookkeeping rule for updating beliefs in light of evidence.</p>
+<p>The denominator, p of D, which is called the evidence, is only that rescaling. It doesn’t change the <em>shape</em> of the distribution, just its scale. So in practice people write the working form, which says that the posterior is proportional to the likelihood times the prior.</p>
+<p>That proportionality is what we’ll actually use. It’s also why it turns out not to matter that the denominator can’t be computed, and that’s the subject of slide fourteen.</p>
+<p>Here’s one reassurance, since some of you are looking at that equation with concern. <strong>You won’t compute this by hand.</strong> This course never asks you to, and there’s no integral on any homework.</p>
+<p>What you’re responsible for is three things: choosing a prior you can defend, checking that the sampler actually worked, and reading the posterior correctly. Those are judgment skills, and they’re the ones that matter in practice.</p>
+<p>It’s also worth knowing that the equation itself isn’t controversial. It’s a theorem. It follows from the definition of conditional probability in two lines, and no statistician of any school disputes it.</p>
+<p>What was historically contested is whether you’re entitled to put a probability distribution on a <em>parameter</em> at all, rather than only on data. That’s a philosophical argument. It ran for most of the twentieth century, and we’re not going to settle it in this room.</p>
+<p>What settled it in practice was computation. These methods were mathematically sound and practically impossible until MCMC and cheap computers arrived in the nineteen-nineties. The philosophy didn’t change, but the feasibility did.</p>
+<section id="bayes-theorem-gelman2013" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="bayes-theorem-gelman2013"><span class="header-section-number">11.3.1</span> Bayes’ Theorem <span class="citation" data-cites="Gelman2013">[@Gelman2013]</span></h3>
+<div class="definitionbox">
+<div class="definitionbox-title">
+<p>The update rule, for an unknown <span class="math inline">\(\theta\)</span> and data <span class="math inline">\(\mathcal{D}\)</span></p>
+</div>
+<p><span class="math display">\[\underbrace{p(\theta \mid \mathcal{D})}_{\text{posterior}} = \frac{\overbrace{p(\mathcal{D} \mid \theta)}^{\text{likelihood}} \cdot \overbrace{p(\theta)}^{\text{prior}}}{\underbrace{p(\mathcal{D})}_{\text{evidence}}}\]</span></p>
+</div>
+<p>Read it as a sentence. <strong>What I believe after seeing the data</strong> equals <strong>how well each value explains the data</strong>, times <strong>what I believed beforehand</strong>, rescaled to sum to one.</p>
+<p>The denominator is only that rescaling — it does not change the <em>shape</em>. So the working form is:</p>
+<p><span class="math display">\[\text{posterior} \;\propto\; \text{likelihood} \times \text{prior}\]</span></p>
+<p><strong>You will not compute this by hand</strong>, and this course never asks you to. You are responsible for choosing the prior, checking the sampler worked, and reading the posterior.</p>
+<p>Here’s the equation. Theta is the unknown, whatever you’re uncertain about, and D is the data. The posterior equals the likelihood times the prior, divided by the evidence.</p>
+<p>Read it as a sentence, and it stops being intimidating. <strong>What I believe after seeing the data</strong> equals how well each parameter value explains the data, times what I believed beforehand, rescaled so that it all sums to one. That’s all it is: a bookkeeping rule for updating beliefs in light of evidence.</p>
+<p>The denominator, p of D, which is called the evidence, is only that rescaling. It doesn’t change the <em>shape</em> of the distribution, just its scale. So in practice people write the working form, which says that the posterior is proportional to the likelihood times the prior.</p>
+<p>That proportionality is what we’ll actually use. It’s also why it turns out not to matter that the denominator can’t be computed, and that’s the subject of slide fourteen.</p>
+<p>Here’s one reassurance, since some of you are looking at that equation with concern. <strong>You won’t compute this by hand.</strong> This course never asks you to, and there’s no integral on any homework.</p>
+<p>What you’re responsible for is three things: choosing a prior you can defend, checking that the sampler actually worked, and reading the posterior correctly. Those are judgment skills, and they’re the ones that matter in practice.</p>
+<p>It’s also worth knowing that the equation itself isn’t controversial. It’s a theorem. It follows from the definition of conditional probability in two lines, and no statistician of any school disputes it.</p>
+<p>What was historically contested is whether you’re entitled to put a probability distribution on a <em>parameter</em> at all, rather than only on data. That’s a philosophical argument. It ran for most of the twentieth century, and we’re not going to settle it in this room.</p>
+<p>What settled it in practice was computation. These methods were mathematically sound and practically impossible until MCMC and cheap computers arrived in the nineteen-nineties. The philosophy didn’t change, but the feasibility did.</p>
+</section>
+<section id="bayes-theorem-drawn" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="bayes-theorem-drawn"><span class="header-section-number">11.3.2</span> Bayes’ Theorem, Drawn</h3>
+<p>CA_1 FOODS, 277 weeks. <span class="math inline">\(\theta\)</span>: a SNAP week. <span class="math inline">\(\mathcal{D}\)</span>: a <strong>strong</strong> week, above its year’s median.</p>
+<div class="columns">
+<div class="column" style="width:36%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture10_BayesianFoundations/bayes_mosaic.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:64.0%"></p>
+</figure>
+</div>
+</div><div class="column" style="width:62%;">
+<div class="smaller">
+<p><span class="math display">\[
+\underbrace{p(\text{SNAP} \mid \text{strong})}_{\text{posterior}}
+= \frac{\overbrace{p(\text{strong} \mid \text{SNAP})}^{\text{likelihood}}
+        \cdot \overbrace{p(\text{SNAP})}^{\text{prior}}}
+       {\underbrace{p(\text{strong})}_{\text{evidence}}}
+\]</span></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>prior</td>
+<td>0.26</td>
+<td>the SNAP column’s width</td>
+</tr>
+<tr class="even">
+<td>likelihood</td>
+<td>0.76</td>
+<td>the crimson block’s height</td>
+</tr>
+<tr class="odd">
+<td>likelihood <span class="math inline">\(\times\)</span> prior</td>
+<td>0.20</td>
+<td>the crimson block’s area</td>
+</tr>
+<tr class="even">
+<td>evidence</td>
+<td>0.49</td>
+<td>all strong area, crimson and pink</td>
+</tr>
+<tr class="odd">
+<td>posterior</td>
+<td>0.40</td>
+<td>crimson’s share of that area</td>
+</tr>
+</tbody>
+</table>
+<p>76% of SNAP weeks are strong; only 40% of strong weeks are SNAP. <strong>The prior is the width:</strong> a quarter of all weeks.</p>
+</div>
+</div>
+</div>
+<p><span class="neutral smaller">The gray 0.40 is <span class="math inline">\(p(\text{strong} \mid \text{other weeks})\)</span>, 82 of 205; that it equals the posterior is a coincidence.</span></p>
+<p>That equation looks abstract, so let me draw it with our own data. These are two hundred seventy-seven weeks of FOODS sales at store CA_1, the same weeks you’ll use in the lab.</p>
+<p>I’ll ask two yes-or-no questions about each week. The first is whether it was a <strong>SNAP week</strong>. SNAP is the federal food-assistance program, and in California the benefit days are the first ten days of every month. A week with five or more of those days is what the lab calls a high-SNAP week. The second question is whether it was a strong week, meaning one whose units beat the median for its own calendar year. Comparing each week with its own year takes out the growth, so a week in twenty eleven competes with twenty eleven, not with twenty fifteen.</p>
+<p>The whole square has an area of one, and it stands for all two hundred seventy-seven weeks. First, split it left and right by how common SNAP weeks are. Seventy-two of the weeks are SNAP weeks, about a quarter, so the left column is zero point two six wide. That width is the prior: how likely a SNAP week is before you know anything about sales.</p>
+<p>Now split each column by how often its weeks were strong. In the SNAP column, fifty-five of the seventy-two were strong, which is zero point seven six of the height. That’s the likelihood, how probable a strong week is if it’s a SNAP week. In the other column, eighty-two of two hundred five were strong, which is zero point four zero.</p>
+<p>Every block’s area is now a joint probability, its width times its height. The crimson block is zero point two six times zero point seven six, about a fifth of the square, and it holds fifty-five weeks. So likelihood times prior is an area.</p>
+<p>Now read the square the other way. I tell you a week was strong, and I ask whether it was a SNAP week. Now you’re inside the strong area only, crimson plus pink. That’s a hundred thirty-seven of the two hundred seventy-seven weeks, or zero point four nine of the square, and that area is the evidence, p of D. The strip underneath lays the two blocks end to end, so you can compare them by length instead of guessing at areas.</p>
+<p>Fifty-five of those hundred thirty-seven weeks are crimson, which is zero point four zero. That’s the posterior.</p>
+<p>And that’s the equation, term by term. Zero point seven six times zero point two six, divided by zero point four nine, is zero point four zero. I said you won’t compute Bayes’ theorem by hand. With two yes-or-no questions, it isn’t computing at all. It’s counting.</p>
+<p>Here’s the part worth remembering. Seventy-six percent of SNAP weeks are strong, but only forty percent of strong weeks are SNAP weeks. Those numbers answer different questions, and people swap them all the time.</p>
+<p>Why are they so different? Look at the widths. The SNAP column is narrow, because SNAP weeks are only a quarter of all weeks. So even though most of that column is crimson, its block is smaller than the pink block sitting in the wide column. <strong>The prior is the width.</strong> Make SNAP weeks rarer, and the posterior falls, even if the likelihood stays exactly where it is.</p>
+<p>There’s one trap on this slide, which is that the number zero point four zero appears twice. The gray one, on the right edge, is the share of other weeks that were strong, eighty-two of two hundred five. The crimson one is the posterior. They match by coincidence, and nothing in the theorem makes them equal.</p>
+<p>Notice what the evidence did. It divided fifty-five and eighty-two by the same hundred thirty-seven. The ratio between them didn’t change. Dividing only made them add up to one, giving zero point four and zero point six. That’s what I meant on the last slide by rescaling rather than reshaping. With two yes-or-no answers, the evidence is a single sum you can count. With a parameter that can take any value, like the conversion rate on the next slide, it becomes an integral, and that’s why the rest of this lecture samples instead.</p>
+<p>I have two honest caveats about the data. The first is that twenty eleven and twenty sixteen are partial years. The data start at the end of January twenty eleven and stop in May twenty sixteen, so those two medians are taken over fewer weeks. The pattern doesn’t lean on them, though. In every one of the six years, SNAP weeks were strong more often than other weeks.</p>
+<p>The second caveat is that the definition is a choice. If “strong” meant “beat the same week last year,” SNAP would tell you almost nothing. Fifty-eight percent of SNAP weeks beat last year, against fifty-seven percent of other weeks. The reason is that last year’s same week was usually a SNAP week too, eighty-five percent of the time, so the comparison cancels out the SNAP lift. Deciding what counts as the event is part of the model.</p>
+</section>
+<section id="the-update-in-pictures" class="level3" data-number="11.3.3">
+<h3 data-number="11.3.3" class="anchored" data-anchor-id="the-update-in-pictures"><span class="header-section-number">11.3.3</span> The Update, in Pictures</h3>
+<p>A conversion rate <span class="math inline">\(\theta\)</span>: a Beta(5, 45) prior, like 5 successes in 50 trials, then 30 in 200.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture10_BayesianFoundations/bayes_update.svg" class="quarto-figure quarto-figure-center figure-img" height="370"></p>
+</figure>
+</div>
+<p><span class="smaller">Multiply the curves point by point and rescale: the posterior sits between them. Its mean balances the prior’s 0.10, worth 50 observations, against the data’s 0.15, worth 200, at <span class="hi"><strong>0.14</strong></span>. With little data the prior does most of the work: a feature when it is defensible, a problem when it is not.</span></p>
+<p>The square had a yes-or-no theta. Most parameters are numbers instead, so let’s take one. Theta is now a conversion rate, with a Beta five, forty-five prior, and then the data arrive: thirty successes in two hundred trials. You can read a Beta prior as a count you already have. Beta five, forty-five is as if you’d seen five successes in fifty trials before the data arrived.</p>
+<p>The prior, in blue, is what you thought before you looked. Its mean is zero point one zero, and that’s the dotted line. Notice that the peak sits a little to the left of the mean, at about zero point zero eight, because the curve has a long right tail. So when I say this prior is centered on zero point one, I mean its mean.</p>
+<p>The likelihood, the dashed curve, comes from the data alone. That’s thirty out of two hundred, so it peaks at zero point one five.</p>
+<p>The posterior, in red, is what you get when you multiply those two curves point by point and rescale. It lands <em>between</em> them, and it’s taller and narrower than either one, because it carries the information of both.</p>
+<p>Now look at the lever underneath, because it’s the whole mechanism in one picture. The posterior mean is a balance point. Put the prior’s zero point one zero on one side, with a weight of fifty, because that’s how many observations the prior is worth. Put the data’s zero point one five on the other side, with a weight of two hundred. The beam balances at <strong>zero point one four</strong>, exactly. That’s fifty times zero point one, plus two hundred times zero point one five, all divided by two hundred fifty.</p>
+<p>The squares are drawn with their area proportional to the weight, so the data’s square is four times the size of the prior’s. The balance point sits between the two, much nearer the data, because two hundred observations outweigh a prior worth fifty.</p>
+<p>The panel on the right shows what happens as data accumulates. Keep the same fifteen percent rate, and change only how many trials it came from. Three out of twenty barely moves you, to zero point one one four. Thirty out of two hundred gets you to zero point one four. Three hundred out of two thousand gets you to zero point one four nine, and by then the prior has almost vanished.</p>
+<p>That’s the whole mechanism, and it behaves the way you’d want. With more data, the posterior moves toward the data. With little data, the prior does most of the work, which is a feature when the prior is defensible and a problem when it isn’t.</p>
+</section>
+</section>
+<section id="prior-distributions" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="prior-distributions"><span class="header-section-number">11.4</span> Prior Distributions</h2>
+<p>The part you have to justify, and the part people worry about.</p>
+<p>The next section is about priors, which are the part you have to justify and the part people worry about.</p>
+<section id="priors-you-will-actually-use" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="priors-you-will-actually-use"><span class="header-section-number">11.4.1</span> Priors You Will Actually Use</h3>
+<p>A prior is a distribution over a parameter, chosen to match what that parameter <em>can</em> be.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture10_BayesianFoundations/priors_support.svg" class="quarto-figure quarto-figure-center figure-img" height="290"></p>
+</figure>
+</div>
+<p><strong>The support is the first thing to get right.</strong> A Normal prior on a standard deviation puts half its mass on negative values, which are impossible: the model is not wrong so much as incoherent. Fold that half onto <span class="math inline">\(\sigma \ge 0\)</span> and you have the HalfNormal.</p>
+<p>A prior is just a distribution over a parameter, chosen to match the values that parameter <em>can</em> take.</p>
+<p>The first is the Beta, which lives on the interval from zero to one. It’s for rates and proportions, like conversion rates, click-through rates and defect rates. This one is our Beta five, forty-five, bunched up near zero point one.</p>
+<p>The second is the Normal, which covers all the real numbers. It’s for regression coefficients, trends, and anything else that can legitimately be negative.</p>
+<p>The third is the Exponential, which runs from zero to infinity. It’s for standard deviations, waiting times, and anything else that has to be positive. Notice that it simply stops at zero.</p>
+<p>The first thing to get right is the <strong>support</strong>, which is the set of values the distribution allows.</p>
+<p>The dashed curve is a Normal zero, one, put on a standard deviation, sigma. Everything to the left of the line at zero is shaded red, because a negative standard deviation isn’t a modeling approximation. It’s impossible. And that red area is exactly half the prior. Half of what you said you believed is about values that can’t exist. The sampler will struggle, and the model isn’t so much wrong as incoherent.</p>
+<p>The fix is the solid blue curve. Take that impossible half and fold it over onto the positive side. You get the same shape at twice the height, with all of it on values of sigma at or above zero. That’s the HalfNormal, and you’ll see it again on the standard deviations of the hierarchical model in Lecture 11, Part 2, which is two weeks from now.</p>
+<p>That’s the most common beginner error in Bayesian modeling, and it’s entirely avoidable. Match the support to the parameter.</p>
+<p>Here’s one piece of arithmetic worth internalizing. Beta five, forty-five has a mean of five over fifty, which is zero point one. And it carries about as much weight as fifty prior observations. That’s a useful way to think about the strength of a prior: how many observations is it worth?</p>
+<p>That question, how many observations your prior is worth, is the most useful one to ask when you’re choosing a prior, because it turns an abstract decision into a concrete one.</p>
+<p>If you have two hundred data points and your prior is worth fifty, the data will dominate, but the prior will still pull. If your prior is worth five thousand, you’ve effectively decided the answer in advance, and the data is decoration.</p>
+<p>And notice the asymmetry that creates. With plenty of data, the prior barely matters, and people argue about it anyway. With very little data, the prior matters enormously, and that’s exactly the situation where Bayesian methods are most useful and where you owe the most careful justification.</p>
+</section>
+<section id="choosing-a-prior-you-can-defend" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="choosing-a-prior-you-can-defend"><span class="header-section-number">11.4.2</span> Choosing a Prior You Can Defend</h3>
+<p>The standard objection to Bayesian work is that the prior is arbitrary. The standard answer is that you should not be choosing arbitrary priors.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Weakly informative</strong></td>
+<td>Rules out the absurd, stays agnostic about the plausible. A Normal(0, 1) on a standardized coefficient says “probably not larger than about 2,” which is nearly always true and nearly never controversial. <strong>This is the default.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Informative</strong></td>
+<td>Encodes real prior evidence — last year’s conversion rate, a published elasticity. Defensible when you can name the source.</td>
+</tr>
+<tr class="odd">
+<td><strong>Flat / “uninformative”</strong></td>
+<td>Sounds neutral, often is not, and can be improper. Avoid it as a reflex choice.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The honest framing:</strong> a prior is an assumption stated in public, where it can be argued with. Frequentist analyses contain assumptions too: functional form, variable selection, sampling scheme. They are just not written as distributions.</p>
+<p>Now for the objection. The standard criticism of Bayesian work is that the prior is arbitrary, and that you can get any answer you like by choosing the right one. The standard answer is that you shouldn’t be choosing arbitrary priors.</p>
+<p>There are three kinds to know. The first kind, weakly informative, is your default, and it’s the one you’ll use in this course. A weakly informative prior rules out the absurd while staying agnostic about the plausible. A Normal zero, one on a standardized coefficient says the coefficient is “probably not larger than about two,” which is nearly always true and nearly never controversial.</p>
+<p>Informative priors encode real evidence, like last year’s conversion rate or a published elasticity. They’re perfectly defensible <em>when you can name the source</em>.</p>
+<p>A flat prior, sometimes called uninformative, sounds neutral. It often isn’t, and it can be improper, which means it isn’t a real probability distribution at all. It’s a bad reflex choice, so avoid it. And here’s the honest framing of the whole objection.</p>
+<p>A prior is an assumption <strong>stated in public</strong>, in a form where people can argue with it. Somebody can read your model, disagree with your prior, change it, and run the analysis again.</p>
+<p>Frequentist analyses contain assumptions too: the functional form, which variables you included and which you dropped, the sampling scheme, and what you did with outliers. They just aren’t written down as distributions, so they’re harder to see and harder to contest. So the Bayesian prior isn’t an extra assumption. It’s an assumption made visible.</p>
+</section>
+</section>
+<section id="posterior-inference-with-pymc" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="posterior-inference-with-pymc"><span class="header-section-number">11.5</span> Posterior Inference with PyMC</h2>
+<p>Sampling, the code, and how to tell whether the answer is trustworthy.</p>
+<p>This section covers sampling, the code, and how to tell whether the answer is trustworthy.</p>
+<section id="mcmc-the-big-idea" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="mcmc-the-big-idea"><span class="header-section-number">11.5.1</span> MCMC: The Big Idea</h3>
+<p>Beyond textbook examples, the denominator <span class="math inline">\(p(\mathcal{D})\)</span> cannot be computed. So we do not compute the posterior: we <strong>draw samples from it</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture10_BayesianFoundations/mcmc_walk.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><span class="smaller">Each step compares two heights of likelihood <span class="math inline">\(\times\)</span> prior: higher, move; lower, move with probability equal to their ratio. Both heights carry the same <span class="math inline">\(p(\mathcal{D})\)</span>, so it cancels.</span></p>
+<p><span class="neutral smaller">This is random-walk Metropolis. PyMC’s default, NUTS, takes smarter steps; the intuition is unchanged.</span></p>
+<p>Let’s go back to that denominator. For any model more complicated than a textbook example, it can’t be computed, because it’s an integral over every possible combination of parameter values.</p>
+<p>So we don’t compute the posterior. We <strong>draw samples from it</strong>, and then we work entirely with the samples.</p>
+<p>Here’s the picture I want you to hold on to. You’re exploring a hilly landscape in the dark, where height stands for posterior probability. You take a step. If the ground is higher, you move there. If it’s lower, you usually move back, though not always.</p>
+<p>The left panel is that landscape for our conversion rate, where the height is likelihood times prior. You’re standing at zero point one five, which is the black stick. Someone proposes a step to zero point one eight, the blue stick. It’s lower, so you move with a probability equal to the ratio of the two heights, which is about zero point two three. You roll the dice, and most of the time you stay put.</p>
+<p>Here’s why the uncomputable denominator stops mattering. The true posterior height at each point is likelihood times prior, <em>divided by p of D</em>. Both sticks are divided by the same p of D, so when you take their ratio, it cancels. The walk only ever needs heights you <em>can</em> compute.</p>
+<p>On the right are four of these walks, started deliberately far apart: one near zero, one at zero point eight, and two in between. Within about sixty-five steps, every one of them has found the same band around zero point one four, and from then on you can’t tell them apart.</p>
+<p>The gray region is the warm-up. Those first thousand steps get thrown away, because the early ones still remember where they started. What’s kept is two thousand steps per chain, which makes eight thousand draws.</p>
+<p>Do that long enough, and you spend time at each height in proportion to how high it is.</p>
+<p>This is the textbook random-walk sampler, which is called Metropolis. PyMC’s actual sampler is called NUTS, and it takes far smarter steps, but the intuition is the same.</p>
+<p>One consequence of the sampling approach is worth flagging now, because it’ll shape how you plan your work.</p>
+<p>This is <strong>slow</strong>, and not slow the way XGBoost is slow. It’s a different category of slow. A random forest on our panel fits in seconds. A Bayesian model on the same data can take minutes, and a poorly specified one can take much longer.</p>
+<p>You’re not solving an optimization problem and stopping. You’re wandering around a distribution, for thousands of steps, four times over.</p>
+<p>That has a practical implication for the remaining assignments. Start them early, and test your model on a small subset before you run the full thing. Discovering a specification error forty minutes into sampling is a genuinely miserable experience, and it’s one you can avoid.</p>
+</section>
+<section id="the-samples-are-the-answer" class="level3" data-number="11.5.2">
+<h3 data-number="11.5.2" class="anchored" data-anchor-id="the-samples-are-the-answer"><span class="header-section-number">11.5.2</span> The Samples Are the Answer</h3>
+<p>The record of where you walked <em>is</em> the answer: a histogram of the kept draws has the shape of the posterior, and nobody ever computed it.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture10_BayesianFoundations/mcmc_histogram.svg" class="quarto-figure quarto-figure-center figure-img" height="250"></p>
+</figure>
+</div>
+<div class="keybox">
+<p><strong>Every summary is a count.</strong> Posterior mean, credible interval, the probability of any event: each is counted from the draws, not derived.</p>
+</div>
+<p>The planner’s stock-out question becomes one line: the share of simulated demand draws above 400 units.</p>
+<p>And here’s the trick that makes it all work: <strong>the record of where you walked is the answer.</strong></p>
+<p>These bars are the eight thousand kept draws from the previous slide, and nothing more. The black curve is the exact Beta thirty-five, two hundred fifteen, which we can only write down because this example is simple. The bars follow the curve. You never computed the posterior. You just wandered around in it and wrote down where you’d been.</p>
+<p>Now let’s ask a question. What’s the probability that the conversion rate is above fifteen percent? Count the draws to the right of the dashed line, and you get zero point three three. The exact answer is zero point three one. That’s close, and it gets closer with more draws.</p>
+<p>Why only close? Because neighboring steps of a random walk are correlated. So eight thousand draws here carry about as much information as seven hundred eighty independent ones. NUTS, on the same model, gets more than three thousand. That’s what smarter steps buy you, and it’s the effective sample size you’ll meet on slide seventeen.</p>
+<p>So everything downstream is counting. The posterior mean is the average of the values you visited. A credible interval comes from their percentiles. And the probability that a parameter exceeds a threshold is the fraction of samples above it.</p>
+<p>Every summary is <strong>counted, not derived</strong>. That’s why Bayesian output can answer arbitrary questions. You’re just querying a list of numbers.</p>
+<p>Remember the planner from slide five, who asked about stocking out at four hundred units? Simulate demand from the posterior draws, and that question becomes one line of code: the share of simulated demand above four hundred.</p>
+</section>
+<section id="pymc-a-first-model" class="level3" data-number="11.5.3">
+<h3 data-number="11.5.3" class="anchored" data-anchor-id="pymc-a-first-model"><span class="header-section-number">11.5.3</span> PyMC: A First Model</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Estimating a conversion rate — 30 successes in 200 trials</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pymc <span class="im">as</span> pm</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> model:</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> pm.Beta(<span class="st">"theta"</span>, alpha<span class="op">=</span><span class="dv">5</span>, beta<span class="op">=</span><span class="dv">45</span>)        <span class="co"># prior</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    obs   <span class="op">=</span> pm.Binomial(<span class="st">"obs"</span>, n<span class="op">=</span><span class="dv">200</span>, p<span class="op">=</span>theta,        <span class="co"># likelihood</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                        observed<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    idata <span class="op">=</span> pm.sample(<span class="dv">2000</span>, tune<span class="op">=</span><span class="dv">1000</span>, chains<span class="op">=</span><span class="dv">4</span>, random_seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> arviz <span class="im">as</span> az</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>az.plot_posterior(idata)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>A PyMC model describes <strong>how the data could have been generated</strong>: what I believe about the rate, and how observations arise given it. You write the story; the sampler infers.</p>
+<p><code>tune=1000</code> discards the first 1,000 steps, while the sampler is still finding the high ground. <code>chains=4</code> runs four independent walks — which is what makes the next slide possible.</p>
+<p>Here’s the conversion-rate problem, in six lines.</p>
+<p>There’s a Beta prior with alpha five and beta forty-five, which is our prior centered on zero point one and worth fifty observations. Then there’s a Binomial likelihood, with two hundred trials and thirty observed successes. Then you call <code>pm.sample</code>, and you’re done.</p>
+<p>Notice what you actually wrote. You didn’t specify an estimation procedure, and you didn’t choose an optimizer or a loss function.</p>
+<p>You described <strong>how the data could have been generated</strong>. Here’s what I believe about the rate, and here’s how observations arise, given a rate. That’s a <em>story about the world</em>.</p>
+<p>You write the story, and the sampler does the inference. That’s a genuinely different way of working from everything else in this course, where you chose a fitting algorithm.</p>
+<p>There are two arguments to understand. The first, <code>tune=1000</code>, discards the first thousand steps, while the sampler is still finding the high ground. Those steps aren’t from the posterior yet, and they’re the gray band on slide fourteen. The second, <code>chains=4</code>, runs four <em>independent</em> walks from different starting points. That second one seems wasteful, but it’s what makes the next slide possible.</p>
+<p>Think about why four independent walks are worth the compute. If a single chain wanders into some corner of the parameter space and gets stuck there, it will happily report a confident, tight posterior that’s completely wrong, and from inside that one chain, there’s no way to tell.</p>
+<p>So run four chains from different starting points, and ask whether they agree. If they do, that’s evidence they all found the same distribution. If they don’t, you know something is wrong, even though no individual chain looks troubled.</p>
+<p>It’s the same logic as the random forests in Lecture 5, where many independently grown trees were averaged, applied here to diagnosis instead of prediction. Independent attempts that agree are evidence, and a single confident attempt is not.</p>
+</section>
+<section id="did-the-sampler-actually-work-martinkumarlao2021" class="level3" data-number="11.5.4">
+<h3 data-number="11.5.4" class="anchored" data-anchor-id="did-the-sampler-actually-work-martinkumarlao2021"><span class="header-section-number">11.5.4</span> Did the Sampler Actually Work? <span class="citation" data-cites="MartinKumarLao2021">[@MartinKumarLao2021]</span></h3>
+<p>MCMC can fail quietly: it always returns samples, from the posterior or not.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Want</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\hat{R}\)</span></td>
+<td><span class="math inline">\(&lt; 1.01\)</span></td>
+<td>Did the chains land in the same place? If not, nothing else matters.</td>
+</tr>
+<tr class="even">
+<td>ESS</td>
+<td><span class="math inline">\(&gt; 400\)</span></td>
+<td>Effective sample size — 8,000 correlated draws may carry as much information as 200 independent ones.</td>
+</tr>
+<tr class="odd">
+<td>Divergences</td>
+<td><span class="math inline">\(0\)</span></td>
+<td>The sampler hit terrain it could not navigate. Even a few divergences mean the posterior is explored poorly.</td>
+</tr>
+</tbody>
+</table>
+<p><code>az.summary(idata, ci_kind="hdi", ci_prob=0.94)</code> prints the interval, <span class="math inline">\(\hat{R}\)</span> and ESS. <strong>Pass both arguments</strong> — ArviZ now defaults to an 89% equal-tailed interval, not the HDI. HDI: the narrowest interval holding 94% of the draws. 94 or 95 is a choice; say which.</p>
+<p>On the model above: <span class="math inline">\(\hat{R} = 1.00\)</span>, ESS 3,290, zero divergences. <strong>Report all three.</strong></p>
+<p>MCMC can fail <strong>quietly</strong>. It always returns samples. Whether those samples came from your posterior is an entirely separate question, and nothing raises an exception if they didn’t. So there are three checks, and this course requires all three on every model from here on.</p>
+<p>The first is R-hat, and you want it below one point zero one. It compares the four chains, and it asks whether independent walks, started in different places, ended up describing the same distribution. If they didn’t, nothing else in the output matters.</p>
+<p>The second is ESS, the effective sample size, and you want it above four hundred. MCMC draws are correlated with each other, so eight thousand draws may carry only as much information as two hundred independent ones. ESS tells you how many you effectively have.</p>
+<p>The third is divergences, and you want exactly zero. A divergence means the sampler hit terrain it couldn’t navigate, typically a sharp funnel. Even a handful means parts of the posterior were explored poorly. We’ll meet divergences for real in Lecture 11, Part 2, on hierarchical models, two weeks from now. Next week’s model, in Lecture 11, Part 1, fails the other way, the way only R-hat and the effective sample size can catch.</p>
+<p>Here’s a practical note that will save you some confusion. Call <code>az.summary</code> with <strong>both</strong> <code>ci_kind="hdi"</code> and <code>ci_prob=0.94</code>.</p>
+<p>ArviZ now defaults to an eighty-nine percent <em>equal-tailed</em> interval, not the HDI. If you don’t pass those arguments, you’ll get a different interval from the one you think you’re reading, and a different one from the interval on these slides.</p>
+<p>The HDI, the highest-density interval, is the narrowest interval that holds ninety-four percent of the draws. So why ninety-four, when slide five said ninety-five? Nothing special happens at either one. The level is a choice, so say which one you used.</p>
+<p>On our simple model, R-hat is one point zero zero, the ESS is three thousand two hundred ninety, and there are zero divergences. <strong>Report all three, every time.</strong> A posterior mean without its diagnostics is not a result.</p>
+</section>
+<section id="prior-predictive-checks-mcelreath2020" class="level3" data-number="11.5.5">
+<h3 data-number="11.5.5" class="anchored" data-anchor-id="prior-predictive-checks-mcelreath2020"><span class="header-section-number">11.5.5</span> Prior Predictive Checks <span class="citation" data-cites="McElreath2020">[@McElreath2020]</span></h3>
+<p>Before touching the data, simulate from the prior alone.</p>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Two lines</p>
+</div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> model:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    prior_pred <span class="op">=</span> pm.sample_prior_predictive(<span class="dv">500</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>az.plot_ppc(prior_pred, group<span class="op">=</span><span class="st">"prior"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Ask whether the simulated data could plausibly have come from your business.</strong> Impossible values — negative sales, probabilities above one — mean the prior is misspecified, not merely wide.</p>
+<div class="keybox">
+<p>A prior predictive check is <strong>model debugging</strong> that costs two lines — and the habit most often skipped.</p>
+</div>
+<p>There’s one more habit, and it’s the one most often skipped.</p>
+<p>Before you touch the data, you <strong>simulate from the prior alone</strong>. It takes two lines: you call <code>sample_prior_predictive</code>, and then you plot the result.</p>
+<p>What you’re doing is asking your model to hallucinate datasets using only your priors, and then looking at whether those datasets could plausibly have come from your business.</p>
+<p>The first thing to look for is impossible values, like negative sales or probabilities above one. Those mean the prior is misspecified, not merely wide. Fix the support, the way we did on slide eleven.</p>
+<p>This is <strong>model debugging that costs two lines</strong>, and it catches errors before you’ve spent an hour sampling. It’s required in Homework 6, and I’d encourage you to make it a reflex.</p>
+<p>The general principle is one you’ve met in other forms all semester: check the thing that could be silently wrong, before it costs you.</p>
+</section>
+<section id="three-priors-three-predictions" class="level3" data-number="11.5.6">
+<h3 data-number="11.5.6" class="anchored" data-anchor-id="three-priors-three-predictions"><span class="header-section-number">11.5.6</span> Three Priors, Three Predictions</h3>
+<p>The conversion-rate model before any data: successes out of 200 under each prior.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture10_BayesianFoundations/prior_predictive.svg" class="quarto-figure quarto-figure-center figure-img" height="320"></p>
+</figure>
+</div>
+<p><span class="smaller"><strong>Flat</strong> is too vague: 190 successes is as likely as 20. <strong>Beta(500, 4500)</strong> is too tight: worth 5,000 observations, it has fixed <span class="math inline">\(\theta\)</span> before the data arrive, and the spread left is binomial noise. <strong>Beta(5, 45)</strong> rules out the absurd and leaves room.</span></p>
+<p>Here’s what that check looks like on our conversion-rate model. Before any data arrive, each prior makes a prediction: out of two hundred trials, how many successes will there be?</p>
+<p>The top row is the flat prior, Beta one, one. Every count from zero to two hundred gets the same probability, one in two hundred one. So it thinks a hundred ninety conversions out of two hundred is exactly as plausible as twenty. Nobody who has run a website believes that. That’s the signature of a prior that’s <strong>too vague</strong>, the same thing as simulated weekly demand that spans zero to a billion units, and it’s a reminder that vague isn’t the same as neutral.</p>
+<p>Now look at Beta five hundred, forty-five hundred. It has the same center, zero point one, but it’s worth five thousand observations. It has already decided that theta is zero point one before a single trial, so ninety percent of its predictions fall between thirteen and twenty-seven successes. That’s a prior that’s <strong>too tight</strong>, and two hundred trials of data won’t be able to move it much.</p>
+<p>Notice that the bars don’t collapse onto a single count, though. Even with theta pinned down exactly, two hundred coin flips at ten percent still scatter. That spread is binomial noise, and no prior can remove it.</p>
+<p>Beta five, forty-five sits in between. Ninety percent of its predictions fall between seven and thirty-seven. It rules out the absurd and leaves room for the data to speak.</p>
+<p>Here’s one aside, for after the fact. When the thirty successes did arrive, the tight prior had given thirty or more less than a two percent chance. The middle prior gave it about fifteen percent. A prior predictive check is how you find that out <em>before</em> you’re embarrassed by it.</p>
+</section>
+</section>
+<section id="key-takeaways" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">11.6</span> Key Takeaways</h2>
+<p>Bayesian inference: beliefs in, beliefs out. Data updates your prior into a posterior.</p>
+<p>Bayesian inference is beliefs in and beliefs out, and the data is what updates your prior into a posterior. Let’s pull the lecture together.</p>
+<section id="lecture-10-key-takeaways" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="lecture-10-key-takeaways"><span class="header-section-number">11.6.1</span> Lecture 10: Key Takeaways</h3>
+<div class="keybox">
+<ol type="1">
+<li><p><strong>Bayesian inference</strong>: the posterior <span class="math inline">\(p(\theta \mid \mathcal{D})\)</span> is what you believe after the data.</p></li>
+<li><p><strong>Bayes’ theorem</strong>: posterior <span class="math inline">\(\propto\)</span> likelihood <span class="math inline">\(\times\)</span> prior, landing between the two, nearer the weightier.</p></li>
+<li><p><strong>Priors</strong>: match the support first; weakly informative by default.</p></li>
+<li><p><strong>MCMC</strong> (NUTS in PyMC) draws samples; every summary is counted from them.</p></li>
+<li><p><strong>Check before you trust</strong>: <span class="math inline">\(\hat{R}\)</span>, ESS and divergences, and a prior predictive check, every time.</p></li>
+</ol>
+</div>
+<p><span class="neutral">Next: Bayesian Statistics II — Bayesian time series models, trend and seasonality, hierarchical models.</span></p>
+<p>Here are the main points.</p>
+<p>First, Bayesian inference treats parameters as uncertain, and the posterior is what you believe after seeing the data.</p>
+<p>Second, Bayes’ theorem says the posterior is proportional to the likelihood times the prior. It lands between the two, nearer whichever one carries more weight, which is the lever from slide nine. Third, for priors, match the support to the parameter first, and use weakly informative priors by default.</p>
+<p>Fourth, MCMC, which in PyMC means NUTS, draws samples from the posterior. Every summary you want, whether it’s the mean, the HDI or the probability that a parameter exceeds a threshold, is counted from those samples, not derived.</p>
+<p>And last, check before you trust. That means R-hat, the effective sample size and divergences after you sample, and a prior predictive check before you fit, every time.</p>
+<p>There’s one more point that isn’t on the list, and it’s really the point of the hour: <strong>this doesn’t make your forecast more accurate.</strong> It changes what the forecast <em>is</em>, from a number into a distribution, and that’s what lets you answer a question about probability.</p>
+<p>Next time is Bayesian Statistics Part Two, starting with Bayesian time series. We’ll fit trend and seasonality with priors attached, and you’ll see a sampler failure that looks exactly like success. The week after that, the same machinery becomes a hierarchical model.</p>
+</section>
+<section id="references" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="references"><span class="header-section-number">11.6.2</span> References</h3>
+<div id="refs" role="list" style="display: none">
+
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/Lecture09_Part2_Transformers.html" class="pagination-link" aria-label="Attention and Transformers">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="pagination-link" aria-label="Bayesian Structural Time Series">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

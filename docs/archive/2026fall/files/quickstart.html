@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ECON 8310 — Homework Quickstart</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="docstyle.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ECON 8310 — Homework Quickstart</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#start-here" id="toc-start-here">Start Here</a>
+<ul>
+<li><a href="#which-repository-am-i-looking-at"
+id="toc-which-repository-am-i-looking-at">Which repository am I looking
+at?</a></li>
+<li><a href="#one-time-setup" id="toc-one-time-setup">1. One-time
+setup</a></li>
+<li><a href="#get-the-data" id="toc-get-the-data">2. Get the
+data</a></li>
+<li><a href="#do-an-assignment" id="toc-do-an-assignment">3. Do an
+assignment</a></li>
+<li><a href="#check-before-you-submit"
+id="toc-check-before-you-submit">4. Check before you submit</a></li>
+<li><a href="#submit" id="toc-submit">5. Submit</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="start-here">Start Here</h1>
+<h2 id="which-repository-am-i-looking-at">Which repository am I looking
+at?</h2>
+<p>There are <strong>two</strong> ECON 8310 repositories, and you only
+ever clone one of them.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Repository</th>
+<th>What it holds</th>
+<th>What you do with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>forecasting-env</code></strong> — <em>this
+one</em></td>
+<td>The assignments, the datasets, and the folder your work goes
+into</td>
+<td><strong>Clone it.</strong> Every homework you write and submit lives
+here</td>
+</tr>
+<tr>
+<td><code>forecasting-course</code></td>
+<td>Slides, labs, assignments, the book and the workbook — the teaching
+materials</td>
+<td>Nothing. You read these on the web, not in a clone</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Course website</strong> (slides, labs, assignments, book,
+workbook): <a href="https://www.luozijun.com/forecasting-course/"
+class="uri">https://www.luozijun.com/forecasting-course/</a></p>
+<p>Your <strong>syllabus, the term calendar and lecture recordings are
+on Canvas</strong>, not on the website.</p>
+<p>If you are looking for a lecture or a lab, it is on the website. If
+you are looking for homework, it is here. Everything you need for ECON
+8310 <strong>homework</strong> is in this repository.</p>
+<hr />
+<h2 id="one-time-setup">1. One-time setup</h2>
+<p><strong>Get this repository onto your machine.</strong></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/DataHurdler/forecasting-env.git</span></code></pre></div>
+<p>Or open <a href="https://github.com/DataHurdler/forecasting-env"
+class="uri">https://github.com/DataHurdler/forecasting-env</a>, click
+the green <strong>Code</strong> button, and download the ZIP — then
+unzip it somewhere you will find again.</p>
+<p><strong>Set up Python.</strong> You need Python 3.10 or newer and
+these packages:</p>
+<pre><code>jupyter pandas numpy matplotlib statsmodels scikit-learn
+prophet pygam xgboost torch pymc arviz</code></pre>
+<p><code>jupyter</code> is not optional — Quarto runs your Python
+through a Jupyter kernel, and rendering fails without it even though
+nothing in your code imports it.</p>
+<p><strong>macOS only, before Week 5:</strong>
+<code>brew install libomp</code>, once. Without it
+<code>import xgboost</code> fails.</p>
+<p><strong>Install Quarto</strong> from <a
+href="https://quarto.org/docs/get-started/"
+class="uri">https://quarto.org/docs/get-started/</a>, and an editor —
+either <strong>VS Code</strong> (with the Quarto extension) or
+<strong>Positron</strong> (Quarto built in). Either works.</p>
+<p>Full step-by-step setup, what a <code>.qmd</code> file actually is,
+and the four errors you will hit: <strong><a
+href="setup-guide.html">QUARTO_GUIDE.md</a></strong>. Read that first if
+you have not used Quarto before.</p>
+<p><strong>Google Colab will not work</strong> — it cannot open
+<code>.qmd</code> files.</p>
+<p><strong>When something breaks</strong>, read <a
+href="../files/troubleshooting.html">Troubleshooting</a>
+— it covers the failures this course actually produces, and it is faster
+than waiting on a reply.</p>
+<hr />
+<h2 id="get-the-data">2. Get the data</h2>
+<p>Every assignment reads from <code>data/processed/</code>. <strong>Try
+building it yourself first</strong> — it is worth seeing where the data
+comes from:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/prep_m5.py            <span class="co"># the main dataset</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/prep_fred.py          <span class="co"># macro series, Lecture 2</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/prep_electricity.py   <span class="co"># hourly demand, Lecture 3</span></span></code></pre></div>
+<p><code>prep_m5.py</code> downloads about 48 MB and takes a few
+minutes.</p>
+<p><strong>If that fails for any reason, you are not stuck.</strong> The
+finished files are already committed in <code>data/processed/</code>.
+Nothing in this course is blocked by a download.</p>
+<hr />
+<h2 id="do-an-assignment">3. Do an assignment</h2>
+<ol type="1">
+<li><p>Copy the assignment out of <code>assignments/</code> into a new
+folder:</p>
+<pre><code>submissions/hw01_part1_&lt;yourname&gt;/HW01_Part1_ETS.qmd</code></pre>
+<p>Use the exact assignment name for the folder prefix —
+<code>hw01_part1</code>, <code>hw05_part2</code>, and so on. It is
+written at the top of each assignment.</p></li>
+<li><p>Open the assignment and find <strong>Initial Prompt for Your AI
+Assistant</strong>. Send that block as the first message to whichever AI
+assistant you are using. Save it as <code>INITIAL_PROMPT.md</code> in
+your folder.</p></li>
+<li><p>Work through the questions. Fill in the code chunks and write the
+answers.</p></li>
+<li><p>Keep a <code>PROMPT_LOG.md</code> in your folder as you go (see
+below).</p></li>
+<li><p>Render it:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render submissions/hw01_part1_<span class="op">&lt;</span>yourname<span class="op">&gt;</span>/HW01_Part1_ETS.qmd</span></code></pre></div></li>
+</ol>
+<hr />
+<h2 id="check-before-you-submit">4. Check before you submit</h2>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/check_my_submission.py</span></code></pre></div>
+<p>No arguments. It tells you what is missing. <strong>The most common
+way to lose marks is submitting an <code>.html</code> that is older than
+your <code>.qmd</code></strong> — you edited, then forgot to re-render.
+This catches that.</p>
+<hr />
+<h2 id="submit">5. Submit</h2>
+<p><strong>Submit on Canvas.</strong> Open the assignment and upload the
+contents of your submission folder:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HWxx.html</code></td>
+<td>the rendered document — <strong>self-contained</strong>, so this one
+file carries all your code, output and figures</td>
+</tr>
+<tr>
+<td><code>HWxx.qmd</code></td>
+<td>the source</td>
+</tr>
+<tr>
+<td><code>PROMPT_LOG.md</code></td>
+<td>every prompt you sent, numbered</td>
+</tr>
+<tr>
+<td><code>INITIAL_PROMPT.md</code></td>
+<td>the context prompt you started with</td>
+</tr>
+<tr>
+<td><code>REPORT.md</code></td>
+<td>only where the assignment asks for one</td>
+</tr>
+</tbody>
+</table>
+<p>Attach them individually, or zip the folder and upload that. Either
+is fine.</p>
+<p><strong>Upload before the deadline. The Canvas timestamp is
+submission time.</strong></p>
+<h3 id="you-never-push-to-this-repository">You never push to this
+repository</h3>
+<p>This repository is your <strong>working folder</strong>, not your
+submission. It is mine, and you do not have write access —
+<code>git push</code> will fail, and that is expected, not something you
+have broken.</p>
+<p>Two things follow:</p>
+<ul>
+<li><strong><code>git pull</code> is useful.</strong> If an assignment
+is corrected during the term, pulling brings you the fix without
+re-downloading anything.</li>
+<li><strong>Committing locally still works.</strong> A clone with no
+remote is a perfectly good local history. Commit as often as you like;
+it costs nothing and it is a good habit.</li>
+</ul>
+<p>Keeping your own copy on GitHub is <strong>optional and entirely up
+to you</strong>. If you do it, <strong>make the repository
+private</strong> — a fork of a public repository is always public, and a
+public copy would put your work and your prompt log in front of the
+whole class.</p>
+</body>
+</html>

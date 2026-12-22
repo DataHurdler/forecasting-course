@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Attention and Transformers – Business Forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/Lecture10_BayesianFoundations.html" rel="next">
+<link href="../chapters/Lecture09_Part1_RNN_LSTM.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1b08d31956f1824f457e0b6984faaea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Lecture09_Part2_Transformers.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Business Forecasting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture01_ETS_Eval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction, Exponential Smoothing &amp; Forecast Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture02_ARIMA_VAR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ARIMA, VAR &amp; Multivariate Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture03_GAMs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture04_DecisionTrees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Decision Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture05_TreeEnsembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Tree Ensembles: Random Forests &amp; Boosted Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture06_Regularization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture07_NeuralNets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture08_CNNs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CNN Architectures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part1_RNN_LSTM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNNs and LSTMs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Hierarchical Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#lecture-outline" id="toc-lecture-outline" class="nav-link active" data-scroll-target="#lecture-outline"><span class="header-section-number">10.1</span> Lecture Outline</a></li>
+  <li><a href="#what-recurrence-could-not-do" id="toc-what-recurrence-could-not-do" class="nav-link" data-scroll-target="#what-recurrence-could-not-do"><span class="header-section-number">10.2</span> What Recurrence Could Not Do</a>
+  <ul class="collapse">
+  <li><a href="#two-problems-built-into-recurrence" id="toc-two-problems-built-into-recurrence" class="nav-link" data-scroll-target="#two-problems-built-into-recurrence"><span class="header-section-number">10.2.1</span> Two Problems Built Into Recurrence</a></li>
+  </ul></li>
+  <li><a href="#the-attention-mechanism" id="toc-the-attention-mechanism" class="nav-link" data-scroll-target="#the-attention-mechanism"><span class="header-section-number">10.3</span> The Attention Mechanism</a>
+  <ul class="collapse">
+  <li><a href="#scaled-dot-product-attention-vaswani2017" id="toc-scaled-dot-product-attention-vaswani2017" class="nav-link" data-scroll-target="#scaled-dot-product-attention-vaswani2017"><span class="header-section-number">10.3.1</span> Scaled Dot-Product Attention <span class="citation" data-cites="Vaswani2017">[@Vaswani2017]</span></a></li>
+  <li><a href="#what-that-buys-a-forecaster" id="toc-what-that-buys-a-forecaster" class="nav-link" data-scroll-target="#what-that-buys-a-forecaster"><span class="header-section-number">10.3.2</span> What That Buys a Forecaster</a></li>
+  <li><a href="#multi-head-attention" id="toc-multi-head-attention" class="nav-link" data-scroll-target="#multi-head-attention"><span class="header-section-number">10.3.3</span> Multi-Head Attention</a></li>
+  </ul></li>
+  <li><a href="#the-transformer-encoder" id="toc-the-transformer-encoder" class="nav-link" data-scroll-target="#the-transformer-encoder"><span class="header-section-number">10.4</span> The Transformer Encoder</a>
+  <ul class="collapse">
+  <li><a href="#the-encoder-block" id="toc-the-encoder-block" class="nav-link" data-scroll-target="#the-encoder-block"><span class="header-section-number">10.4.1</span> The Encoder Block</a></li>
+  <li><a href="#positional-encoding-attention-cannot-tell-time" id="toc-positional-encoding-attention-cannot-tell-time" class="nav-link" data-scroll-target="#positional-encoding-attention-cannot-tell-time"><span class="header-section-number">10.4.2</span> Positional Encoding: Attention Cannot Tell Time</a></li>
+  <li><a href="#why-transformers-took-over" id="toc-why-transformers-took-over" class="nav-link" data-scroll-target="#why-transformers-took-over"><span class="header-section-number">10.4.3</span> Why Transformers Took Over</a></li>
+  </ul></li>
+  <li><a href="#transformers-for-time-series" id="toc-transformers-for-time-series" class="nav-link" data-scroll-target="#transformers-for-time-series"><span class="header-section-number">10.5</span> Transformers for Time Series</a>
+  <ul class="collapse">
+  <li><a href="#transformer-encoder-in-pytorch" id="toc-transformer-encoder-in-pytorch" class="nav-link" data-scroll-target="#transformer-encoder-in-pytorch"><span class="header-section-number">10.5.1</span> Transformer Encoder in PyTorch</a></li>
+  <li><a href="#does-it-work" id="toc-does-it-work" class="nav-link" data-scroll-target="#does-it-work"><span class="header-section-number">10.5.2</span> Does It Work?</a></li>
+  <li><a href="#reading-that-result-honestly" id="toc-reading-that-result-honestly" class="nav-link" data-scroll-target="#reading-that-result-honestly"><span class="header-section-number">10.5.3</span> Reading That Result Honestly</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">10.6</span> Key Takeaways</a>
+  <ul class="collapse">
+  <li><a href="#sequence-architecture-comparison" id="toc-sequence-architecture-comparison" class="nav-link" data-scroll-target="#sequence-architecture-comparison"><span class="header-section-number">10.6.1</span> Sequence Architecture Comparison</a></li>
+  <li><a href="#lecture-9-part-2-key-takeaways" id="toc-lecture-9-part-2-key-takeaways" class="nav-link" data-scroll-target="#lecture-9-part-2-key-takeaways"><span class="header-section-number">10.6.2</span> Lecture 9, Part 2: Key Takeaways</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10.6.3</span> References</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Lecture 9, Part 2 of ECON 8310.</em></p>
+<section id="lecture-outline" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="lecture-outline"><span class="header-section-number">10.1</span> Lecture Outline</h2>
+<ol type="1">
+<li>What Recurrence Could Not Do</li>
+<li>The Attention Mechanism</li>
+<li>The Transformer Encoder</li>
+<li>Transformers for Time Series</li>
+<li>Key Takeaways</li>
+</ol>
+<p>We’ll take this in five parts. First, the two things recurrence could not do, both of them built into reading a sequence one step at a time. Then attention itself, which turns out to be a weighted lookup and a lot less mysterious than its formula makes it look. Third, the encoder block, which is attention plus three things you already know. Fourth, the implementation in PyTorch and an honest measurement on our data. And last, where the four sequence architectures we’ve studied sit relative to each other.</p>
+</section>
+<section id="what-recurrence-could-not-do" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="what-recurrence-could-not-do"><span class="header-section-number">10.2</span> What Recurrence Could Not Do</h2>
+<p>Two constraints that are built into reading a sequence one step at a time.</p>
+<p>This first section is about two limits that come with reading a sequence one step at a time.</p>
+<section id="two-problems-built-into-recurrence" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="two-problems-built-into-recurrence"><span class="header-section-number">10.2.1</span> Two Problems Built Into Recurrence</h3>
+<p>Part 1’s forecaster reads strictly left to right. Follow one week, <span class="math inline">\(t-52\)</span>, to the forecast:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part2/recurrence_paths.svg" class="quarto-figure quarto-figure-center figure-img" height="290"></p>
+</figure>
+</div>
+<p><span class="smaller"><strong>The information bottleneck:</strong> week <span class="math inline">\(t-52\)</span> must survive 52 squeezes through one 64-number state.<br>
+<strong>The sequential bottleneck:</strong> each update waits for the last, however many GPUs you own.</span></p>
+<div class="keybox">
+<p><strong>Attention removes both at once:</strong> every week reads every other directly, and all are computed together. Path length counts operations, not what a trained model uses.</p>
+</div>
+<p>Part 1, which was last week, left us with a recurrent forecaster that works. Both of the problems it still has come from the same source: it reads strictly from left to right. So let’s follow one week through it, the same week last year, which is week t minus fifty-two, and watch how it reaches the forecast.</p>
+<p>This top row is the recurrence. Week t minus fifty-two enters the very first hidden state, h-one. Only the last state, h-fifty-two, feeds the forecast. So everything the model learned about that week has to ride through all fifty-two states, one update at a time.</p>
+<p>That’s the first problem, and it’s called the <strong>information bottleneck</strong>. Each of those states is a single vector of sixty-four numbers, and at every update the new week gets squeezed in with everything that came before it. That’s fifty-two squeezes. An LSTM’s gates make it more likely that the information survives, which is what the gates are for, but the whole history still has to live in one vector of fixed size.</p>
+<p>Now look at the label above the row: each update waits for the one before it. That’s the second problem, the <strong>sequential bottleneck</strong>. Update thirty can’t start until update twenty-nine is finished. This is a hard constraint, not a detail of the implementation. However many GPUs you own, those fifty-two updates run one after another.</p>
+<p>Now here’s attention, on the same fifty-two weeks. The forecast is read from the last position, week t minus one, and that position scores every week in the window directly. Each gray arc is one of those lookups, and the crimson arc is week t minus fifty-two. It takes one step to get there, not fifty-two. And all fifty-two lookups are computed at the same time, so nothing waits for anything.</p>
+<p>So attention removes both problems at once.</p>
+<p>There’s one honest caveat, and it’s in the box. When I say “one step,” I’m describing the wiring, meaning how many operations sit between two weeks. It says nothing about whether a trained model actually uses that path. We’ll look at what our model used on slide seven.</p>
+</section>
+</section>
+<section id="the-attention-mechanism" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="the-attention-mechanism"><span class="header-section-number">10.3</span> The Attention Mechanism</h2>
+<p>A learned, weighted lookup — which is a more useful way to read it than the formula suggests.</p>
+<p>Attention is a learned, weighted lookup, and that turns out to be a more useful way to think about it than the formula suggests.</p>
+<section id="scaled-dot-product-attention-vaswani2017" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="scaled-dot-product-attention-vaswani2017"><span class="header-section-number">10.3.1</span> Scaled Dot-Product Attention <span class="citation" data-cites="Vaswani2017">[@Vaswani2017]</span></h3>
+<p><span class="math display">\[\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V\]</span></p>
+<p>Each week’s <strong>query</strong> is scored against every week’s <strong>key</strong>, and the scores weight the <strong>values</strong>; <span class="math inline">\(Q\)</span>, <span class="math inline">\(K\)</span>, <span class="math inline">\(V\)</span> are learned projections of the same weeks, <span class="math inline">\(d_k\)</span> the key length.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part2/attention_geometry.svg" class="quarto-figure quarto-figure-center figure-img" height="270"></p>
+</figure>
+</div>
+<p><span class="smaller">The score is the query’s length times the key’s shadow on it. Softmax turns the scores into positive weights that sum to one, so the output stays <em>inside</em> the values. Attention averages; it cannot extrapolate. The <span class="math inline">\(\sqrt{d_k}\)</span> keeps the softmax from saturating.</span></p>
+<p>Here’s the formula. Attention of Q, K and V equals the softmax of Q times K-transpose, divided by the square root of d-k, all multiplied by V. That one line is the whole mechanism. Every Transformer in the world is that line, repeated.</p>
+<p>Let me translate it, because the formula makes it look more exotic than it is. The best way to read it is as a <strong>lookup with soft matching</strong>. Each week sends out a query, which asks, “What am I looking for?” Every week also offers a key, which says, “Here’s what I have,” and a value, which says, “Here’s what I’d contribute if you pick me.”</p>
+<p>Those aren’t three different inputs. Q, K and V are three learned projections of the same weeks, meaning three weight matrices applied to one window. And d-k is just the length of each key. In our model it’s sixteen per head.</p>
+<p>This picture is a two-dimensional cartoon of what one head does. Ours works in sixteen dimensions, but the geometry is the same. The red arrow is the query, and the gray arrows are keys from five different weeks. A dot product has a very simple picture. Drop each key straight down onto the query’s line, and the score is how far along the line it lands, times the length of the query. Keys that point the same way as the query land far out, so they get big scores. A key at a right angle lands at zero, and a key pointing backwards lands on the negative side.</p>
+<p>The softmax turns those five scores into weights, and it guarantees two things: every weight is positive, and the weights add up to one. Here last week gets more than half the weight, and the same week last year, which points the wrong way, gets almost nothing.</p>
+<p>The output is the weighted average of the values. Here’s the consequence worth remembering. Because the weights are positive and add up to one, the output always lands <strong>inside</strong> the shape the values make. Attention blends what’s already in the window. It can’t extrapolate beyond it. So attention does three things: it scores, it normalizes, and it averages.</p>
+<p>It’s worth noticing that you’ve already built something very close to this by hand. In Homework 4, a rolling mean is a weighted average over recent weeks, with weights you fixed in advance, all equal across the window. A Fourier term is a weighted combination too, with its weights set by a formula.</p>
+<p>Attention is the same kind of operation, except that the weights are <strong>learned</strong>, and they’re recomputed for every input. That’s the whole upgrade. It isn’t a new kind of mathematics, just a new source for the numbers.</p>
+<p>So why divide by the square root of d-k? Because dot products grow with the number of dimensions. In high dimensions the raw scores get large, and large inputs push the softmax toward putting all of its weight on a single position. When that happens its gradient is nearly zero, and nothing trains. Dividing by the square root of d-k keeps the scores in a range where the softmax stays soft.</p>
+<p>It’s a numerical fix rather than a conceptual one, but if you leave it out, the model doesn’t learn.</p>
+</section>
+<section id="what-that-buys-a-forecaster" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="what-that-buys-a-forecaster"><span class="header-section-number">10.3.2</span> What That Buys a Forecaster</h3>
+<p>Attention can weight any week in the window in one step; an RNN needs 52 updates to reach last year. Where our trained model actually looked, over the test year:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part2/attention_heatmap.svg" class="quarto-figure quarto-figure-center figure-img" height="340"></p>
+</figure>
+</div>
+<p><span class="smaller">Mostly the last two to seven weeks; in one of two training runs, one head found last year’s week. The weights are <strong>learned, not specified</strong> — and they show where the model looked, not what mattered.</span></p>
+<p>Let me make that concrete for our problem.</p>
+<p>Attention can put weight on any week in the window, in a single step. A recurrent model needs fifty-two successive state updates to reach the same week last year. That’s the top row on slide four, and last week we saw how little survives fifty-two multiplications. A CNN would need a receptive field that wide, and ours doesn’t have one. For attention, distance costs nothing, and that’s the headline. But “can” is a claim about the architecture, so we looked at what our model actually did.</p>
+<p>This is our trained model, the one from the lab. Each row is one attention head, and there are four heads in each of two layers. Each column is a week in the window, running from fifty-two weeks back on the left to last week on the right. The color shows how much weight the forecasting position put on that week, averaged over the whole test year. White means less than an even share, and dark red means a lot.</p>
+<p>We trained it twice, with two different seeds, and those are the left and right panels.</p>
+<p>Now, read it. Almost all of the dark red sits in the last two to seven weeks, so that’s where the model looks. In each run, one or two heads spread their weight almost evenly across the window, and those are the flat, pale rows.</p>
+<p>What about the same week last year? In the first run, no head gives it more than about an even share. In the second run, one head in the first layer put eleven percent of its weight there, which is about six times an even share. It was the same data and the same code with a different seed, and one run found the annual lag while the other didn’t.</p>
+<p>There are two lessons in that. The first is that the weights are <strong>learned, not specified</strong>. You never told the model that lag fifty-two matters. Compare that with Lecture 6, where you built the lag fifty-two column by hand and the LASSO penalty only decided whether to keep it. Here the model decides which weeks to consult, and it turns out that it mostly picks the recent past.</p>
+<p>The second lesson is a caution about reading pictures like this one. Attention weights are inspectable, and that’s genuinely useful. An LSTM’s hidden state is sixty-four numbers with no interpretation at all, while here you can see where the model looked. But where it looked isn’t the same as what mattered. A high weight tells you which weeks the model consulted, not why it decided what it decided, and researchers still argue about how much to read into these weights.</p>
+</section>
+<section id="multi-head-attention" class="level3" data-number="10.3.3">
+<h3 data-number="10.3.3" class="anchored" data-anchor-id="multi-head-attention"><span class="header-section-number">10.3.3</span> Multi-Head Attention</h3>
+<p>One attention operation gives one set of weights — one notion of what is relevant. <strong>Multi-head attention</strong> runs <span class="math inline">\(h\)</span> of them in parallel on different learned projections, then concatenates:</p>
+<p><span class="math display">\[\text{MultiHead}(Q,K,V) = \text{concat}(\text{head}_1, \ldots, \text{head}_h)\, W^O\]</span></p>
+<p>Each head can specialize. Ours did: most watch the last few weeks, one spreads its weight evenly, and in one run one found the annual lag.</p>
+<p><strong>The cost is a surprise.</strong> Each head works in <span class="math inline">\(d_{\text{model}}/h\)</span> dimensions, so eight heads cost about the same as one full-width head.</p>
+<p><span class="neutral smaller">Our model: <code>nhead=4</code>, <code>d_model=64</code> — four heads of 16 dimensions.</span></p>
+<p>One attention operation produces one set of weights, which means one notion of what’s relevant. That’s limiting, because different kinds of relevance exist side by side in the same sequence.</p>
+<p><strong>Multi-head attention</strong> runs h attention operations in parallel, each on its own learned projection of the same input, and then concatenates the results.</p>
+<p>Each head can specialize, and the heatmap on the last slide shows that ours did. Most of the heads watch the last few weeks, each at slightly different lags. One or two spread their weight almost evenly across the window. And in one of the two training runs, one head found the annual lag. Nobody assigned those jobs. The heads divided the work among themselves.</p>
+<p>The cost isn’t what you’d guess. You might expect eight heads to cost eight times as much as one, but they don’t. Each head works in a smaller space, with d-model divided by h dimensions. So eight heads of sixteen dimensions each cost about the same as one head of a hundred and twenty-eight.</p>
+<p>In other words, you’re not adding capacity. You’re dividing up the capacity you already had and letting each part specialize. That variety comes almost for free, which is why nobody uses a single head.</p>
+<p>The note at the bottom gives our model’s setting: four heads with a d-model of sixty-four, so four heads of sixteen dimensions each.</p>
+</section>
+</section>
+<section id="the-transformer-encoder" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="the-transformer-encoder"><span class="header-section-number">10.4</span> The Transformer Encoder</h2>
+<p>Attention, plus the three pieces that make it trainable.</p>
+<p>Next comes the encoder, which is attention plus the three pieces that make it trainable.</p>
+<section id="the-encoder-block" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="the-encoder-block"><span class="header-section-number">10.4.1</span> The Encoder Block</h3>
+<p>A Transformer encoder layer is four components in a fixed arrangement:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part2/encoder_block.svg" class="quarto-figure quarto-figure-center figure-img" height="250"></p>
+</figure>
+</div>
+<p>Stack <span class="math inline">\(N\)</span> of those and you have the encoder. Nothing in the block is new to you except attention itself — the skip connections are ResNet’s, LayerNorm rescales each week’s vector, and the feed-forward sublayer is the Lecture 7 network applied to every week.</p>
+<p><strong>One thing is conspicuously missing, and it is not an oversight.</strong> Nothing above depends on the <em>order</em> of the input.</p>
+<p>A Transformer encoder layer is four components in a fixed arrangement, and the good news is that you already know three of them.</p>
+<p>Each week comes in with its position added, and I’ll say more about that on the next slide. Next comes <strong>multi-head attention</strong>, drawn in red because it’s the only new part. Every week attends to every week.</p>
+<p>Then there’s a plus sign, with a gray line arching over the top. That’s the skip connection from Lecture 8. The input is added back to attention’s output, which gives the gradient an additive path home. After that comes LayerNorm, which rescales each week’s vector so the numbers stay in a sensible range.</p>
+<p>Then there’s a feed-forward sublayer, a small network applied to each week on its own. That’s literally the network from Lecture 7, run at every week of the window. And around it there’s another skip connection and another LayerNorm.</p>
+<p>The bracket underneath says to stack N of these blocks, and our model stacks two. Nothing in the block is new to you except attention itself.</p>
+<p>That’s worth pausing on. The architecture that reorganized machine learning is one new mechanism, wrapped in a residual connection from twenty fifteen and a two-layer network from the nineteen eighties.</p>
+<p>From the inside, progress in this field often looks like that. It’s rarely a complete reinvention. More often, one new component gets slotted into scaffolding that already worked. That’s a good reason to learn components rather than model names.</p>
+<p>And one thing is conspicuously missing. It isn’t an oversight, and I’d like you to spot it before I say it.</p>
+<p>Look at every operation in that block. Attention takes a weighted average over the weeks. The feed-forward sublayer works on each week separately. So does LayerNorm, and so does the skip connection. <strong>Nothing in there depends on the order of the input.</strong></p>
+</section>
+<section id="positional-encoding-attention-cannot-tell-time" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="positional-encoding-attention-cannot-tell-time"><span class="header-section-number">10.4.2</span> Positional Encoding: Attention Cannot Tell Time</h3>
+<p><strong>Attention ignores order</strong>: shuffle the window and each week’s output moves with it; the rest is an unordered bag. A forecaster that cannot tell two weeks ago from thirty is not forecasting.</p>
+<p>The fix adds 32 pairs <span class="math inline">\((\sin \omega_i t,\ \cos \omega_i t)\)</span>, <span class="math inline">\(\omega_i = 10000^{-2i/d}\)</span>, to each week — each pair a clock hand turning at its own speed:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part2/positional_clocks.svg" class="quarto-figure quarto-figure-center figure-img" height="240"></p>
+</figure>
+</div>
+<p><span class="smaller">Shifting <span class="math inline">\(\Delta\)</span> weeks turns each hand by a fixed angle, so similarity depends only on distance. <strong>We measure what removing it costs at the end.</strong></span></p>
+<p>Let’s make that precise, because this is the most important slide in the lecture.</p>
+<p>Attention computes a weighted average over positions, and an average doesn’t care about order. If you shuffle the input window, each week’s output simply moves with its week, and nothing else about it changes. The technical term is that attention is <strong>permutation-equivariant</strong>: rearrange the input, and the outputs are rearranged the same way. Each week sees the others only as an unordered bag.</p>
+<p>For language, that’s fatal. “Dog bites man” and “man bites dog” contain exactly the same bag of words. For forecasting it’s arguably worse. Our model reads its forecast from the last position, so it does know which week is most recent. But it can’t tell two weeks ago from thirty weeks ago, and a model that can’t do that isn’t really forecasting. It’s taking a weighted average of an unordered bag of numbers.</p>
+<p>So the fix is to add information about position to the input itself, before attention ever sees it.</p>
+<p>Our model adds thirty-two pairs of numbers to each week, a sine and a cosine, with each pair turning at its own speed. Here’s a way to picture it. The sine and cosine of the same angle are just the two coordinates of a point on a circle. So each pair is a <strong>clock hand</strong>, and as you move through the window, week by week, every hand turns at its own speed.</p>
+<p>The first hand is fast. It makes one full turn every six weeks, so it tells neighboring weeks apart easily. But it comes back around, so on its own it can’t tell this week from six weeks ago. The next hand turns once every twenty weeks. The third turns once every sixty-three weeks, which is slow enough that every week of the year sits at its own angle. And the slowest hand barely moves across a whole year.</p>
+<p>Read together, like the hands of a real clock, they pin down every week uniquely. The fast hands separate nearby weeks, and the slow hands separate distant ones.</p>
+<p>Here’s the property that makes this work for learning. Move any week forward by, say, three weeks, and every hand turns by its own fixed angle. That angle is the same no matter which week you started from, so how similar two weeks look depends only on how far apart they are. That’s what this square shows. It plots week against week, colored by similarity, and the color is the same all along every diagonal. So the model can learn “three weeks ago” as a single idea, wherever it falls in the window.</p>
+<p>You can also learn the position vectors instead of fixing them in advance. Both approaches are used in practice.</p>
+<p>We’ll measure exactly what removing this costs at the end of the lecture, on slide sixteen, so hold that question until then.</p>
+</section>
+<section id="why-transformers-took-over" class="level3" data-number="10.4.3">
+<h3 data-number="10.4.3" class="anchored" data-anchor-id="why-transformers-took-over"><span class="header-section-number">10.4.3</span> Why Transformers Took Over</h3>
+<div class="columns">
+<div class="column" style="width:47%;">
+<p><strong>Parallelism.</strong> No score waits for another. More than accuracy, this is why it won.</p>
+<p><strong>Direct long-range paths.</strong> One step, any distance.</p>
+<p><strong>Scale.</strong> It kept improving as parameters and data grew. BERT <span class="citation" data-cites="Devlin2019">[@Devlin2019]</span> and GPT are this block, repeated.</p>
+</div><div class="column" style="width:53%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture09_Part2/attention_cost.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="smaller">Each cell is one query–key score: <span class="math inline">\(O(T^2)\)</span> time and memory, fine at <span class="math inline">\(T = 52\)</span>, painful at <span class="math inline">\(T = 10{,}000\)</span>.</span></p>
+<div class="warningbox">
+<p>Every advantage here is about <strong>large data and long sequences</strong>. Hold that against a 52-week window and 5,160 training windows.</p>
+</div>
+<p>There are three reasons the Transformer took over, and I’ll take them in the order they actually mattered commercially. The first is <strong>parallelism</strong>.</p>
+<p>The gray strip on top is the recurrence: fifty-two steps, shaded in the order they have to run. The red square is attention. Every week is scored against every other week, fifty-two by fifty-two, which comes to two thousand seven hundred and four scores. None of those scores waits for another, so they can all be computed at once.</p>
+<p>I want to be clear that this, more than accuracy, is why the architecture won. It could absorb far more data and far more computing power per hour of training than an RNN could. When your competitive advantage is training on more data, the architecture that trains faster wins by default.</p>
+<p>There’s one thing the picture doesn’t say. A cell counts an operation, not what it costs. One recurrent step is a sixty-four by sixty-four matrix product, while one score is a dot product of sixteen numbers. So don’t read the square as fifty times more work. Read it as no waiting.</p>
+<p>The second reason is <strong>direct long-range paths</strong>. Any position reaches any other in one step, which is what the arcs on slide four showed. Nothing has to survive fifty-two multiplications to arrive. Compare that with the ten to the minus eight we computed last week.</p>
+<p>The third reason is <strong>scale</strong>. The architecture kept getting better as parameters and data grew, well past the point where earlier architectures leveled off. That property is the foundation of the last five years of AI. BERT is a stack of encoders used for understanding text, and GPT is a stack of decoders used for generating it. Both are this block, repeated.</p>
+<p>Here’s the price, and it’s real. The area of the square is the cost: it grows with T squared, in both time and memory, for every head in every layer. Look at the dashed corner. A twenty-six-week window is a quarter of the square, or six hundred seventy-six scores. Double the window, and the recurrence takes twice as many steps, but attention computes four times as many scores. At T equals fifty-two, that doesn’t matter. At T equals ten thousand, it’s a hundred million scores per head, per layer, and it’s the central engineering constraint of the whole field. There’s a large literature on approximating it.</p>
+<p>Now read that list again with a forecaster’s eye. Every one of those advantages is about <strong>large data and long sequences</strong>. Hold that against what we actually have: a fifty-two-week window and five thousand one hundred sixty training windows.</p>
+</section>
+</section>
+<section id="transformers-for-time-series" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="transformers-for-time-series"><span class="header-section-number">10.5</span> Transformers for Time Series</h2>
+<p>The implementation, the measurement, and an honest reading of it.</p>
+<p>This section covers the implementation, the measurement, and an honest reading of the result.</p>
+<section id="transformer-encoder-in-pytorch" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="transformer-encoder-in-pytorch"><span class="header-section-number">10.5.1</span> Transformer Encoder in PyTorch</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Minimal forecasting encoder</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> nn.TransformerEncoderLayer(d_model<span class="op">=</span><span class="dv">64</span>, nhead<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>          dim_feedforward<span class="op">=</span><span class="dv">128</span>, dropout<span class="op">=</span><span class="fl">0.1</span>, batch_first<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.enc <span class="op">=</span> nn.TransformerEncoder(layer, num_layers<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.inp <span class="op">=</span> nn.Linear(n_features, <span class="dv">64</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.fc  <span class="op">=</span> nn.Linear(<span class="dv">64</span>, <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> <span class="va">self</span>.inp(x) <span class="op">+</span> <span class="va">self</span>.pe      <span class="co"># position must be added</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">self</span>.fc(<span class="va">self</span>.enc(h)[:, <span class="op">-</span><span class="dv">1</span>, :]).squeeze(<span class="op">-</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><code>nn.TransformerEncoderLayer</code> gives you the whole block — but not the positional encoding. You add that yourself, and forgetting is a silent failure.</p>
+<p><span class="neutral smaller">Multi-step forecasting also needs a causal mask.</span></p>
+<p>PyTorch’s <code>nn.TransformerEncoderLayer</code> gives you the entire block: multi-head attention, both skip connections, both LayerNorms, and the feed-forward sublayer. Then <code>nn.TransformerEncoder</code> stacks N of them. You add one linear layer to project your features up to d-model, and another to project down to a single output.</p>
+<p>Notice <code>batch_first=True</code> again. It puts the batch first, then the sequence length, then the features, which is the same order as the LSTM and the opposite of <code>Conv1d</code>.</p>
+<p>Here’s the mistake that will cost someone in this room a weekend. <code>nn.TransformerEncoderLayer</code> gives you the whole block, <strong>but not the positional encoding</strong>.</p>
+<p>You add that yourself. It’s the term that adds <code>self.pe</code> in the forward pass. And if you forget it, PyTorch doesn’t complain. There’s no error, no warning, and no shape mismatch. The model trains quite happily, still knowing which week is last and seeing the rest as an unordered bag, and it returns a forecast.</p>
+<p>That’s a <strong>silent failure</strong>, and by now you should recognize it as the most dangerous kind. We’ll put a number on it in two slides.</p>
+<p>Add it to the catalogue we’ve been building all semester: using <code>KFold</code> on a time series, scaling outside the fold, forgetting to shift a rolling feature, shuffling rows before the time split, and now a Transformer with no positional encoding.</p>
+<p>Not one of those raises an exception, and every one of them returns a plausible number. The only defense is a procedure. You check for them because they’re on a list, not because something broke.</p>
+<p>One aside. For multi-step forecasting you also need a causal mask, so that position t can’t attend to the positions after it. We’re forecasting one step ahead, so we don’t need it here. But if you extend this model in your project, that’s the thing to look up.</p>
+</section>
+<section id="does-it-work" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="does-it-work"><span class="header-section-number">10.5.2</span> Does It Work?</h3>
+<p>Same weekly panel and test block as everything since Homework 3; every sequence model reads 52-week windows (Part 1’s headline 842 and 987 were at 26 weeks).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Test RMSE</th>
+<th style="text-align: right;">Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LASSO, 46 engineered features</td>
+<td style="text-align: right;"><strong>744</strong></td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr class="even">
+<td>XGBoost</td>
+<td style="text-align: right;">781</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td>Vanilla RNN</td>
+<td style="text-align: right;"><strong>805</strong></td>
+<td style="text-align: right;">4,545</td>
+</tr>
+<tr class="even">
+<td>Random forest</td>
+<td style="text-align: right;">899</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td><strong>Transformer encoder</strong>, 2 layers</td>
+<td style="text-align: right;"><strong>990</strong></td>
+<td style="text-align: right;">67,329</td>
+</tr>
+<tr class="even">
+<td>LSTM</td>
+<td style="text-align: right;">998</td>
+<td style="text-align: right;">17,985</td>
+</tr>
+<tr class="odd">
+<td>1D CNN, best variant (26-week window)</td>
+<td style="text-align: right;">1,032</td>
+<td style="text-align: right;">8,161</td>
+</tr>
+<tr class="even">
+<td>Seasonal naive</td>
+<td style="text-align: right;">2,152</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The Transformer beats the CNN and <strong>ties the LSTM</strong> — 990 against 998, a difference far smaller than the run-to-run spread. It loses to a vanilla RNN holding <strong>one-fifteenth</strong> as many parameters, and to a 46-coefficient linear model.</p>
+<p><em>(Walk the table. It’s the same panel and the same test block as everything since Homework 3, and the recurrent and attention models all read fifty-two-week windows.)</em></p>
+<p>Let’s go down the table. LASSO with forty-six engineered features scores seven forty-four. XGBoost scores seven eighty-one. The vanilla RNN scores eight-oh-five, with about four and a half thousand parameters. The random forest scores eight ninety-nine. The <strong>two-layer Transformer encoder scores nine ninety</strong>, with about sixty-seven thousand parameters. The LSTM scores nine ninety-eight. The best CNN, which comes from Lecture 8 and reads twenty-six-week windows, scores one thousand thirty-two. And seasonal naive scores twenty-one fifty-two.</p>
+<p>Notice that the recurrent rows aren’t the ones you saw last week. Last week’s headline numbers, eight forty-two and nine eighty-seven, were for twenty-six-week windows. These are the fifty-two-week runs, so the RNN, the LSTM and the Transformer all read the same window.</p>
+<p>So the Transformer beats the CNN, and it <strong>ties the LSTM</strong>: nine ninety against nine ninety-eight. That difference is far smaller than the spread from one training run to the next, so calling it a win in either direction would be reading noise.</p>
+<p>It also loses to a vanilla RNN with <strong>one-fifteenth</strong> as many parameters, and to a linear model with forty-six coefficients.</p>
+<p>That’s the state-of-the-art architecture of the last decade, finishing fifth out of eight on our data. The next slide explains why, and the reason isn’t that we implemented it badly.</p>
+<p>Look at the parameter column once before we move on, because the trend across the whole table is the real story of these three lectures.</p>
+<p>About four and a half thousand parameters bought eight-oh-five. About eighteen thousand bought nine ninety-eight. Sixty-seven thousand bought nine ninety, which ties the eighteen thousand. And forty-six coefficients bought seven forty-four.</p>
+<p>On this dataset, model size and accuracy run in <strong>opposite directions</strong>, or at best sideways. That isn’t a universal law. On a large enough body of data the ordering flips entirely, which is exactly why these architectures exist. But in this table, adding capacity never bought a meaningfully better forecast.</p>
+</section>
+<section id="reading-that-result-honestly" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="reading-that-result-honestly"><span class="header-section-number">10.5.3</span> Reading That Result Honestly</h3>
+<p>Every advantage on the “why Transformers took over” slide is an advantage <em>at scale</em>, and this problem has none of the scale.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Parallel computation</strong></td>
+<td>Real, but irrelevant — the RNN trains in seconds either way.</td>
+</tr>
+<tr class="even">
+<td><strong>Direct long-range paths</strong></td>
+<td>Worth little when the signal is dominated by recent weeks.</td>
+</tr>
+<tr class="odd">
+<td><strong>Scales with data</strong></td>
+<td>5,160 training windows is not the regime where that pays.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>And positional encoding is doing real work, which we can measure.</strong> Remove it and the model still knows the last week, where it reads out, but sees the other 51 as an unordered bag:</p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Transformer <strong>with</strong> positional encoding</td>
+<td style="text-align: right;"><strong>990</strong></td>
+</tr>
+<tr class="even">
+<td>Transformer <strong>without</strong> positional encoding</td>
+<td style="text-align: right;">1,282</td>
+</tr>
+</tbody>
+</table>
+<p><span class="key-result"><strong>292 RMSE</strong></span> — dropping it below even the 1D CNN. That gap is what the order of those 51 weeks is worth, and the reason the sinusoids exist.</p>
+<p>Go back to slide twelve, with its three advantages, and let’s take them one at a time against this problem.</p>
+<p>Parallel computation is completely real, and here it’s completely irrelevant. The RNN trains in seconds either way. Parallelism matters when training time is what limits you, and here training takes about ninety seconds.</p>
+<p>Direct long-range paths are real too, but they’re worth very little when the signal is dominated by the recent past. Attention’s superpower is reaching week t minus fifty-two cheaply, and our data mostly wants week t minus one.</p>
+<p>Scaling with data is also true, but five thousand one hundred sixty training windows is simply not the regime where it pays. Transformers do overtake other architectures at some point, but that point is orders of magnitude away from here.</p>
+<p>But I don’t want you to leave thinking the mechanism did nothing, because one part of it is doing very visible work, and we can measure it.</p>
+<p>Take the same model and remove the positional encoding. It still knows last week, because that’s where it reads out its forecast, but the other fifty-one weeks become an unordered bag.</p>
+<p>With positional encoding, the error is nine ninety. Without it, the error is <strong>one thousand two hundred eighty-two</strong>.</p>
+<p>That’s a penalty of <strong>two hundred ninety-two</strong> in RMSE, which leaves it worse than even the 1D CNN.</p>
+<p>That gap is what the order of those fifty-one weeks is worth, and it’s the reason the sine and cosine terms exist. It also tells you that the model genuinely uses position in time when you give it that information.</p>
+<p>And remember that forgetting that one line produces no error message. It produces a model that’s twenty-nine percent worse and looks completely normal.</p>
+</section>
+</section>
+<section id="key-takeaways" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">10.6</span> Key Takeaways</h2>
+<p>Six architectures, one series, and what the ranking actually taught us.</p>
+<p>To close, we’ll put the four sequence architectures side by side and ask what the ranking actually taught us.</p>
+<section id="sequence-architecture-comparison" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="sequence-architecture-comparison"><span class="header-section-number">10.6.1</span> Sequence Architecture Comparison</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Architecture</th>
+<th>Long range</th>
+<th>Parallel</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1D CNN</td>
+<td>receptive field only</td>
+<td>yes</td>
+<td>modest data</td>
+</tr>
+<tr class="even">
+<td>Vanilla RNN</td>
+<td>$$10–30 steps</td>
+<td>no</td>
+<td>modest data</td>
+</tr>
+<tr class="odd">
+<td>LSTM</td>
+<td>hundreds of steps</td>
+<td>no</td>
+<td>more data</td>
+</tr>
+<tr class="even">
+<td>Transformer</td>
+<td>unlimited, <span class="math inline">\(O(T^2)\)</span></td>
+<td><strong>yes</strong></td>
+<td><strong>much more data</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choose by the structure of your problem, not by recency of the architecture.</strong> Short window and recent-lag signal: a plain RNN, or honestly a linear model. Long sequences, abundant data, dependencies at arbitrary distance: a Transformer, and nothing else comes close.</p>
+<p>That second case is language, which is why this architecture reshaped that field and has been slower to displace gradient boosting in tabular forecasting — where the M5 competition was won by gradient-boosted trees, Lecture 5’s method.</p>
+<p>This table compares four architectures on three questions. The first is how far back each one can reach. The CNN sees only its receptive field, the RNN about ten to thirty steps, and the LSTM hundreds of steps. The Transformer has no limit, but its cost grows with the square of the window. The second question is whether it can compute in parallel. The CNN can, the RNN and the LSTM can’t, and the Transformer can. The third is how much data it needs: modest amounts for the CNN and the RNN, more for the LSTM, and much more for the Transformer.</p>
+<p>So choose by the <strong>structure of your problem</strong>, not by how recent the architecture is.</p>
+<p>If the window is short and the signal sits in recent lags, use a plain RNN, or honestly, a linear model with good features, which is what won here. If you have long sequences, abundant data and dependencies at any distance, use a Transformer, and nothing else comes close.</p>
+<p>That second case is language. That’s exactly why this architecture reshaped that field, and why it has been much slower to displace gradient boosting in tabular forecasting. In fact, the M5 competition itself was won by gradient-boosted trees, the method you learned in Lecture 5. It wasn’t won by a Transformer. Let me anticipate a reasonable objection. If this architecture loses here, why spend an hour on it?</p>
+<p>I have two answers. The first is that you now have a reason. Before fitting anything, you can say that a fifty-two-week window, a signal in the recent lags and about five thousand training windows are not the conditions where attention pays off. Being able to predict that in advance is worth far more than the fitted number.</p>
+<p>The second answer is that most of you will meet this architecture outside forecasting, in tools you use every day. Knowing that it’s a soft lookup with learned weights, that it’s blind to order unless you tell it otherwise, and that its advantages are advantages at scale will serve you well beyond this course.</p>
+</section>
+<section id="lecture-9-part-2-key-takeaways" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="lecture-9-part-2-key-takeaways"><span class="header-section-number">10.6.2</span> Lecture 9, Part 2: Key Takeaways</h3>
+<div class="keybox">
+<ol type="1">
+<li><p><strong>Attention</strong>: score queries against keys, softmax, average the values.</p></li>
+<li><p>Its price is <strong>quadratic</strong>: fine at 52 steps, the central constraint at 10,000.</p></li>
+<li><p><strong>Multi-head</strong>: several notions of relevance for about the cost of one.</p></li>
+<li><p>An encoder block: attention, <strong>skips</strong>, LayerNorm, feed-forward. Only attention is new.</p></li>
+<li><p><strong>Attention ignores order</strong>: add position yourself; PyTorch will not.</p></li>
+<li><p>Here it <strong>tied the LSTM</strong> and lost to an RNN <strong>one-fifteenth</strong> its size: it needs scale.</p></li>
+</ol>
+</div>
+<p><span class="neutral">Next: Bayesian Statistics I — a different answer to what a forecast should tell you.</span></p>
+<p>Let me pull together the main points.</p>
+<p>First, attention is a learned soft lookup. It scores every query against every key, turns the scores into weights with a softmax, and averages the values. Every week in the window is one step away.</p>
+<p>Second, its price grows with the square of the sequence length. That doesn’t matter at fifty-two steps, and it’s the central constraint at ten thousand.</p>
+<p>Third, multi-head attention runs several notions of relevance in parallel for roughly the cost of one, because it splits the dimensions rather than adding to them.</p>
+<p>Fourth, an encoder block is attention plus skip connections, LayerNorm and a feed-forward sublayer. Only attention is new. The skip connections come from ResNet, and the sublayer is the network from Lecture 7.</p>
+<p>Fifth, attention <strong>ignores order</strong>, so position has to be added explicitly. PyTorch doesn’t do it for you, and leaving it out fails silently. It costs two hundred ninety-two in RMSE without a single error message.</p>
+<p>And last, on our panel the Transformer tied the LSTM, beat the CNN, and lost to a vanilla RNN with one-fifteenth as many parameters. Its advantages are advantages <strong>at scale</strong>, and this problem has none of the scale.</p>
+<p>Next time we change the question entirely. For ten weeks, every model has handed you one number per period. Bayesian methods hand you a whole distribution, and that turns out to answer questions a single-number forecast simply can’t.</p>
+</section>
+<section id="references" class="level3" data-number="10.6.3">
+<h3 data-number="10.6.3" class="anchored" data-anchor-id="references"><span class="header-section-number">10.6.3</span> References</h3>
+<div id="refs" role="list" style="display: none">
+
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/Lecture09_Part1_RNN_LSTM.html" class="pagination-link" aria-label="RNNs and LSTMs">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNNs and LSTMs</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/Lecture10_BayesianFoundations.html" class="pagination-link" aria-label="Bayesian Statistics I: Foundations">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

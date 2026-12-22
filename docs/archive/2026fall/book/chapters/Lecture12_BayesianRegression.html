@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Bayesian Statistics III: Bayesian Linear Regression – Business Forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/Lecture13_Synthesis.html" rel="next">
+<link href="../chapters/Lecture11_Part2_Hierarchical.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1b08d31956f1824f457e0b6984faaea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Lecture12_BayesianRegression.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Business Forecasting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture01_ETS_Eval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction, Exponential Smoothing &amp; Forecast Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture02_ARIMA_VAR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ARIMA, VAR &amp; Multivariate Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture03_GAMs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture04_DecisionTrees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Decision Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture05_TreeEnsembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Tree Ensembles: Random Forests &amp; Boosted Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture06_Regularization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture07_NeuralNets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture08_CNNs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CNN Architectures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part1_RNN_LSTM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNNs and LSTMs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Hierarchical Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#lecture-outline" id="toc-lecture-outline" class="nav-link active" data-scroll-target="#lecture-outline"><span class="header-section-number">14.1</span> Lecture Outline</a></li>
+  <li><a href="#bayesian-linear-regression" id="toc-bayesian-linear-regression" class="nav-link" data-scroll-target="#bayesian-linear-regression"><span class="header-section-number">14.2</span> Bayesian Linear Regression</a>
+  <ul class="collapse">
+  <li><a href="#ols-vs.-bayesian-regression-what-changes" id="toc-ols-vs.-bayesian-regression-what-changes" class="nav-link" data-scroll-target="#ols-vs.-bayesian-regression-what-changes"><span class="header-section-number">14.2.1</span> OLS vs.&nbsp;Bayesian Regression: What Changes?</a></li>
+  <li><a href="#bayesian-linear-regression-in-pymc" id="toc-bayesian-linear-regression-in-pymc" class="nav-link" data-scroll-target="#bayesian-linear-regression-in-pymc"><span class="header-section-number">14.2.2</span> Bayesian Linear Regression in PyMC</a></li>
+  </ul></li>
+  <li><a href="#reading-the-posterior" id="toc-reading-the-posterior" class="nav-link" data-scroll-target="#reading-the-posterior"><span class="header-section-number">14.3</span> Reading the Posterior</a>
+  <ul class="collapse">
+  <li><a href="#reading-a-posterior-coefficient" id="toc-reading-a-posterior-coefficient" class="nav-link" data-scroll-target="#reading-a-posterior-coefficient"><span class="header-section-number">14.3.1</span> Reading a Posterior Coefficient</a></li>
+  <li><a href="#asking-the-posterior-a-direct-question" id="toc-asking-the-posterior-a-direct-question" class="nav-link" data-scroll-target="#asking-the-posterior-a-direct-question"><span class="header-section-number">14.3.2</span> Asking the Posterior a Direct Question</a></li>
+  <li><a href="#too-small-to-matter-a-rope" id="toc-too-small-to-matter-a-rope" class="nav-link" data-scroll-target="#too-small-to-matter-a-rope"><span class="header-section-number">14.3.3</span> Too Small to Matter? A ROPE</a></li>
+  </ul></li>
+  <li><a href="#causal-structure-and-dags" id="toc-causal-structure-and-dags" class="nav-link" data-scroll-target="#causal-structure-and-dags"><span class="header-section-number">14.4</span> Causal Structure and DAGs</a>
+  <ul class="collapse">
+  <li><a href="#directed-acyclic-graphs" id="toc-directed-acyclic-graphs" class="nav-link" data-scroll-target="#directed-acyclic-graphs"><span class="header-section-number">14.4.1</span> Directed Acyclic Graphs</a></li>
+  <li><a href="#confounding-measured" id="toc-confounding-measured" class="nav-link" data-scroll-target="#confounding-measured"><span class="header-section-number">14.4.2</span> Confounding, Measured</a></li>
+  <li><a href="#scenario-analysis-with-posterior-samples" id="toc-scenario-analysis-with-posterior-samples" class="nav-link" data-scroll-target="#scenario-analysis-with-posterior-samples"><span class="header-section-number">14.4.3</span> Scenario Analysis with Posterior Samples</a></li>
+  </ul></li>
+  <li><a href="#course-synthesis-and-next-steps" id="toc-course-synthesis-and-next-steps" class="nav-link" data-scroll-target="#course-synthesis-and-next-steps"><span class="header-section-number">14.5</span> Course Synthesis and Next Steps</a>
+  <ul class="collapse">
+  <li><a href="#course-method-map" id="toc-course-method-map" class="nav-link" data-scroll-target="#course-method-map"><span class="header-section-number">14.5.1</span> Course Method Map</a></li>
+  <li><a href="#lecture-12-key-takeaways" id="toc-lecture-12-key-takeaways" class="nav-link" data-scroll-target="#lecture-12-key-takeaways"><span class="header-section-number">14.5.2</span> Lecture 12: Key Takeaways</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">14.5.3</span> References</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Lecture 12 of ECON 8310.</em></p>
+<section id="lecture-outline" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="lecture-outline"><span class="header-section-number">14.1</span> Lecture Outline</h2>
+<ol type="1">
+<li>Bayesian Linear Regression</li>
+<li>Reading the Posterior</li>
+<li>Causal Structure and DAGs</li>
+<li>Course Synthesis and Next Steps</li>
+</ol>
+<p>We’ll take this in four parts. First, Bayesian linear regression itself, which will mostly feel familiar. Second, reading a posterior coefficient, with three questions you can ask a distribution that you can’t ask a point estimate. Third, causal structure and DAGs, which is where the coefficient starts to mean something. And last, a map of everything we’ve built this semester.</p>
+</section>
+<section id="bayesian-linear-regression" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="bayesian-linear-regression"><span class="header-section-number">14.2</span> Bayesian Linear Regression</h2>
+<p>The same regression you already know — returning a distribution for every coefficient.</p>
+<p>This first section is the same regression you already know, except that it returns a distribution for every coefficient.</p>
+<section id="ols-vs.-bayesian-regression-what-changes" class="level3" data-number="14.2.1">
+<h3 data-number="14.2.1" class="anchored" data-anchor-id="ols-vs.-bayesian-regression-what-changes"><span class="header-section-number">14.2.1</span> OLS vs.&nbsp;Bayesian Regression: What Changes?</h3>
+<p>OLS, which you have fitted since Lecture 2, solves for one best coefficient vector:</p>
+<p><span class="math display">\[\hat{\boldsymbol{\beta}} = (\mathbf{X}^{\top}\mathbf{X})^{-1}\mathbf{X}^{\top}\mathbf{y}\]</span></p>
+<p>The Bayesian version uses Lecture 10’s update rule instead:</p>
+<p><span class="math display">\[p(\boldsymbol{\beta} \mid \mathbf{y}) \;\propto\; p(\mathbf{y} \mid \boldsymbol{\beta}) \cdot p(\boldsymbol{\beta})\]</span></p>
+<div class="keybox">
+<p><strong>Every coefficient comes back as a distribution</strong>: not an estimate plus an asymptotic error bar, but a full posterior you can ask questions of.</p>
+</div>
+<p>And Lecture 6 reappears: <strong>regularization is a prior</strong>. The posterior <em>mode</em> under a Normal prior is the Ridge estimate; under a Laplace prior, it is the LASSO estimate.</p>
+<p>You’ve been fitting linear models since Lecture 2, and regularizing them since Lecture 6.</p>
+<p>OLS solves for a single best coefficient vector, using the closed-form expression at the top of the slide. That gives you one number per predictor, plus a standard error that rests on large-sample theory.</p>
+<p>The Bayesian version replaces that with the update rule from Lecture 10, on Bayesian foundations: the posterior over beta is proportional to the likelihood times the prior. The consequence is the thing to hold on to: <strong>every coefficient comes back as a distribution.</strong></p>
+<p>It isn’t an estimate with an error bar computed from an asymptotic formula. It’s a full posterior, a cloud of plausible values, and you can query it however you like.</p>
+<p>Here’s something that should make Lecture 6 click in hindsight. <strong>Regularization is a prior.</strong> Put a Normal prior on beta and find the single most probable value, which is the peak of the posterior, called its <em>mode</em>, and you get exactly the Ridge estimate. Do the same with a Laplace prior, the double exponential with a sharp point at zero, and the mode is exactly the LASSO estimate.</p>
+<p>The penalty you tuned by cross-validation in Lecture 6 was a statement of belief all along. You were saying that coefficients are probably small. You just weren’t saying it in the notation of probability.</p>
+<p>So these are the same estimates in two vocabularies, with one precision worth keeping. The match is at the posterior <em>mode</em>. That’s where LASSO’s zeros come from: the Laplace prior’s sharp point puts the peak of the posterior exactly at zero for a weak coefficient. The posterior <em>mean</em> under the same prior is never exactly zero. So a Bayesian who uses a Laplace prior and reports posterior means gets shrinkage, not sparsity.</p>
+<p>And the equivalence is genuinely useful, not just cute, because it tells you what a penalty is <em>assuming</em>.</p>
+<p>Ridge’s Normal prior says that coefficients are probably small and symmetric around zero, with no particular preference for exactly zero. LASSO’s Laplace prior is more peaked at zero and has fatter tails. It says that most coefficients are tiny and a few are large.</p>
+<p>Once you see the penalty as a belief, its behavior stops being a rule to memorize and becomes something you can reason about.</p>
+</section>
+<section id="bayesian-linear-regression-in-pymc" class="level3" data-number="14.2.2">
+<h3 data-number="14.2.2" class="anchored" data-anchor-id="bayesian-linear-regression-in-pymc"><span class="header-section-number">14.2.2</span> Bayesian Linear Regression in PyMC</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Log units on log price, SNAP, events, series and trend</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> model:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    a       <span class="op">=</span> pm.Normal(<span class="st">"a"</span>, y.mean(), <span class="dv">1</span>, shape<span class="op">=</span>J)  <span class="co"># one per series</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    b_price <span class="op">=</span> pm.Normal(<span class="st">"b_price"</span>, <span class="dv">0</span>, <span class="dv">1</span>)      <span class="co"># weakly informative</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    b_snap  <span class="op">=</span> pm.Normal(<span class="st">"b_snap"</span>,  <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    b_event <span class="op">=</span> pm.Normal(<span class="st">"b_event"</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    b_trend <span class="op">=</span> pm.Normal(<span class="st">"b_trend"</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    sigma   <span class="op">=</span> pm.Exponential(<span class="st">"sigma"</span>, <span class="fl">1.0</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> a[idx] <span class="op">+</span> b_price<span class="op">*</span>lpc <span class="op">+</span> b_snap<span class="op">*</span>snap <span class="op">+</span> b_event<span class="op">*</span>event <span class="op">+</span> b_trend<span class="op">*</span>yr</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    pm.Normal(<span class="st">"obs"</span>, mu<span class="op">=</span>mu, sigma<span class="op">=</span>sigma, observed<span class="op">=</span>y)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    idata <span class="op">=</span> pm.sample(<span class="dv">1000</span>, tune<span class="op">=</span><span class="dv">1500</span>, chains<span class="op">=</span><span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Do not standardize log price</strong> — with both in logs <code>b_price</code> is an <strong>elasticity</strong>, percent change in demand per percent change in price. <code>lpc</code> is log price centered within series, which fixed ESS 184 <span class="math inline">\(\rightarrow\)</span> 3,097. <code>J</code> is the number of series (30), <code>idx</code> maps each row to its series, and <code>yr</code> counts years since the first week.</p>
+<p>Here’s the model. We regress log units on log price, a SNAP indicator and an event indicator, plus one intercept per series and a trend, and slides eleven and twelve will explain why those last two are there. Every coefficient gets a weakly informative Normal prior, and sigma gets an Exponential. Nothing here is new after Lecture 10.</p>
+<p>A few names in the code need defining. <code>J</code> is the number of series, which is thirty. <code>idx</code> maps each row to its series, so that each row picks up its own series’ intercept. And <code>yr</code> counts the years since the first week, which is what the trend multiplies.</p>
+<p>But look at the bold line under the code, because it runs against a habit you’ve built all semester. <strong>Do not standardize log price.</strong></p>
+<p>You’ve standardized predictors in nearly every model since Lecture 6. It makes penalties comparable, it helps samplers, and it’s a good default. Here, it will quietly destroy your answer.</p>
+<p>Here’s why. With units and price both in logs, <code>b_price</code> is an <strong>elasticity</strong>, the percent change in demand per percent change in price. That’s a quantity a category manager already uses and can act on directly.</p>
+<p>If you standardize log price, the coefficient becomes the change in log units per <strong>standard deviation</strong> of log price. That’s still a valid number, but it’s no longer an elasticity. And every percentage claim you build on it downstream will be off by exactly the factor you divided by.</p>
+<p>The lab does this on purpose, and the business answer moves by a factor of about twenty-two. The diagnostics stay clean the whole time, and nothing gives you any kind of warning.</p>
+<p>There’s one thing you <em>should</em> do, and that’s subtract each series’ own mean log price. That’s what <code>lpc</code> is: log price, centered within each series. Centering isn’t scaling. It shifts the variable without changing its units, so the elasticity survives intact. And it fixed a real sampling problem: the effective sample size went from one hundred eighty-four to three thousand ninety-seven. So center, but don’t scale. That’s the rule.</p>
+<p>There’s a general principle underneath it, and it outlives this example. For every transformation you apply, ask whether your coefficient <strong>still answers the question you asked</strong>.</p>
+<p>Logging both sides gives you an elasticity, which you can interpret. Centering preserves it. Scaling destroys it. And taking a difference turns it into something else again.</p>
+<p>None of those operations is wrong. What’s wrong is applying one out of habit and then reading the coefficient as though you hadn’t. The transformation and the interpretation have to be decided together. If you can’t say what one unit of your variable <em>is</em>, you can’t say what your coefficient means.</p>
+</section>
+</section>
+<section id="reading-the-posterior" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="reading-the-posterior"><span class="header-section-number">14.3</span> Reading the Posterior</h2>
+<p>Three questions you can ask a distribution that you cannot ask a point estimate.</p>
+<p>The next section is about three questions you can ask a distribution that you can’t ask a point estimate.</p>
+<section id="reading-a-posterior-coefficient" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="reading-a-posterior-coefficient"><span class="header-section-number">14.3.1</span> Reading a Posterior Coefficient</h3>
+<p>Fitted on the weekly panel, controlling for series and trend:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th style="text-align: right;">Mean</th>
+<th>94% HDI</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>b_price</code></td>
+<td style="text-align: right;"><span class="math inline">\(-0.493\)</span></td>
+<td><span class="math inline">\([-0.596,\ -0.387]\)</span></td>
+<td>Inelastic: all of it above <span class="math inline">\(-1\)</span></td>
+</tr>
+<tr class="even">
+<td><code>b_trend</code></td>
+<td style="text-align: right;"><span class="math inline">\(0.110\)</span></td>
+<td><span class="math inline">\([0.107,\ 0.113]\)</span></td>
+<td>About 11% growth per year</td>
+</tr>
+<tr class="odd">
+<td><code>b_snap</code></td>
+<td style="text-align: right;"><span class="math inline">\(0.036\)</span></td>
+<td><span class="math inline">\([0.027,\ 0.046]\)</span></td>
+<td>About a 3.7% SNAP-week lift</td>
+</tr>
+<tr class="even">
+<td><code>b_event</code></td>
+<td style="text-align: right;"><span class="math inline">\(-0.003\)</span></td>
+<td><span class="math inline">\([-0.011,\ 0.004]\)</span></td>
+<td><strong>Spans zero</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>HDI</strong> — highest density interval — is the shortest interval holding 94% of the posterior, and it means what everyone wants: a 94% probability the coefficient is inside.</p>
+<p><strong>The last row is the useful one.</strong> <code>b_event</code>’s interval spans zero, so the data do not establish a direction. Two slides on, we ask whether it is also too small to matter.</p>
+<p>Here’s the fitted model, controlling for series and trend.</p>
+<p>Start with <code>b_price</code>. It’s minus zero point four nine three, with an HDI from minus zero point five nine six to minus zero point three eight seven. That’s <strong>inelastic</strong>: the whole interval sits well above minus one, which is the line between elastic and inelastic demand. We’ll come back to what that buys you.</p>
+<p>Next, <code>b_trend</code> is zero point one one zero, with a tight interval. That’s about eleven percent growth per year.</p>
+<p>Then <code>b_snap</code> is zero point zero three six, which is about a three point seven percent lift in a SNAP week. But that’s one average across all thirty series. Last week’s hierarchical model, in Lecture 11, Part 2, put the lift for FOODS near eight percent.</p>
+<p>And <code>b_event</code> is minus zero point zero zero three, with an interval from minus zero point zero one one to plus zero point zero zero four. That interval <strong>spans zero</strong>.</p>
+<p>Here’s a quick note on the <strong>HDI</strong>, the highest density interval. It’s the shortest interval that contains ninety-four percent of the posterior. And unlike a confidence interval, it means what everyone wants it to mean: there’s a ninety-four percent probability that the coefficient is inside it.</p>
+<p>Now, the last row is the useful one, and I want to be precise about why.</p>
+<p>The interval for <code>b_event</code> spans zero, so the data don’t establish a direction. Events might raise demand slightly, or they might lower it slightly.</p>
+<p>In most courses, that’s where the story ends: it’s “not statistically significant,” so you move on. Hold on to it instead. Two slides from now, we’ll ask this coefficient a second question. We won’t ask which way it points. We’ll ask whether it’s big enough to matter at all.</p>
+</section>
+<section id="asking-the-posterior-a-direct-question" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="asking-the-posterior-a-direct-question"><span class="header-section-number">14.3.2</span> Asking the Posterior a Direct Question</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Any question about <span class="math inline">\(\beta\)</span> is a count of samples: one line each</p>
+</div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> idata.posterior[<span class="st">"b_price"</span>].values.ravel()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>(b <span class="op">&lt;</span> <span class="dv">0</span>).mean()       <span class="co"># P(demand falls when price rises)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>(b <span class="op">&lt;</span> <span class="op">-</span><span class="dv">1</span>).mean()      <span class="co"># P(elastic: a price rise loses revenue)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>(b <span class="op">&lt;</span> <span class="op">-</span><span class="fl">0.5</span>).mean()    <span class="co"># P(a 1% rise costs over 0.5% of volume)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture12_BayesianRegression/posterior_area.svg" class="quarto-figure quarto-figure-center figure-img" height="235"></p>
+</figure>
+</div>
+<p>Each answer is the share of the area past a line. Demand is <strong>inelastic</strong> in every draw; the half-percent question stays open. <strong>The usual p-value, against zero, gives only the direction.</strong></p>
+<p>Because the posterior is a set of samples, any question about beta is answered by <strong>counting</strong>.</p>
+<p>You pull the samples into an array. Then you ask what fraction of them are below zero, what fraction are below minus one, and what fraction are below minus zero point five.</p>
+<p>That’s three one-line questions and three direct answers, with no test statistic, no null hypothesis and no table.</p>
+<p>Here’s what that counting looks like. The blue curve is the posterior for the price elasticity, and the area under it is one, which stands for all four thousand draws. Every question in the box is the share of that area on one side of a line.</p>
+<p>Start with the question of whether it’s below zero. The whole curve is, so the probability is <strong>one point zero zero</strong>. Demand falls when price rises, and there’s no doubt about it. That’s fine, but it’s the boring question, and a p-value would have told you something similar.</p>
+<p>Now for the one a pricing manager cares about. Minus one is the line between <strong>elastic</strong> and <strong>inelastic</strong> demand, and it’s labeled revenue break-even for a reason. To its left, a one percent price rise loses more than one percent of volume, so revenue falls. To its right, revenue rises.</p>
+<p>Look how far the curve is from that line. The probability that the elasticity is below minus one is <strong>zero</strong>. Not one draw out of four thousand is down there. The black bar under the curve is the ninety-four percent HDI, and all of it sits between minus one and zero. So demand here is inelastic, in every draw.</p>
+<p>Then there’s a finer question, and the data do <em>not</em> settle it. Does a one percent price rise cost more than half a percent of volume? That’s the red area, everything to the left of minus zero point five, and it’s <strong>zero point four six</strong> of the total. The line cuts the curve almost in half, so it’s essentially a coin flip.</p>
+<p>So the posterior gives you three answers of different kinds. The direction is settled. The side of minus one is settled. And the finer question about size is honestly open. “Statistically significant” reports only the first of those. The question the business actually asks is <em>how big</em>, and the posterior tells you which questions about size the data can answer and which they can’t. The usual p-value, tested against zero, gives you only the direction. It never draws that map.</p>
+<p>So a reasonable question is what a manager does with forty-six percent.</p>
+<p>They don’t get a yes or a no on that question, and that’s the point, because the evidence is balanced. What they get is the ability to reason about the <em>consequences</em> of being wrong in each direction. Suppose that planning for the larger volume loss and being wrong is cheap, while planning for the smaller one and being wrong is expensive. Then forty-six percent is more than enough reason to plan cautiously.</p>
+<p>That’s a decision-theoretic argument, and it needs a probability as an input. A significance test can’t supply one.</p>
+</section>
+<section id="too-small-to-matter-a-rope" class="level3" data-number="14.3.3">
+<h3 data-number="14.3.3" class="anchored" data-anchor-id="too-small-to-matter-a-rope"><span class="header-section-number">14.3.3</span> Too Small to Matter? A ROPE</h3>
+<p><code>b_event</code>’s HDI spans zero: no direction. A <strong>ROPE</strong> — region of practical equivalence — asks a different question: is the effect too small to act on?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture12_BayesianRegression/rope_event.svg" class="quarto-figure quarto-figure-center figure-img" height="235"></p>
+</figure>
+</div>
+<p>The width is a business choice, not a statistic. We use Homework 7’s <span class="math inline">\(|\beta| &lt; 0.05\)</span>, about <span class="math inline">\(\pm 5\%\)</span> a week; even at <span class="math inline">\(\pm 1\%\)</span>, 95% is inside.</p>
+<div class="keybox">
+<p>Spans zero and inside the ROPE: <strong>negligible</strong>, stop looking. Spans zero and wide: <strong>still open</strong>, get more data. “Not significant” cannot tell them apart.</p>
+</div>
+<p>Let’s go back to the event coefficient from two slides ago. Its interval spans zero, so the data give no direction.</p>
+<p>A <strong>ROPE</strong>, which stands for region of practical equivalence, asks a different question. It doesn’t ask whether the effect is zero. It asks whether the effect is too small to act on.</p>
+<p>The blue curve is the posterior for the effect of an event week, in percent. The black bar is its ninety-four percent HDI, which runs from minus one point one percent to plus zero point four percent.</p>
+<p>The wide gray band is the ROPE. It covers every effect between about minus five and plus five percent a week, which we’re declaring too small to matter. <strong>One hundred percent</strong> of the posterior sits inside it, every single draw.</p>
+<p>The darker band is a much stricter ROPE, about plus or minus one percent. Even there, ninety-five percent of the posterior is inside.</p>
+<p>So where does the width come from? Not from the data. It’s a business choice. Neither the lab nor this deck has a natural one, so we use the width Homework 7 uses, which is an absolute coefficient below zero point zero five, or about five percent a week. A manager with thin margins might set it narrower, and we’ve just seen that at one percent the answer barely moves. Homework 7 asks you to compute one yourself, for every predictor.</p>
+<p>Here’s why it’s worth doing. “Not significant” lumps together two completely different situations. One is an effect you can’t detect because it’s tiny. The other is an effect you can’t detect because your data is thin.</p>
+<p>Those call for opposite actions. If the effect is genuinely tiny, you stop investigating. You have your answer, and it’s that events don’t matter much for these series. If you can’t detect it because the data is thin, you collect more data or find a better design, because the question is still open.</p>
+<p>A p-value above zero point zero five is compatible with both, and it gives you no way to tell which one you’re in. The ROPE tells you right away. If the posterior is narrow and inside the band, you’re in the first situation. If it’s wide and spilling out of the band, you’re in the second. Here, it’s the first.</p>
+</section>
+</section>
+<section id="causal-structure-and-dags" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="causal-structure-and-dags"><span class="header-section-number">14.4</span> Causal Structure and DAGs</h2>
+<p>Which coefficients mean what you think they mean.</p>
+<p>The third section asks which coefficients mean what you think they mean.</p>
+<section id="directed-acyclic-graphs" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="directed-acyclic-graphs"><span class="header-section-number">14.4.1</span> Directed Acyclic Graphs</h3>
+<p>A <strong>DAG</strong> is a picture of what you believe causes what, drawn from domain knowledge <em>before</em> the model. It decides which variables belong in the regression.</p>
+<div class="columns">
+<div class="column" style="width:57%;">
+<p><img src="../../Figures/Lecture12_BayesianRegression/dag.svg" class="img-fluid" style="width:100.0%"></p>
+</div><div class="column" style="width:41%;">
+<p><span style="color: #D71920;"><strong>Confounder</strong></span>: causes both predictor and outcome. <strong>Must</strong> be controlled, or it leaks into your coefficient.</p>
+<p><strong>Collider</strong>: caused by both. Controlling for it <strong>creates</strong> a spurious association <span class="citation" data-cites="McElreath2020">[@McElreath2020]</span>.</p>
+</div>
+</div>
+<p><strong>So “add every control you have” is bad advice</strong>, and no model fit settles it.</p>
+<p><span class="neutral smaller">Whether a DAG is right is a business question, not a statistical one.</span></p>
+<p>Everything so far has been about <em>estimating</em> a coefficient well. Now the question is what it means.</p>
+<p>A <strong>DAG</strong>, which stands for directed acyclic graph, is a picture of what you believe causes what. The nodes are variables, and the arrows run from cause to effect. Acyclic means that nothing causes itself: no path of arrows ever leads back to where it started.</p>
+<p>Crucially, you draw it <strong>before</strong> the model, from what you know about the domain. And its purpose is specific. It tells you <strong>which variables belong in the regression.</strong></p>
+<p>Here’s ours. Price is on the left and units sold is on the right, and the thick blue arrow between them is <code>b_price</code>, the one effect we want.</p>
+<p>Now look at the two red boxes. The first is the <strong>series</strong>, meaning which store and which category, and it sets both the price level and the volume. Food is cheap and sells in volume, while hobby items cost more and sell less. The second is <strong>time</strong>: over these five years, prices drifted up and volumes grew. Each red box has an arrow into price <em>and</em> an arrow into units.</p>
+<p>That’s the definition of a <strong>confounder</strong>: it causes both your predictor and your outcome. You <strong>must</strong> control for it. Otherwise its influence leaks into your coefficient, and you credit your variable with someone else’s effect. That’s why the model on slide five has one intercept per series and a trend. Each red box is a term in the model.</p>
+<p>SNAP and events are in the model too, but look at their arrows. They point into units only. They explain demand, which tightens the estimate, but they aren’t confounders. If you left them out, <code>b_price</code> would be noisier, but it wouldn’t be wrong.</p>
+<p>A <strong>collider</strong> is the opposite shape, because it’s caused by both. And controlling for a collider <strong>creates</strong> a spurious association that wasn’t there to begin with. The slide cites Richard McElreath’s book, <em>Statistical Rethinking</em>, for that point.</p>
+<p>There isn’t a collider in our picture, but it’s easy to build one. Revenue is price times units, so both arrows point into it. If you hold revenue fixed in the regression, price and units are forced to move in opposite directions. You’d get an elasticity of exactly minus one, manufactured entirely by the control. That’s why “add every control you have” is bad advice, and it surprises people.</p>
+<p>More controls aren’t safer. Conditioning on a collider actively manufactures a relationship out of nothing. So which variables to include is a question about <strong>causal structure</strong>, and no amount of model fit will answer it, not a cross-validation score and not an information criterion. Two models can fit identically and mean opposite things.</p>
+<p>Here’s one honest limit. Whether a given DAG is <em>right</em> is a question about your business, not a statistical one. This course uses DAGs to reason about <strong>what a coefficient means</strong>. Estimating causal effects credibly, with instruments, natural experiments and all of that, is a separate subject and a separate course.</p>
+</section>
+<section id="confounding-measured" class="level3" data-number="14.4.2">
+<h3 data-number="14.4.2" class="anchored" data-anchor-id="confounding-measured"><span class="header-section-number">14.4.2</span> Confounding, Measured</h3>
+<p>Two confounders move price and units together: the <strong>category</strong> and <strong>time</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture12_BayesianRegression/confounding.svg" class="quarto-figure quarto-figure-center figure-img" height="285"></p>
+</figure>
+</div>
+<p><span class="smaller">Food is cheap and sells in volume; prices and volumes both rose, 2011–2016. Removing the series means alone flips the sign. With both removed: <span class="math inline">\(-0.493\)</span>, HDI <span class="math inline">\([-0.596, -0.387]\)</span>. The naive <span class="math inline">\(-2.805\)</span>, HDI <span class="math inline">\([-2.856, -2.756]\)</span>, is nearly six times too large, at half the width.</span></p>
+<div class="warningbox">
+<p><span class="key-result"><strong>Confidently, precisely wrong</strong></span>: a tight interval says the model is sure, not that it answers your question. Only the DAG protects you from an omitted confounder.</p>
+</div>
+<p>Let’s make that concrete on our own data, because the size of the effect is startling.</p>
+<p>Two things move price and units together in our panel, and neither of them is price causing demand. They’re the two red boxes from the DAG.</p>
+<p>The first is the <strong>category</strong>. Each color is a category, and each one is its own cloud. Food is cheap and sells in volume, and hobby and household items cost more and sell less. Fit one line through all of it, and you get a slope of about <strong>minus two point eight</strong>. But look at what that line is doing. It’s joining the clouds. It measures the difference between food and hobbies, not what happens when a price changes.</p>
+<p>So subtract each series’ own mean, which removes the category. Now the slope <strong>flips sign</strong>, to plus one point seven: higher prices, more units. That’s the second confounder, <strong>time</strong>. The shading is the year, with light for twenty eleven and dark for twenty sixteen. Over those five years, prices drifted up by a percent or two a year, and volumes grew about ten percent a year. So within any one series, the later weeks are both dearer and busier. Time has an arrow into price <em>and</em> into units, which makes it a confounder, exactly like the category.</p>
+<p>Remove the trend as well, and what’s left is the price response, with a slope of about <strong>minus zero point four nine</strong>. That’s what the model with series effects and a trend estimates: minus zero point four nine three, with an HDI from minus zero point five nine six to minus zero point three eight seven.</p>
+<p>The uncontrolled estimate, minus two point eight zero five, is nearly <strong>six times too large</strong>. It claims that demand collapses when price rises, with a one percent price increase costing almost three percent of volume. And here’s the part I want you to remember for the rest of your career.</p>
+<p>It is <strong>not noisier</strong>. Its interval runs from minus two point eight five six to minus two point seven five six, a width of about zero point one. The controlled one is roughly zero point two wide. <strong>The wrong answer has an interval half the width of the right one.</strong> It’s confidently, precisely wrong. And nothing in the output flags it.</p>
+<p>A tight credible interval says the model is <strong>sure</strong>. It says nothing whatsoever about whether the model is answering <strong>your question</strong>.</p>
+<p>Bayesian machinery doesn’t protect you from leaving out a confounder. Neither does more data, because more data would make that wrong interval even tighter. Only the DAG protects you, and the DAG is drawn before you fit anything. And notice that it took both arrows. If you control for the category but forget time, you get the wrong <em>sign</em>.</p>
+</section>
+<section id="scenario-analysis-with-posterior-samples" class="level3" data-number="14.4.3">
+<h3 data-number="14.4.3" class="anchored" data-anchor-id="scenario-analysis-with-posterior-samples"><span class="header-section-number">14.4.3</span> Scenario Analysis with Posterior Samples</h3>
+<p>Push a scenario through the draws to get a <strong>distribution of outcomes</strong>, not one number.</p>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>What if we raise price 5%?</p>
+</div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> idata.posterior[<span class="st">"b_price"</span>].values.ravel()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pct_change <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (np.exp(b <span class="op">*</span> np.log(<span class="fl">1.05</span>)) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>pct_change.mean(), np.percentile(pct_change, [<span class="dv">3</span>, <span class="dv">97</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>With an elasticity near <span class="math inline">\(-0.493\)</span>, a 5% price rise implies roughly a <strong>2.4% fall in units</strong>, 94% of the posterior between <span class="math inline">\(-2.9\%\)</span> and <span class="math inline">\(-1.9\%\)</span>.</p>
+<p><strong>The decision follows.</strong> Revenue changes by a factor <span class="math inline">\(1.05^{\,1+b}\)</span>, which rises exactly when <span class="math inline">\(b &gt; -1\)</span>. Every draw is above <span class="math inline">\(-1\)</span>, so <span class="math inline">\(P(\text{revenue rises}) = 1.00\)</span>: about <span class="math inline">\(+2.5\%\)</span> on average.</p>
+<p><span class="neutral smaller">Valid only to the extent the DAG is — this is a causal claim about intervening on price.</span></p>
+<p>Here’s the payoff for having a distribution instead of a number.</p>
+<p>Because the posterior is samples, you can push a business scenario through it and get back a <strong>distribution of outcomes</strong>.</p>
+<p>It takes three lines. You pull the elasticity samples, you apply the price change to each one, and you report the mean and the interval.</p>
+<p>With an elasticity near minus zero point four nine three, a five percent price rise implies roughly a <strong>two point four percent fall in units</strong>, with ninety-four percent of the posterior between minus two point nine and minus one point nine percent.</p>
+<p>So you can report the pessimistic end, which is what a planner actually wants. You don’t just say that demand will fall about two percent. You say that demand will fall about two percent, and that it’s unlikely to be worse than three.</p>
+<p>Then the decision follows directly. Revenue is price times units, so a five percent price rise multiplies revenue by one point zero five, raised to the power of one plus the elasticity. That’s above one exactly when the elasticity is above minus one, which is to say when demand is inelastic.</p>
+<p>And slide eight already told us that every posterior draw is above minus one. So revenue rises in every draw, by about <strong>two and a half percent</strong> on average, with a probability of <strong>one point zero zero</strong>.</p>
+<p>Notice how the two slides fit together. The exact size of the elasticity is uncertain. We couldn’t even say whether a one percent rise costs more than half a percent of volume. But the revenue question only cares which side of minus one we’re on, and on that the posterior is unanimous. A decision can be settled even when the parameter behind it isn’t pinned down, and the posterior shows you which decisions those are.</p>
+<p>There’s one caveat, and it’s the one from slide eleven. This is valid only to the extent that the <strong>DAG</strong> is. It’s a causal claim about intervening on price, and it inherits every assumption in that diagram.</p>
+</section>
+</section>
+<section id="course-synthesis-and-next-steps" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="course-synthesis-and-next-steps"><span class="header-section-number">14.5</span> Course Synthesis and Next Steps</h2>
+<p>From classical time series to Bayesian hierarchical models: a complete forecasting toolkit.</p>
+<p>The last section steps back to look at the whole course, from classical time series to Bayesian hierarchical models, which together make a complete forecasting toolkit.</p>
+<section id="course-method-map" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="course-method-map"><span class="header-section-number">14.5.1</span> Course Method Map</h3>
+<div class="smaller">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Data</th>
+<th>Uncertainty</th>
+<th>Interpretable</th>
+<th>Strengths</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ETS / ARIMA (L01–02)</td>
+<td>Univariate TS</td>
+<td>CI</td>
+<td>High</td>
+<td>Fast, automatic</td>
+</tr>
+<tr class="even">
+<td>GAM / Prophet (L03)</td>
+<td>TS + predictors</td>
+<td>Limited</td>
+<td>High</td>
+<td>Nonlinear + interpretable</td>
+</tr>
+<tr class="odd">
+<td>Decision Tree (L04)</td>
+<td>Tabular</td>
+<td>No</td>
+<td>High</td>
+<td>Rule-based explanation</td>
+</tr>
+<tr class="even">
+<td>Random Forest (L05)</td>
+<td>Tabular</td>
+<td>OOB error only</td>
+<td>Medium</td>
+<td>Robust, minimal tuning</td>
+</tr>
+<tr class="odd">
+<td>XGBoost (L05)</td>
+<td>Tabular</td>
+<td>No</td>
+<td>Low</td>
+<td>Interactions; 781 on our board</td>
+</tr>
+<tr class="even">
+<td>Ridge / LASSO (L06)</td>
+<td>Tabular</td>
+<td>No</td>
+<td>High</td>
+<td>Best on our board: 744</td>
+</tr>
+<tr class="odd">
+<td>FFN / 1D CNN (L07–08)</td>
+<td>Tabular / TS</td>
+<td>No</td>
+<td>Low</td>
+<td>Flexible nonlinear fits</td>
+</tr>
+<tr class="even">
+<td>LSTM / Transformer (L09)</td>
+<td>Sequences</td>
+<td>No</td>
+<td>Very low</td>
+<td>Long-range dependencies</td>
+</tr>
+<tr class="odd">
+<td>Bayesian (L10–12)</td>
+<td>Any</td>
+<td>Full posterior</td>
+<td>High</td>
+<td>Uncertainty, small samples</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="neutral" style="font-size: 0.8em;">XGBoost’s 781 is from an earlier xgboost; the pinned 3.4.1 gives 792.</span></p>
+<div class="keybox smaller">
+<p>No single method dominates. Choose based on: (1) data type and size, (2) need for uncertainty quantification, (3) need for interpretability, (4) time to deploy. In practice, combine: your scoreboard’s winner for the point forecast (here, LASSO) and a Bayesian model for the intervals.</p>
+</div>
+<p>Here’s everything we’ve built, on four axes: what data it takes, what uncertainty it gives you, how interpretable it is, and what it’s good at.</p>
+<p>ETS and ARIMA, from Lectures 1 and 2, take a univariate series and give you confidence intervals. They’re highly interpretable, fast and automatic. And remember that the benchmark beat every one of them in Homework 1, which is the first thing this table should remind you of.</p>
+<p>GAMs and Prophet, from Lecture 3, take a series plus predictors. They give you limited uncertainty, they’re interpretable, and they’re good at being nonlinear and interpretable at the same time.</p>
+<p>Decision trees, from Lecture 4, take tabular data and give you no uncertainty, but they give you a rule-based explanation anyone can read.</p>
+<p>Random forests, from Lecture 5, are robust and need minimal tuning, and the out-of-bag error comes free. That’s an error estimate, though, not an interval.</p>
+<p>XGBoost is also from Lecture 5. It captures interactions, and it scored seven eighty-one on our board. That number came from an earlier version of xgboost. The version pinned for this course gives seven ninety-two, which still leaves it in second place.</p>
+<p>Ridge and LASSO, from Lecture 6, are linear and interpretable, and they hold the best number on our scoreboard, seven forty-four. The simplest model in the table beat the boosted trees.</p>
+<p>Feedforward nets and 1D CNNs, from Lectures 7 and 8, give you flexible nonlinear fits, but their interpretability is low. LSTMs and Transformers, from Lecture 9, handle sequences and long-range dependencies, and their interpretability is very low.</p>
+<p>And the Bayesian models, from Lectures 10 through 12, take any data and give you a <strong>full posterior</strong>. They’re highly interpretable, and they’re strongest exactly where samples are small.</p>
+<p>The box says it plainly: <strong>no single method dominates.</strong> That’s the honest summary of fourteen weeks, and it’s what the scoreboard has been telling you all semester.</p>
+<p>So choose on four things: your data type and size, whether you need uncertainty quantified, whether someone needs to understand the model, and how fast you need it deployed.</p>
+<p>And in practice, <strong>combine</strong> them. Use whichever model wins your scoreboard for the point forecast, which on ours was LASSO, ahead of XGBoost. Then add a Bayesian model for the intervals, because they’re honest. You aren’t obliged to pick one row of that table.</p>
+</section>
+<section id="lecture-12-key-takeaways" class="level3" data-number="14.5.2">
+<h3 data-number="14.5.2" class="anchored" data-anchor-id="lecture-12-key-takeaways"><span class="header-section-number">14.5.2</span> Lecture 12: Key Takeaways</h3>
+<div class="keybox">
+<ol type="1">
+<li><p><strong>Bayesian regression</strong>: a posterior per <span class="math inline">\(\beta\)</span>, whose mode is Ridge (Normal) or LASSO (Laplace).</p></li>
+<li><p><strong>Ask the posterior directly</strong>: mean, HDI, <span class="math inline">\(P(\beta_j\)</span> past a threshold<span class="math inline">\()\)</span>, mass in a ROPE.</p></li>
+<li><p><strong>Draw the DAG first</strong>: control confounders (here, series <em>and</em> time), never colliders.</p></li>
+<li><p><strong>Scenarios</strong>: push a counterfactual through the draws to get a distribution of outcomes.</p></li>
+<li><p><strong>No single method is best</strong>: pair an accurate point forecast with Bayesian intervals.</p></li>
+</ol>
+</div>
+<p>Here are the main points.</p>
+<p>First, Bayesian linear regression places priors on the coefficients and returns a full posterior for each one. Its mode is the Ridge estimate under a Normal prior, and the LASSO estimate under a Laplace prior.</p>
+<p>Second, ask the posterior directly. It gives you the mean, the HDI, the probability that the coefficient is past any threshold you care about, and how much of it sits inside a ROPE. That’s richer than a p-value, and it answers the question people actually ask.</p>
+<p>Third, draw the <strong>DAG</strong> before you specify the regression. Control for the confounders, which here meant both the series and time, and never control for a collider.</p>
+<p>Fourth, use posterior samples for scenario analysis. Push any counterfactual through the posterior draws, and you get a full distribution of outcomes for that scenario, not a point projection.</p>
+<p>And last, no single method is best for every forecasting problem. Build an intuition for when to reach for each one, and pair an accurate point forecast with Bayesian intervals.</p>
+<p>Here’s the one to carry out of this room, and it’s really the lesson of the whole semester.</p>
+<p>The uncontrolled elasticity was nearly six times too large, with an interval <strong>half the width</strong> of the correct one. Precision is not accuracy, and a confident model is not a correct model. What caught it wasn’t a diagnostic, a score or a cross-validation fold. It was a picture you draw before fitting anything, from what you know about the business.</p>
+<p>That habit is the most transferable thing in this course. Next week, in Lecture 13, we’ll pull the whole semester together in the synthesis.</p>
+</section>
+<section id="references" class="level3" data-number="14.5.3">
+<h3 data-number="14.5.3" class="anchored" data-anchor-id="references"><span class="header-section-number">14.5.3</span> References</h3>
+<div id="refs" role="list" style="display: none">
+
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/Lecture11_Part2_Hierarchical.html" class="pagination-link" aria-label="Bayesian Statistics II --- Hierarchical Models">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Hierarchical Models</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/Lecture13_Synthesis.html" class="pagination-link" aria-label="Synthesis: What the Results Taught Us">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

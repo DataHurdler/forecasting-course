@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ECON 8310 — Course Datasets</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="docstyle.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ECON 8310 — Course Datasets</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#econ-8310-the-data-we-use"
+id="toc-econ-8310-the-data-we-use">ECON 8310 — The Data We Use</a>
+<ul>
+<li><a href="#why-there-is-a-spine-and-why-there-are-supplements"
+id="toc-why-there-is-a-spine-and-why-there-are-supplements">Why there is
+a spine, and why there are supplements</a></li>
+<li><a href="#m5-walmart-the-spine" id="toc-m5-walmart-the-spine">1. M5
+/ Walmart — the spine</a></li>
+<li><a href="#fred-macro-series-lecture-2"
+id="toc-fred-macro-series-lecture-2">2. FRED macro series — Lecture
+2</a></li>
+<li><a href="#electricity-demand-lecture-3"
+id="toc-electricity-demand-lecture-3">3. Electricity demand — Lecture
+3</a></li>
+<li><a href="#favorita-optional-for-final-projects"
+id="toc-favorita-optional-for-final-projects">4. Favorita — optional,
+for final projects</a></li>
+<li><a href="#an-online-store-optional-for-final-projects"
+id="toc-an-online-store-optional-for-final-projects">5. An online store
+— optional, for final projects</a></li>
+<li><a href="#getting-set-up" id="toc-getting-set-up">Getting set
+up</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="econ-8310-the-data-we-use">ECON 8310 — The Data We Use</h1>
+<h3 id="a-guide-to-the-five-datasets-in-this-course">A guide to the five
+datasets in this course</h3>
+<p><a href="https://www.luozijun.com/forecasting-course/">← Course
+website</a> · <a
+href="../files/about.html">About
+this course</a></p>
+<hr />
+<h2 id="why-there-is-a-spine-and-why-there-are-supplements">Why there is
+a spine, and why there are supplements</h2>
+<p>Almost everything in this course — lecture examples, lab
+demonstrations, and homework — runs on <strong>one</strong> dataset.
+That is deliberate. When exponential smoothing and an LSTM disagree in
+Week 9, you should be able to say the difference came from the
+<strong>method</strong>. If we switched datasets every lecture, you
+could never make that claim: the data would be a confound.</p>
+<p>Four other datasets appear during the semester. Each one is here for
+exactly <strong>one</strong> reason — something the spine genuinely
+cannot demonstrate. Noticing <em>which</em> dataset a question needs is
+itself part of the skill this course is teaching.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Where it appears</th>
+<th>Why it is in the course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M5 / Walmart</strong></td>
+<td>Throughout — the spine</td>
+<td>Five years of daily store-item sales with prices, holidays, and a
+real store/category hierarchy</td>
+</tr>
+<tr>
+<td><strong>FRED</strong> macro series</td>
+<td>Lecture 2</td>
+<td>Gives a case where the causal <em>direction</em> is defensible —
+unemployment moves retail spending, not the reverse</td>
+</tr>
+<tr>
+<td><strong>Electricity demand</strong></td>
+<td>Lecture 3</td>
+<td>Hourly data has daily, weekly <em>and</em> yearly cycles at once.
+Retail has one</td>
+</tr>
+<tr>
+<td><strong>Favorita</strong> (Ecuador)</td>
+<td>Optional, for final projects</td>
+<td>A rich second panel with promotions, holidays and an oil price — and
+a documented natural experiment</td>
+</tr>
+<tr>
+<td><strong>Online store</strong></td>
+<td>Optional, for final projects</td>
+<td>A small shop still trading today: no published answer to copy, and
+real business messiness at a scale you can hold in your head</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="m5-walmart-the-spine">1. M5 / Walmart — the spine</h2>
+<p><strong>What it is.</strong> Daily unit sales for 3,049 products
+across 10 Walmart stores in three US states, covering <strong>1,941
+days</strong> — roughly five and a half years. It was the dataset for
+the M5 forecasting competition, one of the most studied benchmarks in
+the field, so when you read a paper claiming a method works, there is a
+good chance it was tested on exactly this data.</p>
+<p><strong>Where to get it.</strong> Free, and <strong>no Kaggle account
+is required</strong>:</p>
+<ul>
+<li>Zenodo mirror: <a
+href="https://zenodo.org/records/10203108">https://zenodo.org/records/10203108</a></li>
+<li>Python package: <a
+href="https://nixtlaverse.nixtla.io/datasetsforecast/m5.html"><code>datasetsforecast</code></a>
+from Nixtla</li>
+<li>Original competition (needs a Kaggle login): <a
+href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">M5
+Forecasting — Accuracy</a></li>
+</ul>
+<p>We use a prepared subset, not the raw download. Run the prep script
+once before your first assignment; it writes the processed files the
+homework expects.</p>
+<p><strong>What is in it.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>Daily units sold per item, per store</td>
+</tr>
+<tr>
+<td><code>calendar</code></td>
+<td>Dates, weekday, month, year, plus event/holiday flags and a SNAP
+benefits indicator</td>
+</tr>
+<tr>
+<td><code>sell_prices</code></td>
+<td>Weekly price per item per store</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The shock it already contains.</strong> On <strong>25
+December</strong>, every year, the stores are shut and recorded sales
+are <strong>exactly zero</strong> — five occurrences in the sample,
+against a daily average of about 2,800 units. The seasonal-naive
+benchmark predicts roughly 2,300 on those days, so it is wrong by 100%
+of its own forecast on a date known years in advance. The
+<code>is_event</code> flag fires on <strong>158</strong> days, of which
+only <strong>5</strong> are closures, so the feature every model in this
+course relies on cannot distinguish “the doors are locked” from an
+ordinary Super Bowl. We use this in Week 15.</p>
+<p><strong>Why it can carry the whole course.</strong></p>
+<ul>
+<li><strong>Lecture 1 (ETS).</strong> Aggregated to weekly it gives ~277
+observations per series. Holt-Winters needs two full 52-week cycles —
+104 — to estimate its seasonal indices, so this clears the requirement
+with room to spare.</li>
+<li><strong>Lecture 2 (ARIMA, ARIMAX).</strong> Long enough to identify
+an order from ACF and PACF, and <code>sell_prices</code> gives you a
+genuine exogenous regressor: price drives demand.</li>
+<li><strong>Lecture 3 (GAMs, Prophet).</strong> Daily data with an
+explicit holiday and event calendar — the input Prophet was designed
+around.</li>
+<li><strong>Lectures 4–6 (trees, boosting, regularization).</strong> A
+wide tabular feature set: price, SNAP, calendar events,
+store/category/state identifiers, and lags. Plenty of correlated
+predictors, which is what makes regularization worth doing.</li>
+<li><strong>Lectures 7–9 (deep learning).</strong> We train on a weekly
+aggregate: 30 parallel series of 277 weeks each. Neural networks need
+volume, and the synthesis lecture shows this is not enough for the
+largest models — a result worth knowing in its own right.</li>
+<li><strong>Lecture 11 (hierarchical Bayes).</strong> The hierarchy is
+real and explicit — state → store, and category → department → item.
+This is what partial pooling is <em>for</em>: a store with a short
+history borrows strength from the stores around it.</li>
+<li><strong>Lecture 12 (Bayesian regression).</strong> Price → demand is
+a clean causal question with obvious confounders, which is exactly what
+a DAG is for.</li>
+</ul>
+<hr />
+<h2 id="fred-macro-series-lecture-2">2. FRED macro series — Lecture
+2</h2>
+<p><strong>What it is.</strong> The Federal Reserve Bank of St. Louis
+publishes hundreds of thousands of economic time series, free and
+without a login. We use three monthly US series: retail sales,
+unemployment, and consumer sentiment.</p>
+<p><strong>Where to get it.</strong> <a
+href="https://fred.stlouisfed.org">https://fred.stlouisfed.org</a>, or
+directly from Python with <code>pandas_datareader</code>, which pulls
+the series by code.</p>
+<p><strong>Why we need it and M5 cannot substitute.</strong> Lecture 2
+covers <strong>Vector Autoregression</strong> and <strong>Granger
+causality</strong> — methods for several series that influence one
+another.</p>
+<p>M5 can demonstrate the mechanics perfectly well: two Walmart stores
+in the same state share regional promotions, weather, and holidays, and
+their weekly changes correlate at about 0.85. A Granger test between
+them comes back strongly significant. You will run exactly that in
+Homework 1.</p>
+<p>But notice what that case <em>cannot</em> settle. Neither store
+causes the other. Both respond to something else, and the test cannot
+tell you so. That is the honest limit of the method, and it is why we
+also bring in macroeconomic data — where the causal <em>direction</em>
+is defensible.</p>
+<p>Macroeconomic series do genuinely move each other. Unemployment
+affects retail spending; retail spending feeds back into sentiment.
+There is a real transmission mechanism, so a significant Granger test
+means something you can reason about — and an insignificant one is
+informative rather than inevitable.</p>
+<hr />
+<h2 id="electricity-demand-lecture-3">3. Electricity demand — Lecture
+3</h2>
+<p><strong>What it is.</strong> Hourly electricity demand for PJM East,
+the eastern zone of the grid operator for 13 mid-Atlantic states and DC:
+one row per day from 2002 to 2018, and one row per hour from 2016 to
+2018. It is demand only — there is no temperature or other covariate.
+The prep script downloads it from a public mirror of PJM’s load data; no
+login is needed.</p>
+<p><strong>Why we need it and M5 cannot substitute.</strong> Lecture 3
+covers GAMs and Prophet, whose real strength is handling <strong>several
+seasonal cycles at the same time</strong>. Retail sales have one
+meaningful season: the yearly cycle. Electricity demand has three
+simultaneously —</p>
+<ul>
+<li>a <strong>daily</strong> cycle (demand peaks morning and
+evening),</li>
+<li>a <strong>weekly</strong> cycle (weekdays differ from
+weekends),</li>
+<li>a <strong>yearly</strong> cycle (heating and cooling).</li>
+</ul>
+<p>On top of that, the yearly cycle has <strong>two peaks</strong>: a
+July maximum from air conditioning and a smaller January one from
+heating, with the lows in the mild spring and autumn months. That shape
+is precisely what a smooth term in a GAM captures and a straight line or
+a single yearly wave cannot. Retail data would let you fit the method;
+electricity lets you see why it exists.</p>
+<hr />
+<h2 id="favorita-optional-for-final-projects">4. Favorita — optional,
+for final projects</h2>
+<p><strong>What it is.</strong> Daily sales for Corporación Favorita, a
+large Ecuadorian grocery chain, covering 2013 to 2017. It includes
+promotions, store metadata, national holidays, and — because Ecuador’s
+economy is oil-dependent — a daily <strong>oil price</strong>.</p>
+<p><strong>Where to get it.</strong> <a
+href="https://www.kaggle.com/c/favorita-grocery-sales-forecasting">Kaggle:
+Corporación Favorita Grocery Sales Forecasting</a>. This one does
+require a Kaggle account, and you must accept the competition rules on
+the site before the download will work.</p>
+<p>The raw download is about 4.6 GB and <code>train.csv</code> alone is
+roughly 125 million rows, which is not a useful starting point. Run the
+prep script once and work from what it writes:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kaggle</span> competitions download <span class="at">-c</span> favorita-grocery-sales-forecasting <span class="at">-p</span> data/raw/</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> <span class="st">&#39;data/raw/*.zip&#39;</span> <span class="at">-d</span> data/raw/</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/prep_favorita.py</span></code></pre></div>
+<p>It produces two files:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/processed/favorita_weekly.csv</code></td>
+<td>store × product family, weekly, with promotions, holidays, the oil
+price and store metadata</td>
+</tr>
+<tr>
+<td><code>data/processed/favorita_daily.csv</code></td>
+<td>one store × family, daily — if you would rather work one series than
+a panel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Store × family, not item level.</strong> Item level is four
+thousand series, most of them mostly zeros, which teaches sparsity
+rather than forecasting. Store × family is the same shape as the M5
+panel you already know, so your methods transfer while the data does not
+— which is the point of using it.</p>
+<p><strong>The earthquake is left unflagged.</strong> There is no column
+marking 16 April 2016. If your project studies that break, find it in
+the series.</p>
+<p><strong>What makes it interesting.</strong> On <strong>16 April
+2016</strong>, a magnitude 7.8 earthquake struck Ecuador. Sales spiked
+for weeks afterward as people bought water and relief supplies, and the
+competition organizers documented it in the data description, so it is
+not something you have to reverse-engineer.</p>
+<p>A forecast made on 15 April 2016 — by exponential smoothing, by
+ARIMA, by XGBoost, by an LSTM, by anything in this course — is
+catastrophically wrong for the following month. Not because the model
+was badly specified, but because the future stopped resembling the past,
+and every method here assumes it does not. If your project wants to
+study a genuine structural break rather than simulate one, this is the
+cleanest one available.</p>
+<p><em>(We make the related point in Week 15 without leaving the spine
+dataset — see the Christmas closures in §1, where a <strong>known,
+dated</strong> event defeats every model in the course. Favorita’s
+earthquake is the harder case: an event nobody could have known about at
+all.)</em></p>
+<p><strong>For final projects.</strong> Favorita is also a good project
+dataset if your group wants one ready-made: it is rich enough for
+serious work and different enough from the spine that you cannot reuse
+lecture code unchanged — which is rather the point.</p>
+<hr />
+<h2 id="an-online-store-optional-for-final-projects">5. An online store
+— optional, for final projects</h2>
+<p><strong>What it is.</strong> Weekly sales from a single small online
+retailer, <strong>454 weeks from 1 January 2018 to 7 September
+2026</strong>. The shop is real, independently owned, and still trading.
+Its order history was shared for this course.</p>
+<p>The store is not named here, and nothing in the file identifies it,
+its products, or anyone who bought from it. The file is weekly totals
+and nothing else.</p>
+<p><strong>Where to get it.</strong> Three ways, no account and no prep
+script needed:</p>
+<ul>
+<li><strong>Already in your <code>forecasting-env</code> clone</strong>,
+at <code>data/processed/onlinestore_weekly.csv</code>. If you cloned
+before 21 September 2026, <code>git pull</code> brings it down.</li>
+<li><strong><a
+href="https://raw.githubusercontent.com/DataHurdler/forecasting-env/main/data/processed/onlinestore_weekly.csv">Download
+the CSV directly</a></strong> — about 14 KB, one file, nothing to
+unpack.</li>
+<li><strong><a
+href="https://github.com/DataHurdler/forecasting-env">Browse the
+repository on GitHub</a></strong> if you would rather look before you
+download.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Column</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>week_start</code></td>
+<td>the Monday the week begins</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td>orders placed that week</td>
+</tr>
+<tr>
+<td><code>orders_intl</code></td>
+<td>how many of those came from outside the US</td>
+</tr>
+<tr>
+<td><code>units</code></td>
+<td>items across those orders</td>
+</tr>
+<tr>
+<td><code>revenue_index</code></td>
+<td>revenue, indexed (see below)</td>
+</tr>
+<tr>
+<td><code>revenue_index_intl</code></td>
+<td>the part of that revenue from outside the US</td>
+</tr>
+<tr>
+<td><code>merch_index</code>, <code>shipping_index</code></td>
+<td>the same revenue split into goods and shipping</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The international columns are parts, not separate
+series.</strong> Domestic is the subtraction:
+<code>revenue_index - revenue_index_intl</code>, and likewise for
+orders. Everything is on one index base, so the two halves add back to
+the total exactly. The US is 63% of orders and international is 37% of
+revenue — the export orders are worth more each — spread across
+<strong>55 countries</strong> led by Canada, Australia and the UK. That
+is a grab-bag, not one export market, so treat it as two series at most
+rather than a per-country panel.</p>
+<p><strong>Revenue is an index, not dollars.</strong> November 2025 =
+100, and every other week is relative to it. A week at 50 did half that
+month’s average business; a week at 200, twice. The store’s actual
+takings are its owner’s business, and a forecast does not need them:
+growth, volatility, seasonality and every error metric behave
+identically under rescaling. Your RMSE will simply be in index
+points.</p>
+<p><strong>Why it is worth your time, and what it will cost
+you.</strong> Every other dataset in this course is famous. Hundreds of
+people have published models of M5; you can look up what works. Nobody
+has ever modelled this series. There is no answer to check yourself
+against, which is the situation you will actually be in at work.</p>
+<p>It is also <strong>small and awkward in ways the big public datasets
+are not</strong>: a few orders in a typical week, weeks with none at
+all, and a level that does not sit still across eight years. Methods
+that shine on Walmart’s thousands of units a day have less to work with
+here. Deciding what is signal, what is noise, and what should not be
+modelled at all is most of the work — and it is the part the famous
+datasets let you skip.</p>
+<p><strong>Nothing in this series is flagged for you.</strong> As with
+Favorita’s earthquake, if something in the history is not ordinary
+demand, the data will not say so. Finding it, deciding what it is, and
+defending how you handled it is the project.</p>
+<p><strong>One thing you have that you will not usually have:</strong>
+the owner is reachable through me. Ask me the business questions the
+data cannot answer — what changed in a given year, how the store sells,
+what a quiet week looks like from the inside. Treat me as the client;
+that is what a client is for, and it is how the work is actually
+done.</p>
+<hr />
+<h2 id="getting-set-up">Getting set up</h2>
+<ol type="1">
+<li>Install the Python packages listed in the syllabus.</li>
+<li>Run the data preparation script once, before your first assignment.
+It downloads and subsets M5 and writes the processed files that the
+homework expects. (The online-store file in §5 is committed to the
+repository already — nothing to run.)</li>
+<li>Confirm the output files exist before starting Homework 1.</li>
+</ol>
+<p>If any step fails, email me <em>before</em> the assignment is due
+rather than the night it is due.</p>
+<hr />
+<p><em>This document accompanies the course syllabus. If a dataset
+detail here and the syllabus ever disagree, the syllabus governs on
+deadlines and grading; this document governs on data.</em></p>
+</body>
+</html>

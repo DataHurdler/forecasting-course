@@ -282,6 +282,14 @@ ranks the figures and algebra-to-geometry swaps for every deck and tracks which 
 (every deck has its first figure and the shared geometry pictures as of 2026-10-13, and every non-Low candidate as of 2026-10-18); slide text is kept to about 90 words a frame (`python3 scripts/slide_word_counts.py`). Figure generators live in `scripts/figures/lectureNN_figures.py`.
 **Site status:** `docs/` carries all 16 weeks (Week 15 is the synthesis, Week 16 the project presentations) — slides (HTML only -- PDFs are deliberately not published), 14 labs,
 12 homework submissions, and the syllabus, datasets guide and project rubric as HTML.
+**Term archive:** Fall 2026 is frozen at `docs/archive/2026fall/` (owner, December 22, 2026: archive
+today's version, so it includes the Assignment 3 split, which its index page states): the book,
+workbook, course documents, rendered labs, and the book's figures, from the commit tagged `2026fall`.
+It is published like the rest of the site and not hidden from search engines, since the repo is
+public anyway (owner, December 22, 2026). At each term's end:
+`python scripts/archive_term.py <term> --tag <term> --as-of "<date>"`, then a `site.yml`
+`unlinked:` entry for its index. An archive is never rewritten; the script refuses if the folder
+exists.
 **Owner decisions, 2026-12-03:** Lecture 12 stays as it is for now (the DAG frame keeps its place).
 Lecture 13 carries the October exploration (`explorations/transformer-features/`): its scoreboard
 keeps the labs' numbers, and a slide after it shows the networks retrained. The labs, Homework 5

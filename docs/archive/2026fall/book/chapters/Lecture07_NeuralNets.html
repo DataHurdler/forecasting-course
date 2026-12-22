@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Introduction to Neural Networks – Business Forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/Lecture08_CNNs.html" rel="next">
+<link href="../chapters/Lecture06_Regularization.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1b08d31956f1824f457e0b6984faaea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Lecture07_NeuralNets.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Business Forecasting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture01_ETS_Eval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction, Exponential Smoothing &amp; Forecast Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture02_ARIMA_VAR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ARIMA, VAR &amp; Multivariate Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture03_GAMs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture04_DecisionTrees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Decision Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture05_TreeEnsembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Tree Ensembles: Random Forests &amp; Boosted Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture06_Regularization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture07_NeuralNets.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture08_CNNs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CNN Architectures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part1_RNN_LSTM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNNs and LSTMs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Hierarchical Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#lecture-outline" id="toc-lecture-outline" class="nav-link active" data-scroll-target="#lecture-outline"><span class="header-section-number">7.1</span> Lecture Outline</a></li>
+  <li><a href="#from-trees-to-neural-networks" id="toc-from-trees-to-neural-networks" class="nav-link" data-scroll-target="#from-trees-to-neural-networks"><span class="header-section-number">7.2</span> From Trees to Neural Networks</a>
+  <ul class="collapse">
+  <li><a href="#why-go-beyond-trees" id="toc-why-go-beyond-trees" class="nav-link" data-scroll-target="#why-go-beyond-trees"><span class="header-section-number">7.2.1</span> Why Go Beyond Trees?</a></li>
+  <li><a href="#from-linear-regression-to-a-single-neuron" id="toc-from-linear-regression-to-a-single-neuron" class="nav-link" data-scroll-target="#from-linear-regression-to-a-single-neuron"><span class="header-section-number">7.2.2</span> From Linear Regression to a Single Neuron</a></li>
+  <li><a href="#why-the-nonlinearity-is-the-whole-trick" id="toc-why-the-nonlinearity-is-the-whole-trick" class="nav-link" data-scroll-target="#why-the-nonlinearity-is-the-whole-trick"><span class="header-section-number">7.2.3</span> Why the Nonlinearity Is the Whole Trick</a></li>
+  <li><a href="#universal-approximation-existence-not-estimation" id="toc-universal-approximation-existence-not-estimation" class="nav-link" data-scroll-target="#universal-approximation-existence-not-estimation"><span class="header-section-number">7.2.4</span> Universal Approximation: Existence, Not Estimation</a></li>
+  </ul></li>
+  <li><a href="#feedforward-networks" id="toc-feedforward-networks" class="nav-link" data-scroll-target="#feedforward-networks"><span class="header-section-number">7.3</span> Feedforward Networks</a>
+  <ul class="collapse">
+  <li><a href="#feedforward-network-layers-and-forward-pass" id="toc-feedforward-network-layers-and-forward-pass" class="nav-link" data-scroll-target="#feedforward-network-layers-and-forward-pass"><span class="header-section-number">7.3.1</span> Feedforward Network: Layers and Forward Pass</a></li>
+  <li><a href="#how-big-is-this-model-actually" id="toc-how-big-is-this-model-actually" class="nav-link" data-scroll-target="#how-big-is-this-model-actually"><span class="header-section-number">7.3.2</span> How Big Is This Model, Actually?</a></li>
+  </ul></li>
+  <li><a href="#training-loss-and-backpropagation" id="toc-training-loss-and-backpropagation" class="nav-link" data-scroll-target="#training-loss-and-backpropagation"><span class="header-section-number">7.4</span> Training: Loss and Backpropagation</a>
+  <ul class="collapse">
+  <li><a href="#training-loss-gradients-and-the-update-step" id="toc-training-loss-gradients-and-the-update-step" class="nav-link" data-scroll-target="#training-loss-gradients-and-the-update-step"><span class="header-section-number">7.4.1</span> Training: Loss, Gradients, and the Update Step</a></li>
+  <li><a href="#the-learning-rate-on-a-real-bowl" id="toc-the-learning-rate-on-a-real-bowl" class="nav-link" data-scroll-target="#the-learning-rate-on-a-real-bowl"><span class="header-section-number">7.4.2</span> The Learning Rate, on a Real Bowl</a></li>
+  <li><a href="#preventing-overfitting-where-lecture-6-returns" id="toc-preventing-overfitting-where-lecture-6-returns" class="nav-link" data-scroll-target="#preventing-overfitting-where-lecture-6-returns"><span class="header-section-number">7.4.3</span> Preventing Overfitting — Where Lecture 6 Returns</a></li>
+  <li><a href="#early-stopping-on-lab-7s-network" id="toc-early-stopping-on-lab-7s-network" class="nav-link" data-scroll-target="#early-stopping-on-lab-7s-network"><span class="header-section-number">7.4.4</span> Early Stopping, on Lab 7’s Network</a></li>
+  </ul></li>
+  <li><a href="#pytorch-implementation" id="toc-pytorch-implementation" class="nav-link" data-scroll-target="#pytorch-implementation"><span class="header-section-number">7.5</span> PyTorch Implementation</a>
+  <ul class="collapse">
+  <li><a href="#pytorch-dataset-and-dataloader" id="toc-pytorch-dataset-and-dataloader" class="nav-link" data-scroll-target="#pytorch-dataset-and-dataloader"><span class="header-section-number">7.5.1</span> PyTorch: Dataset and DataLoader</a></li>
+  <li><a href="#pytorch-defining-the-model" id="toc-pytorch-defining-the-model" class="nav-link" data-scroll-target="#pytorch-defining-the-model"><span class="header-section-number">7.5.2</span> PyTorch: Defining the Model</a></li>
+  <li><a href="#pytorch-the-training-loop" id="toc-pytorch-the-training-loop" class="nav-link" data-scroll-target="#pytorch-the-training-loop"><span class="header-section-number">7.5.3</span> PyTorch: The Training Loop</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">7.6</span> Key Takeaways</a>
+  <ul class="collapse">
+  <li><a href="#neural-networks-vs.-tree-methods-james2021" id="toc-neural-networks-vs.-tree-methods-james2021" class="nav-link" data-scroll-target="#neural-networks-vs.-tree-methods-james2021"><span class="header-section-number">7.6.1</span> Neural Networks vs.&nbsp;Tree Methods <span class="citation" data-cites="James2021">[@James2021]</span></a></li>
+  <li><a href="#lecture-7-key-takeaways" id="toc-lecture-7-key-takeaways" class="nav-link" data-scroll-target="#lecture-7-key-takeaways"><span class="header-section-number">7.6.2</span> Lecture 7: Key Takeaways</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7.6.3</span> References</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Lecture 7 of ECON 8310.</em></p>
+<section id="lecture-outline" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="lecture-outline"><span class="header-section-number">7.1</span> Lecture Outline</h2>
+<ol type="1">
+<li>From Trees to Neural Networks</li>
+<li>Feedforward Networks</li>
+<li>Training: Loss and Backpropagation</li>
+<li>PyTorch Implementation</li>
+<li>Key Takeaways</li>
+</ol>
+<p>We’ll take this in five parts. First, why you’d go beyond trees at all, and when you shouldn’t. Second, the feedforward network itself: its layers, its width and depth, and how quickly the parameter count runs away from you. Third, training, which means the loss, backpropagation and the update step. Fourth, PyTorch, which comes down to four pieces you’ll use in every deep learning assignment for the rest of the semester. And last, where a network actually belongs in the toolkit you now have.</p>
+</section>
+<section id="from-trees-to-neural-networks" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="from-trees-to-neural-networks"><span class="header-section-number">7.2</span> From Trees to Neural Networks</h2>
+<p>Trees predict in steps. Networks predict in curves — and that difference buys less than you would expect on tabular data, and everything on sequences.</p>
+<p>Trees predict in steps, and networks predict in curves. That difference buys you less than you’d expect on tabular data, and it buys you everything on sequences.</p>
+<section id="why-go-beyond-trees" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="why-go-beyond-trees"><span class="header-section-number">7.2.1</span> Why Go Beyond Trees?</h3>
+<p>A tree treats rows as independent: time enters only as the lag columns you built. Its prediction is <strong>piecewise constant</strong>, so in Lab 4 it could not predict above the largest value it had seen.</p>
+<p>A network’s prediction is <strong>continuous</strong> — with ReLU, piecewise linear.</p>
+<div class="warningbox">
+<p><strong>This is not an upgrade.</strong> On Homework 3 and Homework 4, boosting and a tuned LASSO were hard to beat; a network often loses to both. Reach for one for <em>sequences</em>, images or audio, or very large <span class="math inline">\(n\)</span>.</p>
+</div>
+<p>There are two honest reasons to go beyond trees, and one honest warning.</p>
+<p>The first reason is that a tree-based model treats every row as independent. Order isn’t part of the model. Everything a random forest knows about <em>time</em>, like the fact that last week matters, or that fifty-two weeks ago matters, is something you put there by hand, as lag columns and rolling means. If you shuffled the feature columns, the model would be identical.</p>
+<p>The second reason is that a tree’s prediction is <strong>piecewise constant</strong>. Remember Lab 4, on decision trees, where the tree couldn’t predict above the largest value it had ever seen? That isn’t a bug in our implementation. It’s what a tree is. A tree averages the training values in a leaf, so it can’t extrapolate. A neural network’s prediction is continuous instead. With the ReLU activation you’re about to meet, it’s made of straight pieces joined at kinks, and you’ll see exactly that two slides from now. Past its last kink it just keeps going in a straight line, so it can extrapolate.</p>
+<p>Now the warning, and I want to be blunt about it.</p>
+<p>This is <strong>not an upgrade</strong>. On the tabular problems in Homework 3 and Homework 4, gradient boosting and a tuned LASSO were hard to beat, and a network will often lose to both. You reach for a network when the data is genuinely a sequence, when the raw input is an image or audio, or when your sample size is very large. Otherwise, you’re paying in tuning time for accuracy you won’t get.</p>
+<p>So today is about the machinery. Lectures 8 and 9 are where it earns its place.</p>
+</section>
+<section id="from-linear-regression-to-a-single-neuron" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="from-linear-regression-to-a-single-neuron"><span class="header-section-number">7.2.2</span> From Linear Regression to a Single Neuron</h3>
+<p>Start from something you already know. Linear regression predicts <span class="math inline">\(\hat{y} = \mathbf{w}^\top \mathbf{x} + b\)</span>.</p>
+<p>A <strong>neuron</strong> is that same expression with one addition — a nonlinear <strong>activation</strong> <span class="math inline">\(\sigma(\cdot)\)</span>, such as ReLU’s <span class="math inline">\(\max(0, z)\)</span>, wrapped around it:</p>
+<p><span class="math display">\[a = \sigma(\mathbf{w}^\top \mathbf{x} + b)\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture07_NeuralNets/activation_slopes.svg" class="quarto-figure quarto-figure-center figure-img" height="285"></p>
+</figure>
+</div>
+<p><span class="smaller">The slopes matter in Lecture 9: each sigmoid scales a gradient passing back through it by at most <span class="math inline">\(\frac{1}{4}\)</span>. A regression’s output layer has no squashing at all: <span class="math inline">\(\sigma(z) = z\)</span>.</span></p>
+<p>Let’s build the thing from something you already know.</p>
+<p>Linear regression predicts y-hat equals w-transpose x, plus b. That’s a weighted sum of your predictors, plus an intercept, and you’ve been fitting it since Lecture 2, in the second week.</p>
+<p>A <strong>neuron</strong> is that exact expression with one addition: a nonlinear function wrapped around the outside. We call that function the activation, and we write it as sigma. So a equals sigma of the quantity w-transpose x plus b. That’s the entire unit.</p>
+<p>These are three activations you’ll meet, each drawn with its slope marked. ReLU, on the left, is the maximum of zero and z, and it’s the default for hidden layers. Its slope is zero on the left and exactly one on the right, with nothing in between. The sigmoid, in the middle, squashes its input to between zero and one, and you’ll see it again in Lecture 9 as a gate inside an LSTM. Look at the dashed line. Its steepest slope, right at zero, is one quarter, and everywhere else it’s flatter than that. Tanh, on the right, squashes to between minus one and one, and it shows up in the states of sequence models. Its steepest slope is one.</p>
+<p>Hold on to that one quarter. When a gradient flows backward through a sigmoid, it gets multiplied by that slope, so each sigmoid scales it by a quarter at best. Stack a few of them, and the signal is gone. That’s the vanishing gradient, and it’s the whole story of Lecture 9.</p>
+<p>There’s a fourth activation that isn’t drawn, because there’s nothing to draw. It’s the <strong>linear</strong> one, which just returns z. That’s your output layer when you’re doing regression, because you don’t want to squash a forecast.</p>
+<p>ReLU is worth a sentence of intuition, because it makes the whole thing concrete. The neuron is asking a question: is this pattern present? If the evidence is positive, it passes a signal through, in proportion to how positive it is. If the evidence is negative, it outputs exactly zero and stays silent. That’s a detector.</p>
+<p>And that “exactly zero” is doing more work than it looks. Because ReLU switches fully off, a trained network is <strong>sparse</strong> at any given input. Most neurons contribute nothing, and the ones that fire are the ones whose pattern is present. That sparsity is part of why ReLU trains faster than the sigmoid. A sigmoid never quite switches off, so every unit is always slightly involved in every prediction, and its gradient gets very small at both extremes.</p>
+<p>There’s one thing to watch on the output layer. It’s genuinely tempting to put an activation there, because every other layer has one. Don’t. A ReLU on the output would make negative forecasts impossible. That sounds harmless until you remember that we often model log units, or differences, where a negative number is exactly what you want. Regression output layers stay linear.</p>
+</section>
+<section id="why-the-nonlinearity-is-the-whole-trick" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="why-the-nonlinearity-is-the-whole-trick"><span class="header-section-number">7.2.3</span> Why the Nonlinearity Is the Whole Trick</h3>
+<p>Depth alone buys nothing: a linear function of a linear function is linear, <span class="math inline">\(\mathbf{W}_2(\mathbf{W}_1\mathbf{x}) = (\mathbf{W}_2\mathbf{W}_1)\mathbf{x}\)</span>. Weekday electricity load against the day of the year:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture07_NeuralNets/relu_hinges.svg" class="quarto-figure quarto-figure-center figure-img" height="340"></p>
+</figure>
+</div>
+<p><span class="smaller">With one input, a hidden layer of <span class="math inline">\(H\)</span> ReLU units draws a continuous, piecewise-linear curve with at most <span class="math inline">\(H\)</span> kinks: a linear spline whose knots the network learns. Prophet’s trend (Lecture 3) is the same sum, with its changepoints fixed in advance.</span></p>
+<p>I want to be precise about what that sigma actually buys, because it’s easy to assume that <em>depth</em> is what makes a network powerful. It isn’t.</p>
+<p>Start with the line at the top of the slide: a linear function of a linear function is linear. If you stack two layers with no activation between them, you get W-two times W-one times x, and W-two times W-one is just some other matrix. That’s one matrix, applied once. You’ve built a linear model with extra steps and a slower fitting procedure. So depth alone gains you <strong>nothing</strong>.</p>
+<p>Here’s what that costs on real data. Each gray dot is one weekday of electricity demand on the PJM East grid, from two thousand two to twenty eighteen, which is the dataset from Lecture 3, on generalized additive models. The dots are plotted against the day of the year, and the year is shaped like a W. It’s high in January from heating, then there’s a trough in spring, a big peak in July from air conditioning, another trough in October, and then it climbs back up for winter.</p>
+<p>The blue line is the best straight line through it. And that line is the best that <em>any</em> stack of linear layers can ever do, however many layers you stack, because the whole stack collapses to one line. It’s nearly flat, and it misses by about four and a half thousand megawatts on a typical day.</p>
+<p>Now give the network four ReLU units. Each one is a hinge: it’s zero up to its knot, and then it’s a straight ramp. Add four of them together and you get the red curve, which is made of straight pieces joined at four kinks, the red dots. At each dot one more unit switches on and bends the line, and the dashed stub shows where the line would have gone without it.</p>
+<p>I fixed the knots here, at days forty, one twenty, two hundred and two ninety, and fitted only the weights, by least squares. So nothing in this picture depends on a random seed. And it already follows the W. The miss drops to about three thousand megawatts.</p>
+<p>Here’s the geometry to take away. With one input, a hidden layer of H ReLU units draws a continuous, piecewise-linear curve with at most H kinks. That’s a linear spline, except that you don’t choose the knots. The network learns them, along with the weights.</p>
+<p>If that sounds familiar, it should. Prophet’s trend, back in Lecture 3, was piecewise linear with changepoints. That’s this same sum of hinges, with the changepoints fixed in advance. A network is what you get when you let the data place them.</p>
+</section>
+<section id="universal-approximation-existence-not-estimation" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="universal-approximation-existence-not-estimation"><span class="header-section-number">7.2.4</span> Universal Approximation: Existence, Not Estimation</h3>
+<p>Add units and the kinks multiply. With enough, one hidden layer can approximate <em>any</em> continuous function arbitrarily well on a bounded input range: the <strong>universal approximation theorem</strong>.</p>
+<p><strong>Read it carefully.</strong> It says a network <em>can</em> represent the function — not that your optimizer will find it, that your data can identify it, or that it will generalize.</p>
+<p>Four units already reach RMSE 3,037 on the electricity year, and no function of the day of the year fits better than 2,864. Past that, capacity is not what is missing.</p>
+<p>Add more units and the kinks multiply. That’s the intuition behind a result called the <strong>universal approximation theorem</strong>. It says that a network with a single hidden layer can approximate any continuous function as closely as you like, over a bounded range of inputs, given enough neurons.</p>
+<p>That bounded range matters in a forecasting course. Outside the range it was trained on, a ReLU network is just a straight line past its last kink, whatever the true function does out there.</p>
+<p>Now, read that claim carefully, because it’s quoted far more often than it’s understood.</p>
+<p>It says the network <strong>can represent</strong> the function. It doesn’t say your optimizer will find it. It doesn’t say your data can identify it. And it certainly doesn’t say the result will generalize to next quarter.</p>
+<p>Existence is not estimation, and you’ve already met that gap. In Lecture 4, on decision trees, we said the optimal decision tree exists, and CART builds a greedy one instead, because finding the optimal one is computationally hopeless. It’s the same shape of problem, in a different setting.</p>
+<p>And look at the numbers on the slide, because they make the point concrete. Four units already get the electricity year to an RMSE of three thousand and thirty-seven. The best that <em>any</em> function of the day of the year can do on that data, which is the plain average for each calendar day, is two thousand eight hundred sixty-four. So four units have already captured almost everything the day of the year can tell you, and more units can’t buy much here. What’s missing past that point isn’t capacity. It’s information, such as the temperature.</p>
+<p>There’s a practical reading of the theorem too. It’s about a <em>single</em> hidden layer, made arbitrarily wide, and in practice nobody builds that. Everybody builds narrow, deep networks instead, because depth composes features. Layer two builds on what layer one found, rather than starting over, and that turns out to need far fewer neurons in total for the same job.</p>
+<p>So when someone tells you that neural networks are universal approximators, the correct response is that so are polynomials, and so are splines, and you wouldn’t use a degree-forty polynomial to forecast demand. Being able to represent everything isn’t, by itself, a recommendation. What matters is whether the shape the model prefers matches the shape your data actually has, and that’s exactly the theme of the next two lectures.</p>
+</section>
+</section>
+<section id="feedforward-networks" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="feedforward-networks"><span class="header-section-number">7.3</span> Feedforward Networks</h2>
+<p>Stack layers of neurons, and each layer learns a higher-level representation of the one below it.</p>
+<p>The next section is about feedforward networks. You stack layers of neurons, and each layer learns a higher-level representation of the one below it.</p>
+<section id="feedforward-network-layers-and-forward-pass" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="feedforward-network-layers-and-forward-pass"><span class="header-section-number">7.3.1</span> Feedforward Network: Layers and Forward Pass</h3>
+<p>A <strong>feedforward network</strong> (FFN, or multilayer perceptron) is three things in sequence: an <strong>input layer</strong> of features <span class="math inline">\(\mathbf{x} \in \mathbb{R}^p\)</span>; <strong>hidden layers</strong>, each applying <span class="math inline">\(\mathbf{a}^{(\ell)} = \sigma\!\left(\mathbf{W}^{(\ell)}\mathbf{a}^{(\ell-1)} + \mathbf{b}^{(\ell)}\right)\)</span>; and a linear <strong>output layer</strong> for regression.</p>
+<p><strong>Width</strong> is the number of neurons in a layer, <strong>depth</strong> the number of hidden layers.</p>
+<div class="keybox">
+<p><strong>Sensible starting sizes for forecasting:</strong> 2–3 hidden layers, 64–256 neurons each, ReLU, dropout 0.2–0.5. Start at the small end of every range.</p>
+</div>
+<p>Add capacity only when validation error says the model is too simple.</p>
+<p>A <strong>feedforward network</strong>, which you’ll also see called an FFN or a multilayer perceptron, is three things in sequence.</p>
+<p>First there’s an input layer, which is just your raw features. Then there are some number of hidden layers, and each one applies that neuron equation to the layer below it: it multiplies by a matrix, adds a bias, and applies the activation. Last comes an output layer, which for regression is linear, with no activation.</p>
+<p>There are two words you need. <strong>Width</strong> is how many neurons are in a layer, and <strong>depth</strong> is how many hidden layers you have. Together they set the model’s capacity, meaning the range of functions it can represent.</p>
+<p>Here are sensible starting sizes for forecasting: two to three hidden layers, sixty-four to two hundred fifty-six neurons in each, ReLU activations, and dropout somewhere between zero point two and zero point five. Start at the <strong>small end</strong> of every one of those ranges.</p>
+<p>Here’s the trap. Bigger isn’t better on its own. A wider or deeper network needs more data and more regularization to reach the same generalization. So you add capacity when validation error tells you the current model is genuinely too simple, and not just because the capacity is available and it’s one keystroke away.</p>
+<p>Here’s the diagnostic that tells you which way to move. Look at training error and validation error together. If <strong>both</strong> are bad, your model is too simple, so add width or depth. If training error is excellent and validation error is poor, you have the opposite problem, and more capacity will make it worse. What you need then is more regularization, or more data, or fewer features.</p>
+<p>That’s the bias-variance picture from Lecture 4, and it doesn’t change just because the model has twenty thousand parameters instead of twenty leaves. Only the knobs change.</p>
+<p>The reason I push you toward the small end is practical. A small network that underfits tells you so clearly, and it trains in seconds. A large network that overfits produces a beautiful training curve and a forecast you shouldn’t ship, and it takes ten times as long to discover that.</p>
+</section>
+<section id="how-big-is-this-model-actually" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="how-big-is-this-model-actually"><span class="header-section-number">7.3.2</span> How Big Is This Model, Actually?</h3>
+<p>Capacity is easy to add by accident, so count it once: a layer mapping <span class="math inline">\(m\)</span> inputs to <span class="math inline">\(n\)</span> outputs holds <span class="math inline">\(m \times n\)</span> weights plus <span class="math inline">\(n\)</span> biases. Our weekly panel, 46 engineered features in, two hidden layers of 128, one output:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture07_NeuralNets/weight_blocks.svg" class="quarto-figure quarto-figure-center figure-img" height="290"></p>
+</figure>
+</div>
+<p><strong>Twenty-two thousand parameters on five thousand rows</strong> — four per observation, and the one <span class="math inline">\(128 \times 128\)</span> block holds 73% of them. Lecture 6 called sixty predictors on 150 rows a crisis; what makes this survivable is the regularization, next.</p>
+<p>Capacity is easy to add by accident, so let’s count it once, properly.</p>
+<p>A layer that maps m inputs to n outputs holds m times n weights, plus n biases. That’s the whole formula.</p>
+<p>Take a network for our weekly panel. It has forty-six engineered features going in, the same features you built for Homework 4, then two hidden layers of a hundred twenty-eight, and one output.</p>
+<p>Each rectangle is one weight matrix, drawn to scale, with one square of area per weight, so the area <em>is</em> the parameter count. The thin strip beside each one is its biases.</p>
+<p>From the input to the first hidden layer is the tall, narrow blue block. It’s forty-six wide and a hundred twenty-eight tall, and it holds six thousand and sixteen parameters. From the first hidden layer to the second is the big red square, a hundred twenty-eight by a hundred twenty-eight, with sixteen thousand five hundred twelve. And from the second hidden layer to the output is that thin line on the right, with a hundred twenty-nine.</p>
+<p>That comes to a total of <strong>twenty-two thousand six hundred fifty-seven parameters</strong>. And look where they sit. Seventy-three percent of them are in the one square in the middle. If you widen the hidden layers, that square grows with the square of the width, while the input and output blocks only grow in proportion.</p>
+<p>Now sit with that number for a second. We have about five thousand rows of training data, so that’s roughly <strong>four parameters for every observation</strong>.</p>
+<p>In Lecture 6, last week, I described sixty predictors on a hundred and fifty observations as a crisis. That’s the situation where ordinary least squares falls apart and you have to regularize. This is far past that ratio, and networks train in this regime routinely, every day, in production. What makes it survivable isn’t the architecture. It’s the regularization, and that’s coming up next.</p>
+</section>
+</section>
+<section id="training-loss-and-backpropagation" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="training-loss-and-backpropagation"><span class="header-section-number">7.4</span> Training: Loss and Backpropagation</h2>
+<p>Compute the error, propagate it backward, adjust every weight by its share of the blame. Repeat.</p>
+<p>Now we come to training. You compute the error, you propagate it backward through the network, and you adjust every weight by its share of the blame. Then you repeat.</p>
+<section id="training-loss-gradients-and-the-update-step" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="training-loss-gradients-and-the-update-step"><span class="header-section-number">7.4.1</span> Training: Loss, Gradients, and the Update Step</h3>
+<p>Training is one loop. <strong>First</strong>, the loss: for regression, mean squared error <span class="math inline">\(\mathcal{L} = \frac{1}{n}\sum_i (y_i - \hat{y}_i)^2\)</span>. <strong>Second, backpropagation:</strong> the chain rule, run backward, gives each weight its share of the error. <strong>Third</strong>, step every weight against its gradient:</p>
+<p><span class="math display">\[\mathbf{W} \leftarrow \mathbf{W} - \eta \, \frac{\partial \mathcal{L}}{\partial \mathbf{W}}, \qquad \eta = \text{learning rate}\]</span></p>
+<div class="definitionbox">
+<div class="definitionbox-title">
+<p>Stochastic gradient descent</p>
+</div>
+<p>Update on a <strong>mini-batch</strong> of 32–256 rows, not the whole dataset: noisier steps, far more of them, much faster. One pass through every batch is an <strong>epoch</strong>.</p>
+</div>
+<p><strong>You never differentiate by hand:</strong> <code>loss.backward()</code> does it, and <code>torch.optim.Adam(lr=1e-3)</code> adapts the step size per parameter.</p>
+<p>Training is one loop, repeated, and it has three steps.</p>
+<p>First, you compute the loss. For regression that’s the mean squared error, which is the average squared gap between the prediction and the truth. There’s nothing new there.</p>
+<p>Second comes backpropagation. You work <em>backward</em> through the network, using the chain rule from calculus to assign each weight its share of the error. That’s all backprop is: the chain rule, applied systematically, from right to left.</p>
+<p>Third, you nudge every weight against its gradient. W becomes W minus eta times the derivative of the loss with respect to W. Eta is the <strong>learning rate</strong>, and it sets how big a step you take.</p>
+<p>There’s one refinement. Rather than use the whole dataset to compute each update, you use a mini-batch, typically thirty-two to two hundred fifty-six rows. The steps are noisier, but you take far more of them, and each one is much cheaper. That’s <strong>stochastic gradient descent</strong>. One full pass through every batch is called an <strong>epoch</strong>.</p>
+<p>And here’s the practical part: you never differentiate anything by hand. Calling loss dot backward does the entire backward pass for you. That’s fundamentally what a deep learning framework <em>is</em>. It records every operation you performed on the way forward, so that it can walk that record backward and apply the chain rule automatically.</p>
+<p>In practice you won’t use plain SGD anyway. The Adam optimizer, torch dot optim dot Adam, with a learning rate of one e minus three, adapts the step size separately for each parameter, and it’s the sensible default for everything in this course.</p>
+</section>
+<section id="the-learning-rate-on-a-real-bowl" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="the-learning-rate-on-a-real-bowl"><span class="header-section-number">7.4.2</span> The Learning Rate, on a Real Bowl</h3>
+<p>Gradient descent on Lecture 6’s regression of daily units on lags 7 and 14, standardized: the same start, three learning rates.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture07_NeuralNets/gd_bowl.svg" class="quarto-figure quarto-figure-center figure-img" height="360"></p>
+</figure>
+</div>
+<p><span class="smaller">The bowl is exact only because this model is linear: its curvature is the same everywhere, so <span class="math inline">\(2/\lambda_{\max}\)</span> is a hard limit. A network’s loss surface curves differently in different places, one reason Adam adapts its step per parameter as it goes.</span></p>
+<p>I want to say a few words about the learning rate, because it’s the hyperparameter that will waste the most of your time if you get it wrong. And for once I can show you exactly what it does.</p>
+<p>This is the regression from Lecture 6, last week: daily units on the lag-seven and lag-fourteen columns, both standardized. There are two weights, so the loss is a surface over a flat plane, and the gray rings are its contours. Think of it as a bowl seen from above, with the minimum at the black cross. Every panel starts gradient descent at the same point and takes the same update steps from the last slide. Only eta changes.</p>
+<p>On the left, eta is zero point one five. Each step moves a fraction of the way downhill, and the path curves smoothly into the bottom of the valley. It’s a little slow near the end, but it gets there.</p>
+<p>Here eta is one half. Now each step overshoots across the narrow direction of the valley and lands on the far wall, and then it overshoots back. That’s the zig-zag. It still converges, because every overshoot is smaller than the last one.</p>
+<p>Here eta is zero point six five. Now every overshoot is <em>bigger</em> than the last, and the path flies out of the bowl. The loss doesn’t go down. It explodes. On a real network, that’s the loss curve turning into NaN, which stands for “not a number.”</p>
+<p>The two boundaries come straight out of the shape of the bowl. They’re set by its steepest curvature, called lambda max, which is three point five one here. Above one over lambda max, which is zero point two eight, you zig-zag. Above two over lambda max, which is zero point five seven, you diverge. There’s nothing to tune here. It’s arithmetic.</p>
+<p>Now the honest caveat at the bottom of the slide. This bowl is exact only because the model is linear. A linear model’s loss curves by the same amount everywhere, so that limit of two over lambda max is the same at every point. A network’s loss surface bends differently in different places, so no single learning rate is right everywhere. That’s one reason Adam adapts its step for each parameter as it goes, and it’s why Adam is more forgiving of a badly chosen learning rate than plain SGD.</p>
+<p>The practical rule survives the caveat. If the learning rate is too large, the loss jumps around or diverges. If it’s too small, training is correct but glacial, and you’ll conclude the model doesn’t work when you just didn’t wait. If your loss curve is spiky or turns into NaN, lower the learning rate by a factor of ten before you change anything else.</p>
+</section>
+<section id="preventing-overfitting-where-lecture-6-returns" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="preventing-overfitting-where-lecture-6-returns"><span class="header-section-number">7.4.3</span> Preventing Overfitting — Where Lecture 6 Returns</h3>
+<p>Twenty-two thousand parameters on five thousand rows will memorize the training set unless something stops it. Three things do, and <strong>you have met two of them already</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>weight_decay</code></td>
+<td><strong>This is Ridge.</strong> An <span class="math inline">\(\ell_2\)</span> penalty on the weights, under a different name. <code>Adam(..., weight_decay=1e-4)</code></td>
+</tr>
+<tr class="even">
+<td><code>nn.Dropout(p)</code></td>
+<td>Randomly zero a fraction <span class="math inline">\(p\)</span> of neuron outputs on each forward pass, so no neuron can depend on a specific other one being present. All neurons are active at test time.</td>
+</tr>
+<tr class="odd">
+<td>Early stopping</td>
+<td>Watch validation loss each epoch; stop when it has not improved for <span class="math inline">\(k\)</span> epochs, and keep the weights from the <em>best</em> epoch, not the last.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="hi"><strong>That is the fifth appearance of one idea.</strong></span> The GAM smoothing penalty in Lecture 3, cost-complexity pruning in Lecture 4, <code>reg_lambda</code> on leaf weights in Lecture 5, Ridge and LASSO in Lecture 6 — and now weight decay. Fit against complexity, one parameter setting the exchange rate, chosen by validation.</p>
+<p>Twenty-two thousand parameters on five thousand rows will memorize the training set unless something stops it. Three things do, and <strong>you’ve already met two of them</strong>.</p>
+<p>The first is weight decay, and it <strong>is</strong> Ridge regression. It’s an L2 penalty on the network’s weights, under a different name, passed to the optimizer as an argument. It’s the same mathematics, with the same effect, under a new label.</p>
+<p>The second is dropout, which you add with n-n dot Dropout and a fraction p.&nbsp;On each forward pass, it randomly zeroes out a fraction p of the neuron outputs. The consequence is that no neuron can rely on any specific other neuron being present, so the network can’t build fragile chains of dependency. At test time you turn dropout off, and all the neurons are active.</p>
+<p>The third is early stopping. You watch the validation loss every epoch. When it stops improving for some number of epochs, you stop, and, critically, you keep the weights from the <em>best</em> epoch, not the last one. That’s the <strong>fifth appearance of one idea</strong> in this course.</p>
+<p>It was the GAM smoothing penalty in Lecture 3, which penalized wiggliness. It was cost-complexity pruning in Lecture 4, which penalized the number of leaves. It was reg lambda in Lecture 5, on tree ensembles, which penalized the leaf weights. It was Ridge and LASSO in Lecture 6, which penalized the size of the coefficients. And now it’s weight decay, which penalizes the network’s weights.</p>
+<p>That’s five model families that look nothing like each other, with one bargain underneath. You <strong>fit against complexity</strong>, with a single parameter setting the exchange rate, and you choose that parameter by validation.</p>
+<p>You’ll see it a sixth time in Lecture 11, on hierarchical models, and there it will be the cleanest version of all.</p>
+</section>
+<section id="early-stopping-on-lab-7s-network" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="early-stopping-on-lab-7s-network"><span class="header-section-number">7.4.4</span> Early Stopping, on Lab 7’s Network</h3>
+<p>We train Lab 7’s network for 200 epochs, holding out the last 52 training weeks as a validation slice:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture07_NeuralNets/overfit_epochs.svg" class="quarto-figure quarto-figure-center figure-img" height="360"></p>
+</figure>
+</div>
+<p><span class="smaller">Each seed keeps its <strong>best epoch on validation</strong>, not its last. On the test weeks that beats stopping at epoch 60 for all three seeds, by 50 to 460, but misses the best test epoch (×) by 50 to 120: only the test weeks could have shown where that one was.</span></p>
+<p>Here’s the third of those tools, early stopping, on the network you’ll train in the lab, done the way you’d do it for real.</p>
+<p>It’s the same model, with the same settings and the same seeds as Lab 7, run for two hundred epochs instead of sixty. There’s one change. I held out the last fifty-two weeks of the training period, from mid-May twenty fourteen to mid-May twenty fifteen, as a validation slice. That’s a full year, so every season is in it, and it’s about as long as the fifty-three test weeks. The network trains only on the weeks before that slice, and it’s standardized on them too.</p>
+<p>That leaves about a quarter fewer training windows than the lab uses, so these aren’t the lab’s curves. At epoch sixty, this run scores about eleven sixty, fourteen ten and ten fifty on the test weeks. The lab’s own run, with that extra year to learn from, scores about eleven hundred, twelve hundred and nine fifty.</p>
+<p>There’s one panel per seed. Gray is the error on the training windows, blue is the error on the validation slice, and red is the error on the test weeks.</p>
+<p>The gray curve keeps going down, because the model keeps getting better at the data it’s fitting. The blue curve drops fast, and after about epoch sixty it improves only slowly, jumping by about fifty from one epoch to the next. The red curve is jumpier still, by about a hundred.</p>
+<p>The blue dot in each panel marks the lowest validation error, at epochs one oh seven, one thirty-two and eighty. Early stopping keeps the weights from that epoch. Follow the dotted line up to the red dot, and you see what those weights score on the test weeks: about nine fifty, nine fifty and a thousand.</p>
+<p>Now look at the ring, at epoch sixty, where the lab stops. Keeping validation’s best epoch beat it on all three seeds: by two hundred ten, by four hundred sixty, and for seed three by only fifty. It also beat the last epoch every time, though for seed two by only five.</p>
+<p>The black cross marks the best test epoch, at one ninety-five, one sixty-four and one ninety-eight. It’s better than what validation picked, by fifty to a hundred twenty. And you couldn’t have picked it. The only way to find it is to look at the test weeks, and then you’d be choosing on the test set, and the number you report would flatter you. Validation’s minimum is also the luckiest point on a jagged curve, which is why it isn’t a perfect guide to the test. But it’s an honest one.</p>
+<p>In practice you’d set a patience, which is the number of epochs you’ll wait for an improvement, and you’d usually stop sooner, perhaps at a different epoch. Here I ran all two hundred epochs and kept the best. Either way, you watch validation, you keep the best weights on it, and you touch the test weeks only once, at the end.</p>
+</section>
+</section>
+<section id="pytorch-implementation" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="pytorch-implementation"><span class="header-section-number">7.5</span> PyTorch Implementation</h2>
+<p>Four pieces: a Dataset, a DataLoader, a model, and a training loop.</p>
+<p>Now let’s build it in PyTorch. There are four pieces: a Dataset, a DataLoader, a model, and a training loop.</p>
+<section id="pytorch-dataset-and-dataloader" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="pytorch-dataset-and-dataloader"><span class="header-section-number">7.5.1</span> PyTorch: Dataset and DataLoader</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Wrapping your arrays</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> Dataset, DataLoader</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ForecastDataset(Dataset):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, X, y):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.X <span class="op">=</span> torch.tensor(X, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y <span class="op">=</span> torch.tensor(y, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>): <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.X)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, i): <span class="cf">return</span> <span class="va">self</span>.X[i], <span class="va">self</span>.y[i]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(ForecastDataset(X_tr, y_tr),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                    batch_size<span class="op">=</span><span class="dv">64</span>, shuffle<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><code>Dataset</code> fetches <em>one</em> example; <code>DataLoader</code> batches.</p>
+<p><strong><code>shuffle=False</code></strong> keeps runs identical. Shuffling these training windows would not leak the future — each carries its own past; shuffling <em>before</em> the time split would.</p>
+<p>There are two objects here. A Dataset knows how to fetch <strong>one</strong> example. You give it a method called dunder len, with a double underscore on each side, so it knows how many examples there are, and a method called dunder getitem, so it can hand back item i. A DataLoader wraps the Dataset and handles the batching, so your training loop can just iterate. You’ll write this exact class, or something very close to it, in Homework 5.</p>
+<p>Look at shuffle equals False.</p>
+<p>Nearly every PyTorch tutorial you’ll find online sets that to True. We set it to False, and I want to be precise about why, because people get this wrong in both directions.</p>
+<p>Our reason is reproducibility. With shuffle set to False, the same seed gives the same model every time, so when two runs differ, you know it was the seed.</p>
+<p>What shuffling would <strong>not</strong> do here is leak the future. Each training example is a whole window, so it carries its own past with it, and every window comes from before the cutoff. Shuffling the order the windows arrive in changes nothing about what the model can see.</p>
+<p>What <strong>does</strong> leak is shuffling <em>before</em> the split. That means a random split into training and test, or shuffling rows before you build the windows. It’s the same discipline as using Time Series Split instead of K-fold, back in Lecture 1, on forecast evaluation. The default in the tooling assumes your rows are exchangeable, and ours aren’t.</p>
+<p>And notice the failure mode, because it’s the one this course keeps returning to. A random split doesn’t raise an error, and it doesn’t warn you. Your model trains, your loss goes down, and you get a number. It’s a number that’s better than it should be, because you’ve quietly let the model see the future.</p>
+<p>That’s the same class of error as K-fold on a time series, as scaling outside the fold, or as an unshifted rolling feature. None of them crash, and all of them return a better-looking answer than you deserve. That’s exactly why the discipline has to be procedural. You check these things because they’re on a list, not because something broke.</p>
+</section>
+<section id="pytorch-defining-the-model" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="pytorch-defining-the-model"><span class="header-section-number">7.5.2</span> PyTorch: Defining the Model</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>A two-layer network with dropout</p>
+</div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    nn.Linear(n_features, <span class="dv">128</span>), nn.ReLU(), nn.Dropout(<span class="fl">0.3</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">128</span>, <span class="dv">128</span>),        nn.ReLU(), nn.Dropout(<span class="fl">0.3</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">128</span>, <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Read it top to bottom and it is the block diagram from <em>How Big Is This Model?</em>: a linear map, a nonlinearity, some dropout, again, then a linear output with no activation.</p>
+<p><code>nn.Sequential</code> chains layers in order and is enough for anything in this lecture. When an architecture needs branching or a skip connection — Lecture 8 — you subclass <code>nn.Module</code> and write <code>forward()</code> yourself.</p>
+<p><span class="neutral smaller"><code>nn.Linear(in, out)</code> holds the weight matrix and bias for one layer. That is where the 22,657 parameters live.</span></p>
+<p>Here’s the network from slide 10, in five lines of code.</p>
+<p>Read it from top to bottom and it <em>is</em> the block diagram from slide 10. First comes a linear map to a hundred twenty-eight units, which is the first block. Then a ReLU, and some dropout. Then the same again, linear, ReLU and dropout, which is the big square. Then a final linear layer down to one output, the thin line, with no activation on it, because this is regression and we don’t want to squash the forecast.</p>
+<p>The Sequential container, n-n dot Sequential, chains layers in order, and it’s enough for anything in this lecture. When you need an architecture that branches, or one with a skip connection, which is next week, in Lecture 8, you’ll subclass n-n dot Module and write the forward method yourself.</p>
+<p>And n-n dot Linear, with its input and output sizes, is where the weight matrix and the bias vector actually live. That’s where those twenty-two thousand six hundred fifty-seven parameters are sitting.</p>
+</section>
+<section id="pytorch-the-training-loop" class="level3" data-number="7.5.3">
+<h3 data-number="7.5.3" class="anchored" data-anchor-id="pytorch-the-training-loop"><span class="header-section-number">7.5.3</span> PyTorch: The Training Loop</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>The four steps, per mini-batch</p>
+</div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>opt <span class="op">=</span> torch.optim.Adam(model.parameters(), lr<span class="op">=</span><span class="fl">1e-3</span>, weight_decay<span class="op">=</span><span class="fl">1e-4</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>lossfn <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(n_epochs):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    model.train()</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> xb, yb <span class="kw">in</span> loader:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        opt.zero_grad()                        <span class="co"># 1 clear old gradients</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> lossfn(model(xb).squeeze(), yb) <span class="co"># 2 forward</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        loss.backward()                        <span class="co"># 3 backward</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        opt.step()                             <span class="co"># 4 update weights</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Every PyTorch training loop is those four lines with more around them.</p>
+<p><strong>The one that bites:</strong> forget <code>zero_grad()</code> and PyTorch <em>accumulates</em> gradients rather than replacing them. No error, no warning — just a model that trains badly.</p>
+<p>And here’s the loop. There are four steps for each mini-batch, and every PyTorch training loop you’ll ever read is these four lines with more scaffolding around them.</p>
+<p>First, zero-grad clears the old gradients. Second, the forward pass computes the loss. Third, backward computes the new gradients. And fourth, step updates the weights.</p>
+<p>That’s it. You set up the optimizer with Adam, a learning rate of one e minus three, and a weight decay of one e minus four, and there’s your Ridge penalty. The loss function is the mean squared error.</p>
+<p>Now for the one that bites people.</p>
+<p>If you forget zero-grad, PyTorch doesn’t raise an error, and it doesn’t warn you. What it does is <strong>accumulate</strong> gradients across batches instead of replacing them, because gradient accumulation is a legitimate technique that some people use deliberately. So your model trains. It just trains badly, and you have no idea why.</p>
+<p>We’ll do this on purpose in the lab, so you can see what it does to the forecast when it happens. It’s worth seeing once in a controlled setting, rather than at eleven at night before a deadline.</p>
+</section>
+</section>
+<section id="key-takeaways" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">7.6</span> Key Takeaways</h2>
+<p>Where a network belongs in the toolkit you now have.</p>
+<p>To finish, let’s ask where a network belongs in the toolkit you now have.</p>
+<section id="neural-networks-vs.-tree-methods-james2021" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="neural-networks-vs.-tree-methods-james2021"><span class="header-section-number">7.6.1</span> Neural Networks vs.&nbsp;Tree Methods <span class="citation" data-cites="James2021">[@James2021]</span></h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Sequences</th>
+<th>Extrapolates</th>
+<th>Tuning</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LASSO / Ridge</td>
+<td>no</td>
+<td>yes</td>
+<td>light</td>
+<td>Many correlated predictors</td>
+</tr>
+<tr class="even">
+<td>Random forest</td>
+<td>no</td>
+<td>no</td>
+<td>light</td>
+<td>Tabular, robust default</td>
+</tr>
+<tr class="odd">
+<td>XGBoost</td>
+<td>no</td>
+<td>no</td>
+<td>moderate</td>
+<td>Tabular, best-in-class</td>
+</tr>
+<tr class="even">
+<td>FFN</td>
+<td>no</td>
+<td>yes</td>
+<td>heavy</td>
+<td>Smooth functions, large <span class="math inline">\(n\)</span></td>
+</tr>
+<tr class="odd">
+<td>RNN / LSTM</td>
+<td><strong>yes</strong></td>
+<td>bounded*</td>
+<td>heavy</td>
+<td>Sequences (Lecture 9)</td>
+</tr>
+</tbody>
+</table>
+<p><span class="neutral smaller">*tanh-squashed states cap the forecast at a fixed ceiling.</span></p>
+<p><strong>An FFN on lag features is doing the same job as XGBoost on lag features</strong> — same inputs, same flat table, no notion of order. It is not obviously the better tool, and on the evidence of Homework 4 it usually is not.</p>
+<p>What changes in the next two lectures is the <em>architecture</em>: convolutions that see local structure, and recurrence that carries state through time. That is when the sequence column says yes, and why we learn this machinery now.</p>
+<p>The table compares five methods on four questions. Does the method see sequences? Can it extrapolate beyond the training range? How much tuning does it need? And what is it actually for?</p>
+<p>LASSO and Ridge don’t see sequences, but they extrapolate, they need only light tuning, and they’re your answer when you have many correlated predictors. A random forest doesn’t see sequences and doesn’t extrapolate, it needs light tuning, and it’s the robust default for tabular data. XGBoost is the same, with moderate tuning, and it’s best in class for accuracy on tabular data. The feedforward network still doesn’t see sequences, but it extrapolates, it needs heavy tuning, and it’s for smooth functions when n is large. And RNNs and LSTMs, which are Lecture 9, finally say <strong>yes</strong> in that first column.</p>
+<p>Here’s the sentence I want you to leave with. An FFN on lag features is doing <strong>the same job</strong> as XGBoost on lag features. It has the same inputs, the same flat table, and no notion of order, just like XGBoost. It isn’t obviously the better tool, and on the evidence of Homework 4 it usually isn’t.</p>
+<p>What changes over the next two lectures isn’t the fitting procedure. It’s the <strong>architecture</strong>: convolutions that see local structure, and recurrence that carries state through time. That’s when the sequence column says yes, and it’s precisely why we learned this machinery today. There’s one more column worth dwelling on, and that’s extrapolation.</p>
+<p>Trees and forests say no, and that isn’t a tuning problem. It’s structural. A tree predicts by averaging the training values that landed in a leaf, so it physically can’t output a number larger than the largest one it has seen. If your series is trending upward, a random forest will forecast a flat line at the top of its training range, forever.</p>
+<p>The linear models and the feedforward network say yes. A LASSO fit with a trend term will happily project that trend forward, and so will a ReLU network, past its last kink.</p>
+<p>The row for RNNs and LSTMs says <em>bounded</em>, and that’s a real difference. Their hidden state is squashed by tanh into the range from minus one to one. So with a linear output layer, the forecast can go past the training maximum, but only up to a fixed ceiling set by the output weights.</p>
+<p>Whether extrapolation is a <em>feature</em> depends entirely on whether the trend is real. Extrapolating a genuine trend is the right answer. Extrapolating a temporary run-up is how forecasts embarrass people. The model can’t tell the difference. That judgment is yours, and it’s the kind of thing a DAG helps you reason about, in Lecture 12, on Bayesian regression.</p>
+</section>
+<section id="lecture-7-key-takeaways" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="lecture-7-key-takeaways"><span class="header-section-number">7.6.2</span> Lecture 7: Key Takeaways</h3>
+<div class="keybox">
+<ol type="1">
+<li><p>A <strong>neuron</strong> is regression inside a nonlinearity; with ReLU, each unit adds a kink.</p></li>
+<li><p>Width and depth set an <strong>FFN</strong>’s capacity: 22,657 parameters on 5,000 rows.</p></li>
+<li><p><strong>Training</strong>: loss <span class="math inline">\(\to\)</span> <code>backward()</code> <span class="math inline">\(\to\)</span> <code>step()</code>, per mini-batch; keep the best epoch.</p></li>
+<li><p><strong>Regularization is not new</strong>: weight decay is Ridge.</p></li>
+<li><p>For time series: split by time, <strong>never shuffle before the split</strong>, call <code>zero_grad()</code> every batch.</p></li>
+<li><p>An FFN on engineered features competes with XGBoost; it is <strong>not an upgrade</strong>.</p></li>
+</ol>
+</div>
+<p><span class="neutral">Next: convolutions, including 1D ones for time series.</span></p>
+<p>Let me leave you with six takeaways.</p>
+<p>First, a neuron is linear regression wrapped in a nonlinear activation, and without that nonlinearity, stacking layers collapses back to a single linear model. With ReLU, each unit adds one kink, which is how four units drew the W in the electricity year.</p>
+<p>Second, an FFN stacks those layers. Width and depth set its capacity, and capacity piles up faster than you expect: twenty-two thousand six hundred fifty-seven parameters on five thousand rows.</p>
+<p>Third, training is one loop: the loss, then backward, then step, on mini-batches, using Adam. You never differentiate by hand. And you keep the weights from the best epoch on validation, not the last one.</p>
+<p>Fourth, regularization isn’t new. Weight decay <em>is</em> Ridge, and dropout and early stopping do the same job by other means. That’s the fifth appearance of one idea.</p>
+<p>The fifth takeaway is for time series specifically. Split by time, never shuffle before the split, and call zero-grad on every batch.</p>
+<p>And the sixth is the one that matters most. An FFN on engineered features is a <strong>competitor</strong> to XGBoost, not an upgrade. Architecture is what earns its keep, and that starts next week.</p>
+<p>Next week, in Lecture 8, we turn to CNN architectures: convolution, pooling, and what a one-dimensional convolution does to a time series.</p>
+</section>
+<section id="references" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="references"><span class="header-section-number">7.6.3</span> References</h3>
+<div id="refs" role="list" style="display: none">
+
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/Lecture06_Regularization.html" class="pagination-link" aria-label="Regularization &amp; Model Selection">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/Lecture08_CNNs.html" class="pagination-link" aria-label="CNN Architectures">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CNN Architectures</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Generalized Additive Models – Business Forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/Lecture04_DecisionTrees.html" rel="next">
+<link href="../chapters/Lecture02_ARIMA_VAR.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1b08d31956f1824f457e0b6984faaea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Lecture03_GAMs.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Business Forecasting</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture01_ETS_Eval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction, Exponential Smoothing &amp; Forecast Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture02_ARIMA_VAR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ARIMA, VAR &amp; Multivariate Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture03_GAMs.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture04_DecisionTrees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Decision Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture05_TreeEnsembles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Tree Ensembles: Random Forests &amp; Boosted Trees</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture06_Regularization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Regularization &amp; Model Selection</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture07_NeuralNets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Introduction to Neural Networks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture08_CNNs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">CNN Architectures</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part1_RNN_LSTM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">RNNs and LSTMs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture09_Part2_Transformers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Attention and Transformers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture10_BayesianFoundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Bayesian Statistics I: Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part1_BayesianTS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bayesian Structural Time Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture11_Part2_Hierarchical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Bayesian Statistics II — Hierarchical Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture12_BayesianRegression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Bayesian Statistics III: Bayesian Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/Lecture13_Synthesis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Synthesis: What the Results Taught Us</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#lecture-outline" id="toc-lecture-outline" class="nav-link active" data-scroll-target="#lecture-outline"><span class="header-section-number">3.1</span> Lecture Outline</a></li>
+  <li><a href="#motivation-beyond-linear-without-black-boxes" id="toc-motivation-beyond-linear-without-black-boxes" class="nav-link" data-scroll-target="#motivation-beyond-linear-without-black-boxes"><span class="header-section-number">3.2</span> Motivation: Beyond Linear, Without Black Boxes</a>
+  <ul class="collapse">
+  <li><a href="#the-flexibilityinterpretability-tradeoff" id="toc-the-flexibilityinterpretability-tradeoff" class="nav-link" data-scroll-target="#the-flexibilityinterpretability-tradeoff"><span class="header-section-number">3.2.1</span> The Flexibility–Interpretability Tradeoff</a></li>
+  <li><a href="#why-additivity-matters-for-interpretation" id="toc-why-additivity-matters-for-interpretation" class="nav-link" data-scroll-target="#why-additivity-matters-for-interpretation"><span class="header-section-number">3.2.2</span> Why Additivity Matters for Interpretation</a></li>
+  </ul></li>
+  <li><a href="#gam-structure-and-smoothing" id="toc-gam-structure-and-smoothing" class="nav-link" data-scroll-target="#gam-structure-and-smoothing"><span class="header-section-number">3.3</span> GAM Structure and Smoothing</a>
+  <ul class="collapse">
+  <li><a href="#what-is-a-gam" id="toc-what-is-a-gam" class="nav-link" data-scroll-target="#what-is-a-gam"><span class="header-section-number">3.3.1</span> What Is a GAM?</a></li>
+  <li><a href="#what-the-generalized-actually-means" id="toc-what-the-generalized-actually-means" class="nav-link" data-scroll-target="#what-the-generalized-actually-means"><span class="header-section-number">3.3.2</span> What the “Generalized” Actually Means</a></li>
+  <li><a href="#controlling-smoothness-the-penalty-term" id="toc-controlling-smoothness-the-penalty-term" class="nav-link" data-scroll-target="#controlling-smoothness-the-penalty-term"><span class="header-section-number">3.3.3</span> Controlling Smoothness: The Penalty Term</a></li>
+  </ul></li>
+  <li><a href="#prophet-for-time-series-gams" id="toc-prophet-for-time-series-gams" class="nav-link" data-scroll-target="#prophet-for-time-series-gams"><span class="header-section-number">3.4</span> Prophet for Time-Series GAMs</a>
+  <ul class="collapse">
+  <li><a href="#prophet-forecasting-at-scale" id="toc-prophet-forecasting-at-scale" class="nav-link" data-scroll-target="#prophet-forecasting-at-scale"><span class="header-section-number">3.4.1</span> Prophet: Forecasting at Scale</a></li>
+  <li><a href="#prophets-seasonality-how-many-waves" id="toc-prophets-seasonality-how-many-waves" class="nav-link" data-scroll-target="#prophets-seasonality-how-many-waves"><span class="header-section-number">3.4.2</span> Prophet’s Seasonality: How Many Waves?</a></li>
+  <li><a href="#prophet-code-and-workflow" id="toc-prophet-code-and-workflow" class="nav-link" data-scroll-target="#prophet-code-and-workflow"><span class="header-section-number">3.4.3</span> Prophet: Code and Workflow</a></li>
+  </ul></li>
+  <li><a href="#pygam-for-generalized-additive-modeling" id="toc-pygam-for-generalized-additive-modeling" class="nav-link" data-scroll-target="#pygam-for-generalized-additive-modeling"><span class="header-section-number">3.5</span> pyGAM for Generalized Additive Modeling</a>
+  <ul class="collapse">
+  <li><a href="#pygam-flexible-additive-modeling" id="toc-pygam-flexible-additive-modeling" class="nav-link" data-scroll-target="#pygam-flexible-additive-modeling"><span class="header-section-number">3.5.1</span> pyGAM: Flexible Additive Modeling</a></li>
+  <li><a href="#interpreting-gam-results-partial-dependence-plots" id="toc-interpreting-gam-results-partial-dependence-plots" class="nav-link" data-scroll-target="#interpreting-gam-results-partial-dependence-plots"><span class="header-section-number">3.5.2</span> Interpreting GAM Results: Partial Dependence Plots</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways-and-roadmap" id="toc-key-takeaways-and-roadmap" class="nav-link" data-scroll-target="#key-takeaways-and-roadmap"><span class="header-section-number">3.6</span> Key Takeaways and Roadmap</a>
+  <ul class="collapse">
+  <li><a href="#gams-vs.-other-methods-when-to-choose-each" id="toc-gams-vs.-other-methods-when-to-choose-each" class="nav-link" data-scroll-target="#gams-vs.-other-methods-when-to-choose-each"><span class="header-section-number">3.6.1</span> GAMs vs.&nbsp;Other Methods: When to Choose Each</a></li>
+  <li><a href="#lecture-3-key-takeaways" id="toc-lecture-3-key-takeaways" class="nav-link" data-scroll-target="#lecture-3-key-takeaways"><span class="header-section-number">3.6.2</span> Lecture 3: Key Takeaways</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">3.6.3</span> References</a></li>
+  </ul></li>
+  <li><a href="#timing-guide" id="toc-timing-guide" class="nav-link" data-scroll-target="#timing-guide"><span class="header-section-number">3.7</span> Timing guide</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Generalized Additive Models</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Lecture 3 of ECON 8310.</em></p>
+<section id="lecture-outline" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="lecture-outline"><span class="header-section-number">3.1</span> Lecture Outline</h2>
+<ol type="1">
+<li>Motivation: Beyond Linear, Without Black Boxes</li>
+<li>GAM Structure and Smoothing</li>
+<li>Prophet for Time-Series GAMs</li>
+<li>pyGAM for Generalized Additive Modeling</li>
+<li>Key Takeaways and Roadmap</li>
+</ol>
+<p>We’ll take this in five parts. First, the motivation, which is why we’d want something between a linear model and a black box. Second, the structure of a GAM and how its smoothness is controlled. Third, Prophet, which is a GAM built specifically for time series. Fourth, pyGAM, for the general case. And we’ll finish with the takeaways.</p>
+</section>
+<section id="motivation-beyond-linear-without-black-boxes" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="motivation-beyond-linear-without-black-boxes"><span class="header-section-number">3.2</span> Motivation: Beyond Linear, Without Black Boxes</h2>
+<p>We want flexibility to capture nonlinear relationships while still being able to <em>explain</em> what the model is doing.</p>
+<p>This first section is about why we want flexibility without giving up the ability to explain what the model is doing.</p>
+<section id="the-flexibilityinterpretability-tradeoff" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="the-flexibilityinterpretability-tradeoff"><span class="header-section-number">3.2.1</span> The Flexibility–Interpretability Tradeoff</h3>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>Linear models (ARIMA, regression):</strong></p>
+<ul>
+<li><span class="positive">✓</span> Each coefficient has a clear meaning</li>
+<li><span class="positive">✓</span> Stable, well understood</li>
+<li><span class="negative">✗</span> One constant slope everywhere</li>
+<li><span class="negative">✗</span> Miss curves and thresholds</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<p><strong>Fully nonlinear models (trees, neural nets):</strong></p>
+<ul>
+<li><span class="positive">✓</span> Capture almost any pattern</li>
+<li><span class="positive">✓</span> Accurate on complex data</li>
+<li><span class="negative">✗</span> Hard to explain one prediction</li>
+<li><span class="negative">✗</span> Interactions entangle variables</li>
+</ul>
+</div>
+</div>
+<p><strong>GAMs sit between:</strong> a flexible curve per variable, <strong>added</strong> together, so each effect still plots on its own.</p>
+<p>This slide has two columns, and it’s one of the few genuine side-by-side comparisons in the course.</p>
+<p>On the left are the <strong>linear models</strong>, like regression and ARIMA. Each coefficient has a clear meaning. You can say, “A one-point rise in unemployment lowers sales by four hundred units,” and everyone in the room knows what you mean. Their properties are stable and well understood.</p>
+<p>But they assume one constant slope everywhere. The effect of unemployment going from four percent to five percent is assumed to be identical to the effect of it going from nine percent to ten percent. That’s an assumption, and it’s usually false. So linear models miss curves and threshold effects entirely.</p>
+<p>On the right are the <strong>fully nonlinear models</strong>, like trees and neural networks. They capture almost any pattern, and on complex data they’re accurate.</p>
+<p>But ask why one specific prediction came out the way it did, and you’ll struggle. And because interactions entangle the variables, you can’t cleanly separate what any single variable contributes.</p>
+<p>So GAMs sit <strong>between the two</strong>. Each variable gets its own flexible, nonlinear curve. But the model stays additive, meaning the effects are added together rather than multiplied or entangled, so each one can still be plotted and explained on its own.</p>
+<p>That’s the whole bargain. The rest of this lecture is about what it costs, because it does cost something.</p>
+</section>
+<section id="why-additivity-matters-for-interpretation" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="why-additivity-matters-for-interpretation"><span class="header-section-number">3.2.2</span> Why Additivity Matters for Interpretation</h3>
+<p>In an additive model, each variable’s effect is the same whatever the others are doing. Lab 3’s daily electricity load (PJM East), by month:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/additivity_gap.svg" class="quarto-figure quarto-figure-center figure-img" height="300"></p>
+</figure>
+</div>
+<p><span class="smaller">An additive model, month <span class="math inline">\(+\)</span> weekend, can only draw parallel curves: one weekend effect for every month. The real gap is twice as big in July as in December. Parallel is the price, and also the gift: each effect becomes one curve you can hand to a stakeholder.</span></p>
+<p>Let me make the additivity point concrete, because it’s easy to nod along without seeing what’s at stake.</p>
+<p>In an additive model, each variable’s effect is the same whatever the other variables are doing. In a model that isn’t additive, that’s no longer true, and then you can’t describe the variables separately.</p>
+<p>This is Lab 3’s daily electricity load for P-J-M East, the data you’ll use in the lab, averaged month by month. The red line is weekdays, and the blue line is weekends. Weekends are lower in every month, because offices and factories are closed.</p>
+<p>But look at the size of the gap. In July, weekdays run about four thousand and sixty megawatts above weekends. In December, the gap is about two thousand. So the weekend effect is twice as big in summer as in winter. Here’s the likely reason, although the data alone can’t prove it. Office and shop air conditioning runs on weekdays and stops at the weekend, while much of the winter load is home heating, and homes are occupied every day.</p>
+<p>So the question “what does the weekend do to demand?” has no single answer. The answer begins with “it depends on the month.”</p>
+<p>Now fit an additive model, a month effect plus a weekend effect, and here’s everything it can draw: two curves, exactly parallel. There’s one weekend effect, about two thousand nine hundred and sixty megawatts, in every month of the year. That’s too big in December and too small in July.</p>
+<p>You can’t blame that bad fit on the estimator. It comes from the structure. In an additive model, the effect of one variable can’t depend on another, so the curves have to be parallel.</p>
+<p>And that’s the trade, both halves of it. The price is that an additive model can’t represent a gap that changes with the month. The gift is that, because the effects don’t depend on each other, each one is a single curve: one curve for the month, and one number for the weekend. You can plot each one on its own and hand it to a stakeholder, and every plot is true whatever the other variable is doing.</p>
+<p>If you want the calculus version, here it is. In a GAM, the marginal effect of x-one is f-one prime of x-one, which is a function of x-one alone. In a model with x-one times x-two in it, the derivative contains x-two. It’s the same idea as the parallel curves.</p>
+<p>We’ll come back to the price at the end of the lecture, and next week, in Lecture 4, trees pay it for us.</p>
+</section>
+</section>
+<section id="gam-structure-and-smoothing" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="gam-structure-and-smoothing"><span class="header-section-number">3.3</span> GAM Structure and Smoothing</h2>
+<p>Additive nonlinear functions, penalized for wiggliness.</p>
+<p>The second section covers the structure of a GAM, which is a set of additive nonlinear functions, penalized for wiggliness.</p>
+<section id="what-is-a-gam" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="what-is-a-gam"><span class="header-section-number">3.3.1</span> What Is a GAM?</h3>
+<div class="definitionbox">
+<div class="definitionbox-title">
+<p>Generalized Additive Model</p>
+</div>
+<p><span class="math display">\[y = \alpha + f_1(x_1) + f_2(x_2) + \cdots + f_k(x_k) + \varepsilon\]</span></p>
+<p>where each <span class="math inline">\(f_j(\cdot)\)</span> is a <strong>smooth, nonlinear function</strong> estimated from the data <span class="citation" data-cites="Wood2017">[@Wood2017]</span>.</p>
+</div>
+<p>Each <span class="math inline">\(f_j\)</span> is free to be linear, curved, U-shaped, or threshold-like — the data decides. Because the terms are <em>added</em>, each one can be plotted on its own. A smoothness penalty, two slides on, keeps them from chasing noise.</p>
+<p><strong>A retail example.</strong> Weekly sales as <span class="math inline">\(f_1(\text{time})\)</span> for the trend, plus <span class="math inline">\(f_2(\text{week of year})\)</span> for seasonality, plus <span class="math inline">\(f_3(\text{unemployment})\)</span> for economic sensitivity: three curves, each read on its own.</p>
+<p>Here’s the definition: y equals a constant, alpha, plus f-one of x-one, plus f-two of x-two, and so on, plus an error term. Each f is a smooth nonlinear function estimated from the data.</p>
+<p>Compare that with linear regression, where each term is beta-j <em>times</em> x-j. We’ve replaced a coefficient with a function, and that’s the entire generalization.</p>
+<p>Each f-j is free to be linear, curved, U-shaped, or threshold-like. You don’t specify the shape. The data decides.</p>
+<p>Because the terms are <em>added</em> rather than multiplied, the effects stay independent, and each one can be plotted on its own. And every function is fitted to minimize prediction error, subject to a smoothness penalty. That penalty is two slides from now, and it’s what stops the curves from chasing noise.</p>
+<p>Here’s a retail example, to make it concrete.</p>
+<p>Model weekly sales as f-one of time, which captures the long-run trend, plus f-two of week of year, which captures seasonality, plus f-three of unemployment, which captures economic sensitivity.</p>
+<p>That gives you three curves, and you plot and interpret each one separately. None of them needs you to hold the others fixed to make sense of it.</p>
+<p>Notice that this is the same decomposition Prophet will do later in this lecture: trend, seasonality and external effects. Prophet is a GAM with the time series structure built in.</p>
+</section>
+<section id="what-the-generalized-actually-means" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="what-the-generalized-actually-means"><span class="header-section-number">3.3.2</span> What the “Generalized” Actually Means</h3>
+<p>So far every <span class="math inline">\(y\)</span> we have modeled has been continuous and roughly symmetric — sales in dollars, demand in units. For that case an <em>additive</em> model is enough. The <strong>G</strong> in GAM is what happens when <span class="math inline">\(y\)</span> is not that kind of variable.</p>
+<div class="definitionbox">
+<div class="definitionbox-title">
+<p>Generalized Additive Model, in full</p>
+</div>
+<p><span class="math display">\[g\big(\mathbb{E}[y]\big) = \alpha + f_1(x_1) + \cdots + f_k(x_k)\]</span></p>
+<p>The additive predictor models a <em>transformation</em> of the mean. That transformation <span class="math inline">\(g(\cdot)\)</span> is the <strong>link function</strong>.</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If <span class="math inline">\(y\)</span> is…</th>
+<th>Distribution</th>
+<th>Link <span class="math inline">\(g(\cdot)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Continuous, symmetric (sales)</td>
+<td>Gaussian</td>
+<td>Identity — <span class="math inline">\(g(\mu)=\mu\)</span></td>
+</tr>
+<tr class="even">
+<td>A count (units, visits, claims)</td>
+<td>Poisson</td>
+<td>Log — keeps the forecast positive</td>
+</tr>
+<tr class="odd">
+<td>Binary (churn, stockout, yes/no)</td>
+<td>Binomial</td>
+<td>Logit — keeps it inside <span class="math inline">\([0,1]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="neutral smaller">In <code>pyGAM</code> this is the difference between <code>LinearGAM</code>, <code>PoissonGAM</code>, and <code>LogisticGAM</code> — same additive structure, different link. Everything else in this lecture is unchanged.</span></p>
+<p>Someone should have asked this as soon as the definition went up, so let me answer it before we go on.</p>
+<p>The method is called a <strong>generalized</strong> additive model, but so far I’ve only shown you an additive model. So where does the “generalized” come in?</p>
+<p>Everything we’ve modeled so far has been continuous and roughly symmetric, like sales in dollars or demand in units. For that kind of outcome, adding smooth functions together works directly.</p>
+<p>But suppose your outcome is a <strong>count</strong>, like units sold at a small store: zero, one, two, seven. An additive model can happily predict minus three units, which isn’t a thing.</p>
+<p>Or suppose it’s <strong>binary</strong>. Did this customer churn? Did we stock out? The answer is a probability between zero and one, and again an additive model will cheerfully predict one point four.</p>
+<p>The fix is on the slide. Instead of modeling the mean directly, we model a <strong>transformation</strong> of the mean: g of the expected value of y equals the additive predictor. That g is called the link function, and it’s the entire “generalized.”</p>
+<p>Now look at the table. For continuous, symmetric data, the distribution is Gaussian and the link is the identity, which means do nothing. That’s the case we’ve been in all along. For counts, the distribution is Poisson and the link is the log. You model the log of the mean and exponentiate to get back, so the forecast can never go negative. For binary outcomes, the distribution is binomial and the link is the logit, which maps the whole real line into the range from zero to one, so the probability stays inside that range by construction.</p>
+<p>In pyGAM, this is one word: <code>LinearGAM</code>, <code>PoissonGAM</code> or <code>LogisticGAM</code>. The additive structure, the splines and the smoothing penalty are all the same. Only the link changes, and everything else in this lecture is unchanged.</p>
+<p>And if this sounds familiar from a regression course, it should. It’s exactly the same idea as a generalized <em>linear</em> model. A GAM is a G-L-M where the linear terms have been replaced by smooth functions. That’s the whole family tree in one sentence.</p>
+</section>
+<section id="controlling-smoothness-the-penalty-term" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="controlling-smoothness-the-penalty-term"><span class="header-section-number">3.3.3</span> Controlling Smoothness: The Penalty Term</h3>
+<p>A GAM minimizes a <strong>penalized</strong> sum of squared errors:</p>
+<p><span class="math display">\[\text{PSSE} = \underbrace{\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}_{\text{fit}} + \underbrace{\lambda \int (f''(x))^2\,dx}_{\text{smoothness penalty}}\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/smoothing_penalty.svg" class="quarto-figure quarto-figure-center figure-img" height="285"></p>
+</figure>
+</div>
+<p><span class="smaller"><span class="math inline">\(f''\)</span> measures bending, so the penalty is the shaded area: zero only for a straight line. Same data, same 100 splines (cubic pieces joined at knots); only <span class="math inline">\(\lambda\)</span> changes, and GCV chooses it, not your eye.</span></p>
+<p>If each f can be any shape, what stops it from being a squiggle that passes through every data point? That’s what this slide answers.</p>
+<p>A GAM minimizes a <strong>penalized</strong> sum of squared errors, and it has two terms. The first is the ordinary fit term, the squared errors, exactly as in O-L-S. The second is the penalty: lambda times the integral of the <em>squared second derivative</em>.</p>
+<p>The second derivative measures bending, meaning how fast the slope is changing. A straight line has a second derivative of zero everywhere.</p>
+<p>Now look at the thin strips under each panel. Each one shades the squared bending of the curve above it, along the year, and the shaded area <em>is</em> the penalty. So you can read the penalty as an area rather than a formula. Strictly speaking, pyGAM charges a discrete version of this integral, the squared differences between neighboring spline coefficients, but both versions are zero for exactly the same curves, which are straight lines.</p>
+<p>Now for the three panels. Every one shows the same data, a year of daily electricity demand from twenty fourteen, against day of year. Every one uses the same family of curves, a hundred splines, which are cubic pieces joined at knots. The only thing that changes is lambda, the price of bending.</p>
+<p>On the left, lambda is near zero. Bending is free, so the curve chases every wiggle: every cold snap, every heat wave and every weekend dip. It uses about a hundred effective degrees of freedom. That’s the e-dof number above each panel, and it counts the parameters the curve really uses. Here, that’s basically all of them. Its strip is off the scale, with eighty times the area of the middle one.</p>
+<p>On the right, lambda is huge. Any bending at all is infinitely expensive, so the curve can’t bend, and what’s left is a straight line. And it isn’t just any line. It’s exactly the ordinary least squares line. Its strip is empty, because a straight line never bends. So O-L-S isn’t a different method from a GAM. It’s a GAM with the smoothness dial turned all the way up.</p>
+<p>There’s one technical aside here. This only works because I used an ordinary spline basis for this picture. The lab uses a <em>cyclic</em> spline, which forces December thirty-first to meet January first. A straight line can’t do that unless it’s flat, so with a cyclic spline the limit is a flat line, not the O-L-S line.</p>
+<p>In the middle, lambda is chosen by G-C-V, which stands for generalized cross-validation, and not by eye. You’ll hear that refrain all semester: the tuning parameter is selected by an estimate of out-of-sample error, never by what looks nice. G-C-V computes that estimate from the fit itself. It’s a shortcut to leave-one-out error, with nothing actually held out. This curve uses forty-three effective degrees of freedom. It keeps the two humps, heating and cooling, and drops most of the noise.</p>
+<p>The proof is in the panel titles, where each curve is scored on the <em>next</em> year, twenty fifteen. The wiggly fit misses by thirty-nine forty-six. The straight line misses by forty-six twenty. And the G-C-V fit misses by thirty-six twenty-one, the best of the three. The noise the left panel memorized doesn’t come back the next year.</p>
+<p>To be fair to the picture, G-C-V still keeps some week-long cold snaps that won’t repeat. That’s because it treats neighboring days as independent, and they aren’t. I checked every year from twenty ten to twenty sixteen the same way. The G-C-V fit beat the lambda-near-zero fit in seven years out of seven, and the straight line lost to it in six out of seven.</p>
+<p>Let me say a little more about splines, because “piecewise polynomials joined at knots” is one of those phrases that sounds like an answer without being one.</p>
+<p>Here’s the picture. Take the range of your predictor, and put down a handful of points along it. Those are the knots. Between each pair of knots, fit a low-order polynomial, usually a cubic. Then require that, where two pieces meet, they join up, with the same value, the same slope and the same curvature. That’s what makes the result look like one smooth curve rather than a chain of segments.</p>
+<p>The number of knots controls how much wiggle is <em>available</em>. With few knots, the curve can only bend gently. With many knots, it can bend almost anywhere.</p>
+<p>Now, you might expect that choosing the number of knots is the crucial modeling decision. It mostly isn’t, and this is the elegant part of the penalized approach. You give the model plenty of knots, more than you think you need, and then you let <strong>lambda</strong> control how much of that available flexibility actually gets used.</p>
+<p>So the knots set the ceiling, and lambda sets where you land under the ceiling. That’s why you tune lambda, by G-C-V or cross-validation, and generally leave the knot count alone. It’s one tuning decision instead of two, and it’s the one that’s easier to make honestly.</p>
+</section>
+</section>
+<section id="prophet-for-time-series-gams" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="prophet-for-time-series-gams"><span class="header-section-number">3.4</span> Prophet for Time-Series GAMs</h2>
+<p>Facebook’s Prophet decomposes a time series into trend, seasonality, and holiday effects using a GAM.</p>
+<p>The third section is about Prophet, a GAM built specifically for business time series.</p>
+<section id="prophet-forecasting-at-scale" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="prophet-forecasting-at-scale"><span class="header-section-number">3.4.1</span> Prophet: Forecasting at Scale</h3>
+<p><span class="citation" data-cites="TaylorLetham2018">@TaylorLetham2018</span> built Prophet for large-scale forecasting at Facebook (now Meta). It is a GAM in time-series clothing — the series is decomposed additively:</p>
+<p><span class="math display">\[y(t) = \underbrace{g(t)}_{\text{trend}} + \underbrace{s(t)}_{\text{seasonality}} + \underbrace{h(t)}_{\text{holidays}} + \varepsilon_t\]</span></p>
+<p><strong>Trend <span class="math inline">\(g(t)\)</span></strong>: piecewise linear or logistic, with <em>changepoints</em> where the slope may shift. <strong>Seasonality <span class="math inline">\(s(t)\)</span></strong>: a sum of sine waves (a Fourier series), so weekly and yearly cycles fit at once. <strong>Holidays <span class="math inline">\(h(t)\)</span></strong>: irregular events you supply — Black Friday, a launch, a lockdown.</p>
+<p>Built for analysts, not statisticians: one fit-and-forecast call, robust to gaps and outliers, and every component plots on its own.</p>
+<p>Taylor and Letham built Prophet at Facebook, which is now Meta, for forecasting at large scale. It’s a GAM in time series clothing, and you can see that in the decomposition.</p>
+<p>Written out, y at time t equals a trend, plus seasonality, plus holidays, plus noise. That’s three additive components. It’s the GAM structure from a few slides ago, with the terms chosen for what business time series actually contain.</p>
+<p>The first component is the <strong>trend</strong>, which is piecewise linear or logistic, with changepoints. Those are specific dates where the slope is allowed to shift. That matters, because real business series do change direction: a new competitor arrives, a store is renovated, or a pandemic starts.</p>
+<p>The second component is the seasonality, which is a Fourier series, meaning a sum of sine waves. That’s how Prophet handles weekly and yearly cycles at the same time, which none of our methods from Lecture 1, on exponential smoothing, or Lecture 2, on ARIMA, could do. I’ll say more about how many waves in a moment.</p>
+<p>The third component is the holidays, which are irregular events you supply yourself, like Black Friday, a product launch, or a lockdown. These aren’t periodic, so no seasonal term captures them, and you tell Prophet the dates directly.</p>
+<p>The design goals were practical rather than statistical. Prophet takes one fit-and-forecast call, it’s robust to missing data and outliers, and it’s interpretable, because every component plots on its own. In other words, it was built for analysts rather than statisticians, which is why it spread so quickly among analysts who aren’t statisticians themselves.</p>
+<p>Now let me be honest about its track record, because you’ll hear Prophet talked about as if it were state of the art, and it isn’t.</p>
+<p>In head-to-head comparisons, Prophet frequently <strong>loses</strong> to a well-tuned ARIMA or ETS on forecast error. Our own textbook says so directly. The authors note that Prophet rarely gives better accuracy than the alternatives. It didn’t win the M-competitions, and it doesn’t top benchmark leaderboards. So why is it in this course, and why is it everywhere in industry?</p>
+<p>It’s because accuracy isn’t the only thing being optimized. Consider what Prophet actually gives an analyst. It’s a defensible forecast in twenty minutes, from a series with gaps and outliers, with a component plot you can put in front of a manager who will ask what drove it.</p>
+<p>Getting an ARIMA to that same point takes stationarity testing, order identification, residual checking, and someone who can read a P-A-C-F, the partial autocorrelation plot from Lecture 2. If you have that person, use ARIMA and get the better number. But if you’re one analyst covering four hundred product lines, you don’t have that person four hundred times.</p>
+<p>That’s the real lesson, and it goes wider than Prophet. The best model in a paper and the best model in an organization are <strong>frequently different models</strong>, and the gap between them is usually maintenance cost and explainability, not accuracy. Part of your job is knowing which one you’re being asked for.</p>
+<p>There’s one knob to know about, <code>changepoint_prior_scale</code>. A high value means the trend adapts quickly and risks overfitting. A low value means a stable trend. It’s the main thing you’ll tune.</p>
+</section>
+<section id="prophets-seasonality-how-many-waves" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="prophets-seasonality-how-many-waves"><span class="header-section-number">3.4.2</span> Prophet’s Seasonality: How Many Waves?</h3>
+<p><span class="math inline">\(s(t)\)</span> is a sum of sine waves. Lab 3’s average load for each day of the year, fitted with one wave and then with two:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/fourier_order.svg" class="quarto-figure quarto-figure-center figure-img" height="330"></p>
+</figure>
+</div>
+<p><span class="smaller">A 365-day wave has one peak a year. Heating in January and cooling in July need the 182.5-day wave too, and adding it cuts the error by a factor of 2.5. Prophet’s yearly term uses 10 such pairs by default.</span></p>
+<p>So what does “a sum of sine waves” actually buy you? Here it is on the lab’s electricity data.</p>
+<p>Each dot is the average load on one day of the year, over the lab’s five and a half years. Look at the shape, because it isn’t a wave. There’s a winter hump in January, from heating. There’s a trough in April, when nobody heats or cools. There’s a bigger peak in July, from air conditioning. And there’s a second trough in October.</p>
+<p>The blue line is the best single wave, one sine curve with a period of one year. One wave has one peak a year, so it has to choose. It can’t be high in January <em>and</em> high in July. So it ends up nearly flat, and its error is about three thousand four hundred megawatts.</p>
+<p>The red line adds a second wave with half the period, a hundred and eighty-two and a half days, so it repeats twice a year. Now there are two peaks and two troughs, and the fit follows the dots. The error falls to about thirteen hundred and fifty, which is a factor of two and a half.</p>
+<p>The strip underneath shows the two waves separately. The solid black one is the slow yearly wave. The dashed red one is the fast half-year wave, and it does most of the work. Add them to the average, and you get the red curve on top.</p>
+<p>That’s all Prophet’s yearly seasonality is: a sum of these sine-and-cosine pairs. The number of pairs is called the Fourier order, and Prophet’s default for the yearly term is ten. More pairs allow more wiggles. In the lab, you’ll force the order down to one and see what happens on the test year.</p>
+</section>
+<section id="prophet-code-and-workflow" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="prophet-code-and-workflow"><span class="header-section-number">3.4.3</span> Prophet: Code and Workflow</h3>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>Prophet on Lab 3’s Electricity Data</p>
+</div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> prophet <span class="im">import</span> Prophet</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Prophet(yearly_seasonality<span class="op">=</span><span class="va">True</span>, weekly_seasonality<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>            daily_seasonality<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m.fit(train)    <span class="co"># a DataFrame with columns ds and y</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fc <span class="op">=</span> m.predict(test)<span class="op">;</span>  m.plot_components(fc)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/prophet_components.svg" class="quarto-figure quarto-figure-center figure-img" height="205"></p>
+</figure>
+</div>
+<p><span class="smaller"><code>plot_components</code> draws one panel per additive term. <strong>Reach for Prophet</strong> when someone will ask you to explain the forecast; <strong>reach for pyGAM</strong> to see the shape of a few non-calendar drivers.</span></p>
+<p>The code really is this short, and it’s exactly what you’ll run in the lab.</p>
+<p>Prophet wants a data frame with two columns, <code>ds</code> for the dates and <code>y</code> for the values, and it insists on those names. You create the model, say which cycles you want, and fit it. Here yearly and weekly are on, and daily is off, because we have one row per day. Then you call <code>predict</code> on the test dates, and you have a forecast. But the call that matters for this course is the last one, <code>plot_components</code>.</p>
+<p>This is what it shows for the lab’s model: three panels, one for each additive term.</p>
+<p>On the left is the trend, a piecewise straight line that bends at the changepoints. The shaded strip at the right is the lab’s test year.</p>
+<p>In the middle is the weekly part of the seasonality. Weekdays sit a little above zero, Saturday is about eighteen hundred megawatts below, and Sunday is about twenty-five hundred below.</p>
+<p>On the right is the yearly part: the winter hump, the April trough, the big summer peak, and the October trough. It’s the same double-peaked shape you saw on the previous slide. Nobody told Prophet about heating and cooling. The ten waves had enough room to find it.</p>
+<p>Add the three panels together, and you have the forecast. It’s the additive structure made visible, because you’re literally looking at the terms of the equation, one at a time.</p>
+<p>That plot is what you put in front of a manager, not the forecast line. The components let them check your model against their own knowledge of the business. They might say, “Yes, the summer peak looks right. No, that changepoint in March is wrong, because that was the fire.” That conversation is worth more than a small RMSE improvement.</p>
+<p>So when should you use which tool? Reach for Prophet on seasonal series with known holiday effects, especially when someone will ask you to explain the forecast.</p>
+<p>Reach for pyGAM instead when you want to see the shape of a few non-calendar drivers, which is where we’re going next. I mean a few drivers, not many correlated ones. That’s the case where GAM curves stop being trustworthy, as you’ll see in a minute.</p>
+</section>
+</section>
+<section id="pygam-for-generalized-additive-modeling" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="pygam-for-generalized-additive-modeling"><span class="header-section-number">3.5</span> pyGAM for Generalized Additive Modeling</h2>
+<p>When you have multiple predictors and want flexible nonlinear effects for each.</p>
+<p>The fourth section is about pyGAM, for when you have several predictors and want a flexible effect for each one.</p>
+<section id="pygam-flexible-additive-modeling" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="pygam-flexible-additive-modeling"><span class="header-section-number">3.5.1</span> pyGAM: Flexible Additive Modeling</h3>
+<p><code>pyGAM</code> fits a GAM with a smooth function you specify per predictor:</p>
+<div class="examplebox">
+<div class="examplebox-title">
+<p>pyGAM Example</p>
+</div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pygam <span class="im">import</span> LinearGAM, s, f, l</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>gam <span class="op">=</span> LinearGAM(s(<span class="dv">0</span>) <span class="op">+</span> s(<span class="dv">1</span>) <span class="op">+</span> s(<span class="dv">2</span>) <span class="op">+</span> f(<span class="dv">3</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>gam <span class="op">=</span> gam.gridsearch(X, y)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>pdep, confi <span class="op">=</span> gam.partial_dependence(term<span class="op">=</span><span class="dv">0</span>, width<span class="op">=</span><span class="fl">0.95</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>y_hat <span class="op">=</span> gam.predict(X_new)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The three term types are the whole vocabulary: <code>s(j)</code> is a smooth spline of feature <span class="math inline">\(j\)</span> — the flexible nonlinear effect; <code>l(j)</code> forces a straight line, which is worth using when theory says the effect should be linear; and <code>f(j)</code> handles a binary or categorical feature.</p>
+<p><code>gridsearch</code> then tunes <span class="math inline">\(\lambda\)</span> by GCV (generalized cross-validation), an in-sample shortcut to leave-one-out error — but still look at the curves and ask whether they are plausible.</p>
+<p>Prophet is specialized for time structure. pyGAM is the general case: you specify a smooth function for each predictor, and it fits the whole additive model.</p>
+<p>The code shows the pattern. You import, and then you build the model by <em>adding terms together</em>, which is a rather nice piece of design, because the code mirrors the equation. There are three term types, and they’re the whole vocabulary.</p>
+<p>The first, s of j, is a smooth spline of feature j. It’s the flexible nonlinear effect, it’s the default, and it’s the reason you’re using a GAM.</p>
+<p>The second, l of j, forces a straight line. It’s worth using deliberately when theory says the effect should be linear, so that you don’t spend flexibility where you don’t need it. The third, f of j, handles a binary or categorical feature, which is called a factor.</p>
+<p>Then <code>gridsearch</code> tunes lambda by G-C-V, the same in-sample shortcut to leave-one-out error you saw on the penalty slide, so you don’t pick it yourself. The last two lines pull out the partial dependence for the first term, with a ninety-five percent band, and make predictions on new data.</p>
+<p>There’s one habit I’d ask you to build. After <code>gridsearch</code> returns, <strong>look at the curves</strong>. The search optimizes an estimate of held-out error, and it will happily give you a curve that’s statistically optimal and economically absurd, such as sales rising as unemployment rises. When that happens, the model isn’t broken. It’s telling you that something is confounded. But you only find out if you look.</p>
+<p>There’s also a specific failure worth naming, because it has a name and it will bite you. It’s called <strong>concurvity</strong>.</p>
+<p>You know multicollinearity from regression. Two predictors are so correlated that the model can’t tell which one is doing the work, so the coefficients go unstable and flip sign between samples.</p>
+<p>Concurvity is the same disease in a GAM, but worse, because the terms are <em>smooth functions</em> rather than straight lines. One smooth term can mimic another, even when the raw variables aren’t strongly correlated at all. A smooth function of time and a smooth function of a trending economic indicator can trace nearly the same shape, and the model has no principled way to split the credit between them.</p>
+<p>The symptom is a partial dependence plot that looks wrong or wildly uncertain, and that changes a lot when you drop a variable that seems unrelated.</p>
+<p>The reason it matters more here than in ordinary regression is that GAMs are sold on interpretability. Under concurvity, the individual curves become unreliable, <em>even when the overall forecast is fine</em>. So you get a model that predicts well and explains badly, which is precisely the thing you chose a GAM to avoid. pyGAM won’t warn you. To check, drop terms, and see whether the remaining curves hold their shape.</p>
+</section>
+<section id="interpreting-gam-results-partial-dependence-plots" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="interpreting-gam-results-partial-dependence-plots"><span class="header-section-number">3.5.2</span> Interpreting GAM Results: Partial Dependence Plots</h3>
+<p>Each panel is one <span class="math inline">\(\hat{f}_j(x_j)\)</span> with its confidence band, from Lab 3’s electricity model:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../Figures/Lecture03_GAMs/partial_dependence.svg" class="quarto-figure quarto-figure-center figure-img" height="280"></p>
+</figure>
+</div>
+<p><span class="smaller">Read the band too. Every day of the year appears four or five times, so it barely changes width; where data thin out it fans, just where readers want to extrapolate.</span></p>
+<div class="keybox">
+<p>A sentence someone can act on: <em>“plan for mid-July demand about 11,400 MW above the late-April trough, a winter peak about 8,500 above it, and weekends about 3,000 below weekdays.”</em> No straight line in day of year has two peaks.</p>
+</div>
+<p>This is the payoff slide, because it’s the thing you actually deliver.</p>
+<p>A partial dependence plot shows one estimated function, f-hat-j, across the range of values you observed, with a confidence band around it. Reading the shape is most of the interpretation. And this is a real one. It’s Lab 3’s model of daily electricity demand, with a smooth term in day of year plus a factor for day of week, and you’ll fit it yourself.</p>
+<p>The left panel is day of year. Demand is high in January, falls to a trough in late April, climbs to the annual peak in mid-July, and drops again in the fall. So there are two peaks, heating in winter and air conditioning in summer. Nobody told the model that. It bent its way there.</p>
+<p>Now think back to the right-hand panel on the penalty slide, the straight line. A linear term in day of year would have reported a gentle slope and concluded that the calendar hardly matters, which is exactly backwards. A flat line, a rising curve, a U-shape and a double hump are all shapes you’ll meet, and a linear term can only ever show you a straight line, whether it’s rising, falling or flat.</p>
+<p>The right panel is day of week. The weekdays sit together, and Saturday and Sunday drop. The bars are each day’s band.</p>
+<p>Watch the band as well as the curve. Here it’s about the same width all year, and that’s worth noticing, because it isn’t the usual picture. Every day of the year appears four or five times in the training data, and a cyclic spline has no ends, so the model is roughly equally sure everywhere. On a predictor whose extremes are rare, such as unemployment above ten percent, the band fans out exactly where the data thin, which is where a reader is most tempted to extrapolate. If the band is wide, the curve there is a guess, so say so.</p>
+<p>And this is what makes a GAM worth its cost in accuracy. The output isn’t a number. It’s a sentence someone can act on.</p>
+<p>“Plan for mid-July demand about eleven thousand four hundred megawatts above the late-April trough, a winter peak about eighty-five hundred above it, and weekends about three thousand below weekdays.”</p>
+<p>Notice that the sentence talks in <em>gaps</em>, peak above trough, and the brackets on the plot draw those gaps. That’s deliberate. The zero line of a smooth term is a bookkeeping choice, so the differences are what mean something.</p>
+<p>And the last clause on the slide is the point: no straight line in day of year has two peaks.</p>
+</section>
+</section>
+<section id="key-takeaways-and-roadmap" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="key-takeaways-and-roadmap"><span class="header-section-number">3.6</span> Key Takeaways and Roadmap</h2>
+<p>GAMs: flexible, interpretable, and underutilized in business forecasting.</p>
+<p>Let’s pull it all together, and set up where the course goes next. The line on this divider says it in brief: GAMs are flexible, interpretable, and underutilized in business forecasting.</p>
+<section id="gams-vs.-other-methods-when-to-choose-each" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="gams-vs.-other-methods-when-to-choose-each"><span class="header-section-number">3.6.1</span> GAMs vs.&nbsp;Other Methods: When to Choose Each</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Nonlinear</th>
+<th>Interactions</th>
+<th>Interpretable</th>
+<th>Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ARIMA / ETS</td>
+<td>No</td>
+<td>No</td>
+<td>High</td>
+<td>Univariate time series</td>
+</tr>
+<tr class="even">
+<td>Linear regression</td>
+<td>No</td>
+<td>Manual</td>
+<td>High</td>
+<td>Few predictors</td>
+</tr>
+<tr class="odd">
+<td><strong>GAM</strong></td>
+<td>Yes</td>
+<td>Manual</td>
+<td>High</td>
+<td>Few predictors, explain effects</td>
+</tr>
+<tr class="even">
+<td>Random Forest</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Medium</td>
+<td>Many predictors, tabular</td>
+</tr>
+<tr class="odd">
+<td>XGBoost</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Low</td>
+<td>Many predictors, accuracy first</td>
+</tr>
+</tbody>
+</table>
+<p>The deciding column is usually <strong>Interactions</strong>. A GAM is additive by construction, so if the effect of price depends on whether it is a holiday week, you must add that interaction yourself (<code>te()</code>); a tree finds it unprompted.</p>
+<p><strong>Choose a GAM when</strong> you must explain each predictor’s effect, the effects are curved, or a series has complex trend and seasonality (Prophet), and interpretability matters more than the last few points of accuracy. Whether a flexible model buys those points is an empirical question; Lectures 4–6 test it.</p>
+<p>This table is the honest summary of the course so far, and it’s worth reading down the columns rather than across.</p>
+<p>ARIMA and ETS aren’t nonlinear, don’t handle interactions, are highly interpretable, and are built for univariate time series. Linear regression is the same, except that it handles interactions manually, if you build them yourself, and it’s for a few predictors.</p>
+<p>The GAM row reads like this. Nonlinear, <strong>yes</strong>. Interactions, only the ones you specify. Interpretable, high. And it’s for a few predictors, when you need to explain their effects.</p>
+<p>Random forest is nonlinear and finds interactions, with medium interpretability, and it’s for many predictors in tabular data. XGBoost is the same, but with low interpretability, and it’s for many predictors when accuracy comes first. The column that usually decides it is <strong>Interactions</strong>.</p>
+<p>A GAM is additive by construction. That’s the source of its interpretability, and it’s also a real limit, though not an absolute one. If the effect of price genuinely depends on whether it’s a holiday week, a GAM can represent that only if you add the interaction term yourself. That could be a tensor-product smooth, which pyGAM calls t-e, or a smooth of price fitted separately for holiday and non-holiday weeks. Either way, you have to suspect the interaction first. A tree finds it on its own. That’s exactly what a tree does, and it’s why the next two lectures, on decision trees and tree ensembles, exist.</p>
+<p>So the additivity is a bargain, not a free lunch. You buy explainability with the ability to find interactions automatically.</p>
+<p>So choose a GAM when you must explain each predictor’s effect, and when those effects are curved rather than straight. Choose one when a time series has complex trend and seasonality, and in that case, reach for Prophet. And choose one when interpretability matters more than the last few points of accuracy.</p>
+<p>That last condition is the honest one. Whether a more flexible model actually buys those last few points is an empirical question, and Lectures 4 through 6 test it on our data. The answer isn’t always the one the reputation predicts.</p>
+</section>
+<section id="lecture-3-key-takeaways" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="lecture-3-key-takeaways"><span class="header-section-number">3.6.2</span> Lecture 3: Key Takeaways</h3>
+<div class="keybox">
+<ol type="1">
+<li><p><strong>GAMs</strong>, <span class="math inline">\(y = \alpha + f_1(x_1) + \cdots + f_k(x_k) + \varepsilon\)</span>: nonlinear, yet additive, so each effect plots on its own.</p></li>
+<li><p>The <strong>smoothness penalty</strong> prices bending; <span class="math inline">\(\lambda\)</span>, chosen by GCV or cross-validation, trades fit against smoothness.</p></li>
+<li><p><strong>Prophet</strong> is a GAM for time series: trend + seasonality + holidays.</p></li>
+<li><p><strong>pyGAM</strong>: <code>s()</code> smooth, <code>l()</code> linear, <code>f()</code> categorical; <code>gridsearch</code> tunes <span class="math inline">\(\lambda\)</span>.</p></li>
+<li><p><strong>Partial dependence plots</strong> turn the model into sentences a stakeholder can act on.</p></li>
+</ol>
+</div>
+<p><em>Next: Decision Trees — moving to tree-based methods that capture interactions automatically.</em></p>
+<p>Here are the five takeaways.</p>
+<p>First, GAMs give you nonlinear flexibility while keeping interpretability, because the model is additive. The model says that y equals alpha plus a sum of smooth functions, so each variable’s effect can be plotted and explained on its own.</p>
+<p>Second, the smoothness penalty prices bending, and that’s what prevents overfitting. Lambda trades fit against smoothness, and it’s chosen by G-C-V or cross-validation, never by eye.</p>
+<p>Third, Prophet is a GAM for time series. It decomposes a series into trend, seasonality and holidays, which makes it ideal for business series with seasonal patterns and known irregular events.</p>
+<p>Fourth, pyGAM handles the general case, with s for smooth terms, l for linear terms, f for categorical terms, and <code>gridsearch</code> to tune lambda.</p>
+<p>The last one is that partial dependence plots are what make the results actionable. They turn the model into sentences a stakeholder can act on, and they’re what you deliver.</p>
+<p>And there’s a bigger point, which matters more than any of the five. This is the last method in the course that is both genuinely nonlinear and genuinely explainable. From next week, every increase in flexibility costs you something in interpretability, and part of your job as a forecaster is deciding when that trade is worth making.</p>
+</section>
+<section id="references" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="references"><span class="header-section-number">3.6.3</span> References</h3>
+<div id="refs" role="list" style="display: none">
+
+</div>
+<p>The two works on this slide are Simon Wood’s book on generalized additive models, and Taylor and Letham’s paper introducing Prophet, called Forecasting at Scale. Your readings are in the syllabus. In the textbook, they’re sections seven point four and seven point seven, for useful predictors and regression splines, and sections twelve point one and twelve point two, for complex seasonality and Prophet.</p>
+<p>Next week is Lecture 4, on decision trees. We move to tree-based methods, and the first thing we gain is exactly what we gave up today: interactions, captured automatically. See you then.</p>
+</section>
+</section>
+<section id="timing-guide" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="timing-guide"><span class="header-section-number">3.7</span> Timing guide</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Segment</th>
+<th>Slides</th>
+<th style="text-align: right;">Target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Opening &amp; motivation</td>
+<td>1–5</td>
+<td style="text-align: right;">~9 min</td>
+</tr>
+<tr class="even">
+<td>GAM structure, links &amp; smoothing</td>
+<td>6–9</td>
+<td style="text-align: right;">~10 min</td>
+</tr>
+<tr class="odd">
+<td>Prophet</td>
+<td>10–13</td>
+<td style="text-align: right;">~10 min</td>
+</tr>
+<tr class="even">
+<td>pyGAM &amp; interpretation</td>
+<td>14–16</td>
+<td style="text-align: right;">~9 min</td>
+</tr>
+<tr class="odd">
+<td>Close</td>
+<td>17–20</td>
+<td style="text-align: right;">~5 min</td>
+</tr>
+</tbody>
+</table>
+<p>If you need to compress, slide 15’s term-type list survives trimming. Do <strong>not</strong> compress slides 5, 16, or 18 — the additivity argument, the partial dependence plot, and the interactions tradeoff are the three ideas this lecture exists to deliver.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/Lecture02_ARIMA_VAR.html" class="pagination-link" aria-label="ARIMA, VAR &amp; Multivariate Models">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ARIMA, VAR &amp; Multivariate Models</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/Lecture04_DecisionTrees.html" class="pagination-link" aria-label="Decision Trees">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Decision Trees</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
