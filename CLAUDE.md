@@ -154,6 +154,10 @@ quarto render Labs/LectureNN_lab.qmd
 # Environment: Python 3.12 venv at .venv (see requirements.txt)
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 # macOS also needs: brew install libomp   (for xgboost)
+# PyMC needs pytensor 3.3.8 here (owner, December 22, 2026): 3.3.0 asks Apple's linker for -ld64,
+# which the version 27 command-line tools removed. Under those tools Labs 11 Part 1, 11 Part 2,
+# and 12 give slightly different draws from the published pages, which the decks and narration
+# quote: do not republish those three pages without deciding on the numbers first.
 
 # Narrated lecture video from a deck's PDF and its recording script (offline neural voice,
 # its own venv; output to ~/Movies/ECON8310/, never the repo). Closed captions come with it:
@@ -310,7 +314,7 @@ and its key, Lecture 9 Part 1, and the book preface keep the labs' conclusions u
 | 9 Part 2: Transformers (Wk 10) | `Lecture09_Part2_Transformers.tex` ✓ | `Lecture09_Part2_Transformers.qmd` ✓ | Scaled dot-product attention, multi-head, encoder block, positional encoding (measured: 990 with, 1,282 without — a 292 penalty). Ties the LSTM; loses to the vanilla RNN. |
 | 10: Bayesian Statistics I — Foundations | `Lecture10_BayesianFoundations.tex` ✓ | `Lecture10_BayesianFoundations.qmd` ✓ | Frequentist vs Bayesian, Bayes' theorem, priors (Beta/Normal/Exponential), MCMC/NUTS, PyMC, prior predictive checks. |
 | 11 Part 1: Bayesian TS (Wk 12) | `Lecture11_Part1_BayesianTS.tex` ✓ | `Lecture11_Part1_BayesianTS.qmd` ✓ | Structural decomposition, local level, Fourier seasonality. Measured: RMSE 1,589 vs naive 1,660; 94% interval 100% covered but ±30% wide. |
-| 11 Part 2: Hierarchical (Wk 13) | `Lecture11_Part2_Hierarchical.tex` ✓ | `Lecture11_Part2_Hierarchical.qmd` ✓ | **Exchangeability first** (the ten FOODS series), then complete/no/partial pooling, non-centred parameterization. Measured (lab, seed 42): thin series shrink 8.1× more; held-out RMSE 0.126 → 0.048; centred fit 43 divergences → 0 non-centred, while R-hat (1.003) and ESS pass in both — only the divergences object. The count is seed-dependent (15–285 centred across 11 seeds); the earlier 127 → 1 / R-hat 1.044 did not reproduce. |
+| 11 Part 2: Hierarchical (Wk 13) | `Lecture11_Part2_Hierarchical.tex` ✓ | `Lecture11_Part2_Hierarchical.qmd` ✓ | **Exchangeability first** (the ten FOODS series), then complete/no/partial pooling, non-centred parameterization. Measured (lab, seed 42): thin series shrink 8.1× more; held-out RMSE 0.126 → 0.048; centred fit 43 divergences → 0 non-centred, while R-hat (1.003) and ESS pass in both — only the divergences object. The count is seed-dependent (15–285 centred across 11 seeds); the earlier 127 → 1 / R-hat 1.044 is what the same code, seed, and package versions gave again on December 22, 2026, after an update to Apple's compiler tools: the draws depend on how the machine compiles the model. |
 | 12: Bayesian Statistics III — Linear Regression | `Lecture12_BayesianRegression.tex` ✓ | `Lecture12_BayesianRegression.qmd` ✓ | Bayesian linear regression, posterior coefficient distributions, HDI, DAGs, scenario analysis, course method map. |
 | 13: Synthesis *(Wk 15, no lab)* | `Lecture13_Synthesis.tex` ✓ | `Lecture13_Synthesis.qmd` ✓ | Course-wide scoreboard, the three lessons the measurements taught, method-choice guide, a two-part silent-failure catalogue (pipeline bugs vs. correct code / wrong answer), the Christmas-closure limit (0.25% of days, 4.6% of squared error), and the final-project frame. |
 
