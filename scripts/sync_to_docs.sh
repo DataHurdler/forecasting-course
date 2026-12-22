@@ -94,6 +94,11 @@ sync_student_docs() {
      --metadata title="ECON 8310 — Using AI on Homework" -o "$DOCS/files/ai-policy.html"
   "$PANDOC" "$SR/STUDENT_QUICKSTART.md" -s --toc --toc-depth=2 -c docstyle.css \
      --metadata title="ECON 8310 — Homework Quickstart" -o "$DOCS/files/quickstart.html"
+  # The three link to each other by their .md names, which work on GitHub, where the
+  # student repo shows them, but lead nowhere on the site: point each at its page here.
+  for f in setup-guide ai-policy quickstart; do
+    perl -pi -e 's/href="QUARTO_GUIDE\.md/href="setup-guide.html/g; s/href="AI_POLICY\.md/href="ai-policy.html/g; s/href="STUDENT_QUICKSTART\.md/href="quickstart.html/g' "$DOCS/files/$f.html"
+  done
   # Record which SOURCE each of these three renders came from. Their sources live in
   # the student repository and their renders live here, so check-staleness -- which
   # compares a source to its output inside one repo -- has no pair to compare and is
