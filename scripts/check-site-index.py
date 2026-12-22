@@ -44,6 +44,10 @@ ASSET_DIR = re.compile(r"(^|/)(Figures|site_libs|search\.json|.*_files)(/|$)")
 # rows on the landing page and defeat the point of having a book.
 SUBSITE_ROOTS = ("book/", "workbook/")
 
+# A term's frozen copy (scripts/archive_term.py) is a sub-site too: its index.html links
+# everything inside it, and only that index needs a link or an `unlinked:` entry.
+ARCHIVE_PAGE = re.compile(r"^archive/[^/]+/(?!index\.html$).+")
+
 
 def published_pages() -> list[str]:
     """Everything under docs/ a student could be sent to, as docs-relative paths."""
@@ -58,6 +62,8 @@ def published_pages() -> list[str]:
             continue
         if rel.startswith(SUBSITE_ROOTS) and not rel.endswith("/index.html"):
             continue  # a sub-site chapter; its own index covers it
+        if ARCHIVE_PAGE.match(rel):
+            continue  # inside an archived term; archive/<term>/index.html covers it
         out.append(rel)
     return out
 
