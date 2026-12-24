@@ -109,6 +109,18 @@ shipped.
   pins are unchanged. The one Haiku-tier agent, `promote-memory-council`, pins `effort: low`,
   which Haiku 4.5 had no parameter for and Haiku 5.5 honors.
 
+### Changed — model refresh (2026-12-24)
+
+- **`model-versions.md`** re-verified against Anthropic's models overview, pricing, effort, and
+  fast-mode pages and Claude Code's model-config page after the 2026-12-21 release of Opus 5.6
+  ($4/$20) and Sonnet 5.6 ($2/$10), both needing Claude Code ≥ 2.1.354. Prices are unchanged from
+  the versions they replace. Recorded with them: Sonnet's default effort on the API is now
+  `medium`, Enterprise accounts stay on Opus 5.5 until the organization allows Opus 5.6, and fast
+  mode on the Claude API is not offered for Opus 5.6. Expires 2027-02-22.
+- **The workflow guide** credited a comparison to Opus 5.5 by name as advice for the current tier;
+  it now gives Anthropic's current advice and names no version. No agent's model or effort pin
+  changes.
+
 **Inventory at release: 62 skills, 19 agents, 37 rules, 8 hooks, 13 gates**
 (was 60 / 18 / 37 / 8 / 10 at template v2.5.1).
 

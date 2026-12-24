@@ -1083,7 +1083,7 @@ The Apr 2026 [TTL change cost analysis](https://dev.to/whoffagents/claude-prompt
 
 Set per-agent via `model:` in `.claude/agents/<name>.md` frontmatter. Typical savings vs. all-Opus in our use: **50–80% on routed skills**, with no quality loss observed on the mechanical tier (heuristic, not a benchmark). The community-converged ratio is documented in [Augment Code's routing data](https://augmentcode.com) and aligns with Aider's architect/editor split; we cite Anthropic's [Apr 8 2026 "Decoupling brain from hands"](https://www.anthropic.com/engineering) as the primary-source endorsement of the pattern.
 
-**3. Effort budgeting.** The Effort Levels section earlier covered the `low | medium | high | xhigh | max` ladder. **In Claude Code the current tiers default to `medium`** (per-model defaults are in `.claude/references/model-versions.md`), and Opus 5.5's `medium` matches or exceeds the prior Opus generation at `high`. So: set `high` explicitly for review and judgment, as the fleet's agents do; drop to `low` to save cost on mechanical work; reach for `xhigh` only for extended exploration (deep search, big refactors, the hardest `/review-paper` runs); `ultracode` (xhigh + dynamic workflows) for repo-scale autonomous tasks.
+**3. Effort budgeting.** The Effort Levels section earlier covered the `low | medium | high | xhigh | max` ladder. **In Claude Code the current tiers default to `medium`** (per-model defaults are in `.claude/references/model-versions.md`), and Anthropic's guidance for the current Opus and Sonnet is to start there and test other levels on your own tasks. So: set `high` explicitly for review and judgment, as the fleet's agents do; drop to `low` to save cost on mechanical work; reach for `xhigh` only for extended exploration (deep search, big refactors, the hardest `/review-paper` runs); `ultracode` (xhigh + dynamic workflows) for repo-scale autonomous tasks.
 
 ::: {.callout-tip}
 ## Monitoring: `/cost` and `/usage`
@@ -1247,7 +1247,7 @@ The **Stop hook** runs a fast Python script after every response. No LLM call, n
 
 ## Effort Levels --- Cost vs. Thoroughness {#sec-effort}
 
-Claude Code lets you control how deeply it reasons about each task. Higher effort means more "thinking tokens" and better results --- but higher cost. In Claude Code **the current tiers default to `medium`** --- and Opus 5.5's `medium` matches or exceeds the prior Opus generation at `high`, so you rarely need to go above `high` (see [Cost-Conscious Composition](#sec-cost)).
+Claude Code lets you control how deeply it reasons about each task. Higher effort means more "thinking tokens" and better results --- but higher cost. In Claude Code **the current tiers default to `medium`** --- and Anthropic's guidance for the current Opus and Sonnet is to start there, so you rarely need to go above `high` (see [Cost-Conscious Composition](#sec-cost)).
 
 | Level | Thinking Budget | Academic Use Case | Relative Cost |
 |-------|----------------|-------------------|---------------|
