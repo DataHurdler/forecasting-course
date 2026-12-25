@@ -1,6 +1,6 @@
 # Preface {.unnumbered}
 
-The companion to the [course book](../book/index.html): the fourteen in-class labs and the twelve
+The companion to the [course book](../book/index.html): the fourteen in-class labs and the thirteen
 assignments, in one place you can search.
 
 ## How to use it

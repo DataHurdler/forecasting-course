@@ -24,6 +24,7 @@ from __future__ import annotations
 import glob
 import hashlib
 import os
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -168,6 +169,12 @@ def main() -> int:
         name = os.path.basename(dst)
         if not os.path.exists(os.path.join(ROOT, "Homework", name)):
             problems.append(f"{name}: in the student repo but not authored in Homework/")
+
+    # The AI rules and opening prompts are generated; a hand edit between the markers would be lost.
+    rules = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_ai_rules.py"), "--check"],
+                           capture_output=True, text=True)
+    if rules.returncode:
+        problems.append((rules.stdout or rules.stderr).strip())
 
     lab_problems, n_labs = check_labs(sr)
     problems += lab_problems

@@ -1,0 +1,257 @@
+---
+title: "Getting Started"
+subtitle: "ECON 8310: Business Forecasting — University of Nebraska at Omaha"
+author: "Add your name here"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    code-fold: false
+    self-contained: true
+    include-in-header:
+      text: "<style>.cell-output-display img { max-width: 100%; height: auto; }</style>"
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+My ChatGPT chat: paste your share link here
+
+# Overview
+
+This short homework gets your computer ready for the course, gives you a first look at the data, and lets
+you practice the AI rules on an easy task. There is no forecasting in it yet. It is graded with the same
+rubric as every other homework.
+
+When you finish, you will be able to:
+
+- Render a Quarto document that runs Python
+- Load the course's sales data and plot one series with labeled axes
+- Describe a sales series to a manager, in your own words
+- Ask ChatGPT to check your writing without letting it write for you
+
+# Before You Start
+
+1. Follow the [setup guide](https://www.luozijun.com/forecasting-course/files/setup-guide.html) to install
+   Python, the packages, Quarto, and an editor. The packages are a large download, so do this early in the
+   week.
+2. In the course folder, make a new folder named `submissions/hw00_<yourname>/` and copy this file into
+   it. Work in your copy.
+3. Put your name in the `author:` line at the top.
+4. Render the file. If it opens as a web page with the output of the code cells in it, your setup works.
+
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
+
+# AI Rules for This Homework
+
+1. Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI
+   assistant allowed on homework. Write every written answer yourself.
+2. Keep one chat for this homework, and put its share link at the top of this file. The chat is
+   your prompt log. Do not delete it before the term's grades are final.
+3. You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.
+4. An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation,
+   Reasoning, and AI use: 30 of the 50 points.
+5. Your budget is 3 prompts. Start each new request with its number, such as "Prompt 1 of 3." The
+   opening prompt does not count, and neither does pasting back output or an error. I may deduct
+   up to all five AI points if you go over.
+6. Question 5 asks you to have ChatGPT check your writing. That is the one place in this homework
+   where using it is required.
+
+# Opening Prompt
+
+Start a new chat and send the block below as your first message. Put your own store and category in
+place of the two brackets. After that, ask about one question at a time.
+
+```
+I am a student in ECON 8310, Business Forecasting, working on the Getting
+Started assignment.
+
+My data is one Walmart sales series: store [STORE], category [CATEGORY], 277
+weeks from January 2011 to May 2016. The file is
+data/processed/m5_weekly.csv. Its columns are store_id, cat_id, state_id,
+week_start, units, avg_price, snap_days, event_days, units_lag1 to
+units_lag4, and units_lag52. The homework already loads my series as y, a
+pandas Series of weekly units indexed by week_start.
+
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
+
+Use pandas and matplotlib only. Do not fit any models.
+
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
+
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
+
+My budget is 3 prompts. I will number each new request, such as "Prompt 1 of
+3." Output or errors I paste back do not count. When I have one prompt left,
+say "You have 1 prompt left." If I go over, say so and keep helping.
+```
+
+<!-- ai-rules:end -->
+
+# Questions
+
+::: {.callout-note}
+## How the code cells work
+
+Some lines are already written for you. Leave them as they are, and write your code below the comment that
+says what to do. The file renders at any point, finished or not, so render it often.
+
+The "Your response" blocks are for writing, not code. Replace the question with your answer.
+:::
+
+## Q1: Check Your Setup
+
+*(No prompts needed)*
+
+Run this cell. It lists your version of Python and of each package.
+
+```{python}
+import sys
+from importlib.metadata import version, PackageNotFoundError
+
+print("Python", sys.version.split()[0])
+if not (3, 12) <= sys.version_info[:2] <= (3, 14):
+    print("  This course needs Python 3.12, 3.13, or 3.14.")
+
+for package in ["jupyter", "pandas", "numpy", "matplotlib", "statsmodels",
+                "prophet", "pygam", "scikit-learn", "xgboost", "torch",
+                "pymc", "arviz"]:
+    try:
+        print(f"{package:13} {version(package)}")
+    except PackageNotFoundError:
+        print(f"{package:13} NOT INSTALLED")
+```
+
+If a package is not installed, go back to the setup guide and fix it now. You will need all of them during
+the term. The one exception is `torch` on a Mac with an Intel chip, where it cannot be installed. Tell me if
+you have one.
+
+> **Your response:** What went wrong during setup, and how did you fix it? If everything worked the first
+> time, say so. If something still does not work, paste the error here.
+
+---
+
+## Q2: Plot Your Series
+
+*(Suggested prompts: 1)*
+
+The data are weekly unit sales from ten Walmart stores in California, Texas, and Wisconsin, in three
+categories: `FOODS`, `HOBBIES`, and `HOUSEHOLD`. The
+[datasets guide](https://www.luozijun.com/forecasting-course/files/datasets.html) describes them.
+
+You will find your own store and category on Canvas. Put them in the first line of code, where the cell
+now has `CA_1` and `FOODS`. If you are reading this outside a class, choose any pair.
+
+```{python}
+STORE, CATEGORY = "CA_1", "FOODS"     # change these two to your own
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+def data_path(name):
+    """Find the data file from the course folder or any folder inside it."""
+    for folder in (Path.cwd(), *Path.cwd().parents):
+        if (folder / "data" / "processed" / name).exists():
+            return folder / "data" / "processed" / name
+    raise FileNotFoundError(f"Could not find data/processed/{name}. "
+                            "Keep this file inside the course folder.")
+
+weekly = pd.read_csv(data_path("m5_weekly.csv"), parse_dates=["week_start"])
+y = (weekly[(weekly.store_id == STORE) & (weekly.cat_id == CATEGORY)]
+     .set_index("week_start")["units"].sort_index())
+print(f"{STORE} {CATEGORY}: {len(y)} weeks, "
+      f"from {y.index.min():%B %d, %Y} to {y.index.max():%B %d, %Y}")
+
+# Plot y over time. Label both axes, and name the series in the title.
+```
+
+---
+
+## Q3: Put Numbers on the Plot
+
+*(Suggested prompts: 1)*
+
+Fill in the five values below. The "first year" is the first 52 weeks of the series, and the "last year" is
+the last 52 weeks.
+
+```{python}
+first_year_mean = None    # average weekly units in the first 52 weeks
+last_year_mean = None     # average weekly units in the last 52 weeks
+growth_percent = None     # percent change between those two averages
+highest_week = None       # week_start of the week with the most units
+lowest_week = None        # week_start of the week with the fewest units
+
+# Calculate the five values here, using the same names. Then print them.
+```
+
+---
+
+## Q4: Describe the Series
+
+*(No prompts. Write this before you show it to ChatGPT.)*
+
+Write four to six sentences for the store's manager, who has not seen your plot. Use your own numbers.
+
+- How much does this category sell in a typical week, and how has that changed over the five years?
+- When was the busiest week or the slowest week, and what might explain it?
+- What is one decision the manager could make better with a forecast of these sales?
+
+> **Your response, first version:** Leave this version as it is once you start Q5.
+
+---
+
+## Q5: Have It Checked
+
+*(Suggested prompts: 1)*
+
+Paste your Q4 answer into your chat, and ask ChatGPT what is wrong, unclear, or missing. Do not ask it for a
+better version. Then revise your answer yourself.
+
+> **Your response, final version:** Write the version you want the manager to read.
+
+> **Your response, what you changed:** What did ChatGPT point out? What did you change, what did you leave as
+> it was, and why?
+
+---
+
+# Key Numbers
+
+Run this cell last, and do not change it. It prints your numbers in a fixed form, and a program compares
+them with the right ones for your series.
+
+```{python}
+print("KEY | homework | hw00")
+print("KEY | series |", STORE, CATEGORY)
+print("KEY | weeks |", len(y))
+for name in ["first_year_mean", "last_year_mean", "growth_percent",
+             "highest_week", "lowest_week"]:
+    value = globals()[name]
+    try:
+        if value is None:
+            line = "NOT FILLED IN"
+        elif name.endswith("week"):
+            line = str(pd.Timestamp(value).date())
+        else:
+            line = f"{float(value):.1f}"
+    except (TypeError, ValueError):
+        line = "CHECK THIS VALUE"
+    print("KEY |", name, "|", line)
+```
+
+# Submission Checklist
+
+- [ ] Your name is in the `author:` line, and your chat's share link is at the top
+- [ ] `STORE` and `CATEGORY` are your own
+- [ ] No line in Key Numbers says NOT FILLED IN or CHECK THIS VALUE
+- [ ] Every written answer is in your own words, and your first version of Q4 is still there
+- [ ] The whole file renders from a clean restart
+- [ ] `HW00_GettingStarted.qmd` and `HW00_GettingStarted.html` are uploaded to the Canvas assignment

@@ -1,0 +1,34 @@
+# The AI rules and the opening prompt of each homework.
+#
+# scripts/build_ai_rules.py writes both into the homework between the two "ai-rules" markers.
+# Edit here or in that script, never between the markers, then run:
+#
+#     python scripts/build_ai_rules.py
+#
+# One entry per homework, so that a rule can change for one homework alone:
+#   name     how the opening prompt names the homework
+#   budget   the prompt budget
+#   data     what the assistant is told about the data
+#   scope    what the code may use
+#   extra    optional: more numbered rules, for this homework only
+
+HW00_GettingStarted:
+  name: the Getting Started assignment
+  budget: 3
+  data: &weekly >-
+    My data is one Walmart sales series: store [STORE], category [CATEGORY], 277 weeks from January 2011
+    to May 2016. The file is data/processed/m5_weekly.csv. Its columns are store_id, cat_id, state_id,
+    week_start, units, avg_price, snap_days, event_days, units_lag1 to units_lag4, and units_lag52. The
+    homework already loads my series as y, a pandas Series of weekly units indexed by week_start.
+  scope: Use pandas and matplotlib only. Do not fit any models.
+  extra:
+    - Question 5 asks you to have ChatGPT check your writing. That is the one place in this homework where
+      using it is required.
+
+HW01_Part1_ETS:
+  name: Homework 1, Part 1
+  budget: 4
+  data: *weekly
+  scope: >-
+    Use statsmodels, and only simple exponential smoothing, Holt, and Holt-Winters. Pass
+    initialization_method="estimated" to every model.

@@ -10,137 +10,142 @@ format:
     number-sections: false
     code-fold: false
     self-contained: true
+    include-in-header:
+      text: "<style>.cell-output-display img { max-width: 100%; height: auto; }</style>"
 execute:
   echo: true
   warning: false
   message: false
 ---
 
+My ChatGPT chat: paste your share link here
+
 # Overview
 
-Homework 1 comes in two parts. **Part 1 (this document)** covers exponential smoothing and is due before class in Week 2 — it uses only material from Lecture 1. **Part 2** covers ARIMA, VAR, and method comparison, and is due before class in Week 3, after Lecture 2.
+Homework 1 comes in two parts. Part 1, this document, covers exponential smoothing and uses only material from
+Lecture 1. Part 2 covers ARIMA, VAR, and a comparison of methods, after Lecture 2. Each part has its own
+opening prompt, its own prompt budget, and its own submission.
 
-Each part has its own context prompt, its own prompt budget, and its own submission. Do not start Part 2 until Part 1 is submitted.
+Do Lab 1 first. It fits these same models to another series, and you can start from its code.
 
-Exponential smoothing is a workhorse of operational forecasting in retail and supply chain: interpretable, cheap to fit, and hard to beat at scale. Working through real store-level sales data, you will see how the choice of smoothing model and the rigor of evaluation translate directly into business decisions.
+Exponential smoothing is widely used for retail and supply-chain forecasts, because it is easy to explain,
+cheap to fit, and hard to beat across many series at once. In this homework you decide whether it earns its place on
+one real series.
 
-**Learning objectives.** By the end of Part 1 you will be able to:
+When you finish, you will be able to:
 
-- Read a retail time series plot for trend, seasonality, and business-driven irregularity
-- Apply Simple Exponential Smoothing, Holt's linear trend model, and Holt-Winters to seasonal weekly data
+- Read a retail sales plot for trend, seasonality, and irregular weeks that have a business cause
+- Apply simple exponential smoothing, Holt's linear trend, and Holt-Winters to weekly data
 - Interpret the smoothing parameter $\alpha$ in business terms
-- Compare competing models on a held-out test set using RMSE and MAE, against a benchmark
+- Compare models on a held-out test year with RMSE and MAE, against a benchmark
 
 ---
 
 # Dataset
 
-This course runs on the **M5 / Walmart** dataset — the spine described in `ECON8310_Datasets.md`. It covers daily unit sales for Walmart stores across California, Texas, and Wisconsin from **29 January 2011 to 22 May 2016**, and it was the data for the M5 forecasting competition.
+This course runs on the M5 / Walmart data, which the
+[datasets guide](https://www.luozijun.com/forecasting-course/files/datasets.html) describes. It covers daily
+unit sales for ten Walmart stores in California, Texas, and Wisconsin from January 29, 2011, to May 22, 2016.
 
-You will work with the prepared weekly file, `data/processed/m5_weekly.csv`: **30 series** (10 stores × 3 product categories), **277 weeks each**, with average price, SNAP benefit days, and event-day counts alongside the unit sales.
+You will use the prepared weekly file, `data/processed/m5_weekly.csv`. It has 30 series, one for each store
+and product category, with 277 weeks each. Beside the unit sales, it has the average price, the number of
+SNAP benefit days, and the number of event days in each week.
 
-If the file does not exist, run `python scripts/prep_m5.py` once first — it will tell you where to get the raw download.
+You will find your own store and category on Canvas. They are the same ones you used in Getting Started. Put
+them in the first line of code, where the cell now has `CA_1` and `FOODS`. If you are reading this outside a
+class, choose any pair.
 
 ```{python}
+STORE, CATEGORY = "CA_1", "FOODS"     # change these two to your own
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from statsmodels.tsa.holtwinters import ExponentialSmoothing
+from statsmodels.tsa.api import (SimpleExpSmoothing, Holt,
+                                 ExponentialSmoothing)
 import warnings
-warnings.filterwarnings('ignore')
+warnings.filterwarnings("ignore")
 
 from pathlib import Path
 
 def data_path(name):
-    """Find the processed data file whether you render from the repo root or from
-    this file's own folder."""
-    for base in (Path.cwd(), *Path.cwd().parents):
-        p = base / "data" / "processed" / name
-        if p.exists():
-            return p
-    raise FileNotFoundError(
-        f"Could not find data/processed/{name}. "
-        "Run `python scripts/prep_m5.py` from the repository root first."
-    )
+    """Find the data file from the course folder or any folder inside it."""
+    for folder in (Path.cwd(), *Path.cwd().parents):
+        if (folder / "data" / "processed" / name).exists():
+            return folder / "data" / "processed" / name
+    raise FileNotFoundError(f"Could not find data/processed/{name}. "
+                            "Keep this file inside the course folder.")
 
 weekly = pd.read_csv(data_path("m5_weekly.csv"), parse_dates=["week_start"])
+y = (weekly[(weekly.store_id == STORE) & (weekly.cat_id == CATEGORY)]
+     .set_index("week_start")["units"].sort_index().asfreq("W-MON"))
 
-# Store CA_1, FOODS category, for the univariate models in Part 1
-ca1 = (weekly[(weekly.store_id == "CA_1") & (weekly.cat_id == "FOODS")]
-       .set_index("week_start")["units"]
-       .sort_index())
-
-print(f"CA_1 FOODS: {len(ca1)} weekly observations "
-      f"from {ca1.index.min().date()} to {ca1.index.max().date()}")
+print(f"{STORE} {CATEGORY}: {len(y)} weeks, "
+      f"from {y.index.min():%B %d, %Y} to {y.index.max():%B %d, %Y}")
 ```
+
+::: {.callout-note}
+## What is graded
+
+Your series is not the one in Lecture 1 or Lab 1, and probably not a classmate's, so expect different numbers
+and possibly a different winner. What is graded is that you used the right models and the right procedure, and
+that your interpretation follows from your own output. If your result disagrees with the lecture or the lab,
+say so and look for the reason in your data.
+:::
 
 ---
 
-# Initial Prompt for Your AI Assistant
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
 
-*Any assistant works — ChatGPT, Claude, Gemini, or Copilot, in an editor or in a browser tab.
-Paste the block below as your **first** message, before you ask anything else.*
+# AI Rules for This Homework
 
-::: {.callout-important}
-::: {.callout-note}
-## Your numbers will not match mine, and that is fine
+1. Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI
+   assistant allowed on homework. Write every written answer yourself.
+2. Keep one chat for this homework, and put its share link at the top of this file. The chat is
+   your prompt log. Do not delete it before the term's grades are final.
+3. You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.
+4. An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation,
+   Reasoning, and AI use: 30 of the 50 points.
+5. Your budget is 4 prompts. Start each new request with its number, such as "Prompt 1 of 4." The
+   opening prompt does not count, and neither does pasting back output or an error. I may deduct
+   up to all five AI points if you go over.
 
-Every result in this course depends on a random seed, and often also on your library
-versions, your hardware, and how many CPU threads your machine uses. Two people running
-identical, correct code will get different numbers — sometimes noticeably different.
+# Opening Prompt
 
-**What is graded** is that you used the right model and the right procedure, and that your
-interpretation follows from the numbers *you* actually obtained. Quote your own output.
-
-**What is not graded** is matching any particular value. Do not tune your way toward a number
-you saw on a slide or heard from a classmate — that is the one way to turn this into a wrong
-answer.
-
-One caveat worth knowing. The broad *ordering* of models usually survives this variation. If
-yours comes out backwards from what the lecture found, say so in a sentence and offer a reason:
-either you have found something real about your run, or there is a bug worth hunting. Both are
-worth more marks than quietly reporting a number you do not believe.
-:::
-
-## Initial Prompt for Your AI Assistant
-
-Paste the block below as the very first message in your assistant session before sending any questions. This sets the context that all subsequent prompts build on and does **not** count against your prompt budget.
+Start a new chat and send the block below as your first message. Put your own store and category in
+place of the two brackets. After that, ask about one question at a time.
 
 ```
-I am working on Homework 1, Part 1 for ECON 8310: Business Forecasting at the University of Nebraska at Omaha.
+I am a student in ECON 8310, Business Forecasting, working on Homework 1,
+Part 1.
 
-Dataset: M5 / Walmart weekly sales, prepared at `data/processed/m5_weekly.csv`. Columns: store_id (10 Walmart stores across CA, TX, WI), cat_id (FOODS, HOBBIES, HOUSEHOLD), state_id, week_start, units, avg_price, snap_days, event_days, and lag features (units_lag1 through units_lag52). There are 30 store-category series, each with 277 weekly observations covering January 2011 to May 2016.
+My data is one Walmart sales series: store [STORE], category [CATEGORY], 277
+weeks from January 2011 to May 2016. The file is
+data/processed/m5_weekly.csv. Its columns are store_id, cat_id, state_id,
+week_start, units, avg_price, snap_days, event_days, units_lag1 to
+units_lag4, and units_lag52. The homework already loads my series as y, a
+pandas Series of weekly units indexed by week_start.
 
-Part 1 covers exponential smoothing only (SES, Holt, Holt-Winters) using Python and statsmodels, on the CA_1 FOODS series. ARIMA and VAR come in Part 2 — do not introduce them here. I will ask you questions one at a time. For each:
-1. Write clean, well-commented Python code that runs end-to-end
-2. Explain what the output means so that I understand it — but do NOT draft the written
-   answers I submit. The interpretation and business-recommendation sections are mine to
-   write, in my own words.
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
 
-My prompt budget for Part 1 is 4 (this context prompt is excluded). I will label each question before asking.
+Use statsmodels, and only simple exponential smoothing, Holt, and
+Holt-Winters. Pass initialization_method="estimated" to every model.
 
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
 
-Repository rules — these apply to every prompt in this thread:
-- If you cannot write files or run git — a browser chat cannot — then the file and commit
-  rules below are mine to carry out, not yours. Tell me what to write and what to commit,
-  and I will do it. Everything else in this list still applies to you.
-- My submission folder is `submissions/hw01_part1_<my_name>/`. Put everything there.
-- Keep a `PROMPT_LOG.md` in that folder. For every prompt I send, append a block:
-      ### Prompt <n> — YYYY-MM-DD HH:MM
-      <my prompt, verbatim>
-  Numbered from 1, in order. Never edit or delete an earlier entry. If your tool cannot write
-  files, I will paste them in myself.
-- After finishing the work for each prompt, make exactly one git commit:
-  `hw01_part1 prompt <prompt_id>: <short summary>`
-- If a prompt would take me past my budget of 4, do not do the work. Reply exactly
-  PROMPT_LIMIT_REACHED, and still log that prompt.
-- Never modify `AGENTS.md`, anything in `assignments/`, or anything in `policy/`.
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
 
-Confirm by responding with: HW01P1_CONTEXT_ACK
+My budget is 4 prompts. I will number each new request, such as "Prompt 1 of
+4." Output or errors I paste back do not count. When I have one prompt left,
+say "You have 1 prompt left." If I go over, say so and keep helping.
 ```
 
-Submit this text as **`INITIAL_PROMPT.md`** in your Part 1 submission folder.
-:::
+<!-- ai-rules:end -->
 
 ---
 
@@ -149,88 +154,111 @@ Submit this text as **`INITIAL_PROMPT.md`** in your Part 1 submission folder.
 ::: {.callout-note}
 ## How the code cells work
 
-**A cell that is empty except for a comment is where you write.** The comment states the task;
-your code goes underneath it.
+Some lines are already written for you. Leave them as they are, and write your code below the comment that
+says what to do. The file renders at any point, finished or not, so render it often.
 
-**Some cells already contain setup code** — a train/test split, a rename, a cutoff date — and end
-with a comment marking where your part begins. Leave the setup as it is and write below the
-comment. It is there so that everyone's results are computed on the same basis.
-
-Every cell runs as the document stands, so **you can render at any point, finished or not**. Doing
-that early and often is how you avoid finding a problem at the deadline.
-
-**The `Your response` blocks are written answers, not code.** They are yours to write, in your own
-words — your assistant explains output to you, it does not draft these.
-This is graded: the rubric's Appropriate Use of AI criterion checks it, through your prompt log.
+The "Your response" blocks are for writing, not code. Replace the question with your answer, in your own words.
 :::
 
-## Q1 — Exploratory Plot
+## Q1: Exploratory Plot
 
 *(Suggested prompts: 1)*
 
-Plot CA_1 FOODS weekly unit sales over the full 277-week window. After examining the plot, answer the written questions below.
+Plot your series over the full 277 weeks. Then answer the questions below.
 
 ```{python}
-# Plot CA_1 FOODS weekly units over time
+# Plot y over time. Label both axes, and name the series in the title.
 ```
 
-> **Your response:** Describe what you see. Is there a trend, and roughly how large is it over the five years? Is there a repeating annual pattern, and where do the peaks fall? Identify at least one irregular spike or dip and propose a business explanation — the dataset includes SNAP benefit days and event flags, and Walmart food sales respond to both.
+> **Your response:** Describe what you see. Is there a trend, how large is it over the five years, and is it
+> the same from beginning to end? Is there a pattern that repeats every year, and where are its peaks? Pick at
+> least one week or stretch of weeks that stands out, and propose a business explanation. The file has SNAP
+> benefit days and event days, which can help.
 
 ---
 
-## Q2 — Exponential Smoothing Models
+## Q2: Exponential Smoothing Models
 
 *(Suggested prompts: 2)*
 
-Hold out the final **52 weeks** as a test set. Fit the three models below on the training portion, forecast across the test period, and compute RMSE and MAE for each.
+Hold out the last 52 weeks as a test set. Fit the three models below to the training weeks, forecast the test
+year, and compute the RMSE and MAE of each forecast.
 
-- **Simple Exponential Smoothing (SES)**
-- **Holt's linear trend model**
-- **Holt-Winters (additive seasonality, period = 52)**
+- Simple exponential smoothing (SES)
+- Holt's linear trend, with no damping
+- Holt-Winters, with an additive trend, additive seasonality, and a period of 52
 
-Also compute the same two metrics for a **seasonal naive** benchmark — this week last year — so you can tell whether any of the three models is earning its complexity. Present all four rows in one summary table.
+Pass `initialization_method="estimated"` to every model, as in Lab 1. Also compute the RMSE and MAE of a
+seasonal naive benchmark, which forecasts each week with the same week one year earlier.
+
+Store the results in `results`, with these four names, and store the fitted $\alpha$ of SES in `ses_alpha`.
+Then show all four rows in one table.
 
 ::: {.callout-note}
-## Why a 52-week test set works here
+## Why the test set is 52 weeks
 
-Holt-Winters must estimate a seasonal index for each of the 52 weeks in a year, and it needs **at least two complete cycles** — $2m = 104$ observations — before it can initialize them. This is the $2m$ rule from Lecture 1.
-
-Each series has 277 weeks. Holding out 52 still leaves 225 for training, comfortably above the threshold, and a one-year holdout is the horizon a demand planner actually cares about. The assertion below makes the constraint explicit rather than letting it fail deep inside statsmodels.
+Holt-Winters estimates a seasonal index for each of the 52 weeks in a year, and it needs at least two complete
+cycles, or 104 weeks, to start. Holding out 52 of the 277 weeks leaves 225 for training. A year is also the
+horizon a demand planner plans for.
 :::
 
 ```{python}
-N_TEST = 52                                   # final year held out
-train, test = ca1.iloc[:-N_TEST], ca1.iloc[-N_TEST:]
-
-SEASONAL_PERIOD = 52
-assert len(train) >= 2 * SEASONAL_PERIOD, (
-    f"Training set has {len(train)} weeks but Holt-Winters with period "
-    f"{SEASONAL_PERIOD} needs at least {2 * SEASONAL_PERIOD}. "
-    f"Reduce N_TEST."
-)
+N_TEST = 52          # the last year is held out
+train, test = y.iloc[:-N_TEST], y.iloc[-N_TEST:]
 print(f"train: {len(train)} weeks   test: {len(test)} weeks")
 
-# Fit SES, Holt, and Holt-Winters; add a seasonal naive benchmark;
-# compute RMSE and MAE for all four
+results = {}         # results["SES"] = (rmse, mae), then the same for
+                     # "Holt", "Holt-Winters", and "Seasonal naive"
+ses_alpha = None     # the fitted alpha of SES
+
+# Fit the three models and forecast the test year.
+# Fill in results and ses_alpha, then print one table with all four rows.
 ```
 
-> **Your response:** Which model performs best, and does it beat the seasonal naive benchmark? This series trends upward over the sample — explain what that implies for SES specifically, given that SES produces a flat forecast. Then interpret the estimated $\alpha$: what does its value say about how quickly CA_1 food sales respond to recent weeks, and what would you tell a demand planner who wanted to know how much weight the model puts on last week?
+> **Your response, the comparison:** Which forecast is best on your test year, and does each model beat the
+> seasonal naive benchmark? Explain the ranking with something you can see in your plot. For example, did the
+> trend in the training weeks continue through the test year? SES forecasts a flat line and Holt forecasts a
+> straight line, so say what that means for each of them on your series.
+
+> **Your response, the smoothing parameter:** What does your fitted $\alpha$ say about how quickly this
+> store's sales in this category respond to recent weeks? What would you tell a demand planner who asks how
+> much weight the model puts on last week?
+
+If you want to go further, refit Holt-Winters with a damped trend, and then with no trend, and see what
+changes. This is not graded. Keep these numbers out of `results`.
 
 ---
 
+# Key Numbers
+
+Run this cell last, and do not change it. It prints your numbers in a fixed form, and a program compares
+them with the right ones for your series.
+
+```{python}
+print("KEY | homework | hw01_part1")
+print("KEY | series |", STORE, CATEGORY)
+print("KEY | weeks |", len(train), len(test))
+print("KEY | test starts |", test.index[0].date())
+for name in ["Seasonal naive", "SES", "Holt", "Holt-Winters"]:
+    try:
+        rmse_value, mae_value = results[name]
+        line = f"{float(rmse_value):.1f} {float(mae_value):.1f}"
+    except KeyError:
+        line = "NOT FILLED IN"
+    except (TypeError, ValueError):
+        line = "CHECK THIS VALUE, it should be (rmse, mae)"
+    print("KEY |", name, "|", line)
+line = "NOT FILLED IN" if ses_alpha is None else f"{float(ses_alpha):.3f}"
+print("KEY | ses_alpha |", line)
+```
+
 # Submission Checklist
 
-Before submitting Part 1, confirm each item below.
+- [ ] Your name is in the `author:` line, and your chat's share link is at the top
+- [ ] `STORE` and `CATEGORY` are your own
+- [ ] No line in Key Numbers says NOT FILLED IN or CHECK THIS VALUE
+- [ ] Every written answer is in your own words
+- [ ] The whole file renders from a clean restart
+- [ ] `HW01_Part1_ETS.qmd` and `HW01_Part1_ETS.html` are uploaded to the Canvas assignment
 
-- [ ] All code cells run without errors from top to bottom (Kernel → Restart & Run All)
-- [ ] Your name replaces the `author:` placeholder at the top of the document
-- [ ] Written responses are in your own words — none drafted by an AI assistant
-- [ ] `INITIAL_PROMPT.md` is saved in your Part 1 submission folder
-- [ ] `PROMPT_LOG.md` is complete with **4 or fewer** entries (one entry per prompt sent)
-- [ ] Every file above uploaded to the **Canvas** assignment
-
-*Not graded, but worth doing:* commit locally once per prompt, `hw01_part1 prompt <id>: <summary>`.
-Nobody sees these — they are your own record of which prompt produced what, and they make it
-far easier to retrace your steps when something breaks.
-
-*Part 2 is due before class in Week 3 and carries its own prompt budget. The business recommendation `REPORT.md` is submitted with Part 2, once you have results from all five questions.*
+The business recommendation, `REPORT.md`, comes with Part 2, once you have results from all five questions.
