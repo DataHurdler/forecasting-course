@@ -2353,7 +2353,8 @@ window.Quarto = {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#dataset-and-feature-engineering" id="toc-dataset-and-feature-engineering" class="nav-link" data-scroll-target="#dataset-and-feature-engineering">Dataset and Feature Engineering</a></li>
-  <li><a href="#initial-prompt-for-your-ai-assistant" id="toc-initial-prompt-for-your-ai-assistant" class="nav-link" data-scroll-target="#initial-prompt-for-your-ai-assistant">Initial Prompt for Your AI Assistant</a></li>
+  <li><a href="#ai-rules-for-this-homework" id="toc-ai-rules-for-this-homework" class="nav-link" data-scroll-target="#ai-rules-for-this-homework">AI Rules for This Homework</a></li>
+  <li><a href="#opening-prompt" id="toc-opening-prompt" class="nav-link" data-scroll-target="#opening-prompt">Opening Prompt</a></li>
   <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions</a>
   <ul class="collapse">
   <li><a href="#q1-traintest-split" id="toc-q1-traintest-split" class="nav-link" data-scroll-target="#q1-traintest-split">Q1 — Train/Test Split</a></li>
@@ -2392,9 +2393,10 @@ window.Quarto = {
 </header>
 
 
+<p>My ChatGPT chat: paste your share link here</p>
 <section id="overview" class="level1">
 <h1>Overview</h1>
-<p>Homework 3 comes in two parts. <strong>Part 1 (this document)</strong> covers decision trees and is due before class in Week 5. It uses only material from Lecture 4. <strong>Part 2</strong> covers random forests, feature importance, and walk-forward validation, and is due before class in Week 6, after Lecture 5.</p>
+<p>Homework 3 comes in two parts. <strong>Part 1 (this document)</strong> covers decision trees and is due in Week 5. It uses only material from Lecture 4. <strong>Part 2</strong> covers random forests, feature importance, and walk-forward validation, and is due in Week 6, after Lecture 5.</p>
 <p>Each part has its own context prompt, its own prompt budget, and its own submission. Do not start Part 2 until Part 1 is submitted.</p>
 <p>This homework shifts from time series methods to machine learning approaches for forecasting. Decision trees and random forests reframe the problem as supervised learning: rather than modeling a single series through time, each store-category-week row becomes an independent training example, and lagged unit sales carry the temporal information that would otherwise live inside a model like ARIMA or ETS. These methods require no stationarity assumptions and discover nonlinear interactions automatically — for example, the effect of a SNAP benefit week may differ sharply between food and hobby categories, and a tree will split on both features without any manual interaction term.</p>
 <p><strong>Learning objectives.</strong> By the end of Part 1 you will be able to:</p>
@@ -2409,7 +2411,7 @@ window.Quarto = {
 <h1>Dataset and Feature Engineering</h1>
 <p>Unlike ETS and ARIMA, which model one series at a time and require careful handling of seasonality and trend, tree-based models can use <strong>all 30 series simultaneously</strong>. The M5 extract holds 10 Walmart stores across 3 states, each with 3 product categories — 30 store-category series in all. Each store-category-week is a row in a flat table; the lag features encode how <em>that particular series</em> was performing recently. The model learns general rules that hold across series rather than fitting a separate process to each.</p>
 <p>The preprocessed file is <code>data/processed/m5_weekly.csv</code>. If it does not exist, run <code>python scripts/prep_m5.py</code> once from the repository root.</p>
-<div id="a30a1bf5" class="cell" data-execution_count="1">
+<div id="31ba9810" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -2496,20 +2498,6 @@ window.Quarto = {
 </tbody>
 </table>
 <hr>
-</section>
-<section id="initial-prompt-for-your-ai-assistant" class="level1">
-<h1>Initial Prompt for Your AI Assistant</h1>
-<p><em>Any assistant works — ChatGPT, Claude, Gemini, or Copilot, in an editor or in a browser tab. Paste the block below as your <strong>first</strong> message, before you ask anything else.</em></p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2526,43 +2514,48 @@ Important
 <p>One caveat worth knowing. The broad <em>ordering</em> of models usually survives this variation. If yours comes out backwards from what the lecture found, say so in a sentence and offer a reason: either you have found something real about your run, or there is a bug worth hunting. Both are worth more marks than quietly reporting a number you do not believe.</p>
 </div>
 </div>
-<section id="initial-prompt-for-your-ai-assistant-1" class="level2">
-<h2 class="anchored" data-anchor-id="initial-prompt-for-your-ai-assistant-1">Initial Prompt for Your AI Assistant</h2>
-<p>Paste the block below as the very first message in your assistant session before sending any questions. This sets the context that all subsequent prompts build on and does <strong>not</strong> count against your prompt budget.</p>
-<pre><code>I am working on Homework 3, Part 1 for ECON 8310: Business Forecasting at the University of Nebraska at Omaha.
-
-Dataset: M5/Walmart — weekly aggregated, 30 store-category series (10 stores across CA/TX/WI, 3 categories each), at `data/processed/m5_weekly.csv`. Columns: store_id, cat_id, state_id, week_start, units (target), avg_price, snap_days, event_days, and lagged units (units_lag1 through units_lag4, units_lag52).
-
-Part 1 covers decision trees for sales forecasting using scikit-learn, including cost-complexity pruning. Part 2, which I will do later in a separate session, covers random forests. I will ask you questions one at a time. For each:
-1. Write clean, well-commented Python code that runs end-to-end
-2. Explain what the output means so that I understand it — but do NOT draft the written
-   answers I submit. The interpretation and business-recommendation sections are mine to
-   write, in my own words.
-
-My prompt budget for Part 1 is 5 (this context prompt is excluded). I will label each question before asking.
-
-
-Repository rules — these apply to every prompt in this thread:
-- If you cannot write files or run git — a browser chat cannot — then the file and commit
-  rules below are mine to carry out, not yours. Tell me what to write and what to commit,
-  and I will do it. Everything else in this list still applies to you.
-- My submission folder is `submissions/hw03_part1_&lt;my_name&gt;/`. Put everything there.
-- Keep a `PROMPT_LOG.md` in that folder. For every prompt I send, append a block:
-      ### Prompt &lt;n&gt; — YYYY-MM-DD HH:MM
-      &lt;my prompt, verbatim&gt;
-  Numbered from 1, in order. Never edit or delete an earlier entry. If your tool cannot write
-  files, I will paste them in myself.
-- After finishing the work for each prompt, make exactly one git commit:
-  `hw03_part1 prompt &lt;prompt_id&gt;: &lt;short summary&gt;`
-- If a prompt would take me past my budget of 5, do not do the work. Reply exactly
-  PROMPT_LIMIT_REACHED, and still log that prompt.
-- Never modify `AGENTS.md`, anything in `assignments/`, or anything in `policy/`.
-
-Confirm by responding with: HW03P1_CONTEXT_ACK</code></pre>
-<p>Submit this text as <strong><code>INITIAL_PROMPT.md</code></strong> in your Part 1 submission folder.</p>
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
 </section>
-</div>
-</div>
+<section id="ai-rules-for-this-homework" class="level1">
+<h1>AI Rules for This Homework</h1>
+<ol type="1">
+<li>Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI assistant allowed on homework. Write every written answer yourself.</li>
+<li>Keep one chat for this homework, and put its share link at the top of this file. The chat is your prompt log. Do not delete it before the term’s grades are final.</li>
+<li>You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.</li>
+<li>An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation, Reasoning, and AI use: 30 of the 50 points.</li>
+<li>Your budget is 5 prompts. Start each new request with its number, such as “Prompt 1 of 5.” The opening prompt does not count, and neither does pasting back output or an error. I may deduct up to all five AI points if you go over.</li>
+</ol>
+</section>
+<section id="opening-prompt" class="level1">
+<h1>Opening Prompt</h1>
+<p>Start a new chat and send the block below as your first message. After that, ask about one question at a time.</p>
+<pre><code>I am a student in ECON 8310, Business Forecasting, working on Homework 3,
+Part 1.
+
+My data is weekly Walmart sales for 30 series, one for each of 10 stores and
+3 product categories. The file is data/processed/m5_weekly.csv. Its columns
+are store_id, cat_id, state_id, week_start, units (the target), avg_price,
+snap_days, event_days, units_lag1 to units_lag4, and units_lag52. The
+homework already splits the data by time, on May 17, 2015.
+
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
+
+Use scikit-learn. This part covers decision trees and cost-complexity
+pruning. Random forests come in Part 2, so do not use them here.
+
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
+
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
+
+My budget is 5 prompts. I will number each new request, such as &quot;Prompt 1 of
+5.&quot; Output or errors I paste back do not count. When I have one prompt left,
+say &quot;You have 1 prompt left.&quot; If I go over, say so and keep helping.</code></pre>
+<!-- ai-rules:end -->
 <hr>
 </section>
 <section id="questions" class="level1">
@@ -2580,14 +2573,14 @@ Confirm by responding with: HW03P1_CONTEXT_ACK</code></pre>
 <p><strong>A cell that is empty except for a comment is where you write.</strong> The comment states the task; your code goes underneath it.</p>
 <p><strong>Some cells already contain setup code</strong> — a train/test split, a rename, a cutoff date — and end with a comment marking where your part begins. Leave the setup as it is and write below the comment. It is there so that everyone’s results are computed on the same basis.</p>
 <p>Every cell runs as the document stands, so <strong>you can render at any point, finished or not</strong>. Doing that early and often is how you avoid finding a problem at the deadline.</p>
-<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your prompt log.</p>
+<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your shared chat.</p>
 </div>
 </div>
 <section id="q1-traintest-split" class="level2">
 <h2 class="anchored" data-anchor-id="q1-traintest-split">Q1 — Train/Test Split</h2>
 <p><em>(Suggested prompts: 1)</em></p>
 <p>Time series data has a natural arrow of time: the past is used to predict the future. The starter code below defines a temporal cutoff. Using that cutoff, create <code>X_train</code>, <code>X_test</code>, <code>y_train</code>, and <code>y_test</code>. Print the number of rows in each split and the date range covered by each.</p>
-<div id="16ff8c87" class="cell" data-execution_count="2">
+<div id="0e8d5bfd" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cutoff <span class="op">=</span> pd.Timestamp(<span class="st">&quot;2015-05-17&quot;</span>)     <span class="co"># holds out the final ~53 weeks</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Create train and test splits using the cutoff date</span></span>
@@ -2608,7 +2601,7 @@ Confirm by responding with: HW03P1_CONTEXT_ACK</code></pre>
 <p><strong>(c)</strong> Report test RMSE and the top 5 features by impurity-based importance. Present the importances as a horizontal bar chart, sorted descending.</p>
 <p><strong>(d)</strong> Re-fit with <code>max_depth=10</code>. How does test RMSE change? Does the deeper tree help or hurt on the test set?</p>
 <p>The <code>FEATURES</code> and <code>TARGET</code> variables, and the train/test arrays from Q1, are already defined.</p>
-<div id="17f45c53" class="cell" data-execution_count="3">
+<div id="b8e424dd" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) Fit DecisionTreeRegressor with max_depth=3</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) Visualize the tree with plot_tree</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (c) Report test RMSE and top 5 feature importances</span></span>
@@ -2627,7 +2620,7 @@ Confirm by responding with: HW03P1_CONTEXT_ACK</code></pre>
 <p><strong>(a)</strong> Compute the pruning path of a fully grown tree on the training set with <code>DecisionTreeRegressor(random_state=42).cost_complexity_pruning_path(X_train, y_train)</code>. Report how many leaves the fully grown tree has, and how many candidate values of <code>ccp_alpha</code> the path holds. The path holds thousands, most of them tiny, which is why the search in (b) uses a grid instead.</p>
 <p><strong>(b)</strong> Run <code>GridSearchCV</code> with <code>DecisionTreeRegressor(random_state=42)</code>, the grid <code>alphas</code>, <code>cv=folds</code>, and <code>scoring=&quot;neg_root_mean_squared_error&quot;</code>. Plot the cross-validated RMSE against <code>ccp_alpha</code> on a log axis, and report the value it chooses.</p>
 <p><strong>(c)</strong> Report the chosen tree’s number of leaves, its depth, and its test RMSE (<code>GridSearchCV</code> refits it on all the training weeks as <code>best_estimator_</code>). Then make one table of leaves and test RMSE for four models: the depth-3 tree, the depth-10 tree, the pruned tree, and the seasonal-naive benchmark.</p>
-<div id="4c623446" class="cell" data-execution_count="4">
+<div id="84cb5782" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GridSearchCV</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Five validation folds, by week. Each trains on every training week before a 13-week block and</span></span>
@@ -2661,12 +2654,10 @@ Confirm by responding with: HW03P1_CONTEXT_ACK</code></pre>
 <li><label><input type="checkbox">All code cells run without errors from a clean kernel restart</label></li>
 <li><label><input type="checkbox">Your name replaces the <code>author:</code> placeholder at the top of the document</label></li>
 <li><label><input type="checkbox">Written responses are in your own words, none drafted by an AI assistant</label></li>
-<li><label><input type="checkbox"><code>INITIAL_PROMPT.md</code> saved in your Part 1 submission folder</label></li>
-<li><label><input type="checkbox"><code>PROMPT_LOG.md</code> complete with <strong>5 or fewer</strong> entries</label></li>
+<li><label><input type="checkbox">Your chat’s share link is at the top of this file</label></li>
 <li><label><input type="checkbox">Every file above uploaded to the <strong>Canvas</strong> assignment</label></li>
 </ul>
-<p><em>Not graded, but worth doing:</em> commit locally once per prompt, <code>hw03_part1 prompt &lt;id&gt;: &lt;summary&gt;</code>. Nobody sees these. They are your own record of which prompt produced what, and they make it far easier to retrace your steps when something breaks.</p>
-<p><em>Part 2 is due before class in Week 6 and carries its own prompt budget. The business recommendation, <code>REPORT.md</code>, is submitted with Part 2.</em></p>
+<p><em>Part 2 is due in Week 6 and carries its own prompt budget. The business recommendation, <code>REPORT.md</code>, is submitted with Part 2.</em></p>
 </section>
 
 </main>

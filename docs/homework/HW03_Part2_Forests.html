@@ -2214,7 +2214,8 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#dataset-and-split" id="toc-dataset-and-split" class="nav-link" data-scroll-target="#dataset-and-split">Dataset and Split</a></li>
-  <li><a href="#initial-prompt-for-your-ai-assistant" id="toc-initial-prompt-for-your-ai-assistant" class="nav-link" data-scroll-target="#initial-prompt-for-your-ai-assistant">Initial Prompt for Your AI Assistant</a></li>
+  <li><a href="#ai-rules-for-this-homework" id="toc-ai-rules-for-this-homework" class="nav-link" data-scroll-target="#ai-rules-for-this-homework">AI Rules for This Homework</a></li>
+  <li><a href="#opening-prompt" id="toc-opening-prompt" class="nav-link" data-scroll-target="#opening-prompt">Opening Prompt</a></li>
   <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions</a>
   <ul class="collapse">
   <li><a href="#q1-random-forest" id="toc-q1-random-forest" class="nav-link" data-scroll-target="#q1-random-forest">Q1 — Random Forest</a></li>
@@ -2254,9 +2255,10 @@ vertical-align: -.125em;
 </header>
 
 
+<p>My ChatGPT chat: paste your share link here</p>
 <section id="overview" class="level1">
 <h1>Overview</h1>
-<p>This is <strong>Part 2</strong> of Homework 3, due before class in Week 6. It assumes you have submitted Part 1 (decision trees) and have your Part 1 results to hand: Q1 asks you to compare the forest with Part 1’s trees.</p>
+<p>This is <strong>Part 2</strong> of Homework 3, due in Week 6. It assumes you have submitted Part 1 (decision trees) and have your Part 1 results to hand: Q1 asks you to compare the forest with Part 1’s trees.</p>
 <p>Part 2 moves from a single tree to a random forest, compares two ways of measuring which features a model uses, and evaluates the tree and the forest with walk-forward cross-validation.</p>
 <p><strong>Learning objectives.</strong> By the end of Part 2 you will be able to:</p>
 <ul>
@@ -2271,7 +2273,7 @@ vertical-align: -.125em;
 <p>Same M5 weekly panel, the same 27 features, and <strong>the same train/test split</strong> as Part 1, so your Part 2 numbers are directly comparable to Part 1’s. The setup below builds the split and the seasonal-naive benchmark for you.</p>
 <p>Unlike ETS and ARIMA, which model one series at a time and require careful handling of seasonality and trend, tree-based models can use <strong>all 30 series simultaneously</strong>. The M5 extract holds 10 Walmart stores across 3 states, each with 3 product categories — 30 store-category series in all. Each store-category-week is a row in a flat table; the lag features encode how <em>that particular series</em> was performing recently. The model learns general rules that hold across series rather than fitting a separate process to each.</p>
 <p>The preprocessed file is <code>data/processed/m5_weekly.csv</code>. If it does not exist, run <code>python scripts/prep_m5.py</code> once from the repository root.</p>
-<div id="58358970" class="cell" data-execution_count="1">
+<div id="135f7ef9" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -2371,20 +2373,6 @@ Train 5,160 rows, test 1,590 rows; seasonal-naive test RMSE 2,152</code></pre>
 </tbody>
 </table>
 <hr>
-</section>
-<section id="initial-prompt-for-your-ai-assistant" class="level1">
-<h1>Initial Prompt for Your AI Assistant</h1>
-<p><em>Any assistant works — ChatGPT, Claude, Gemini, or Copilot, in an editor or in a browser tab. Paste the block below as your <strong>first</strong> message, before you ask anything else.</em></p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2401,43 +2389,49 @@ Important
 <p>One caveat worth knowing. The broad <em>ordering</em> of models usually survives this variation. If yours comes out backwards from what the lecture found, say so in a sentence and offer a reason: either you have found something real about your run, or there is a bug worth hunting. Both are worth more marks than quietly reporting a number you do not believe.</p>
 </div>
 </div>
-<section id="initial-prompt-for-your-ai-assistant-1" class="level2">
-<h2 class="anchored" data-anchor-id="initial-prompt-for-your-ai-assistant-1">Initial Prompt for Your AI Assistant</h2>
-<p>Start a <strong>new</strong> assistant session for Part 2 and paste the block below as the very first message. It does <strong>not</strong> count against your Part 2 budget.</p>
-<pre><code>I am working on Homework 3, Part 2 for ECON 8310: Business Forecasting at the University of Nebraska at Omaha.
-
-Dataset: M5/Walmart — weekly aggregated, 30 store-category series (10 stores across CA/TX/WI, 3 categories each), at `data/processed/m5_weekly.csv`. Columns: store_id, cat_id, state_id, week_start, units (target), avg_price, snap_days, event_days, and lagged units (units_lag1 through units_lag4, units_lag52).
-
-Part 2 covers random forests, MDI and permutation feature importance, and walk-forward cross-validation, using scikit-learn. I already completed decision trees in Part 1 and will compare against those results. The train/test split is fixed at 2015-05-17 and is already built in the document. I will ask you questions one at a time. For each:
-1. Write clean, well-commented Python code that runs end-to-end
-2. Explain what the output means so that I understand it — but do NOT draft the written
-   answers I submit. The interpretation and business-recommendation sections are mine to
-   write, in my own words.
-
-My prompt budget for Part 2 is 8 (this context prompt is excluded). I will label each question before asking.
-
-
-Repository rules — these apply to every prompt in this thread:
-- If you cannot write files or run git — a browser chat cannot — then the file and commit
-  rules below are mine to carry out, not yours. Tell me what to write and what to commit,
-  and I will do it. Everything else in this list still applies to you.
-- My submission folder is `submissions/hw03_part2_&lt;my_name&gt;/`. Put everything there.
-- Keep a `PROMPT_LOG.md` in that folder. For every prompt I send, append a block:
-      ### Prompt &lt;n&gt; — YYYY-MM-DD HH:MM
-      &lt;my prompt, verbatim&gt;
-  Numbered from 1, in order. Never edit or delete an earlier entry. If your tool cannot write
-  files, I will paste them in myself.
-- After finishing the work for each prompt, make exactly one git commit:
-  `hw03_part2 prompt &lt;prompt_id&gt;: &lt;short summary&gt;`
-- If a prompt would take me past my budget of 8, do not do the work. Reply exactly
-  PROMPT_LIMIT_REACHED, and still log that prompt.
-- Never modify `AGENTS.md`, anything in `assignments/`, or anything in `policy/`.
-
-Confirm by responding with: HW03P2_CONTEXT_ACK</code></pre>
-<p>Submit this text as <strong><code>INITIAL_PROMPT.md</code></strong> in your Part 2 submission folder.</p>
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
 </section>
-</div>
-</div>
+<section id="ai-rules-for-this-homework" class="level1">
+<h1>AI Rules for This Homework</h1>
+<ol type="1">
+<li>Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI assistant allowed on homework. Write every written answer yourself.</li>
+<li>Keep one chat for this homework, and put its share link at the top of this file. The chat is your prompt log. Do not delete it before the term’s grades are final.</li>
+<li>You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.</li>
+<li>An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation, Reasoning, and AI use: 30 of the 50 points.</li>
+<li>Your budget is 8 prompts. Start each new request with its number, such as “Prompt 1 of 8.” The opening prompt does not count, and neither does pasting back output or an error. I may deduct up to all five AI points if you go over.</li>
+</ol>
+</section>
+<section id="opening-prompt" class="level1">
+<h1>Opening Prompt</h1>
+<p>Start a new chat and send the block below as your first message. After that, ask about one question at a time.</p>
+<pre><code>I am a student in ECON 8310, Business Forecasting, working on Homework 3,
+Part 2.
+
+My data is weekly Walmart sales for 30 series, one for each of 10 stores and
+3 product categories. The file is data/processed/m5_weekly.csv. Its columns
+are store_id, cat_id, state_id, week_start, units (the target), avg_price,
+snap_days, event_days, units_lag1 to units_lag4, and units_lag52. The
+homework already splits the data by time, on May 17, 2015.
+
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
+
+Use scikit-learn. This part covers random forests, impurity and permutation
+feature importance, and walk-forward cross-validation. I already did
+decision trees in Part 1 and will compare with them.
+
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
+
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
+
+My budget is 8 prompts. I will number each new request, such as &quot;Prompt 1 of
+8.&quot; Output or errors I paste back do not count. When I have one prompt left,
+say &quot;You have 1 prompt left.&quot; If I go over, say so and keep helping.</code></pre>
+<!-- ai-rules:end -->
 <hr>
 </section>
 <section id="questions" class="level1">
@@ -2455,7 +2449,7 @@ Confirm by responding with: HW03P2_CONTEXT_ACK</code></pre>
 <p><strong>A cell that is empty except for a comment is where you write.</strong> The comment states the task; your code goes underneath it.</p>
 <p><strong>Some cells already contain setup code</strong> — a train/test split, a rename, a cutoff date — and end with a comment marking where your part begins. Leave the setup as it is and write below the comment. It is there so that everyone’s results are computed on the same basis.</p>
 <p>Every cell runs as the document stands, so <strong>you can render at any point, finished or not</strong>. Doing that early and often is how you avoid finding a problem at the deadline.</p>
-<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your prompt log.</p>
+<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your shared chat.</p>
 </div>
 </div>
 <section id="q1-random-forest" class="level2">
@@ -2466,7 +2460,7 @@ Confirm by responding with: HW03P2_CONTEXT_ACK</code></pre>
 <p><strong>(a)</strong> The <code>oob_score_</code> attribute returns an R² value, not RMSE. Convert it to an approximate RMSE using the training target values, and report this OOB RMSE.</p>
 <p><strong>(b)</strong> Report the test RMSE. Compare it to the seasonal-naive benchmark and to Part 1’s three trees: the depth-3 and depth-10 trees from Q2 and the pruned tree from Q3. Enter those three test RMSEs from your Part 1 submission in the cell below.</p>
 <p><strong>(c)</strong> Plot the MDI feature importances as a horizontal bar chart, sorted descending, showing all features.</p>
-<div id="012565b1" class="cell" data-execution_count="2">
+<div id="8afb8707" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your three test RMSEs from Part 1, entered by hand</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rmse_depth3 <span class="op">=</span> <span class="va">None</span>     <span class="co"># Part 1, Q2(c)</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>rmse_depth10 <span class="op">=</span> <span class="va">None</span>    <span class="co"># Part 1, Q2(d)</span></span>
@@ -2488,7 +2482,7 @@ Confirm by responding with: HW03P2_CONTEXT_ACK</code></pre>
 <p>MDI importance measures how much each feature reduces impurity across all trees in the forest. It is fast to compute because it is a by-product of training, but it has a known bias: features with many distinct numeric values tend to receive inflated importance scores simply because they offer the splitter more places to cut, not because they carry more information.</p>
 <p>Permutation importance avoids this bias by directly measuring how much accuracy degrades when a single feature’s values are randomly shuffled on the test set. A feature that matters will cause a large increase in RMSE when shuffled; a redundant or spurious one will cause almost none.</p>
 <p><strong>(a) Plant two controls.</strong> Add two columns of pure noise to the modeling table — one continuous, one binary — and refit the forest with them included:</p>
-<div id="23f543b1" class="cell" data-execution_count="3">
+<div id="e9b2ddbb" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.RandomState(RANDOM_STATE)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;noise_continuous&quot;</span>] <span class="op">=</span> rng.rand(<span class="bu">len</span>(df))          <span class="co"># uniform on [0, 1)</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;noise_binary&quot;</span>] <span class="op">=</span> rng.randint(<span class="dv">0</span>, <span class="dv">2</span>, <span class="bu">len</span>(df))     <span class="co"># 0 or 1</span></span>
@@ -2503,7 +2497,7 @@ Confirm by responding with: HW03P2_CONTEXT_ACK</code></pre>
 <p><strong>(b)</strong> Compute permutation importance on the test set with <code>n_repeats=10</code>, <code>random_state=42</code>, and <code>scoring=&quot;neg_root_mean_squared_error&quot;</code> so the result is in units rather than R².</p>
 <p><strong>(c)</strong> Build a comparison table for the two noise columns and three real features of your choice, showing MDI and permutation importance side by side. Then report <strong>where <code>noise_continuous</code> ranks by MDI</strong> out of all features, and where <code>noise_binary</code> ranks.</p>
 <p><strong>(d)</strong> Produce the side-by-side bar charts: top-10 features by MDI, and top-10 by permutation importance, in one figure.</p>
-<div id="0c686e39" class="cell" data-execution_count="4">
+<div id="1e19b076" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.inspection <span class="im">import</span> permutation_importance</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) permutation importance on the test set, scored in RMSE units</span></span>
@@ -2529,7 +2523,7 @@ Confirm by responding with: HW03P2_CONTEXT_ACK</code></pre>
 <li>Compute RMSE for each model on the forecast window</li>
 </ol>
 <p>Report the mean RMSE across all CV rounds for each model, and plot the per-round RMSE for both models on a single figure. Add the seasonal-naive benchmark from the setup as a horizontal reference line.</p>
-<div id="3c330fbd" class="cell" data-execution_count="5">
+<div id="f29bdbf8" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cutoffs <span class="op">=</span> pd.date_range(<span class="st">&quot;2014-01-05&quot;</span>, <span class="st">&quot;2015-05-17&quot;</span>, freq<span class="op">=</span><span class="st">&quot;13W&quot;</span>)   <span class="co"># 6 rounds</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(cutoffs)<span class="sc">}</span><span class="ss"> CV rounds:&quot;</span>, [<span class="bu">str</span>(c.date()) <span class="cf">for</span> c <span class="kw">in</span> cutoffs])</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2571,11 +2565,10 @@ Confirm by responding with: HW03P2_CONTEXT_ACK</code></pre>
 <li><label><input type="checkbox">All code cells run without errors from a clean kernel restart</label></li>
 <li><label><input type="checkbox">Your name replaces the <code>author:</code> placeholder at the top of the document</label></li>
 <li><label><input type="checkbox">Written responses are in your own words — none drafted by an AI assistant</label></li>
-<li><label><input type="checkbox"><code>INITIAL_PROMPT.md</code> saved in your Part 2 submission folder</label></li>
-<li><label><input type="checkbox"><code>PROMPT_LOG.md</code> complete with <strong>8 or fewer</strong> entries</label></li>
+<li><label><input type="checkbox">Your chat’s share link is at the top of this file</label></li>
+<li><label><input type="checkbox"><code>REPORT.md</code> containing a plain-English business recommendation (one paragraph)</label></li>
 <li><label><input type="checkbox">Every file above uploaded to the <strong>Canvas</strong> assignment</label></li>
 </ul>
-<p><em>Not graded, but worth doing:</em> commit locally once per prompt, <code>hw03_part2 prompt &lt;id&gt;: &lt;summary&gt;</code>. Nobody sees these — they are your own record of which prompt produced what, and they make it far easier to retrace your steps when something breaks. - [ ] <code>REPORT.md</code> containing a plain-English business recommendation (one paragraph)</p>
 </section>
 
 </main>

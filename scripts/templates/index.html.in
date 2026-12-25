@@ -134,15 +134,9 @@ what it assumes you already know, and the books it reads from.</p>
 
 <h2>Before the first lab</h2>
 
-<p>Every lab and homework in this course reads from prepared data files that are <em>not</em> in the
-repository. Run these three commands once, from the repository root, before Week 1:</p>
-
-<pre><code>python scripts/prep_m5.py            # M5 / Walmart — the course spine
-python scripts/prep_fred.py          # FRED macro series — Lecture 2
-python scripts/prep_electricity.py   # hourly electricity demand — Lecture 3</code></pre>
-
-<p>Each downloads from a public source, needs no login or API key, and writes to
-<code>data/processed/</code>. Once they have run, nothing in this course needs the network again.</p>
+<p>The labs, the homework, and the prepared data are in the
+<a href="https://github.com/DataHurdler/forecasting-env" target="_blank" rel="noopener">course environment
+repository</a>. Download or clone it once, and run everything from inside that folder.</p>
 
 <div class="callout amber">
   <span class="t">macOS users: one extra step before Week 5</span>
@@ -164,8 +158,8 @@ python scripts/prep_electricity.py   # hourly electricity demand — Lecture 3</
 <p>You will also need: <code>jupyter</code>, <code>pandas</code>, <code>numpy</code>,
 <code>matplotlib</code>, <code>statsmodels</code>, <code>scikit-learn</code>, <code>prophet</code>,
 <code>pygam</code>, <code>xgboost</code>, <code>torch</code>, <code>pymc</code>, and <code>arviz</code>.
-<code>jupyter</code> is not optional &mdash; Quarto runs your Python through a Jupyter kernel. Assignment submission, the AI workflow, and the prompt log live in the
-<a href="https://github.com/DataHurdler/Forecasting-Env" target="_blank" rel="noopener">course environment repository</a>.</p>
+<code>jupyter</code> is not optional &mdash; Quarto runs your Python through a Jupyter kernel. Use Python 3.12, 3.13, or
+3.14.</p>
 
 <h2>Weekly schedule</h2>
 
@@ -177,6 +171,13 @@ week numbers match these.</p>
 
 {{SCHEDULE}}
 
+<p>Two more lectures are here for anyone who wants them, but are not in the schedule above. Bayesian time
+series has <a href="slides/Lecture11_Part1_BayesianTS.html" target="_blank" rel="noopener">slides</a> and
+<a href="labs/Lecture11_Part1_lab.html" target="_blank" rel="noopener">a lab</a>. Bayesian linear regression has
+<a href="slides/Lecture12_BayesianRegression.html" target="_blank" rel="noopener">slides</a>,
+<a href="labs/Lecture12_lab.html" target="_blank" rel="noopener">a lab</a>, and
+<a href="homework/HW07_Bayesian_Regression.html" target="_blank" rel="noopener">a homework</a>.</p>
+
 <h2>Assignments</h2>
 
 {{ASSIGNMENTS_TABLE}}
@@ -184,13 +185,10 @@ week numbers match these.</p>
 
 <div class="callout">
   <span class="t">Each assignment has a prompt budget</span>
-  <p>Every assignment carries a prompt budget and an initial context prompt that does not count
-  against it. Any AI assistant is fine &mdash; ChatGPT, Claude, Gemini, Copilot &mdash; in an editor or a
-  browser tab. UNO's ChatGPT Edu workspace does not include Codex, so nothing here requires it. You submit a <code>PROMPT_LOG.md</code> alongside your rendered
-  work, listing every prompt you sent in order.</p>
-  <p>The budget is a target, not a limit. It exists to make you decide what is worth asking, and
-  you may go over it &mdash; log the extra prompts and say where you got stuck. What does cost you
-  is a log that does not match the work you submit.</p>
+  <p>Homework uses ChatGPT, signed in with a UNO account, in one chat for each assignment. The chat's share link
+  goes at the top of the assignment, and the chat is the prompt log. The opening prompt and pasted output do not
+  count against the budget. Every written answer must be your own.
+  <a href="files/ai-policy.html" target="_blank" rel="noopener">Using AI on homework</a> has the rules.</p>
 </div>
 
 <h2>The course as a book</h2>
@@ -203,7 +201,7 @@ reading ahead, and for finding the lecture where a method was introduced without
 
 <h2>The labs and assignments as a workbook</h2>
 
-<p>The companion volume: all fourteen labs and eleven assignments in one searchable document. Code
+<p>The companion volume: all fourteen labs and thirteen assignments in one searchable document. Code
 is shown rather than run, so it opens instantly &mdash; each lab links to its executable version for
 when you are actually working. Every step carries a collapsible walkthrough of what was said about
 it in class, and every lab ends with the output your own run should produce.</p>

@@ -2353,7 +2353,8 @@ window.Quarto = {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#dataset-and-setup" id="toc-dataset-and-setup" class="nav-link" data-scroll-target="#dataset-and-setup">Dataset and Setup</a></li>
-  <li><a href="#initial-prompt-for-your-ai-assistant" id="toc-initial-prompt-for-your-ai-assistant" class="nav-link" data-scroll-target="#initial-prompt-for-your-ai-assistant">Initial Prompt for Your AI Assistant</a></li>
+  <li><a href="#ai-rules-for-this-homework" id="toc-ai-rules-for-this-homework" class="nav-link" data-scroll-target="#ai-rules-for-this-homework">AI Rules for This Homework</a></li>
+  <li><a href="#opening-prompt" id="toc-opening-prompt" class="nav-link" data-scroll-target="#opening-prompt">Opening Prompt</a></li>
   <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions</a>
   <ul class="collapse">
   <li><a href="#q1-draw-a-dag-suggested-prompts-1" id="toc-q1-draw-a-dag-suggested-prompts-1" class="nav-link" data-scroll-target="#q1-draw-a-dag-suggested-prompts-1">Q1 — Draw a DAG <em>(Suggested prompts: 1)</em></a></li>
@@ -2396,6 +2397,7 @@ window.Quarto = {
 </header>
 
 
+<p>My ChatGPT chat: paste your share link here</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2429,7 +2431,7 @@ window.Quarto = {
 <section id="dataset-and-setup" class="level2">
 <h2 class="anchored" data-anchor-id="dataset-and-setup">Dataset and Setup</h2>
 <p>The question for this assignment is a causal one: <strong>how much does demand respond to price?</strong> That is an elasticity, and it is the number a category manager would actually act on.</p>
-<div id="d55b3d68" class="cell" data-execution_count="1">
+<div id="12045e4a" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -2493,60 +2495,48 @@ window.Quarto = {
 </div>
 </div>
 <hr>
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
 </section>
-<section id="initial-prompt-for-your-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="initial-prompt-for-your-ai-assistant">Initial Prompt for Your AI Assistant</h2>
-<p><em>Any assistant works — ChatGPT, Claude, Gemini, or Copilot, in an editor or in a browser tab. Paste the block below as your <strong>first</strong> message, before you ask anything else.</em></p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Initial Prompt for Your AI Assistant
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Paste the following as your first message to your assistant. Save it as <code>INITIAL_PROMPT.md</code> in your submission folder.</p>
-<pre><code>I am working on Homework 7 for ECON 8310: Business Forecasting at the
-University of Nebraska at Omaha.
+<section id="ai-rules-for-this-homework" class="level2">
+<h2 class="anchored" data-anchor-id="ai-rules-for-this-homework">AI Rules for This Homework</h2>
+<ol type="1">
+<li>Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI assistant allowed on homework. Write every written answer yourself.</li>
+<li>Keep one chat for this homework, and put its share link at the top of this file. The chat is your prompt log. Do not delete it before the term’s grades are final.</li>
+<li>You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.</li>
+<li>An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation, Reasoning, and AI use: 30 of the 50 points.</li>
+<li>Your budget is 16 prompts. Start each new request with its number, such as “Prompt 1 of 16.” The opening prompt does not count, and neither does pasting back output or an error. I may deduct up to all five AI points if you go over.</li>
+</ol>
+</section>
+<section id="opening-prompt" class="level2">
+<h2 class="anchored" data-anchor-id="opening-prompt">Opening Prompt</h2>
+<p>Start a new chat and send the block below as your first message. After that, ask about one question at a time.</p>
+<pre><code>I am a student in ECON 8310, Business Forecasting, working on Homework 7.
 
-Dataset: M5/Walmart — weekly aggregated, 30 store-category series, at
-`data/processed/m5_weekly.csv`. Columns: store_id, cat_id, state_id,
-week_start, units, avg_price, snap_days, event_days. I work with log units
-(ly) on log price (lp), plus a trend and series identifiers.
+My data is weekly Walmart sales for 30 series, one for each of 10 stores and
+3 product categories. The file is data/processed/m5_weekly.csv. Its columns
+include store_id, cat_id, state_id, week_start, units, avg_price, snap_days,
+and event_days. I model log units on log price, with a trend and an
+intercept for each series.
 
-This homework covers Bayesian linear regression using PyMC (v4+),
-including DAGs, posterior coefficient interpretation, ROPE analysis,
-and conditional scenario simulation. I will ask you questions one at
-a time. For each:
-1. Write clean, well-commented PyMC code that runs end-to-end
-2. Explain what the output means so that I understand it — but do NOT draft the written
-   answers I submit. The interpretation and business-recommendation sections are mine to
-   write, in my own words.
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
 
-My prompt budget is 16 (this context prompt is excluded). I will label
-each question before asking.
+Use PyMC, ArviZ, and statsmodels. This homework covers causal diagrams,
+Bayesian linear regression, the region of practical equivalence, and price
+scenarios.
 
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
 
-Repository rules — these apply to every prompt in this thread:
-- If you cannot write files or run git — a browser chat cannot — then the file and commit
-  rules below are mine to carry out, not yours. Tell me what to write and what to commit,
-  and I will do it. Everything else in this list still applies to you.
-- My submission folder is `submissions/hw07_&lt;my_name&gt;/`. Put everything there.
-- Keep a `PROMPT_LOG.md` in that folder. For every prompt I send, append a block:
-      ### Prompt &lt;n&gt; — YYYY-MM-DD HH:MM
-      &lt;my prompt, verbatim&gt;
-  Numbered from 1, in order. Never edit or delete an earlier entry. If your tool cannot write
-  files, I will paste them in myself.
-- After finishing the work for each prompt, make exactly one git commit:
-  `hw07 prompt &lt;prompt_id&gt;: &lt;short summary&gt;`
-- If this prompt takes me past my budget of 16, say so, log it as over budget, and continue.
-- Never modify `AGENTS.md`, anything in `assignments/`, or anything in `policy/`.
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
 
-Confirm by responding with: HW07_CONTEXT_ACK</code></pre>
-</div>
-</div>
+My budget is 16 prompts. I will number each new request, such as &quot;Prompt 1
+of 16.&quot; Output or errors I paste back do not count. When I have one prompt
+left, say &quot;You have 1 prompt left.&quot; If I go over, say so and keep helping.</code></pre>
+<!-- ai-rules:end -->
 <hr>
 </section>
 <section id="questions" class="level2">
@@ -2565,7 +2555,7 @@ Confirm by responding with: HW07_CONTEXT_ACK</code></pre>
 <p><strong>A cell that is empty except for a comment is where you write.</strong> The comment states the task; your code goes underneath it.</p>
 <p><strong>Some cells already contain setup code</strong> — a train/test split, a rename, a cutoff date — and end with a comment marking where your part begins. Leave the setup as it is and write below the comment. It is there so that everyone’s results are computed on the same basis.</p>
 <p>Every cell runs as the document stands, so <strong>you can render at any point, finished or not</strong>. Doing that early and often is how you avoid finding a problem at the deadline.</p>
-<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your prompt log.</p>
+<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your shared chat.</p>
 </div>
 </div>
 <section id="q1-draw-a-dag-suggested-prompts-1" class="level3">
@@ -2591,7 +2581,7 @@ avg_price → units     (the effect we want to estimate)
 <p><strong>(a) Naive</strong> — regress <code>ly</code> on <code>lp</code>, <code>snap</code>, <code>event</code>.</p>
 <p><strong>(b) Controlled</strong> — regress <code>ly</code> on <code>lpc</code>, <code>snap</code>, <code>event</code>, plus a trend (<code>t</code>) and series fixed effects (<code>pd.get_dummies(df.series)</code>).</p>
 <p>Report the coefficient table for each, and put the two price elasticities side by side.</p>
-<div id="7b98cbc6" class="cell" data-execution_count="2">
+<div id="cf47b475" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) naive OLS</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) OLS with trend and series fixed effects</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare the two price coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2626,7 +2616,7 @@ avg_price → units     (the effect we want to estimate)
 <p>An equal-tailed interval cuts 5.5% off each tail; an HDI is the <em>shortest</em> interval holding 94% of the mass. They coincide for a symmetric posterior and diverge for a skewed one.</p>
 </div>
 </div>
-<div id="c6625223" class="cell" data-execution_count="3">
+<div id="a7d59af5" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build and sample Bayesian linear regression</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <blockquote class="blockquote">
@@ -2639,7 +2629,7 @@ avg_price → units     (the effect we want to estimate)
 <h3 class="anchored" data-anchor-id="q4-posterior-visualization-suggested-prompts-2">Q4 — Posterior Visualization <em>(Suggested prompts: 2)</em></h3>
 <p>Plot the posterior distributions for the three coefficients that matter most for a business decision — justify the choice from your DAG.</p>
 <p>For each, report: - Posterior mean - 94% HDI - <code>P(beta &gt; 0)</code> — probability the effect is positive - Whether the HDI excludes zero (the Bayesian analog of significance)</p>
-<div id="be6f14f6" class="cell" data-execution_count="4">
+<div id="dfca8a51" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot posterior distributions and compute P(beta &gt; 0)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <blockquote class="blockquote">
@@ -2673,7 +2663,7 @@ avg_price → units     (the effect we want to estimate)
 </tbody>
 </table>
 <p>A predictor is “practically significant” if less than 5% of its posterior falls in the ROPE.</p>
-<div id="25fa7259" class="cell" data-execution_count="5">
+<div id="6747b8c6" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute % of posterior in ROPE for each predictor</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <blockquote class="blockquote">
@@ -2686,7 +2676,7 @@ avg_price → units     (the effect we want to estimate)
 <h3 class="anchored" data-anchor-id="q6-conditional-scenario-simulation-suggested-prompts-3">Q6 — Conditional Scenario Simulation <em>(Suggested prompts: 3)</em></h3>
 <p>A category manager is considering a <strong>5% price increase</strong> across the board and wants to know what happens to volume — and how confident anyone can be about it.</p>
 <p>Push the scenario through your posterior rather than through a point estimate.</p>
-<div id="beff120f" class="cell" data-execution_count="6">
+<div id="8e5e6726" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># b = idata.posterior[&quot;b_price&quot;].values.ravel()</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># pct_change = 100 * (np.exp(b * np.log(1.05)) - 1)</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># report the mean and the 94% interval of pct_change</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2720,11 +2710,10 @@ avg_price → units     (the effect we want to estimate)
 <li><label><input type="checkbox">All code cells run without errors from top to bottom</label></li>
 <li><label><input type="checkbox">Your name replaces the <code>author:</code> placeholder at the top of the document</label></li>
 <li><label><input type="checkbox">Written responses are in your own words — none drafted by an AI assistant</label></li>
-<li><label><input type="checkbox"><code>INITIAL_PROMPT.md</code> saved in <code>submissions/hw07_&lt;your_name&gt;/</code></label></li>
-<li><label><input type="checkbox"><code>PROMPT_LOG.md</code> complete: every prompt logged; over-budget prompts noted</label></li>
+<li><label><input type="checkbox">Your chat’s share link is at the top of this file</label></li>
+<li><label><input type="checkbox"><code>REPORT.md</code> with a clear business recommendation</label></li>
 <li><label><input type="checkbox">Every file above uploaded to the <strong>Canvas</strong> assignment</label></li>
 </ul>
-<p><em>Not graded, but worth doing:</em> commit locally once per prompt, <code>hw07 prompt &lt;id&gt;: &lt;summary&gt;</code>. Nobody sees these — they are your own record of which prompt produced what, and they make it far easier to retrace your steps when something breaks. - [ ] <code>REPORT.md</code> with a clear business recommendation</p>
 </section>
 
 </main>

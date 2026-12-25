@@ -219,17 +219,19 @@ Nothing in this course is blocked by a download.</p>
 <li><p>Copy the assignment out of <code>assignments/</code> into a new
 folder:</p>
 <pre><code>submissions/hw01_part1_&lt;yourname&gt;/HW01_Part1_ETS.qmd</code></pre>
-<p>Use the exact assignment name for the folder prefix —
-<code>hw01_part1</code>, <code>hw05_part2</code>, and so on. It is
-written at the top of each assignment.</p></li>
-<li><p>Open the assignment and find <strong>Initial Prompt for Your AI
-Assistant</strong>. Send that block as the first message to whichever AI
-assistant you are using. Save it as <code>INITIAL_PROMPT.md</code> in
-your folder.</p></li>
-<li><p>Work through the questions. Fill in the code chunks and write the
+<p>Start the folder’s name with the assignment’s own name in small
+letters, such as <code>hw00</code>, <code>hw01_part1</code>, or
+<code>hw05_part2</code>.</p></li>
+<li><p>Open your copy, and put your name in the <code>author:</code>
+line.</p></li>
+<li><p>Read <strong>AI Rules for This Homework</strong>. Then start a
+new ChatGPT chat, signed in with your UNO account, and send the block
+under <strong>Opening Prompt</strong> as your first message. Use that
+one chat for the whole homework.</p></li>
+<li><p>Work through the questions. Fill in the code cells and write the
 answers.</p></li>
-<li><p>Keep a <code>PROMPT_LOG.md</code> in your folder as you go (see
-below).</p></li>
+<li><p>Share the chat, and paste its link on the “My ChatGPT chat” line
+at the top of the file.</p></li>
 <li><p>Render it:</p>
 <div class="sourceCode" id="cb5"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render submissions/hw01_part1_<span class="op">&lt;</span>yourname<span class="op">&gt;</span>/HW01_Part1_ETS.qmd</span></code></pre></div></li>
@@ -265,15 +267,7 @@ file carries all your code, output and figures</td>
 </tr>
 <tr>
 <td><code>HWxx.qmd</code></td>
-<td>the source</td>
-</tr>
-<tr>
-<td><code>PROMPT_LOG.md</code></td>
-<td>every prompt you sent, numbered</td>
-</tr>
-<tr>
-<td><code>INITIAL_PROMPT.md</code></td>
-<td>the context prompt you started with</td>
+<td>the source, with your chat’s share link at the top</td>
 </tr>
 <tr>
 <td><code>REPORT.md</code></td>
@@ -303,7 +297,6 @@ it costs nothing and it is a good habit.</li>
 <p>Keeping your own copy on GitHub is <strong>optional and entirely up
 to you</strong>. If you do it, <strong>make the repository
 private</strong> — a fork of a public repository is always public, and a
-public copy would put your work and your prompt log in front of the
-whole class.</p>
+public copy would put your work in front of the whole class.</p>
 </body>
 </html>

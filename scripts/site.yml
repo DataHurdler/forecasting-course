@@ -14,6 +14,9 @@
 weeks:
 - label: Week 1
   title: Introduction, Exponential Smoothing &amp; Forecast Evaluation
+  due:
+  - href: homework/HW00_GettingStarted.html
+    text: Getting Started due
   reading: FPP Ch. 1, Ch. 2, §5.1&ndash;5.10, Ch. 8
   links:
   - href: slides/Lecture01_ETS_Eval.html
@@ -62,8 +65,6 @@ weeks:
   due:
   - href: homework/HW02_GAMs.html
     text: Assignment 2 due
-  - href: files/project-rubric.html
-    text: Project groups due
   reading: ISLP §8.1
   links:
   - href: slides/Lecture04_DecisionTrees.html
@@ -126,6 +127,9 @@ weeks:
   lecture: Lecture 7
 - label: Week 8
   title: CNN Architectures
+  due:
+  - href: files/project-rubric.html
+    text: Project proposal due
   reading: FPP-Py §14.3
   links:
   - href: slides/Lecture08_CNNs.html
@@ -144,8 +148,6 @@ weeks:
     text: Slides
   - href: labs/Lecture09_Part1_lab.html
     text: Lab 9 &middot; Part 1
-  notes:
-  - Final project proposal due.
   assignment:
     href: homework/HW05_Part2_Sequence.html
     text: Assignment 5 Part 2
@@ -161,10 +163,19 @@ weeks:
     text: Lab 9 &middot; Part 2
   lecture: Lecture 9 Part 2
 - label: Week 11
-  title: Bayesian Statistics I &mdash; Foundations
+  title: Catch-up week, no new lecture
   due:
   - href: homework/HW05_Part2_Sequence.html
     text: Assignment 5 Part 2 due
+  assignment:
+    href: homework/HW05_Part3_Comparison.html
+    text: Assignment 5 Part 3
+    dueon: due Week 12
+- label: Week 12
+  title: Bayesian Statistics I &mdash; Foundations
+  due:
+  - href: homework/HW05_Part3_Comparison.html
+    text: Assignment 5 Part 3 due
   reading: BMCP Ch. 1 (inference, priors, prior predictive checks) and Ch. 2 (MCMC diagnostics); FPP
     §5.5, §5.9 for framing
   links:
@@ -173,26 +184,10 @@ weeks:
   - href: labs/Lecture10_lab.html
     text: Lab 10
   assignment:
-    href: homework/HW05_Part3_Comparison.html
-    text: Assignment 5 Part 3
-    dueon: due Week 12
-  lecture: Lecture 10
-- label: Week 12
-  title: Bayesian Statistics II &mdash; Time Series
-  due:
-  - href: homework/HW05_Part3_Comparison.html
-    text: Assignment 5 Part 3 due
-  reading: BMCP §6.2, §6.4 (time series as regression; state space and Bayesian structural time series)
-  links:
-  - href: slides/Lecture11_Part1_BayesianTS.html
-    text: Slides
-  - href: labs/Lecture11_Part1_lab.html
-    text: Lab 11 &middot; Part 1
-  assignment:
     href: homework/HW06_Part1_Foundations_TS.html
     text: Assignment 6 Part 1
     dueon: due Week 13
-  lecture: Lecture 11 Part 1
+  lecture: Lecture 10
 - label: Week 13
   title: Bayesian Statistics II &mdash; Hierarchical Models
   due:
@@ -213,33 +208,18 @@ weeks:
     <strong>reconciliation</strong> &mdash; a different topic from partial pooling.
   lecture: Lecture 11 Part 2
 - label: Week 14
-  title: Bayesian Statistics III &mdash; Bayesian Linear Regression
+  title: Project work week, no new lecture
   due:
   - href: homework/HW06_Part2_Hierarchical.html
     text: Assignment 6 Part 2 due
-  reading: BMCP §3.2&ndash;3.3 (linear and multiple regression, counterfactuals); FPP Ch. 7 as the frequentist
-    benchmark
-  links:
-  - href: slides/Lecture12_BayesianRegression.html
-    text: Slides
-  - href: labs/Lecture12_lab.html
-    text: Lab 12
-  assignment:
-    href: homework/HW07_Bayesian_Regression.html
-    text: Assignment 7
-    dueon: due Week 15
-  lecture: Lecture 12
 - label: Week 15
   title: Synthesis &mdash; What the Semester Measured
-  due:
-  - href: homework/HW07_Bayesian_Regression.html
-    text: Assignment 7 due
   reading: FPP Ch. 13
   links:
   - href: slides/Lecture13_Synthesis.html
     text: Slides
   notes:
-  - <strong>No lab this week.</strong> The session is the course synthesis and project work time.
+  - There is no lab this week.
   lecture: Lecture 13
 - label: Week 16
   title: Final project presentations
@@ -255,7 +235,7 @@ documents:
   covers: Getting the data, doing an assignment, checking it, submitting
 - href: files/ai-policy.html
   text: Using AI on homework
-  covers: Which tools are allowed, the prompt log, what you must write yourself
+  covers: ChatGPT, the shared chat, the prompt budget, and what you must write yourself
 - href: files/troubleshooting.html
   text: Troubleshooting
   covers: When something will not install, render or run &mdash; read this before emailing
@@ -279,6 +259,11 @@ textbooks:
     <em>Bayesian Modeling and Computation in Python</em>
   used_for: Lectures 10&ndash;12. PyMC and ArviZ throughout, which is what we use
 assignments:
+- href: homework/HW00_GettingStarted.html
+  text: Getting Started
+  covers: Setup, a first plot, and the AI rules
+  due: Week 1
+  prompts: 3
 - href: homework/HW01_Part1_ETS.html
   text: Assignment&nbsp;1, Part&nbsp;1
   covers: Exponential smoothing, forecast evaluation
@@ -334,11 +319,6 @@ assignments:
   covers: Exchangeability, pooling, shrinkage, divergences
   due: Week 14
   prompts: 9
-- href: homework/HW07_Bayesian_Regression.html
-  text: Assignment&nbsp;7
-  covers: DAGs, Bayesian regression, ROPE, scenarios
-  due: Week 15
-  prompts: 16
 
 # Published under docs/ but deliberately not linked from the landing page.
 # An entry here is a decision on the record; anything not listed and not linked FAILS.

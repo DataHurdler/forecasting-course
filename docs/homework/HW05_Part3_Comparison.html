@@ -2214,7 +2214,8 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#dataset-and-setup" id="toc-dataset-and-setup" class="nav-link" data-scroll-target="#dataset-and-setup">Dataset and Setup</a></li>
-  <li><a href="#initial-prompt-for-your-ai-assistant" id="toc-initial-prompt-for-your-ai-assistant" class="nav-link" data-scroll-target="#initial-prompt-for-your-ai-assistant">Initial Prompt for Your AI Assistant</a></li>
+  <li><a href="#ai-rules-for-this-homework" id="toc-ai-rules-for-this-homework" class="nav-link" data-scroll-target="#ai-rules-for-this-homework">AI Rules for This Homework</a></li>
+  <li><a href="#opening-prompt" id="toc-opening-prompt" class="nav-link" data-scroll-target="#opening-prompt">Opening Prompt</a></li>
   <li><a href="#part-c-comparison" id="toc-part-c-comparison" class="nav-link" data-scroll-target="#part-c-comparison">Part C: Comparison</a>
   <ul class="collapse">
   <li><a href="#q1-architecture-comparison-suggested-prompts-2" id="toc-q1-architecture-comparison-suggested-prompts-2" class="nav-link" data-scroll-target="#q1-architecture-comparison-suggested-prompts-2">Q1 — Architecture Comparison <em>(Suggested prompts: 2)</em></a></li>
@@ -2253,6 +2254,7 @@ vertical-align: -.125em;
 </header>
 
 
+<p>My ChatGPT chat: paste your share link here</p>
 <blockquote class="blockquote">
 <p><strong>Due </strong>Week 12<strong>. Brings the five architectures together and sets them against every method in the course.</strong></p>
 </blockquote>
@@ -2288,7 +2290,7 @@ vertical-align: -.125em;
 <section id="dataset-and-setup" class="level2">
 <h2 class="anchored" data-anchor-id="dataset-and-setup">Dataset and Setup</h2>
 <p>We construct fixed-length sliding windows over each store-category series. Each input is a window of past weeks; the target is the next week’s units. <strong>Part A</strong> (FFN, CNN) uses a 26-week window; <strong>Part B</strong> (RNN, LSTM, Transformer) uses 52 weeks, so the sequence models get a full annual cycle.</p>
-<div id="46ba3139" class="cell" data-execution_count="1">
+<div id="a14e6514" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -2348,62 +2350,49 @@ vertical-align: -.125em;
 </div>
 </div>
 <hr>
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
 </section>
-<section id="initial-prompt-for-your-ai-assistant" class="level2">
-<h2 class="anchored" data-anchor-id="initial-prompt-for-your-ai-assistant">Initial Prompt for Your AI Assistant</h2>
-<p><em>Any assistant works — ChatGPT, Claude, Gemini, or Copilot, in an editor or in a browser tab. Paste the block below as your <strong>first</strong> message, before you ask anything else.</em></p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Initial Prompt for Your AI Assistant
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Paste the following as your first message to your assistant. Save it as <code>INITIAL_PROMPT.md</code> in your submission folder.</p>
-<pre><code>I am working on Homework 5 Part 3 for ECON 8310: Business Forecasting at the
-University of Nebraska at Omaha.
+<section id="ai-rules-for-this-homework" class="level2">
+<h2 class="anchored" data-anchor-id="ai-rules-for-this-homework">AI Rules for This Homework</h2>
+<ol type="1">
+<li>Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI assistant allowed on homework. Write every written answer yourself.</li>
+<li>Keep one chat for this homework, and put its share link at the top of this file. The chat is your prompt log. Do not delete it before the term’s grades are final.</li>
+<li>You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.</li>
+<li>An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation, Reasoning, and AI use: 30 of the 50 points.</li>
+<li>Your budget is 3 prompts. Start each new request with its number, such as “Prompt 1 of 3.” The opening prompt does not count, and neither does pasting back output or an error. I may deduct up to all five AI points if you go over.</li>
+</ol>
+</section>
+<section id="opening-prompt" class="level2">
+<h2 class="anchored" data-anchor-id="opening-prompt">Opening Prompt</h2>
+<p>Start a new chat and send the block below as your first message. After that, ask about one question at a time.</p>
+<pre><code>I am a student in ECON 8310, Business Forecasting, working on Homework 5,
+Part 3.
 
-Dataset: M5/Walmart — weekly aggregated, 30 store-category series, at
-`data/processed/m5_weekly.csv`. Columns: store_id, cat_id, state_id,
-week_start, units (target), avg_price, snap_days, event_days, and lagged
-units. I build sliding windows over each series: 26 weeks for Part A and
-52 weeks for Part B, with four channels (units, snap_days, event_days,
-avg_price). Temporal split at 2015-05-17, matching Homework 3 and 4.
+My data is weekly Walmart sales for 30 series, one for each of 10 stores and
+3 product categories, from data/processed/m5_weekly.csv. I build sliding
+windows over each series with four channels: units, snap_days, event_days,
+and avg_price. The homework already splits the data by time, on May 17,
+2015.
 
-Homework 5 covers five neural network architectures for time series
-forecasting: FFN, 1D CNN, vanilla RNN, LSTM, and Transformer encoder (all in
-PyTorch). This part compares all five.
-I will ask you questions one at a time. For each:
-1. Write clean, well-commented PyTorch code that runs end-to-end
-2. Explain what the output means so that I understand it — but do NOT draft the written
-   answers I submit. The interpretation and business-recommendation sections are mine to
-   write, in my own words.
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
 
-My prompt budget for Part 3 is 3 (this context prompt is excluded). I will label
-each question before asking.
+Use PyTorch. This part compares the five networks from Parts 1 and 2: a
+feedforward network, a 1D CNN, a vanilla RNN, an LSTM, and a Transformer
+encoder.
 
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
 
-Repository rules — these apply to every prompt in this thread:
-- If you cannot write files or run git — a browser chat cannot — then the file and commit
-  rules below are mine to carry out, not yours. Tell me what to write and what to commit,
-  and I will do it. Everything else in this list still applies to you.
-- My submission folder is `submissions/hw05_part3_&lt;my_name&gt;/`. Put everything there.
-- Keep a `PROMPT_LOG.md` in that folder. For every prompt I send, append a block:
-      ### Prompt &lt;n&gt; — YYYY-MM-DD HH:MM
-      &lt;my prompt, verbatim&gt;
-  Numbered from 1, in order. Never edit or delete an earlier entry. If your tool cannot write
-  files, I will paste them in myself.
-- After finishing the work for each prompt, make exactly one git commit:
-  `hw05_part3 prompt &lt;prompt_id&gt;: &lt;short summary&gt;`
-- If this prompt takes me past my budget of 3, say so, log it as over budget, and continue.
-- Never modify `AGENTS.md`, anything in `assignments/`, or anything in `policy/`.
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
 
-Confirm by responding with: HW05P3_CONTEXT_ACK</code></pre>
-</div>
-</div>
+My budget is 3 prompts. I will number each new request, such as &quot;Prompt 1 of
+3.&quot; Output or errors I paste back do not count. When I have one prompt left,
+say &quot;You have 1 prompt left.&quot; If I go over, say so and keep helping.</code></pre>
+<!-- ai-rules:end -->
 <hr>
 </section>
 <section id="part-c-comparison" class="level2">
@@ -2421,7 +2410,7 @@ Confirm by responding with: HW05P3_CONTEXT_ACK</code></pre>
 <p><strong>A cell that is empty except for a comment is where you write.</strong> The comment states the task; your code goes underneath it.</p>
 <p><strong>Some cells already contain setup code</strong> — a train/test split, a rename, a cutoff date — and end with a comment marking where your part begins. Leave the setup as it is and write below the comment. It is there so that everyone’s results are computed on the same basis.</p>
 <p>Every cell runs as the document stands, so <strong>you can render at any point, finished or not</strong>. Doing that early and often is how you avoid finding a problem at the deadline.</p>
-<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your prompt log.</p>
+<p><strong>The <code>Your response</code> blocks are written answers, not code.</strong> They are yours to write, in your own words — your assistant explains output to you, it does not draft these. This is graded: the rubric’s Appropriate Use of AI criterion checks it, through your shared chat.</p>
 </div>
 </div>
 <section id="q1-architecture-comparison-suggested-prompts-2" class="level3">
@@ -2475,7 +2464,7 @@ Confirm by responding with: HW05P3_CONTEXT_ACK</code></pre>
 </tbody>
 </table>
 <p>Plot actual vs predicted for one series over the test period, all five neural models on one axes.</p>
-<div id="dde305d2" class="cell" data-execution_count="2">
+<div id="b7c516e5" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparison table and actual-vs-predicted plot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -2596,11 +2585,10 @@ Confirm by responding with: HW05P3_CONTEXT_ACK</code></pre>
 <li><label><input type="checkbox">All code cells run without errors from top to bottom</label></li>
 <li><label><input type="checkbox">Your name replaces the <code>author:</code> placeholder at the top of the document</label></li>
 <li><label><input type="checkbox">Written responses are in your own words — none drafted by an AI assistant</label></li>
-<li><label><input type="checkbox"><code>INITIAL_PROMPT.md</code> saved in <code>submissions/hw05_part3_&lt;your_name&gt;/</code></label></li>
-<li><label><input type="checkbox"><code>PROMPT_LOG.md</code> complete for Part 3: every prompt logged; over-budget prompts noted</label></li>
+<li><label><input type="checkbox">Your chat’s share link is at the top of this file</label></li>
+<li><label><input type="checkbox"><code>REPORT.md</code> with a clear business recommendation</label></li>
 <li><label><input type="checkbox">Every file above uploaded to the <strong>Canvas</strong> assignment</label></li>
 </ul>
-<p><em>Not graded, but worth doing:</em> commit locally once per prompt, <code>hw05_part3 prompt &lt;id&gt;: &lt;summary&gt;</code>. Nobody sees these — they are your own record of which prompt produced what, and they make it far easier to retrace your steps when something breaks. - [ ] <code>REPORT.md</code> with a clear business recommendation</p>
 </section>
 
 </main>

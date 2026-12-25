@@ -131,7 +131,7 @@ what it assumes you already know, and the books it reads from.</p>
   <tr><td><a href="files/quickstart.html" target="_blank" rel="noopener">Homework quickstart</a></td>
       <td>Getting the data, doing an assignment, checking it, submitting</td></tr>
   <tr><td><a href="files/ai-policy.html" target="_blank" rel="noopener">Using AI on homework</a></td>
-      <td>Which tools are allowed, the prompt log, what you must write yourself</td></tr>
+      <td>ChatGPT, the shared chat, the prompt budget, and what you must write yourself</td></tr>
   <tr><td><a href="files/troubleshooting.html" target="_blank" rel="noopener">Troubleshooting</a></td>
       <td>When something will not install, render or run &mdash; read this before emailing</td></tr>
   <tr><td><a href="files/datasets.html" target="_blank" rel="noopener">Course datasets</a></td>
@@ -166,15 +166,9 @@ what it assumes you already know, and the books it reads from.</p>
 
 <h2>Before the first lab</h2>
 
-<p>Every lab and homework in this course reads from prepared data files that are <em>not</em> in the
-repository. Run these three commands once, from the repository root, before Week 1:</p>
-
-<pre><code>python scripts/prep_m5.py            # M5 / Walmart — the course spine
-python scripts/prep_fred.py          # FRED macro series — Lecture 2
-python scripts/prep_electricity.py   # hourly electricity demand — Lecture 3</code></pre>
-
-<p>Each downloads from a public source, needs no login or API key, and writes to
-<code>data/processed/</code>. Once they have run, nothing in this course needs the network again.</p>
+<p>The labs, the homework, and the prepared data are in the
+<a href="https://github.com/DataHurdler/forecasting-env" target="_blank" rel="noopener">course environment
+repository</a>. Download or clone it once, and run everything from inside that folder.</p>
 
 <div class="callout amber">
   <span class="t">macOS users: one extra step before Week 5</span>
@@ -196,8 +190,8 @@ python scripts/prep_electricity.py   # hourly electricity demand — Lecture 3</
 <p>You will also need: <code>jupyter</code>, <code>pandas</code>, <code>numpy</code>,
 <code>matplotlib</code>, <code>statsmodels</code>, <code>scikit-learn</code>, <code>prophet</code>,
 <code>pygam</code>, <code>xgboost</code>, <code>torch</code>, <code>pymc</code>, and <code>arviz</code>.
-<code>jupyter</code> is not optional &mdash; Quarto runs your Python through a Jupyter kernel. Assignment submission, the AI workflow, and the prompt log live in the
-<a href="https://github.com/DataHurdler/Forecasting-Env" target="_blank" rel="noopener">course environment repository</a>.</p>
+<code>jupyter</code> is not optional &mdash; Quarto runs your Python through a Jupyter kernel. Use Python 3.12, 3.13, or
+3.14.</p>
 
 <h2>Weekly schedule</h2>
 
@@ -208,7 +202,7 @@ students get the dated calendar &mdash; including breaks and due dates &mdash; f
 week numbers match these.</p>
 
 <div class="week">
-  <div class="whead"><span class="wnum">Week 1</span><span class="wdate">Lecture 1</span></div>
+  <div class="whead"><span class="wnum">Week 1</span><span class="wdate">Lecture 1</span><span class="due"><a href="homework/HW00_GettingStarted.html" target="_blank" rel="noopener">Getting Started due</a></span></div>
   <span class="wtitle">Introduction, Exponential Smoothing &amp; Forecast Evaluation</span>
   <div class="wread"><strong>Reading:</strong> FPP Ch. 1, Ch. 2, §5.1&ndash;5.10, Ch. 8</div>
   <div class="wlinks">
@@ -241,7 +235,7 @@ week numbers match these.</p>
 </div>
 
 <div class="week">
-  <div class="whead"><span class="wnum">Week 4</span><span class="wdate">Lecture 4</span><span class="due"><a href="homework/HW02_GAMs.html" target="_blank" rel="noopener">Assignment 2 due</a></span><span class="due"><a href="files/project-rubric.html" target="_blank" rel="noopener">Project groups due</a></span></div>
+  <div class="whead"><span class="wnum">Week 4</span><span class="wdate">Lecture 4</span><span class="due"><a href="homework/HW02_GAMs.html" target="_blank" rel="noopener">Assignment 2 due</a></span></div>
   <span class="wtitle">Decision Trees</span>
   <div class="wread"><strong>Reading:</strong> ISLP §8.1</div>
   <div class="wlinks">
@@ -285,7 +279,7 @@ week numbers match these.</p>
 </div>
 
 <div class="week">
-  <div class="whead"><span class="wnum">Week 8</span><span class="wdate">Lecture 8</span></div>
+  <div class="whead"><span class="wnum">Week 8</span><span class="wdate">Lecture 8</span><span class="due"><a href="files/project-rubric.html" target="_blank" rel="noopener">Project proposal due</a></span></div>
   <span class="wtitle">CNN Architectures</span>
   <div class="wread"><strong>Reading:</strong> FPP-Py §14.3</div>
   <div class="wlinks">
@@ -303,7 +297,6 @@ week numbers match these.</p>
     <span class="sep">&middot;</span><a href="labs/Lecture09_Part1_lab.html" target="_blank" rel="noopener">Lab 9 &middot; Part 1</a>
   </div>
   <div class="wassign"><a href="homework/HW05_Part2_Sequence.html" target="_blank" rel="noopener">Assignment 5 Part 2</a><span class="dueon"> &mdash; due Week 11</span></div>
-  <div class="wread" style="margin-top:.5em;margin-bottom:0">Final project proposal due.</div>
 </div>
 
 <div class="week">
@@ -317,23 +310,18 @@ week numbers match these.</p>
 </div>
 
 <div class="week">
-  <div class="whead"><span class="wnum">Week 11</span><span class="wdate">Lecture 10</span><span class="due"><a href="homework/HW05_Part2_Sequence.html" target="_blank" rel="noopener">Assignment 5 Part 2 due</a></span></div>
+  <div class="whead"><span class="wnum">Week 11</span><span class="due"><a href="homework/HW05_Part2_Sequence.html" target="_blank" rel="noopener">Assignment 5 Part 2 due</a></span></div>
+  <span class="wtitle">Catch-up week, no new lecture</span>
+  <div class="wassign"><a href="homework/HW05_Part3_Comparison.html" target="_blank" rel="noopener">Assignment 5 Part 3</a><span class="dueon"> &mdash; due Week 12</span></div>
+</div>
+
+<div class="week">
+  <div class="whead"><span class="wnum">Week 12</span><span class="wdate">Lecture 10</span><span class="due"><a href="homework/HW05_Part3_Comparison.html" target="_blank" rel="noopener">Assignment 5 Part 3 due</a></span></div>
   <span class="wtitle">Bayesian Statistics I &mdash; Foundations</span>
   <div class="wread"><strong>Reading:</strong> BMCP Ch. 1 (inference, priors, prior predictive checks) and Ch. 2 (MCMC diagnostics); FPP §5.5, §5.9 for framing</div>
   <div class="wlinks">
     <a href="slides/Lecture10_BayesianFoundations.html" target="_blank" rel="noopener">Slides</a>
     <span class="sep">&middot;</span><a href="labs/Lecture10_lab.html" target="_blank" rel="noopener">Lab 10</a>
-  </div>
-  <div class="wassign"><a href="homework/HW05_Part3_Comparison.html" target="_blank" rel="noopener">Assignment 5 Part 3</a><span class="dueon"> &mdash; due Week 12</span></div>
-</div>
-
-<div class="week">
-  <div class="whead"><span class="wnum">Week 12</span><span class="wdate">Lecture 11 Part 1</span><span class="due"><a href="homework/HW05_Part3_Comparison.html" target="_blank" rel="noopener">Assignment 5 Part 3 due</a></span></div>
-  <span class="wtitle">Bayesian Statistics II &mdash; Time Series</span>
-  <div class="wread"><strong>Reading:</strong> BMCP §6.2, §6.4 (time series as regression; state space and Bayesian structural time series)</div>
-  <div class="wlinks">
-    <a href="slides/Lecture11_Part1_BayesianTS.html" target="_blank" rel="noopener">Slides</a>
-    <span class="sep">&middot;</span><a href="labs/Lecture11_Part1_lab.html" target="_blank" rel="noopener">Lab 11 &middot; Part 1</a>
   </div>
   <div class="wassign"><a href="homework/HW06_Part1_Foundations_TS.html" target="_blank" rel="noopener">Assignment 6 Part 1</a><span class="dueon"> &mdash; due Week 13</span></div>
 </div>
@@ -351,24 +339,18 @@ week numbers match these.</p>
 </div>
 
 <div class="week">
-  <div class="whead"><span class="wnum">Week 14</span><span class="wdate">Lecture 12</span><span class="due"><a href="homework/HW06_Part2_Hierarchical.html" target="_blank" rel="noopener">Assignment 6 Part 2 due</a></span></div>
-  <span class="wtitle">Bayesian Statistics III &mdash; Bayesian Linear Regression</span>
-  <div class="wread"><strong>Reading:</strong> BMCP §3.2&ndash;3.3 (linear and multiple regression, counterfactuals); FPP Ch. 7 as the frequentist benchmark</div>
-  <div class="wlinks">
-    <a href="slides/Lecture12_BayesianRegression.html" target="_blank" rel="noopener">Slides</a>
-    <span class="sep">&middot;</span><a href="labs/Lecture12_lab.html" target="_blank" rel="noopener">Lab 12</a>
-  </div>
-  <div class="wassign"><a href="homework/HW07_Bayesian_Regression.html" target="_blank" rel="noopener">Assignment 7</a><span class="dueon"> &mdash; due Week 15</span></div>
+  <div class="whead"><span class="wnum">Week 14</span><span class="due"><a href="homework/HW06_Part2_Hierarchical.html" target="_blank" rel="noopener">Assignment 6 Part 2 due</a></span></div>
+  <span class="wtitle">Project work week, no new lecture</span>
 </div>
 
 <div class="week">
-  <div class="whead"><span class="wnum">Week 15</span><span class="wdate">Lecture 13</span><span class="due"><a href="homework/HW07_Bayesian_Regression.html" target="_blank" rel="noopener">Assignment 7 due</a></span></div>
+  <div class="whead"><span class="wnum">Week 15</span><span class="wdate">Lecture 13</span></div>
   <span class="wtitle">Synthesis &mdash; What the Semester Measured</span>
   <div class="wread"><strong>Reading:</strong> FPP Ch. 13</div>
   <div class="wlinks">
     <a href="slides/Lecture13_Synthesis.html" target="_blank" rel="noopener">Slides</a>
   </div>
-  <div class="wread" style="margin-top:.5em;margin-bottom:0"><strong>No lab this week.</strong> The session is the course synthesis and project work time.</div>
+  <div class="wread" style="margin-top:.5em;margin-bottom:0">There is no lab this week.</div>
 </div>
 
 <div class="week">
@@ -377,10 +359,22 @@ week numbers match these.</p>
   <div class="wread" style="margin-top:.5em;margin-bottom:0">The final project report is due after the presentations.</div>
 </div>
 
+<p>Two more lectures are here for anyone who wants them, but are not in the schedule above. Bayesian time
+series has <a href="slides/Lecture11_Part1_BayesianTS.html" target="_blank" rel="noopener">slides</a> and
+<a href="labs/Lecture11_Part1_lab.html" target="_blank" rel="noopener">a lab</a>. Bayesian linear regression has
+<a href="slides/Lecture12_BayesianRegression.html" target="_blank" rel="noopener">slides</a>,
+<a href="labs/Lecture12_lab.html" target="_blank" rel="noopener">a lab</a>, and
+<a href="homework/HW07_Bayesian_Regression.html" target="_blank" rel="noopener">a homework</a>.</p>
+
 <h2>Assignments</h2>
 
 <table>
   <tr><th>Assignment</th><th>Covers</th><th>Due</th><th>Prompts</th></tr>
+  <tr>
+    <td><a href="homework/HW00_GettingStarted.html" target="_blank" rel="noopener">Getting Started</a></td>
+    <td>Setup, a first plot, and the AI rules</td>
+    <td>Week 1</td><td>3</td>
+  </tr>
   <tr>
     <td><a href="homework/HW01_Part1_ETS.html" target="_blank" rel="noopener">Assignment&nbsp;1, Part&nbsp;1</a></td>
     <td>Exponential smoothing, forecast evaluation</td>
@@ -436,23 +430,15 @@ week numbers match these.</p>
     <td>Exchangeability, pooling, shrinkage, divergences</td>
     <td>Week 14</td><td>9</td>
   </tr>
-  <tr>
-    <td><a href="homework/HW07_Bayesian_Regression.html" target="_blank" rel="noopener">Assignment&nbsp;7</a></td>
-    <td>DAGs, Bayesian regression, ROPE, scenarios</td>
-    <td>Week 15</td><td>16</td>
-  </tr>
 </table>
 
 
 <div class="callout">
   <span class="t">Each assignment has a prompt budget</span>
-  <p>Every assignment carries a prompt budget and an initial context prompt that does not count
-  against it. Any AI assistant is fine &mdash; ChatGPT, Claude, Gemini, Copilot &mdash; in an editor or a
-  browser tab. UNO's ChatGPT Edu workspace does not include Codex, so nothing here requires it. You submit a <code>PROMPT_LOG.md</code> alongside your rendered
-  work, listing every prompt you sent in order.</p>
-  <p>The budget is a target, not a limit. It exists to make you decide what is worth asking, and
-  you may go over it &mdash; log the extra prompts and say where you got stuck. What does cost you
-  is a log that does not match the work you submit.</p>
+  <p>Homework uses ChatGPT, signed in with a UNO account, in one chat for each assignment. The chat's share link
+  goes at the top of the assignment, and the chat is the prompt log. The opening prompt and pasted output do not
+  count against the budget. Every written answer must be your own.
+  <a href="files/ai-policy.html" target="_blank" rel="noopener">Using AI on homework</a> has the rules.</p>
 </div>
 
 <h2>The course as a book</h2>
@@ -465,7 +451,7 @@ reading ahead, and for finding the lecture where a method was introduced without
 
 <h2>The labs and assignments as a workbook</h2>
 
-<p>The companion volume: all fourteen labs and eleven assignments in one searchable document. Code
+<p>The companion volume: all fourteen labs and thirteen assignments in one searchable document. Code
 is shown rather than run, so it opens instantly &mdash; each lab links to its executable version for
 when you are actually working. Every step carries a collapsible walkthrough of what was said about
 it in class, and every lab ends with the output your own run should produce.</p>
