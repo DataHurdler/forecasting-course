@@ -17,6 +17,7 @@ at:
 | Term | File | Modality | Notes |
 |---|---|---|---|
 | Fall 2026 | [`ECON8310_2026Fall.md`](ECON8310_2026Fall.md) | in person, Thu 6–8:40pm, Mammel 115 | Week 5 asynchronous; industry panel in Week 2; break in Thanksgiving Week |
+| Spring 2027 | [`ECON8310_2027Spring.md`](ECON8310_2027Spring.md) | online, asynchronous | optional Week 0 on regression; Lecture 11 Part 1 and Lecture 12 not taught; Week 11 catch-up; Week 14 project work; Spring Break between Weeks 9 and 10 |
 
 ## Why these live here rather than on the course site
 
