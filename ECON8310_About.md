@@ -68,9 +68,8 @@ All are free online. Nothing needs to be purchased.
 ### The main text, in two editions
 
 The primary textbook exists in both an R and a Python version. The Python version is newer and has
-two extra chapters. You are *highly encouraged* to use Python — many basic forecasting tasks can be
-done in R if that is what you already know, but when the course reaches the more advanced
-techniques, Python is the only way through.
+two extra chapters. The lectures, labs, and homework all use Python, and your homework must too. If you
+already know R, you may read the R edition for the first six weeks.
 
 - ***Forecasting: Principles and Practice, the Pythonic Way*** (**FPP-Py**) —
   [otexts.com/fpppy](https://otexts.com/fpppy/)
@@ -87,9 +86,7 @@ so for the first two-thirds of the course either edition works. Two differences 
   forecasting models*. These are exactly the chapters the second half of the course reads. There is
   no R equivalent.
 
-That is the practical reason for the Python recommendation. Through Lecture 6 the choice of
-language is yours; **from Lecture 7 onward the readings exist only in Python**, and so does all of
-the course code.
+From Lecture 7 onward, **the readings exist only in the Python edition**.
 
 ### Two gaps FPP cannot fill
 

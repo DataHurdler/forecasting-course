@@ -6,13 +6,12 @@ different total; the proportions are what carry over.*
 
 [← Course website](https://www.luozijun.com/forecasting-course/) · [About this course](https://www.luozijun.com/forecasting-course/files/about.html)
 
-Groups of no more than three. Four graded deliverables, broken down here. Read this before the proposal, not after — the proposal is worth 20 points and most
-of what it is graded on is decided before you write any code.
+Groups of no more than three. Three graded deliverables, broken down here. Read this before you write the
+proposal. It is worth 25 points, and most of what it is graded on is decided before you write any code.
 
 | Deliverable | Due | Points |
 |---|---|---|
-| Group formation | Week 4 | 5 |
-| Project proposal | Week 9 | 20 |
+| Project proposal | Week 8 | 25 |
 | Project presentation | Week 16 | 25 |
 | Final report | after the presentations | 50 |
 
@@ -21,28 +20,16 @@ course calendar — they are not the same in every offering.*
 
 ---
 
-## 1. Group Formation — 5 points
-
-| Points | Standard |
-|---|---|
-| 5 | Group of 1–3 submitted by the deadline, with a named contact and a one-line statement of the intended dataset or domain. |
-| 3 | Late, or missing the dataset/domain line. |
-| 0 | Not submitted; I assign you to a group. |
-
-This is free credit for meeting a deadline. Take it.
-
----
-
-## 2. Project Proposal — 20 points
+## 1. Project Proposal — 25 points
 
 One to two pages. The purpose is to catch a doomed project while there is still time to change it.
 
 | Criterion | Pts | What earns full marks |
 |---|---|---|
-| **Business question** | 5 | A specific, decidable question tied to an action someone would take — "forecast weekly demand for category X to set reorder points," not "predict sales." States who the decision-maker is. |
+| **Business question** | 7.5 | A specific, decidable question tied to an action someone would take — "forecast weekly demand for category X to set reorder points," not "predict sales." States who the decision-maker is. |
 | **Dataset** | 5 | Source named and accessible; at least 100 time periods; frequency stated; you have actually loaded it. Known limitations named honestly. |
 | **Planned methods** | 5 | At least three methods from two or more parts of the course, plus the benchmark you will use. A sentence on *why those* suit this series — seasonality, sample size, exogenous drivers. |
-| **Preliminary EDA** | 5 | At least one plot of the target over time, plus a stated observation about trend, seasonality, or breaks that will shape the modeling. |
+| **Preliminary EDA** | 7.5 | At least one plot of the target over time, plus a stated observation about trend, seasonality, or breaks that will shape the modeling. |
 
 **Common ways to lose points here:** a question that no decision follows from; a dataset you have
 not yet opened; three methods from a single part of the course; no benchmark named.
@@ -80,7 +67,7 @@ Re-running Homework 4 is not a project.
 
 ---
 
-## 3. Project Presentation — 25 points
+## 2. Project Presentation — 25 points
 
 Roughly 10–12 minutes plus questions. Every group member presents some part. The format —
 in person, live online, or recorded — differs by section; your instructor sets it.
@@ -94,7 +81,7 @@ in person, live online, or recorded — differs by section; your instructor sets
 
 ---
 
-## 4. Final Report — 50 points
+## 3. Final Report — 50 points
 
 A rendered Quarto HTML file (`.qmd` + `.html`), submitted through the course repository. All code,
 outputs, and written analysis in one self-contained document. No page limit; a well-organized
