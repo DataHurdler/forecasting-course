@@ -86,6 +86,8 @@ def sections(script: str) -> dict[int, str]:
 def speakable(body: str) -> str:
     """The script's words, still marked up, with [[slnc ms]] marking each silence."""
     body = re.sub(r"(?s)\*\([^)]*\)\*", " ", body)                    # stage directions
+    # a **[STOP — learner works]** cue is for the person recording; the voice only rests there
+    body = re.sub(r"\*\*\[STOP[^\]]*\]\*\*", "**[pause]**", body)
     body = body.replace("**[pause]**", f" [[slnc {PAUSE_MS}]] ")
     body = re.sub(r"(?m)^---\s*$", " ", body).strip()
     body = re.sub(r"\n\s*\n\s*", f" [[slnc {PARAGRAPH_MS}]] ", body)
