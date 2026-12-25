@@ -97,7 +97,8 @@ def measured() -> dict:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         # Lab 1, Step 3: SES fitted on everything but the last 52 weeks.
-        alpha = float(SimpleExpSmoothing(y.iloc[:-52]).fit().params["smoothing_level"])
+        alpha = float(SimpleExpSmoothing(y.iloc[:-52], initialization_method="estimated")
+                      .fit().params["smoothing_level"])
     theta_ses = alpha - 1                       # ARIMA(0,1,1) theta that SES implies
     m = {
         "note": "Written by scripts/figures/lecture02_figures.py; every number the Lecture 2 "
