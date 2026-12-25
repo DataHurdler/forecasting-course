@@ -115,8 +115,8 @@ extension) or **Positron** (Quarto built in). Both are free.
 **Expected.** `forecasting-env` is the instructor's repository and you do not have write access to
 it. It is your *working folder*, not your submission.
 
-**Submit on Canvas.** Upload `HWxx.html`, `HWxx.qmd`, `PROMPT_LOG.md` and `INITIAL_PROMPT.md`
-(plus `REPORT.md` where the assignment asks for one), individually or zipped.
+**Submit on Canvas.** Upload `HWxx.html` and `HWxx.qmd` (plus `REPORT.md` where the assignment asks for one),
+individually or zipped.
 
 ### Then why clone it at all?
 

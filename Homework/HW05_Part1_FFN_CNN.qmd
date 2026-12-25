@@ -16,6 +16,8 @@ execute:
   message: false
 ---
 
+My ChatGPT chat: paste your share link here
+
 > **Due **Week 9**. Covers the feedforward and convolutional models, and the window-length experiment.**
 
 ---
@@ -132,59 +134,56 @@ the test period into training — the same error as scaling outside a CV fold in
 
 ---
 
-## Initial Prompt for Your AI Assistant
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
 
-*Any assistant works — ChatGPT, Claude, Gemini, or Copilot, in an editor or in a browser tab.
-Paste the block below as your **first** message, before you ask anything else.*
+## AI Rules for This Homework
 
-::: {.callout-important}
-## Initial Prompt for Your AI Assistant
+1. Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI
+   assistant allowed on homework. Write every written answer yourself.
+2. Keep one chat for this homework, and put its share link at the top of this file. The chat is
+   your prompt log. Do not delete it before the term's grades are final.
+3. You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.
+4. An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation,
+   Reasoning, and AI use: 30 of the 50 points.
+5. Your budget is 9 prompts. Start each new request with its number, such as "Prompt 1 of 9." The
+   opening prompt does not count, and neither does pasting back output or an error. I may deduct
+   up to all five AI points if you go over.
 
-Paste the following as your first message to your assistant. Save it as `INITIAL_PROMPT.md`
-in your submission folder.
+## Opening Prompt
+
+Start a new chat and send the block below as your first message. After that, ask about one
+question at a time.
 
 ```
-I am working on Homework 5 Part 1 for ECON 8310: Business Forecasting at the
-University of Nebraska at Omaha.
+I am a student in ECON 8310, Business Forecasting, working on Homework 5,
+Part 1.
 
-Dataset: M5/Walmart — weekly aggregated, 30 store-category series, at
-`data/processed/m5_weekly.csv`. Columns: store_id, cat_id, state_id,
-week_start, units (target), avg_price, snap_days, event_days, and lagged
-units. I build sliding windows over each series: 26 weeks for Part A and
-52 weeks for Part B, with four channels (units, snap_days, event_days,
-avg_price). Temporal split at 2015-05-17, matching Homework 3 and 4.
+My data is weekly Walmart sales for 30 series, one for each of 10 stores and
+3 product categories, from data/processed/m5_weekly.csv. I build sliding
+windows over each series with four channels: units, snap_days, event_days,
+and avg_price. The homework already splits the data by time, on May 17,
+2015.
 
-This homework covers four neural network architectures for time series
-forecasting: FFN, 1D CNN, LSTM, and Transformer encoder (all in PyTorch).
-I will ask you questions one at a time. For each:
-1. Write clean, well-commented PyTorch code that runs end-to-end
-2. Explain what the output means so that I understand it — but do NOT draft the written
-   answers I submit. The interpretation and business-recommendation sections are mine to
-   write, in my own words.
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
 
-My prompt budget for Part 1 is 9 (this context prompt is excluded). I will label
-each question before asking.
+Use PyTorch. This part covers a feedforward network and a 1D CNN on windows
+of 26 weeks. Recurrent networks and Transformers come in Part 2.
 
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
 
-Repository rules — these apply to every prompt in this thread:
-- If you cannot write files or run git — a browser chat cannot — then the file and commit
-  rules below are mine to carry out, not yours. Tell me what to write and what to commit,
-  and I will do it. Everything else in this list still applies to you.
-- My submission folder is `submissions/hw05_part1_<my_name>/`. Put everything there.
-- Keep a `PROMPT_LOG.md` in that folder. For every prompt I send, append a block:
-      ### Prompt <n> — YYYY-MM-DD HH:MM
-      <my prompt, verbatim>
-  Numbered from 1, in order. Never edit or delete an earlier entry. If your tool cannot write
-  files, I will paste them in myself.
-- After finishing the work for each prompt, make exactly one git commit:
-  `hw05_part1 prompt <prompt_id>: <short summary>`
-- If a prompt would take me past my budget of 9, do not do the work. Reply exactly
-  PROMPT_LIMIT_REACHED, and still log that prompt.
-- Never modify `AGENTS.md`, anything in `assignments/`, or anything in `policy/`.
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
 
-Confirm by responding with: HW05P1_CONTEXT_ACK
+My budget is 9 prompts. I will number each new request, such as "Prompt 1 of
+9." Output or errors I paste back do not count. When I have one prompt left,
+say "You have 1 prompt left." If I go over, say so and keep helping.
 ```
-:::
+
+<!-- ai-rules:end -->
 
 ---
 
@@ -205,7 +204,7 @@ that early and often is how you avoid finding a problem at the deadline.
 
 **The `Your response` blocks are written answers, not code.** They are yours to write, in your own
 words — your assistant explains output to you, it does not draft these.
-This is graded: the rubric's Appropriate Use of AI criterion checks it, through your prompt log.
+This is graded: the rubric's Appropriate Use of AI criterion checks it, through your shared chat.
 :::
 
 ### Q1 — Windows, Dataset and DataLoader *(Suggested prompts: 3)*
@@ -320,10 +319,6 @@ Retrain the CNN at windows of **13, 26 and 52** weeks. Report test RMSE for each
 - [ ] All code cells run without errors from top to bottom
 - [ ] Your name replaces the `author:` placeholder at the top of the document
 - [ ] Written responses are in your own words — none drafted by an AI assistant
-- [ ] `INITIAL_PROMPT.md` saved in `submissions/hw05_part1_<your_name>/`
-- [ ] `PROMPT_LOG.md` complete with **9 or fewer** entries for Part 1
+- [ ] Your chat's share link is at the top of this file
 - [ ] Every file above uploaded to the **Canvas** assignment
 
-*Not graded, but worth doing:* commit locally once per prompt, `hw05_part1 prompt <id>: <summary>`.
-Nobody sees these — they are your own record of which prompt produced what, and they make it
-far easier to retrace your steps when something breaks.

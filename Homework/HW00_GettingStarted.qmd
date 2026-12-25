@@ -62,8 +62,8 @@ When you finish, you will be able to:
 
 # Opening Prompt
 
-Start a new chat and send the block below as your first message. Put your own store and category in
-place of the two brackets. After that, ask about one question at a time.
+Start a new chat and send the block below as your first message. Put your own store and category
+in place of the two brackets. After that, ask about one question at a time.
 
 ```
 I am a student in ECON 8310, Business Forecasting, working on the Getting

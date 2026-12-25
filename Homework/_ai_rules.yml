@@ -32,3 +32,114 @@ HW01_Part1_ETS:
   scope: >-
     Use statsmodels, and only simple exponential smoothing, Holt, and Holt-Winters. Pass
     initialization_method="estimated" to every model.
+
+HW01_Part2_ARIMA_VAR:
+  name: Homework 1, Part 2
+  budget: 8
+  data: >-
+    My data is weekly Walmart food sales at two stores, CA_1 and CA_3, for 277 weeks from January 2011 to
+    May 2016. The file is data/processed/m5_weekly.csv. Its columns are store_id, cat_id, state_id,
+    week_start, units, avg_price, snap_days, event_days, units_lag1 to units_lag4, and units_lag52. The last 52
+    weeks are the test set.
+  scope: >-
+    Use statsmodels. This part covers ARIMA, walk-forward cross-validation, VAR, and Granger causality. I
+    already did exponential smoothing in Part 1 and will compare with it.
+
+HW02_GAMs:
+  name: Homework 2
+  budget: 10
+  data: >-
+    My data is daily Walmart food sales at store CA_1. The file is data/processed/m5_daily.csv. Its columns
+    are date, store_id, cat_id, units (the target), avg_price, snap (1 on a day when SNAP benefits are paid),
+    is_event (1 on a calendar event), wday, month, year, units_lag1, units_lag7, units_lag14, units_lag28, and
+    units_lag365.
+  scope: Use Prophet and pyGAM. This homework covers generalized additive models.
+
+HW03_Part1_Trees:
+  name: Homework 3, Part 1
+  budget: 5
+  data: &panel >-
+    My data is weekly Walmart sales for 30 series, one for each of 10 stores and 3 product categories. The
+    file is data/processed/m5_weekly.csv. Its columns are store_id, cat_id, state_id, week_start, units (the
+    target), avg_price, snap_days, event_days, units_lag1 to units_lag4, and units_lag52. The homework already
+    splits the data by time, on May 17, 2015.
+  scope: >-
+    Use scikit-learn. This part covers decision trees and cost-complexity pruning. Random forests come in
+    Part 2, so do not use them here.
+
+HW03_Part2_Forests:
+  name: Homework 3, Part 2
+  budget: 8
+  data: *panel
+  scope: >-
+    Use scikit-learn. This part covers random forests, impurity and permutation feature importance, and
+    walk-forward cross-validation. I already did decision trees in Part 1 and will compare with them.
+
+HW04_XGBoost_Regularization:
+  name: Homework 4
+  budget: 12
+  data: >-
+    My data is weekly Walmart sales for 30 series, one for each of 10 stores and 3 product categories, from
+    data/processed/m5_weekly.csv. The homework already splits the data by time, on May 17, 2015, and builds 46
+    features: lags of units, rolling means and standard deviations, Fourier terms for the yearly cycle, calendar
+    features, avg_price, snap_days, event_days, and indicators for store, category, and state.
+  scope: Use xgboost and scikit-learn. This homework covers XGBoost, LASSO, Ridge, and Elastic Net.
+
+HW05_Part1_FFN_CNN:
+  name: Homework 5, Part 1
+  budget: 9
+  data: &windows >-
+    My data is weekly Walmart sales for 30 series, one for each of 10 stores and 3 product categories, from
+    data/processed/m5_weekly.csv. I build sliding windows over each series with four channels: units,
+    snap_days, event_days, and avg_price. The homework already splits the data by time, on May 17, 2015.
+  scope: >-
+    Use PyTorch. This part covers a feedforward network and a 1D CNN on windows of 26 weeks. Recurrent
+    networks and Transformers come in Part 2.
+
+HW05_Part2_Sequence:
+  name: Homework 5, Part 2
+  budget: 10
+  data: *windows
+  scope: >-
+    Use PyTorch. This part covers a vanilla RNN, an LSTM, and a Transformer encoder on windows of 52 weeks. I
+    already did the feedforward network and the CNN in Part 1.
+
+HW05_Part3_Comparison:
+  name: Homework 5, Part 3
+  budget: 3
+  data: *windows
+  scope: >-
+    Use PyTorch. This part compares the five networks from Parts 1 and 2: a feedforward network, a 1D CNN, a
+    vanilla RNN, an LSTM, and a Transformer encoder.
+
+HW06_Part1_Foundations_TS:
+  name: Homework 6, Part 1
+  budget: 10
+  data: &snap >-
+    My data is weekly Walmart sales for 30 series, one for each of 10 stores and 3 product categories. The
+    file is data/processed/m5_weekly.csv. Its columns include store_id, cat_id, state_id, week_start, units,
+    avg_price, snap_days, and event_days. The homework defines hi_snap as a week with 5 or more SNAP benefit
+    days.
+  scope: >-
+    Use PyMC and ArviZ. This part covers a Beta-Binomial model of a rate and a structural time series model for
+    one series, CA_1 FOODS. Report R-hat, the effective sample size, and the divergences for every model.
+
+HW06_Part2_Hierarchical:
+  name: Homework 6, Part 2
+  budget: 9
+  data: *snap
+  scope: >-
+    Use PyMC and ArviZ. This part covers pooled, unpooled, and hierarchical models of the SNAP effect in each
+    series. Report R-hat, the effective sample size, and the divergences for every model.
+
+HW07_Bayesian_Regression:
+  name: Homework 7
+  budget: 16
+  data: >-
+    My data is weekly Walmart sales for 30 series, one for each of 10 stores and 3 product categories. The
+    file is data/processed/m5_weekly.csv. Its columns include store_id, cat_id, state_id, week_start, units,
+    avg_price, snap_days, and event_days. I model log units on log price, with a trend and an intercept for each
+    series.
+  scope: >-
+    Use PyMC, ArviZ, and statsmodels. This homework covers causal diagrams, Bayesian linear regression, the
+    region of practical equivalence, and price scenarios.

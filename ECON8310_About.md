@@ -25,8 +25,8 @@ analytics and machine learning.
 
 **On AI.** This course is designed to fully integrate modern AI tools, in both teaching and
 learning. The instructor uses AI a lot, says so when he has, and asks you to do the same. The
-[AI use policy](https://www.luozijun.com/forecasting-course/files/ai-policy.html) sets out what that means in practice: any assistant is fine, every
-assignment carries a prompt budget and a prompt log, and the written interpretation is yours.
+[AI use policy](https://www.luozijun.com/forecasting-course/files/ai-policy.html) sets out what that means in practice: homework uses ChatGPT
+in a chat you share, every assignment has a prompt budget, and the written interpretation is yours.
 
 ---
 

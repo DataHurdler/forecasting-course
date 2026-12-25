@@ -53,22 +53,25 @@ def fill(text: str, width: int = 98, **kw) -> str:
     return textwrap.fill(" ".join(text.split()), width, break_long_words=False, break_on_hyphens=False, **kw)
 
 
-def block(e: dict) -> str:
+def block(e: dict, h: str) -> str:
+    """The block for one homework. h is the heading level its own sections use, # or ##."""
     v = {"n": e["budget"], "name": e["name"], "data": e["data"], "scope": e["scope"]}
     rules = [r.format(**v) for r in RULES] + list(e.get("extra", []))
     numbered = "\n".join(fill(r, initial_indent=f"{i}. ", subsequent_indent="   ")
                          for i, r in enumerate(rules, 1))
     prompt = "\n\n".join(fill(p.format(**v), 76) for p in PROMPT)
+    own = "Put your own store and category in place of the two brackets. " if "[STORE]" in e["data"] else ""
+    how = fill(f"Start a new chat and send the block below as your first message. {own}"
+               "After that, ask about one question at a time.")
     return f"""{START}
 
-# AI Rules for This Homework
+{h} AI Rules for This Homework
 
 {numbered}
 
-# Opening Prompt
+{h} Opening Prompt
 
-Start a new chat and send the block below as your first message. Put your own store and category in
-place of the two brackets. After that, ask about one question at a time.
+{how}
 
 ```
 {prompt}
@@ -86,7 +89,7 @@ def main() -> int:
             print(f"build_ai_rules: {path.name} needs each marker exactly once")
             return 1
         head, rest = text.split(START)
-        new = head + block(entry) + rest.split(END)[1]
+        new = head + block(entry, "#" if "\n# Overview" in text else "##") + rest.split(END)[1]
         if new != text:
             stale.append(path.name)
             if not check:
