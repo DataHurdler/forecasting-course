@@ -1,8 +1,8 @@
 # Labs
 
-The third part of each class session. Your syllabus describes a class as three parts —
-review the previous topic, learn the theory, then **try the new technique on the computer**.
-These are that third part.
+A lab is a homework starter. Students do it after the lecture and before the assignment it leads into,
+and they start the assignment from its code. Labs are recorded and ungraded. In Fall 2026 they were
+written as the third part of a class session, and some of them still have lines meant for a room.
 
 ## Naming
 
@@ -25,7 +25,7 @@ Quarto `.qmd`, not `.py` or `.ipynb`:
 
 ## What a lab is, and is not
 
-A lab is **guided and completable in the room** — roughly 30–40 minutes, with the scaffolding
+A lab is **guided and completable alone** in roughly 30–40 minutes, with the scaffolding
 already written and the student filling in the interesting parts. Homework is the opposite:
 longer, unscaffolded, and done alone.
 
@@ -42,7 +42,8 @@ Labs 1 and 2 shipped with bare `___` on live lines and `quarto render` died on
 
 ```python
 # ---- your turn: uncomment and fill in the one keyword argument ----
-# holt_damped = Holt(train, ___).fit()       # <- damped_trend=True
+# the missing argument is damped_trend=True
+# holt_damped = Holt(train, ___, initialization_method="estimated").fit()
 #
 # results["Holt (damped)"] = (rmse(test, holt_damped.forecast(N_TEST)),
 #                             mae(test, holt_damped.forecast(N_TEST)))
@@ -69,8 +70,8 @@ quarto render Labs/LectureNN_lab.qmd
 - Every lab runs end-to-end on the course dataset with no manual steps
 - `random_state=42` wherever a result is quoted
 - `TimeSeriesSplit`, never `KFold`
-- Each lab ends with one question that has no code answer — something to argue about before
-  the session closes
+- Each lab ends by naming what to carry into its assignment, and with one question that has no
+  code answer
 
 Start from `_TEMPLATE_lab.qmd`.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check-assignment-sync.py — the two copies of every assignment agree.
+"""check-assignment-sync.py — the two copies of every assignment and lab agree.
 
 Assignments are authored in `Homework/` here and **copied** to the student repo's
 `assignments/`. Students read the copy. Nothing enforced that the two matched, and
@@ -52,6 +52,11 @@ def student_repo() -> str | None:
 # did not have. Same shape as the assignment drift, one directory over.
 SHARED_SCRIPTS = "scripts/prep_*.py"
 
+# The labs are published as web pages, which a student can read but not run. Since
+# Spring 2027 their .qmd files are also copied to the student repo's labs/, authored
+# here like the assignments. Two are not taught (owner, December 24, 2026).
+LABS_NOT_COPIED = {"Lecture11_Part1_lab.qmd", "Lecture12_lab.qmd"}
+
 PUBLISHED_FROM_STUDENT_REPO = {
     "QUARTO_GUIDE.md": "docs/files/setup-guide.html",
     "AI_POLICY.md": "docs/files/ai-policy.html",
@@ -82,6 +87,25 @@ def check_shared_scripts(sr: str) -> list[str]:
             out.append(f"scripts/{name}: the two copies differ — "
                        f"cp scripts/{name} <student repo>/scripts/")
     return out
+
+
+def check_labs(sr: str) -> tuple[list[str], int]:
+    """Every taught lab exists in both repos, byte-for-byte."""
+    out = []
+    here = {os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "Labs", "Lecture*_lab.qmd"))}
+    there = {os.path.basename(f) for f in glob.glob(os.path.join(sr, "labs", "*.qmd"))}
+    want = here - LABS_NOT_COPIED
+    for name in sorted(want - there):
+        out.append(f"{name}: authored in Labs/, missing from the student repo's labs/ — "
+                   f"cp Labs/{name} <student repo>/labs/")
+    for name in sorted(there - want):
+        out.append(f"{name}: in the student repo's labs/, but not a lab that is taught")
+    for name in sorted(want & there):
+        a = open(os.path.join(ROOT, "Labs", name), "rb").read()
+        b = open(os.path.join(sr, "labs", name), "rb").read()
+        if a != b:
+            out.append(f"{name}: the two copies differ — cp Labs/{name} <student repo>/labs/")
+    return out, len(want & there)
 
 
 def check_published_docs(sr: str) -> list[str]:
@@ -145,6 +169,8 @@ def main() -> int:
         if not os.path.exists(os.path.join(ROOT, "Homework", name)):
             problems.append(f"{name}: in the student repo but not authored in Homework/")
 
+    lab_problems, n_labs = check_labs(sr)
+    problems += lab_problems
     problems += check_shared_scripts(sr)
     problems += check_published_docs(sr)
 
@@ -156,7 +182,7 @@ def main() -> int:
         return 1
 
     n_scripts = len(glob.glob(os.path.join(ROOT, SHARED_SCRIPTS)))
-    print(f"check-assignment-sync: all {checked} assignments and {n_scripts} prep scripts "
+    print(f"check-assignment-sync: all {checked} assignments, {n_labs} labs and {n_scripts} prep scripts "
           f"identical in both repos; {len(PUBLISHED_FROM_STUDENT_REPO)} published documents "
           f"built from current sources")
     return 0
