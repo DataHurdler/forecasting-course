@@ -321,7 +321,7 @@ with the week-by-week schedule. The tables below still describe Fall 2026 where 
 - Each student gets one store and category where the assignment uses one series, and a program checks
   the numbers.
 - The AI rules and opening prompt in a homework are written by `python scripts/build_ai_rules.py` from
-  `Homework/_ai_rules.yml`, one entry per homework; never edit between the markers. All 13 have
+  `Homework/_ai_rules.yml`, one entry per homework; never edit between the markers. All 14 have
   them. They assume the shared chat; if the owner's link test fails, change that script and run it again.
 - A homework on one series starts with `STORE, CATEGORY` and ends with a Key Numbers cell. Its default,
   CA_1 FOODS, is the lecture's series and is given to nobody. The key for all 30 series, the program that
@@ -399,6 +399,7 @@ submissions at 50 points, the 600 homework points (owner, December 18, 2026;
 | HW | File | Lectures | Dataset | Prompt Budget | Key Tasks |
 |----|------|----------|---------|---------------|-----------|
 | Getting Started | `HW00_GettingStarted.qmd` ✓ | Setup | Weekly, the student's own series | 3 | Package check, first plot, five numbers, a short description checked by ChatGPT |
+| Week 0 bonus | `HW00_Bonus_Basics.qmd` ✓ | `Labs/Week00_basics.qmd` | Weekly, the student's own series | 3 | Average and spread, correlation, a line, a test: do SNAP days go with sales? Up to 20 bonus points |
 | 1a | `HW01_Part1_ETS.qmd` ✓ | L01 | Weekly, the student's own series | 4 | ETS (SES/Holt/HW), held-out RMSE/MAE |
 | 1b | `HW01_Part2_ARIMA_VAR.qmd` ✓ | L02 | Weekly, CA_1 + CA_3 FOODS | 8 | ARIMA walk-forward CV, VAR, Granger causality, method comparison |
 | 2 | `HW02_GAMs.qmd` ✓ | L03 | **M5 daily, CA_1 FOODS** | 10 | Prophet components + SNAP/event regressors, pyGAM cyclic spline, seasonal-naive benchmark |

@@ -1,0 +1,215 @@
+---
+title: "Week 0 Bonus: A Line and a Test"
+subtitle: "ECON 8310: Business Forecasting — University of Nebraska at Omaha"
+author: "Add your name here"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    code-fold: false
+    self-contained: true
+    include-in-header:
+      text: "<style>.cell-output-display img { max-width: 100%; height: auto; }</style>"
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+My ChatGPT chat: paste your share link here
+
+# Overview
+
+These four problems are optional. They are open to everyone and worth up to 20 bonus points, five for each problem:
+three for the numbers and two for the written answer.
+
+They follow the [Week 0 page](https://www.luozijun.com/forecasting-course/labs/Week00_basics.html) step by step, on
+your own store and category. The question is the same: do more SNAP days go with more sales? The answer is not the
+same for every category, so do not expect the result on that page.
+
+<!-- ai-rules:start, written by scripts/build_ai_rules.py -->
+
+# AI Rules for This Homework
+
+1. Use ChatGPT, signed in with your UNO account, for code and to explain output. It is the only AI
+   assistant allowed on homework. Write every written answer yourself.
+2. Keep one chat for this homework, and put its share link at the top of this file. The chat is
+   your prompt log. Do not delete it before the term's grades are final.
+3. You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.
+4. An answer written by AI, or AI use that your chat does not show, earns no points for that
+   problem.
+5. Your budget is 3 prompts. Start each new request with its number, such as "Prompt 1 of 3." The
+   opening prompt does not count, and neither does pasting back output or an error. I may take off
+   up to five bonus points if you go over.
+
+# Opening Prompt
+
+Start a new chat and send the block below as your first message. Put your own store and category
+in place of the two brackets. After that, ask about one question at a time.
+
+```
+I am a student in ECON 8310, Business Forecasting, working on the Week 0
+bonus problems.
+
+My data is one Walmart sales series: store [STORE], category [CATEGORY]. The
+homework already builds a pandas DataFrame named changes, with 276 weeks and
+two columns: sales_change, the change in units sold from the week before,
+and snap_change, the change in the number of SNAP benefit days from the week
+before. It also has a DataFrame named store, with the weekly units and
+snap_days.
+
+You cannot see my files. Give me Python code to run on my own computer, one
+question at a time, and I will paste back the output or the error. Do not
+ask me to upload the data, and do not state results I have not shown you.
+
+Use pandas, matplotlib, and statsmodels.formula.api. I am new to regression,
+so explain in plain words.
+
+I will paste one code cell at a time. Use the variable names that are
+already in the cell, and leave the lines that are already there as they are.
+
+Explain the output so I understand it, but do not write my interpretations
+or recommendations. If I ask you to check an answer, ask for my own version
+first. Then tell me what is wrong or missing, without rewriting it.
+
+My budget is 3 prompts. I will number each new request, such as "Prompt 1 of
+3." Output or errors I paste back do not count. When I have one prompt left,
+say "You have 1 prompt left." If I go over, say so and keep helping.
+```
+
+<!-- ai-rules:end -->
+
+# Data
+
+Put your own store and category in the first line. They are the same ones you use in Getting Started, and you will
+find them on Canvas. If you are reading this outside a class, choose any pair.
+
+```{python}
+STORE, CATEGORY = "CA_1", "FOODS"     # change these two to your own
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import statsmodels.formula.api as smf
+from pathlib import Path
+
+def data_path(name):
+    """Find the data file from the course folder or any folder inside it."""
+    for folder in (Path.cwd(), *Path.cwd().parents):
+        if (folder / "data" / "processed" / name).exists():
+            return folder / "data" / "processed" / name
+    raise FileNotFoundError(f"Could not find data/processed/{name}. "
+                            "Keep this file inside the course folder.")
+
+weekly = pd.read_csv(data_path("m5_weekly.csv"), parse_dates=["week_start"])
+store = (weekly[(weekly.store_id == STORE) & (weekly.cat_id == CATEGORY)]
+         .set_index("week_start").sort_index())
+changes = pd.DataFrame({
+    "sales_change": store["units"].diff(),      # units, against last week
+    "snap_change": store["snap_days"].diff(),   # SNAP days, against last week
+}).dropna()
+print(f"{STORE} {CATEGORY}: {len(changes)} week-to-week changes")
+```
+
+---
+
+# Problem 1: Average and Spread
+
+*(Suggested prompts: 0. The code is on the Week 0 page.)*
+
+Use the weekly `units` of the last 52 weeks, not the changes.
+
+```{python}
+last_year_mean = None     # average weekly units, last 52 weeks
+last_year_sd = None       # standard deviation of those 52 weeks
+
+# Calculate both here, using the same names. Then print them.
+```
+
+> **Your response:** Tell the store's manager in one or two sentences what a typical week looks like, and how far from
+> that a week usually is.
+
+---
+
+# Problem 2: Correlation
+
+*(Suggested prompts: 1)*
+
+```{python}
+snap_correlation = None   # correlation of sales_change and snap_change
+
+# Plot sales_change against snap_change, with both axes labeled.
+# Then calculate the correlation.
+```
+
+> **Your response:** Describe the plot and the correlation in words. Is there a pattern, which way does it go, and how
+> tight is it?
+
+---
+
+# Problem 3: A Line
+
+*(Suggested prompts: 1)*
+
+Fit a line that explains `sales_change` with `snap_change`.
+
+```{python}
+slope = None              # units per extra SNAP day
+r_squared = None          # between 0 and 1
+three_more_days = None    # the line's sales change for 3 more SNAP days
+
+# Fit the line with smf.ols, and fill in the three values.
+```
+
+> **Your response:** Say what the slope means in one sentence that has units in it. Is it large or small beside your
+> average week from Problem 1?
+
+---
+
+# Problem 4: A Test
+
+*(Suggested prompts: 1)*
+
+Test whether the slope could be zero.
+
+```{python}
+p_value = None            # the p-value of the slope
+
+# Take it from the line you fitted in Problem 3.
+```
+
+> **Your response:** State the null hypothesis. Then say what you conclude at the 5% level, in words the manager would
+> understand, and name one thing that your result does not show.
+
+---
+
+# Key Numbers
+
+Run this cell last, and do not change it. It prints your numbers in a fixed form, and a program compares them with
+the right ones for your series.
+
+```{python}
+print("KEY | homework | hw00_bonus")
+print("KEY | series |", STORE, CATEGORY)
+print("KEY | weeks |", len(changes))
+for name in ["last_year_mean", "last_year_sd", "snap_correlation", "slope",
+             "r_squared", "three_more_days", "p_value"]:
+    value = globals()[name]
+    try:
+        line = "NOT FILLED IN" if value is None else f"{float(value):.4g}"
+    except (TypeError, ValueError):
+        line = "CHECK THIS VALUE"
+    print("KEY |", name, "|", line)
+```
+
+# Submission Checklist
+
+- [ ] Your name is in the `author:` line, and your chat's share link is at the top
+- [ ] `STORE` and `CATEGORY` are your own
+- [ ] No line in Key Numbers says NOT FILLED IN or CHECK THIS VALUE
+- [ ] Every written answer is in your own words
+- [ ] The whole file renders from a clean restart
+- [ ] `HW00_Bonus_Basics.qmd` and `HW00_Bonus_Basics.html` are uploaded to the Canvas assignment
+
+If you did not use ChatGPT at all, write "I did not use ChatGPT" on the first line instead of a link.

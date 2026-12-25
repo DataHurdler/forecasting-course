@@ -11,6 +11,8 @@
 #   data     what the assistant is told about the data
 #   scope    what the code may use
 #   extra    optional: more numbered rules, for this homework only
+#   penalty  optional: replaces the usual penalty for AI-written answers
+#   over     optional: replaces the usual sentence on going over the budget
 
 HW00_GettingStarted:
   name: the Getting Started assignment
@@ -24,6 +26,19 @@ HW00_GettingStarted:
   extra:
     - Question 5 asks you to have ChatGPT check your writing. That is the one place in this homework where
       using it is required.
+
+HW00_Bonus_Basics:
+  name: the Week 0 bonus problems
+  budget: 3
+  data: >-
+    My data is one Walmart sales series: store [STORE], category [CATEGORY]. The homework already builds a pandas
+    DataFrame named changes, with 276 weeks and two columns: sales_change, the change in units sold from the week
+    before, and snap_change, the change in the number of SNAP benefit days from the week before. It also has a
+    DataFrame named store, with the weekly units and snap_days.
+  scope: Use pandas, matplotlib, and statsmodels.formula.api. I am new to regression, so explain in plain words.
+  penalty: >-
+    An answer written by AI, or AI use that your chat does not show, earns no points for that problem.
+  over: I may take off up to five bonus points if you go over.
 
 HW01_Part1_ETS:
   name: Homework 1, Part 1

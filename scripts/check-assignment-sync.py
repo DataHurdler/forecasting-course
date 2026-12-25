@@ -93,7 +93,8 @@ def check_shared_scripts(sr: str) -> list[str]:
 def check_labs(sr: str) -> tuple[list[str], int]:
     """Every taught lab exists in both repos, byte-for-byte."""
     out = []
-    here = {os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "Labs", "Lecture*_lab.qmd"))}
+    here = {os.path.basename(f) for f in glob.glob(os.path.join(ROOT, "Labs", "Lecture*_lab.qmd"))
+            + glob.glob(os.path.join(ROOT, "Labs", "Week*.qmd"))}
     there = {os.path.basename(f) for f in glob.glob(os.path.join(sr, "labs", "*.qmd"))}
     want = here - LABS_NOT_COPIED
     for name in sorted(want - there):

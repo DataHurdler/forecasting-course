@@ -164,7 +164,7 @@ repository</a>. Download or clone it once, and run everything from inside that f
 <h2>Weekly schedule</h2>
 
 <p class="neutral" style="font-size:.95em;color:#525252">The sixteen <strong>teaching weeks</strong>, in
-order, with the lecture each one covers. There are no calendar dates here: those belong to a
+order, with the lecture each one covers, after an optional Week 0. There are no calendar dates here: those belong to a
 particular term and section, and a break week falls in a different place each semester. Enrolled
 students get the dated calendar &mdash; including breaks and due dates &mdash; from Canvas, where the
 week numbers match these.</p>
@@ -201,7 +201,7 @@ reading ahead, and for finding the lecture where a method was introduced without
 
 <h2>The labs and assignments as a workbook</h2>
 
-<p>The companion volume: all fourteen labs and thirteen assignments in one searchable document. Code
+<p>The companion volume: all fourteen labs and fourteen assignments in one searchable document. Code
 is shown rather than run, so it opens instantly &mdash; each lab links to its executable version for
 when you are actually working. Every step carries a collapsible walkthrough of what was said about
 it in class, and every lab ends with the output your own run should produce.</p>

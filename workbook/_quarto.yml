@@ -28,6 +28,7 @@ book:
     - part: "Assignments"
       chapters:
         - chapters/HW00_GettingStarted.qmd
+        - chapters/HW00_Bonus_Basics.qmd
         - chapters/HW01_Part1_ETS.qmd
         - chapters/HW01_Part2_ARIMA_VAR.qmd
         - chapters/HW02_GAMs.qmd

@@ -12,6 +12,17 @@
 # somewhere below or in `unlinked:` with a reason. Adding a lecture means adding it here.
 
 weeks:
+- label: Week 0
+  title: Averages, a Line, and a Test
+  notes:
+  - Optional. Work through it before Week 2 if regression and hypothesis testing are new to you, or rusty.
+  links:
+  - href: labs/Week00_basics.html
+    text: Practice page
+  assignment:
+    href: homework/HW00_Bonus_Basics.html
+    text: Bonus problems
+    dueon: due Week 3
 - label: Week 1
   title: Introduction, Exponential Smoothing &amp; Forecast Evaluation
   due:
@@ -263,6 +274,11 @@ assignments:
   text: Getting Started
   covers: Setup, a first plot, and the AI rules
   due: Week 1
+  prompts: 3
+- href: homework/HW00_Bonus_Basics.html
+  text: Week&nbsp;0 bonus, optional
+  covers: Average and spread, correlation, a regression line, a test
+  due: Week 3
   prompts: 3
 - href: homework/HW01_Part1_ETS.html
   text: Assignment&nbsp;1, Part&nbsp;1

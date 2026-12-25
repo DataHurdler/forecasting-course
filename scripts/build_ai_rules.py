@@ -24,12 +24,13 @@ RULES = [
     "Keep one chat for this homework, and put its share link at the top of this file. The chat is your "
     "prompt log. Do not delete it before the term's grades are final.",
     "You may ask ChatGPT to check an answer you wrote. Paste your own version into the chat first.",
-    "An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation, "
-    "Reasoning, and AI use: 30 of the 50 points.",
+    "{penalty}",
     'Your budget is {n} prompts. Start each new request with its number, such as "Prompt 1 of {n}." The '
-    "opening prompt does not count, and neither does pasting back output or an error. I may deduct up to "
-    "all five AI points if you go over.",
+    "opening prompt does not count, and neither does pasting back output or an error. {over}",
 ]
+PENALTY = ("An answer written by AI, or AI use that your chat does not show, earns zero on Interpretation, "
+           "Reasoning, and AI use: 30 of the 50 points.")
+OVER = "I may deduct up to all five AI points if you go over."
 
 PROMPT = [
     "I am a student in ECON 8310, Business Forecasting, working on {name}.",
@@ -55,7 +56,8 @@ def fill(text: str, width: int = 98, **kw) -> str:
 
 def block(e: dict, h: str) -> str:
     """The block for one homework. h is the heading level its own sections use, # or ##."""
-    v = {"n": e["budget"], "name": e["name"], "data": e["data"], "scope": e["scope"]}
+    v = {"n": e["budget"], "name": e["name"], "data": e["data"], "scope": e["scope"],
+         "penalty": e.get("penalty", PENALTY), "over": e.get("over", OVER)}
     rules = [r.format(**v) for r in RULES] + list(e.get("extra", []))
     numbered = "\n".join(fill(r, initial_indent=f"{i}. ", subsequent_indent="   ")
                          for i, r in enumerate(rules, 1))

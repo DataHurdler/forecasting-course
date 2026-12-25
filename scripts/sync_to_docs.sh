@@ -47,7 +47,7 @@ sync_one() {   # one lecture mirror by prefix
 sync_labs() {
   echo "=== Labs (several take minutes — they fit real models) ==="
   cd "$REPO_ROOT"
-  for qmd in Labs/Lecture*_lab.qmd; do
+  for qmd in Labs/Lecture*_lab.qmd Labs/Week*.qmd; do
     b=$(basename "$qmd" .qmd); s=$(date +%s)
     if quarto render "$qmd" --to html >/dev/null 2>&1; then
       cp "Labs/$b.html" "$DOCS/labs/"; echo "  OK   $b ($(( $(date +%s) - s ))s)"
