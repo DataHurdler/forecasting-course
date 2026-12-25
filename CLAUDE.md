@@ -321,11 +321,15 @@ with the week-by-week schedule. The tables below still describe Fall 2026 where 
 - Each student gets one store and category where the assignment uses one series, and a program checks
   the numbers.
 - The AI rules and opening prompt in a homework are written by `python scripts/build_ai_rules.py` from
-  `Homework/_ai_rules.yml`, one entry per homework; never edit between the markers. Getting Started and
-  Homework 1 Part 1 have them. The other ten get theirs when each is revised.
+  `Homework/_ai_rules.yml`, one entry per homework; never edit between the markers. All 13 have
+  them. They assume the shared chat; if the owner's link test fails, change that script and run it again.
 - A homework on one series starts with `STORE, CATEGORY` and ends with a Key Numbers cell. Its default,
   CA_1 FOODS, is the lecture's series and is given to nobody. The key for all 30 series, the program that
   compares them, and the script that deals out series are in the instructor repo.
+- The course website is rebuilt and published as pages change, without asking each time (owner, December 24,
+  2026: "Too much trouble to hold things back"). This does not cover solution keys, which stay private, or
+  the pages for Labs 11 Part 1, 11 Part 2, and 12 (see Commands). `sync_to_docs.sh labs` rebuilds all the labs,
+  so render one lab and copy its page instead.
 - A non-business dataset as a choice for Assignments 1 to 5 is wanted later, not for January.
 - Every smoothing model names its start setting, `initialization_method="estimated"`, in labs, figures,
   and assignments. Without it `SimpleExpSmoothing` and `Holt` stop with an error on statsmodels 0.15.
@@ -389,8 +393,8 @@ submissions at 50 points, the 600 homework points (owner, December 18, 2026;
 `python scripts/prep_fred.py` → `fred_monthly.csv` (L02 Granger; no API key)
 `python scripts/prep_electricity.py` → `electricity_daily.csv`, `electricity_hourly.csv` (L03 GAMs)
 `python scripts/prep_favorita.py` → `favorita_weekly.csv`, `favorita_daily.csv` (**final projects only**; needs a Kaggle account and a 4.6 GB download)
-**Format:** Quarto `.qmd` (students render to HTML). Each assignment includes an initial Codex prompt and per-question prompt budgets.
-**Student repo:** https://github.com/DataHurdler/forecasting-env (Codex workflows, submission structure, validation script). Assignment `.qmd` files are authored in `Homework/` here and **copied** to that repo's `assignments/` — keep them in sync.
+**Format:** Quarto `.qmd` (students render to HTML). Each assignment has its AI rules, an opening prompt for ChatGPT, and suggested prompts per question.
+**Student repo:** https://github.com/DataHurdler/forecasting-env (assignments, labs, data, submission checker). Assignment `.qmd` files are authored in `Homework/` here and **copied** to that repo's `assignments/` — keep them in sync.
 
 | HW | File | Lectures | Dataset | Prompt Budget | Key Tasks |
 |----|------|----------|---------|---------------|-----------|

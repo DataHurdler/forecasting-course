@@ -45,9 +45,9 @@ scripts are 35,747 words, about 4.0 hours. Assignment walkthroughs are extra.
 
 State on December 24, 2026: items 1, 2, 7, and 8 are done. Speaking notes for the
 trial video are in `Narration/Lecture01_Part3_notes.md`. Item 4 is
-drafted in `syllabi/ECON8310_2027Spring.md` and waits for the owner's review. Items 5 and 6 are
-written and wait for the owner's review; their AI rules assume the shared chat works. Items 3, 9, and 10 are
-not started, apart from the script that writes the AI rules (`scripts/build_ai_rules.py`).
+drafted in `syllabi/ECON8310_2027Spring.md` and waits for the owner's review. Items 3, 5, and 6 are
+written and published; the AI rules assume the shared chat works. The homework rubric on Canvas still says
+"prompt log", which is part of item 10. Items 9 and 10 are not started.
 
 Decided by the owner on December 24, 2026:
 
@@ -95,9 +95,8 @@ Everything here is in Week 1, or students need it in Week 1.
    with a p-value), a practice page, and the bonus problems.
 10. **Canvas, Week 0 and Week 1**: setup before the lab in the To-Do list; Sunday deadline; the group
     formation points moved into the proposal, on the project rubric and proposal guidelines pages. Point
-    `build_syllabus_page.py` at the Spring syllabus. The site's week list (`scripts/site.yml`) still has
-    Fall's weeks and due dates, so it changes before the site is next published. Getting Started joins the
-    list then, and its page and Homework 1 Part 1's are rendered.
+    `build_syllabus_page.py` at the Spring syllabus. The site's week list (`scripts/site.yml`) has the Spring
+    weeks, and `build_canvas_pages.py` reads it, so check its handling of the two weeks without a lecture.
 
 Record, in this order: the Lecture 1 trial video from short notes; the rest of Lecture 1; Lab 1; the
 Getting Started walkthrough; the Week 0 videos.
@@ -114,7 +113,9 @@ regression.
   the assignment asks for and no slide or lab shows. Try more than one lag setting for the test.
 - Assignment 1 Part 2: held items 2 and 3.
 - The Part 1 solution script talks about CA_1 FOODS as every student's series and about Fall's class. Rewrite
-  it before recording: each student now has a different series, and the winner differs.
+  it before recording: each student now has a different series, and the winner differs. Plan, approved by the owner on December 24: teach students to read their own
+  result, with the four series no student has as the examples, CA_1 FOODS as the main one, a general reading
+  of alpha, and damping kept short. Ready by January 18, released after the January 24 deadline.
 
 ## Stage 3: Weeks 3 to 6, each a week ahead
 
