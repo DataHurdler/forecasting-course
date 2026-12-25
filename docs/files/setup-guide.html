@@ -116,6 +116,9 @@ id="toc-open-the-repository-as-a-folder">Open the repository as a
 <em>folder</em></a></li>
 <li><a href="#check-it-works" id="toc-check-it-works">Check it
 works</a></li>
+<li><a href="#the-versions-this-course-uses"
+id="toc-the-versions-this-course-uses">The versions this course
+uses</a></li>
 </ul></li>
 <li><a href="#part-2-what-a-.qmd-actually-is"
 id="toc-part-2-what-a-.qmd-actually-is">Part 2 — What a
@@ -165,15 +168,20 @@ assignment and fill in the blanks.</p>
 <h1 id="part-1-setting-up">Part 1 — Setting up</h1>
 <p>You need three things. Budget twenty minutes the first time.</p>
 <h2 id="python">1. Python</h2>
-<p>You need Python 3.10 or newer. Check what you have:</p>
+<p>You need Python 3.12, 3.13, or 3.14. PyMC, which we use in the
+Bayesian weeks, will not install on anything older. Python 3.15 is too
+new: pyGAM, which we use in Week 3, does not support it yet. Check what
+you have:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">--version</span></span></code></pre></div>
 <p>If that fails, try <code>python3 --version</code>. If neither works,
-install from <a href="https://www.python.org/downloads/"
-class="uri">https://www.python.org/downloads/</a> — and on Windows,
-<strong>tick “Add Python to PATH”</strong> on the first screen of the
-installer. Missing that is the single most common Windows setup
-problem.</p>
+or yours is a version that does not fit, install Python 3.14 from <a
+href="https://www.python.org/downloads/"
+class="uri">https://www.python.org/downloads/</a>. The large button at
+the top of that page offers 3.15, so scroll down to the list and choose
+3.14. On Windows, <strong>tick “Add Python to PATH”</strong> on the
+first screen of the installer. Missing that is the single most common
+Windows setup problem.</p>
 <p>Then make an environment and install everything in one command:</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
@@ -198,6 +206,10 @@ your code imports it.</p>
 <p><strong>macOS, before Week 5:</strong>
 <code>brew install libomp</code>, once. Without it
 <code>import xgboost</code> fails.</p>
+<p><strong>A Mac with an Intel chip</strong> (Apple menu → About This
+Mac) cannot run current PyTorch, which we use in Weeks 7 to 10.
+Everything else installs normally. Write to me before Week 7 and we will
+find you another way to run it.</p>
 <h2 id="quarto">2. Quarto</h2>
 <p>Download from <a href="https://quarto.org/docs/get-started/"
 class="uri">https://quarto.org/docs/get-started/</a> and run the
@@ -273,6 +285,112 @@ need to see the project to resolve data paths correctly.</p>
 <p>Open any assignment in <code>assignments/</code> and click
 <strong>Render</strong>. A preview should appear beside your code. If it
 does, you are set up.</p>
+<hr />
+<h2 id="the-versions-this-course-uses">The versions this course
+uses</h2>
+<p>The course materials and your computer will not have the same package
+versions, and they do not need to. The slides, the recordings, and the
+lab pages on the course site were made with the first column.
+<code>requirements.txt</code> asks for minimum versions, so your install
+gets newer ones. The second column is what it installed on December 24,
+2026, on a Mac with Python 3.12.14. Yours may be newer still.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Course materials</th>
+<th style="text-align: right;">A new install on December 24, 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td style="text-align: right;">3.12.14</td>
+<td style="text-align: right;">3.12.14</td>
+</tr>
+<tr>
+<td>statsmodels</td>
+<td style="text-align: right;">0.14.6</td>
+<td style="text-align: right;">0.15.0</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td style="text-align: right;">3.0.5</td>
+<td style="text-align: right;">3.1.2</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td style="text-align: right;">2.4.6</td>
+<td style="text-align: right;">2.5.5</td>
+</tr>
+<tr>
+<td>SciPy</td>
+<td style="text-align: right;">1.16.3</td>
+<td style="text-align: right;">1.16.3</td>
+</tr>
+<tr>
+<td>Matplotlib</td>
+<td style="text-align: right;">3.11.1</td>
+<td style="text-align: right;">3.11.2</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td style="text-align: right;">1.9.0</td>
+<td style="text-align: right;">1.10.0</td>
+</tr>
+<tr>
+<td>Prophet</td>
+<td style="text-align: right;">1.4.0</td>
+<td style="text-align: right;">1.6.0</td>
+</tr>
+<tr>
+<td>pyGAM</td>
+<td style="text-align: right;">0.12.0</td>
+<td style="text-align: right;">0.12.0</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td style="text-align: right;">3.4.1</td>
+<td style="text-align: right;">3.5.0</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td style="text-align: right;">2.13.0</td>
+<td style="text-align: right;">2.16.0</td>
+</tr>
+<tr>
+<td>PyMC</td>
+<td style="text-align: right;">6.3.1</td>
+<td style="text-align: right;">6.3.2</td>
+</tr>
+<tr>
+<td>PyTensor</td>
+<td style="text-align: right;">3.3.8</td>
+<td style="text-align: right;">3.3.8</td>
+</tr>
+<tr>
+<td>ArviZ</td>
+<td style="text-align: right;">1.3.0</td>
+<td style="text-align: right;">1.4.0</td>
+</tr>
+<tr>
+<td>Jupyter</td>
+<td style="text-align: right;">1.1.1</td>
+<td style="text-align: right;">1.1.1</td>
+</tr>
+</tbody>
+</table>
+<p>The course materials were rendered with Quarto 1.11.10. One lab page,
+Lab 11 Part 2, is older: it was made with Quarto 1.7.33 and PyTensor
+3.3.0.</p>
+<p>Every lab in <code>labs/</code> runs on both. Labs 1 to 6 print the
+same results on both. The neural network labs and the Bayesian labs do
+not, because training and sampling are random, and those results move
+with the version and with the computer. Quote the numbers your own run
+prints.</p>
+<p>To see what you have, run <code>pip list</code>. If a lab stops with
+an error and one of your packages is newer than the second column, send
+me the error and the output of <code>pip list</code>.</p>
 <hr />
 <h1 id="part-2-what-a-.qmd-actually-is">Part 2 — What a
 <code>.qmd</code> actually is</h1>
