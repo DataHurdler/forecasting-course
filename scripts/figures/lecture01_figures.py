@@ -8,8 +8,9 @@
 Writes Figures/Lecture01_ETS_Eval/<name>.pdf (Beamer) and <name>.svg (Quarto), both vector.
 
 Every number a figure prints comes from the fits below, which use Lab 1's own calls
-(Labs/Lecture01_lab.qmd: statsmodels' SimpleExpSmoothing / Holt with default settings, the last
-52 weeks held out, seasonal naive = the same week a year earlier). Nothing here is trained or
+(Labs/Lecture01_lab.qmd: statsmodels' SimpleExpSmoothing / Holt with
+initialization_method="estimated", so the starting level and slope are fitted along with alpha; the
+last 52 weeks held out; seasonal naive = the same week a year earlier). Nothing here is trained or
 sampled, so there is no seed; the fits are deterministic and take about two seconds. The results go
 to Figures/Lecture01_ETS_Eval/measured.json and later runs redraw from that file. Before anything is written,
 measure() checks that it reproduces the numbers already printed in the lab and the deck.
@@ -94,13 +95,16 @@ def mae(a, p) -> float:
 def measure() -> dict:
     from statsmodels.tsa.holtwinters import Holt, SimpleExpSmoothing
     warnings.filterwarnings("ignore")
+    # Fit the starting level and slope with the smoothing parameters. statsmodels 0.14 otherwise takes
+    # them from the first two weeks alone, and 0.15 stops with an error (owner, December 24, 2026).
+    start = {"initialization_method": "estimated"}
     m: dict = {"note": "Written by scripts/figures/lecture01_figures.py: every number the Lecture 1 "
-                       "figures print. Lab 1's calls (statsmodels defaults), last 52 weeks held out."}
+                       "figures print. Lab 1's calls (starting values estimated), last 52 weeks held out."}
 
     # ---- CA_1 FOODS: the deck's series (Homework 1's, and Lecture 11's seasonal-naive 1,660)
     y = series("CA_1", "FOODS")
     tr, te = y.iloc[:-N_TEST], y.iloc[-N_TEST:]
-    ses = SimpleExpSmoothing(tr).fit()
+    ses = SimpleExpSmoothing(tr, **start).fit()
     alpha = float(ses.params["smoothing_level"])
     sn = y.shift(52).iloc[-N_TEST:].values
     f_ses = ses.forecast(N_TEST).values
@@ -108,7 +112,7 @@ def measure() -> dict:
     show = slice(len(tr) - 104, len(tr))                    # two training years on screen
     levels = {}
     for a in (0.8, 0.1):
-        fit = SimpleExpSmoothing(tr).fit(smoothing_level=a, optimized=False)
+        fit = SimpleExpSmoothing(tr, **start).fit(smoothing_level=a, optimized=False)
         levels[str(a)] = fit.level.values[show].tolist()
         m[f"ses_{a}_test_rmse"] = rmse(te, fit.forecast(N_TEST))
     levels["fitted"] = ses.level.values[show].tolist()
@@ -121,7 +125,7 @@ def measure() -> dict:
     l_prev, y_t, l_t = float(lv[t - 1]), float(tr.values[t]), float(lv[t])
     assert abs(l_t - (l_prev + alpha * (y_t - l_prev))) < 1e-6, "SES update does not reproduce"
 
-    holt = Holt(tr).fit()
+    holt = Holt(tr, **start).fit()
 
     # ---- the four benchmarks (FPP3 section 5.2), the same 52 test weeks
     hh = np.arange(1, N_TEST + 1)
@@ -155,7 +159,7 @@ def measure() -> dict:
     for key, (store, cat) in {"tx1_household": ("TX_1", "HOUSEHOLD"),
                               "tx1_foods": ("TX_1", "FOODS")}.items():
         s = series(store, cat)
-        fit = SimpleExpSmoothing(s.iloc[:-N_TEST]).fit()
+        fit = SimpleExpSmoothing(s.iloc[:-N_TEST], **start).fit()
         m[f"alpha_{key}"] = float(fit.params["smoothing_level"])
         m[f"ses_rmse_{key}"] = rmse(s.iloc[-N_TEST:], fit.forecast(N_TEST))
 
@@ -163,15 +167,15 @@ def measure() -> dict:
     phis = {}
     for store, cat in (("CA_1", "FOODS"), ("TX_1", "HOUSEHOLD"), ("TX_1", "FOODS")):
         s = series(store, cat)
-        phis[f"{store} {cat}"] = float(Holt(s.iloc[:-N_TEST], damped_trend=True).fit()
+        phis[f"{store} {cat}"] = float(Holt(s.iloc[:-N_TEST], damped_trend=True, **start).fit()
                                        .params["damping_trend"])
     m["damped_phi_default_fit"] = phis
 
     # ---- reproduce what the lab and the deck already print, before anything is drawn
-    checks = [(round(m["ses_test_rmse"]), 1754), (round(m["sn_test_rmse"]), 1660),
-              (round(m["ses_test_mae"]), 1376), (round(m["sn_test_mae"]), 1365),
-              (round(m["holt_test_rmse"]), 3428), (round(alpha, 2), 0.32),
-              (round(m["alpha_tx1_household"], 3), 0.621), (round(m["ses_rmse_tx1_household"]), 427),
+    checks = [(round(m["ses_test_rmse"]), 1756), (round(m["sn_test_rmse"]), 1660),
+              (round(m["ses_test_mae"]), 1377), (round(m["sn_test_mae"]), 1365),
+              (round(m["holt_test_rmse"]), 3161), (round(alpha, 2), 0.30),
+              (round(m["alpha_tx1_household"], 3), 0.618), (round(m["ses_rmse_tx1_household"]), 426),
               (round(m["alpha_tx1_foods"], 2), 0.21), (round(m["ses_rmse_tx1_foods"]), 1474),
               (len(tr), 225), (round(m["bench_rmse"]["seasonal_naive"]), 1660),
               (round(m["bench_rmse"]["drift"]), 1764), (round(m["bench_rmse"]["naive"]), 1794),
@@ -262,7 +266,7 @@ def ses_levels() -> None:
     ax2.text(-0.5, L0 - 0.06 * span, "$\\ell_{t-1}$", ha="left", va="top", fontsize=12,
              color=CRIMSON)
     ax2.text(1.32, L1, "$\\ell_t$", ha="left", va="center", fontsize=12, color=CRIMSON)
-    ax2.text(0.95, z["level_prev"] - 0.30 * span, f"one week, zoomed:\n{pd.Timestamp(z['date']):%-d %b %Y}",
+    ax2.text(0.95, z["level_prev"] - 0.30 * span, f"one week, zoomed:\n{pd.Timestamp(z['date']):%b %-d, %Y}",
              ha="center", va="top", fontsize=11, color=GRAY)
     save(fig, "ses_levels")
 
@@ -308,8 +312,8 @@ def ses_weights() -> None:
 # ================================================================== damped trend: a ceiling
 def damped_trend() -> None:
     """Holt's fitted level and slope on CA_1 FOODS, extrapolated undamped, against the same
-    level and slope damped at phi = 0.85 (the slide's illustrative value; statsmodels' own fit
-    sits on its lower bound of 0.8). The damped path rises by b*phi^h in week h, so it can never
+    level and slope damped at phi = 0.85 (the slide's illustrative value; statsmodels' own damped
+    fit on this series also gives 0.85, with its own level and slope). The damped path rises by b*phi^h in week h, so it can never
     pass l_T + b*phi/(1 - phi)."""
     m = measured()
     lT, b, phi = m["holt_level_T"], m["holt_trend_T"], 0.85

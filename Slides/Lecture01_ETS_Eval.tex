@@ -78,8 +78,8 @@
   \end{itemize}
   \vspace{0.15cm}
   Under squared-error loss the best forecast is the \textbf{conditional
-  expectation}, $\hat{y}_{t+h|t} = \mathbb{E}[y_{t+h} \mid \mathcal{F}_t]$,
-  where $\mathcal{F}_t$ is everything known at time $t$.
+  expectation}, $\hat{y}_{t+h|t} = \mathbb{E}[y_{t+h} \mid \mathcal{F}_t]$:
+  the average outcome, given $\mathcal{F}_t$, everything known at time $t$.
 \end{frame}
 
 % --- Slide: Time series components -------------------------------------------
@@ -110,8 +110,8 @@
     \includegraphics[height=5.0cm]{../Figures/Lecture01_ETS_Eval/benchmarks.pdf}
   \end{center}
   \vspace{-0.35cm}
-  \muted{\small CA\_1 FOODS; RMSE over the 52 shaded test weeks. In the M4 Competition many machine
-  learning models \emph{failed} to beat simple exponential smoothing
+  \muted{\small CA\_1 FOODS. RMSE: a typical miss in the 52 shaded weeks. In the M4 Competition,
+  many machine learning models \emph{failed} to beat simple exponential smoothing
   \parencite{Makridakis2020}.}
 \end{frame}
 
@@ -309,7 +309,8 @@
     \end{tikzpicture}
   \end{center}
   \begin{warningbox}
-    \textbf{Never randomly shuffle time-series observations.} Use
+    \textbf{Never randomly shuffle time-series observations.} Cross-validation
+    repeats the train-and-test split and averages the scores. For it, use
     \texttt{TimeSeriesSplit} in scikit-learn, never \texttt{KFold}: shuffled or
     not, \texttt{KFold} lets future data train the model --- data leakage that
     makes results look excellent and forecast badly.
@@ -345,14 +346,13 @@
           9. RNNs, LSTMs \& Transformers \\[2pt]
       IV. Bayesian
         & 10. Foundations \quad
-          11. Time series \& hierarchical models \quad
-          12. Bayesian linear regression \\
+          11. Hierarchical models \\
       \bottomrule
     \end{tabular}
     }
   \end{center}
   \vspace{0.1cm}
-  \muted{\small Lecture 13 closes the course with a synthesis of all four parts.
+  \muted{\small The last lecture closes the course with a synthesis of all four parts.
   Python throughout: statsmodels, scikit-learn, XGBoost, PyTorch, Prophet, pyGAM, PyMC.}
 \end{frame}
 

@@ -2,7 +2,7 @@
 
 **ECON 8310: Business Forecasting · Introduction, Exponential Smoothing & Forecast Evaluation**
 
-Deck: `Slides/Lecture01_ETS_Eval.pdf` (22 pages) · Measured runtime: **~36 minutes** (33–41 depending on pace)
+Deck: `Slides/Lecture01_ETS_Eval.pdf` (22 pages) · Measured runtime: **~44 minutes** (40–50 depending on pace)
 
 ---
 
@@ -14,6 +14,8 @@ Deck: `Slides/Lecture01_ETS_Eval.pdf` (22 pages) · Measured runtime: **~36 minu
 - *Italic parentheticals* are stage directions — do not read them aloud.
 - Where you see **[pause]**, actually stop for a beat. On video, a one-second silence reads
   as confidence; rushing reads as nervousness.
+- **[STOP — learner works]** marks the two questions for the viewer, on slides 9 and 16. Ask the
+  viewer to pause the video, wait a beat, and then answer the question yourself.
 - Nothing here is sacred. If a sentence doesn't sound like you, change it.
 
 ---
@@ -22,7 +24,7 @@ Deck: `Slides/Lecture01_ETS_Eval.pdf` (22 pages) · Measured runtime: **~36 minu
 
 Welcome to ECON 8310, Business Forecasting.
 
-I'm Zijun Luo. Over twelve method lectures and a closing synthesis, we're going to build up a
+I'm Zijun Luo. Over twelve weekly lectures and a closing synthesis, we're going to build up a
 toolkit that takes you from the classical statistical methods, the ones that have been running
 supply chains since the nineteen fifties, all the way through machine learning and modern Bayesian
 inference.
@@ -93,9 +95,9 @@ in tax revenue.
 
 **[pause]**
 
-Here's what I want you to notice. Not one of these is a question about statistics. Every single
-one is a *decision* waiting on a number. Somebody has to place an order, set a capital reserve,
-approve a launch or write a budget, and they're stuck until the number arrives.
+Here's what I want you to notice. Not one of these is a question about statistics. Every single one
+is a *decision* waiting on a number. Somebody has to place an order, set a capital reserve, approve
+a launch, or write a budget, and they're stuck until the number arrives.
 
 That's the line at the bottom of the slide, and it's the sentence I'd most like you to remember
 from today: a decision is only as good as the forecast it rests on.
@@ -140,16 +142,22 @@ Now, the line at the bottom of the slide is the theoretical anchor for the whole
 Under squared-error loss, the best forecast is the **conditional expectation**, which is the
 expected value of y at time t-plus-h, given everything we know at time t.
 
-There are two things worth flagging here. The first is the phrase "under squared-error loss."
-That qualifier is doing real work. If you care about squared errors, the conditional mean is
-optimal. Change the loss function, and the optimal forecast changes. Under absolute error, for
-instance, you'd want the conditional *median*. Optimal always means optimal *with respect to
-something*.
+Let me say that in plain words. Picture every way next week could turn out, given what you know
+today. Some of those outcomes are likely, and some aren't. Average them, and give the likely ones
+more weight. That average is the conditional expectation. "Expectation" is the word for the
+average, and "conditional" is the word for "given what you know."
 
-The second is that script F, which is the information set, everything known at time t. Every
-model we build this semester is essentially a different guess about how to turn an information set
-into a conditional expectation. Exponential smoothing does it one way, and neural networks do it
-another, but that's the target in every lecture.
+There are two things worth flagging here. The first is the phrase "under squared-error loss." It
+means we judge a forecast by the square of its miss, so a miss of ten counts a hundred times as much
+as a miss of one. That qualifier is doing real work. If you care about squared errors, the
+conditional mean is optimal. Change the loss function, and the optimal forecast changes. Under
+absolute error, for instance, you'd want the conditional *median*. Optimal always means optimal
+*with respect to something*.
+
+The second is the script F. It stands for the information set, which means everything known at time
+t. Every model we build this semester is essentially a different guess about how to turn an
+information set into a conditional expectation. Exponential smoothing does it one way, and neural
+networks do it another, but that's the target in every lecture.
 
 ---
 
@@ -195,11 +203,11 @@ structurally wrong.
 
 This slide is about a professional standard, and I want to be blunt about it.
 
-Before you present any forecast model to anyone, check that it beats a naive benchmark. A model
-that can't beat the baseline has zero value. I don't mean a little value. I mean zero.
+Before you present any forecast model to anyone, check that it beats a naive benchmark. A model that
+can't beat the baseline has zero value.
 
-Here are four standard benchmarks, all on the same series, CA_1 FOODS, which is the store you'll
-forecast in the homework.
+Here are four standard benchmarks, all on the same series, which is food sales at Walmart's store
+CA_1.
 
 *(Point at the figure.)*
 
@@ -225,11 +233,13 @@ with a season.
 
 **[pause]**
 
-Now, read the red numbers. Seasonal naive wins, at sixteen sixty. Then comes drift at seventeen
+Now, read the red numbers. They're labeled RMSE, which stands for root mean squared error, and
+we'll define it properly in part three. For now, read it as the size of a typical miss over the test
+year, in units a week, so smaller is better. Seasonal naive wins, at sixteen sixty. Then comes drift at seventeen
 sixty-four, naive at seventeen ninety-four, and the mean last, at eighteen eighty-one. On a series
 with a season, the benchmark that copies the season wins, and for retail it's a genuinely tough
-benchmark. Hold on to that sixteen sixty. It's the number every model in this course has to beat on
-this series, all the way to Lecture 11, on Bayesian time series models.
+benchmark. Hold on to that sixteen sixty. It's the number to beat on this series, for every
+model we fit to it.
 
 **[pause]**
 
@@ -238,8 +248,8 @@ Now look at the line at the bottom of the slide, because it isn't a formality.
 In the M4 Competition, one of the big open forecasting competitions, with a hundred thousand
 series, many machine learning models *failed to beat* simple exponential smoothing.
 
-Sit with that for a moment. These were sophisticated methods from real researchers, and they lost
-to a method from the nineteen fifties that you'll learn in about ten minutes.
+These were sophisticated methods from real researchers, and they lost to a method from the nineteen
+fifties that you'll learn in about ten minutes.
 
 There are two lessons here. The first is that complexity is not accuracy. A model isn't better
 because it's harder to explain. The second is that the benchmark is how you find out. Without one,
@@ -302,6 +312,21 @@ Alpha is the forgetting rate. With a high alpha, the memory is short: you react 
 forget fast. With a low alpha, the memory is long, so the forecast is stable but slow to notice
 change. It's the same store, with two aisles and two very different memories.
 
+Here's a question to try before we go on.
+
+**[STOP — learner works]**
+
+Pause the video. Suppose last week's sales jumped on both aisles, by a thousand units each. How far
+does each forecast move? And which of the two would you rather have, if the jump turns out to be a
+one-time event, like a storm warning? What if it turns out to be permanent, like the renovation?
+
+Here's how I'd answer it. Last week's weight is alpha, so the household forecast moves up about six
+hundred and twenty units, and the food forecast moves up about two hundred and ten. If the jump was a one-time
+event, you'd rather have the low alpha, because it barely took the bait. If the jump was permanent,
+you'd rather have the high alpha, because it's already more than halfway there. The trouble is that
+on the day of the jump, you can't tell which one it is. Alpha is the model's standing answer to
+that question, and it comes from how the series has behaved in the past.
+
 Hold on to alpha, because it's about to become the single parameter of our first model.
 
 ---
@@ -319,10 +344,10 @@ where alpha is above zero and at most one. So alpha works like a learning rate.
 *(Point at the right-hand panel.)*
 
 That's the picture on the right. It shows one real week, the first week of July twenty thirteen,
-in food sales at Walmart's store CA_1. Sales jumped four thousand eight hundred and sixty-two units
-above the old level. With alpha at zero point three two, the level moved up one thousand five
-hundred and thirty-four units. That's about a third of the gap, and the level kept two thirds of
-its old belief.
+in food sales at Walmart's store CA_1. Sales jumped four thousand nine hundred and seventeen units
+above the old level. With alpha at zero point three, the level moved up one thousand four hundred
+and fifty-four units. That's thirty percent of the gap, and the level kept seventy percent of its
+old belief.
 
 And the forecast is just y-hat equals ell-T, for every horizon h, so it's flat.
 
@@ -334,7 +359,7 @@ Here we have two years of weekly food sales in gray, and then the test year, sha
 run through it. The orange one, with alpha at zero point eight, closes eighty percent of every gap.
 It chases every wiggle, and it's almost a copy of the data. The blue one, with alpha at zero point
 one, closes ten percent. It's smooth, but it's slow. See how long it takes to come down after the
-twenty thirteen peak. The red one is the alpha statsmodels picked, zero point three two, by
+twenty thirteen peak. The red one is the alpha statsmodels picked, zero point three, by
 minimizing next-week squared errors in the training data.
 
 Then the test year starts, and each level runs flat. That flatness is the model's honest admission
@@ -346,9 +371,8 @@ next-week errors, not to errors a whole year ahead.
 
 **[pause]**
 
-And here's the elegant part. SES *nests both benchmarks* from slide seven. Set alpha to exactly
-one, and the level becomes y-sub-t, which is the naive forecast. Let alpha go to zero, and you get
-the historical mean.
+SES *nests both benchmarks* from slide seven. Set alpha to exactly one, and the level becomes
+y-sub-t, which is the naive forecast. Let alpha go to zero, and you get the historical mean.
 
 So SES isn't a competitor to those benchmarks. It's a dial that spans them, and estimating alpha
 means letting the data pick the point on that dial.
@@ -372,25 +396,26 @@ position and velocity.
 
 **[pause]**
 
-Now the caution, and this one has cost people real money. That forecast is a straight line,
+Now there's a caution, and this one has cost people real money. That forecast is a straight line,
 extended forever, and nothing grows without limit.
 
 *(Point at the chart.)*
 
-Here's Holt fitted to the same food series. Today's level is twenty-one thousand two hundred
-seventy-two units, and the fitted slope is seventy units a week. The red line is the undamped
-forecast: plus seventy, every week, forever. By the end of a year, that's three thousand six
-hundred more units a week than the store sells today. On the real test year, that model's RMSE is
-three thousand four hundred and twenty-eight, which is about double what SES got.
+Here's Holt fitted to the same food series. Today's level is twenty-one thousand and fourteen
+units, and the fitted slope is sixty-eight units a week. The red line is the undamped forecast:
+plus sixty-eight, every week, forever. By the end of a year, that's three thousand five hundred
+more units a week than the store sells today. On the real test year, that model's RMSE is three
+thousand one hundred and sixty-one, which is eighty percent higher than what SES got.
 
 The fix is the **damped trend**, in blue. Each week ahead adds phi times the previous week's rise,
 where phi sits between zero and one. Here phi is zero point eight five, which is an illustrative
-value. The first week adds about sixty units instead of seventy, the next adds about fifty, and the
-one after that adds forty-three. It's a staircase whose steps shrink by the same factor each week.
+value. The first week adds about fifty-eight units instead of sixty-eight, the next adds about
+forty-nine, and the one after that adds about forty-two. It's a staircase whose steps shrink by the
+same factor each week.
 
 And a staircase like that has a top. Add up all the steps, forever, and you never pass the dashed
 line, which is today's level plus five point seven weeks' worth of slope. That's the ceiling, ell-T
-plus b-T times phi over one-minus-phi. So instead of adding three thousand six hundred units over a
+plus b-T times phi over one-minus-phi. So instead of adding three thousand five hundred units over a
 year, the damped forecast adds at most about four hundred.
 
 **[pause]**
@@ -417,7 +442,7 @@ holds for horizons up to one season. Past that, you reuse the last season's inde
 
 **[pause]**
 
-Now the comparison, and this is a real decision you'll have to make.
+Now we can compare the two, and this is a real decision you'll have to make.
 
 With **additive** seasonality, the swings are constant in size. December adds the same amount
 every year, whether the store is big or small.
@@ -484,9 +509,10 @@ So these weren't separate tricks. They were points in a structured space, and no
 whole space at once, including combinations we never discussed.
 
 Here's the practical payoff, which is **automatic selection**. You don't have to agonize over which
-of the fifteen to use. You fit all fifteen, and you keep the one with the minimum AIC. In Python,
-the ETSModel class in statsmodels fits any one of them. The search itself is a short loop over the
-fifteen that you write, and the AIC comes back with every fit.
+of the fifteen to use. You fit all fifteen, and you keep the one with the minimum AIC. The AIC is a
+score that goes down when a model fits more closely, and goes up with every parameter it adds, so
+lower is better. In Python, the ETSModel class in statsmodels fits any one of them. The search
+itself is a short loop over the fifteen that you write, and the AIC comes back with every fit.
 
 That raises a fair question. If the computer picks the model, why did we walk through the
 equations? Because when automatic selection returns something strange, like a multiplicative season
@@ -527,11 +553,11 @@ area*. Its area is the average of the fifty-two squares' areas, and its side is 
 **[pause]**
 
 Now look at what that does. SES and seasonal naive have almost the same dashed square, with an MAE
-of thirteen seventy-six against thirteen sixty-five. On MAE, they tie. But SES has a few huge
+of thirteen seventy-seven against thirteen sixty-five. On MAE, they tie. But SES has a few huge
 squares out at the edge. The biggest one is the week of Christmas twenty fifteen, when sales fell
-four thousand six hundred units below its flat forecast. Area grows with the square of the side, so
+more than four thousand six hundred units below its flat forecast. Area grows with the square of the side, so
 those few big squares dominate the average area. Five weeks carry forty percent of all of SES's
-squared error. So the filled square is bigger, with an RMSE of seventeen fifty-four against sixteen
+squared error. So the filled square is bigger, with an RMSE of seventeen fifty-six against sixteen
 sixty. On RMSE, seasonal naive wins.
 
 Notice, too, that the filled square always contains the dashed one. An average of squares can never
@@ -540,10 +566,9 @@ between them tells you how lumpy the misses are.
 
 **[pause]**
 
-So which one should you use? It depends on your cost function. If big misses are especially
-costly, like a stockout, an understaffed shift or a blown capital reserve, prefer RMSE, because it
-reflects that asymmetry. If all errors hurt roughly in proportion to their size, MAE is more
-representative.
+So which one should you use? It depends on your cost function. If big misses are especially costly,
+like a stockout, an understaffed shift, or a blown capital reserve, prefer RMSE, because it reflects
+that asymmetry. If all errors hurt roughly in proportion to their size, MAE is more representative.
 
 That's a business judgment, not a statistical one. Ask what the error actually costs.
 
@@ -551,7 +576,7 @@ That's a business judgment, not a statistical one. Ask what the error actually c
 
 # ▶ SLIDE 16 — Comparing Across Series: MAPE and MASE
 
-Both of those numbers come in units, whether that's units of food, dollars or patients. That means
+Both of those numbers come in units, whether that's units of food, dollars, or patients. That means
 you can only compare models on the *same* series. An RMSE of four hundred means nothing next to an
 RMSE of two, if one series sells forty units a week and the other sells forty thousand.
 
@@ -575,10 +600,20 @@ has a property the others lack, which is that the number carries its own yardsti
 eight hundred needs context. A MASE of one point two says you missed by more than last year's value
 used to.
 
-There's one honest caution, and it comes from our own food series. Both SES *and* seasonal naive
-score about zero point five nine there. Why? Because the yardstick was set in the training years,
-and in twenty twelve the store's food sales jumped twenty-nine percent. Last year was a terrible
-guess that year, so the yardstick is generous. A MASE below one does not mean you beat seasonal
+Now look at the last line on the slide, because there's a puzzle in it. On our food series,
+seasonal naive scores zero point five nine.
+
+**[STOP — learner works]**
+
+Pause the video and think about that. MASE compares a forecast with seasonal naive, and this
+forecast *is* seasonal naive. So how can it score zero point five nine against itself, and not
+one?
+
+The answer is that the top and the bottom of the fraction come from different years. The top is
+measured on the test year. The yardstick on the bottom was set in the training years, and in twenty
+twelve the store's food sales jumped twenty-nine percent. Last year was a terrible guess that year,
+so the yardstick is generous. SES scores zero point five nine on this series too, for the same
+reason. A MASE below one does not mean you beat seasonal
 naive on *this* test year. To compare two models on the same series, compare their MASEs with each
 other.
 
@@ -600,8 +635,13 @@ only on the test data. The split is *chronological*, because the test set is the
 
 **[pause]**
 
-Now the warning box, and this is the single most common technical error I see. Never randomly
-shuffle time-series observations.
+Now look at the warning box, because this is the single most common technical error I see. Never
+randomly shuffle time-series observations.
+
+The place it usually happens is cross-validation, so let me say what that is. One split into
+training and test gives you one score, and one score can be lucky. So people repeat it. They split
+the data several times, fit on one part, score on the other, and average the scores. That's all
+cross-validation means.
 
 In scikit-learn, use `TimeSeriesSplit`, never `KFold`. `KFold` is the default in most tutorials,
 and shuffled or not, it holds out each block in turn and trains on the others, including the later
@@ -625,7 +665,7 @@ For the last part, let's look at where the semester goes.
 
 # ▶ SLIDE 19 — ECON 8310: Four-Part Structure
 
-There are twelve method lectures, in four parts, and then a synthesis.
+The course has four parts, and then a synthesis. We take one lecture a week.
 
 Part one is time series models. That's today's lecture, then ARIMA and VAR in Lecture 2, and then
 generalized additive models in Lecture 3. This is the classical econometric toolkit.
@@ -635,36 +675,38 @@ forests and boosted trees together, and then regularization and model selection.
 cross into machine learning, and where feature engineering starts to matter more than the model.
 
 Part three is deep learning: neural networks in PyTorch, then CNN architectures, and then RNNs,
-LSTMs and Transformers. We build these from the components up, not just by calling a library.
+LSTMs, and Transformers, which take two weeks. We build these from the components up, not just by
+calling a library.
 
-Part four is Bayesian methods: the foundations, then time series and hierarchical models, and then
-Bayesian linear regression. This is where we stop producing a single number and start producing a
-full distribution, which is often what the decision actually needed.
+Part four is Bayesian methods: the foundations, and then hierarchical models. This is where we stop
+producing a single number and start producing a full distribution, which is often what the decision
+actually needed.
 
-Then Lecture 13 closes the course with a synthesis of what all four parts measured, side by side.
+Then the last lecture closes the course with a synthesis of what all four parts measured, side by
+side.
 
 **[pause]**
 
 We use Python throughout, with statsmodels, scikit-learn, XGBoost, PyTorch, Prophet, pyGAM, and
 PyMC.
 
-One note on sequencing. The parts get harder, but not uniformly. If you come from econometrics,
-part one will feel comfortable, and part four will be a genuine shift in thinking. If you come from
-data science, it's the reverse. Whichever you are, don't coast through the familiar half. The
-methods build on each other, and falling behind in one week makes the next one harder.
+I have one note on the order. The parts get harder, but not uniformly. If you come from
+econometrics, part one will feel comfortable, and part four will be a genuine shift in thinking. If
+you come from data science, it's the reverse. Whichever you are, don't coast through the familiar
+half. The methods build on each other, and falling behind in one week makes the next one harder.
 
 ---
 
 # ▶ SLIDE 20 — Tools and What You Will Be Able to Do
 
 Quickly, here's the stack. Statsmodels handles the classical time series models, which means ETS,
-ARIMA and VAR. Scikit-learn covers machine learning models, pipelines, and cross-validation.
+ARIMA, and VAR. Scikit-learn covers machine learning models, pipelines, and cross-validation.
 XGBoost is for gradient boosting, and PyTorch is for neural networks. Prophet and pyGAM handle the
 additive models, and PyMC handles the Bayesian work.
 
-Get these installed before the next class. The student quickstart in the course repository lists
-every package you need. Install them this week, and if something fails, email me now rather than
-the night before Homework 1.
+Get these installed this week, before you start Lab 1. The student quickstart in the course
+repository lists every package you need. If something fails, email me right away rather than the
+night before your first assignment is due.
 
 **[pause]**
 
@@ -722,19 +764,17 @@ See you then.
 
 ## Timing guide
 
-Measured from the script (2026-10-16, after the benchmark and ETS figures were added):
-**4,985 spoken words**. At 140 wpm — a normal lecture pace — that is **~36 minutes**; 41 if you
-read deliberately, 33 if you push.
+Measured from the script on December 24, 2026: **6,107 spoken words**. At 140 words a minute, a
+normal lecture pace, that is **~44 minutes**; 50 if you read deliberately, 40 if you push. The two
+stops for the learner add no recording time.
 
 | Segment | Slides | Words | Runtime |
 |---|---|---:|---:|
-| Opening & why forecasting matters | 1–7 | 1,583 | ~11 min |
-| Exponential smoothing | 8–13 | 1,832 | ~13 min |
-| Forecast evaluation | 14–17 | 973 | ~7 min |
-| Roadmap & close | 18–22 | 597 | ~4 min |
-| **Total** | | **4,985** | **~36 min** |
-
-Content slides run 65–165 seconds each; section dividers 4–17 seconds.
+| Opening & why forecasting matters | 1–7 | 1,930 | ~14 min |
+| Exponential smoothing | 8–13 | 2,254 | ~16 min |
+| Forecast evaluation | 14–17 | 1,204 | ~9 min |
+| Roadmap & close | 18–22 | 719 | ~5 min |
+| **Total** | | **6,107** | **~44 min** |
 
 If you're running long, slides 4 and 20 compress most easily — the domain examples and the
 tool list both survive trimming. Do **not** compress slides 7, 15, 16, or 17; those carry the

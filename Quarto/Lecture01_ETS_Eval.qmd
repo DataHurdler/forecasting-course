@@ -68,7 +68,7 @@ A [time series]{.hi} is an ordered sequence of observations $\{y_1, y_2, \ldots,
 - $\hat{y}_{t+h|t}$ — forecast of $y_{t+h}$ made using information at time $t$
 - $e_t = y_t - \hat{y}_{t|t-1}$ — [forecast error]{.hi}
 
-Under squared-error loss the best forecast is the **conditional expectation**, $\hat{y}_{t+h|t} = \mathbb{E}[y_{t+h} \mid \mathcal{F}_t]$, where $\mathcal{F}_t$ is everything known at time $t$.
+Under squared-error loss the best forecast is the **conditional expectation**, $\hat{y}_{t+h|t} = \mathbb{E}[y_{t+h} \mid \mathcal{F}_t]$: the average outcome, given $\mathcal{F}_t$, everything known at time $t$.
 
 ---
 
@@ -95,7 +95,7 @@ Before presenting any model, check that it beats a **naive benchmark**: a model 
 
 ![](../Figures/Lecture01_ETS_Eval/benchmarks.svg){fig-align="center" height="400px"}
 
-[CA_1 FOODS; RMSE over the 52 shaded test weeks. In the M4 Competition many machine learning models *failed* to beat simple exponential smoothing [@Makridakis2020].]{.neutral .smaller}
+[CA_1 FOODS. RMSE: a typical miss in the 52 shaded weeks. In the M4 Competition, many machine learning models *failed* to beat simple exponential smoothing [@Makridakis2020].]{.neutral .smaller}
 
 # Exponential Smoothing
 
@@ -258,7 +258,7 @@ flowchart LR
 ```
 
 ::: {.warningbox}
-**Never randomly shuffle time-series observations.** Use `TimeSeriesSplit` in scikit-learn, never `KFold`: shuffled or not, `KFold` lets future data train the model — data leakage that makes results look excellent and forecast badly.
+**Never randomly shuffle time-series observations.** Cross-validation repeats the train-and-test split and averages the scores. For it, use `TimeSeriesSplit` in scikit-learn, never `KFold`: shuffled or not, `KFold` lets future data train the model — data leakage that makes results look excellent and forecast badly.
 :::
 
 # Course Roadmap
@@ -274,9 +274,9 @@ What we will cover, and how it fits together.
 | I. Time series | 1. Intro, ETS & evaluation *(today)* &emsp; 2. ARIMA & VAR &emsp; 3. Generalized additive models |
 | II. Tree-based | 4. Decision trees &emsp; 5. Tree ensembles: random forests & boosted trees &emsp; 6. Regularization & model selection |
 | III. Deep learning | 7. Neural networks (PyTorch) &emsp; 8. CNN architectures &emsp; 9. RNNs, LSTMs & Transformers |
-| IV. Bayesian | 10. Foundations &emsp; 11. Time series & hierarchical models &emsp; 12. Bayesian linear regression |
+| IV. Bayesian | 10. Foundations &emsp; 11. Hierarchical models |
 
-[Lecture 13 closes the course with a synthesis of all four parts. Python throughout: statsmodels, scikit-learn, XGBoost, PyTorch, Prophet, pyGAM, PyMC.]{.neutral .smaller}
+[The last lecture closes the course with a synthesis of all four parts. Python throughout: statsmodels, scikit-learn, XGBoost, PyTorch, Prophet, pyGAM, PyMC.]{.neutral .smaller}
 
 ---
 
