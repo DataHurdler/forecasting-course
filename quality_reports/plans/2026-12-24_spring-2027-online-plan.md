@@ -46,8 +46,8 @@ scripts are 35,747 words, about 4.0 hours. Assignment walkthroughs are extra.
 State on December 24, 2026: items 1, 2, 7, and 8 are done. Speaking notes for the
 trial video are in `Narration/Lecture01_Part3_notes.md`. Item 4 is
 drafted in `syllabi/ECON8310_2027Spring.md` and waits for the owner's review. Items 3, 5, 6, and 9 are
-written and published; the AI rules assume the shared chat works. The homework rubric on Canvas still says
-"prompt log", which is part of item 10. Item 10 is not started.
+written and published, and item 10's pages are ready to paste into Canvas; the AI rules assume the shared chat works. The project
+rubric and proposal guidelines pages wait until the owner asks for them.
 
 Decided by the owner on December 24, 2026:
 
@@ -96,7 +96,8 @@ Everything here is in Week 1, or students need it in Week 1.
 10. **Canvas, Week 0 and Week 1**: setup before the lab in the To-Do list; Sunday deadline; the group
     formation points moved into the proposal, on the project rubric and proposal guidelines pages. Point
     `build_syllabus_page.py` at the Spring syllabus. The site's week list (`scripts/site.yml`) has the Spring
-    weeks, and `build_canvas_pages.py` reads it, so check its handling of the two weeks without a lecture.
+    weeks, and `build_canvas_pages.py` reads it. Weeks 11 and 14 have no lecture, so each needs a page written for
+    it. The Canvas text for Lectures 10 to 12 now follows the Spring week numbers.
 
 Record, in this order: the Lecture 1 trial video from short notes; the rest of Lecture 1; Lab 1; the
 Getting Started walkthrough; the Week 0 videos.
