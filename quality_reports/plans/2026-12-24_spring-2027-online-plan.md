@@ -28,7 +28,7 @@ it was listed. Items marked "not checked" were not.
 | 5 | Feb 8 | Lecture 5 | Assignment 3 Part 1, Feb 14 |
 | 6 | Feb 15 | Lecture 6 | Assignment 3 Part 2, Feb 21 |
 | 7 | Feb 22 | Lecture 7 | Assignment 4, Feb 28 |
-| 8 | Mar 1 | Lecture 8 | none |
+| 8 | Mar 1 | Lecture 8 | project proposal, Mar 7 |
 | 9 | Mar 8 | Lecture 9 Part 1 | Assignment 5 Part 1, Mar 14 |
 | 10 | Mar 22 | Lecture 9 Part 2 | none |
 | 11 | Mar 29 | Catch-up | Assignment 5 Part 2, Apr 4 |
@@ -44,7 +44,9 @@ scripts are 35,747 words, about 4.0 hours. Assignment walkthroughs are extra.
 ## Stage 1: ready by Monday, January 11
 
 State on December 24, 2026: items 1, 2, 7, and 8 are done. Speaking notes for the
-trial video are in `Narration/Lecture01_Part3_notes.md`. Items 3 to 6, 9, and 10 are not started.
+trial video are in `Narration/Lecture01_Part3_notes.md`. Item 4 is
+drafted in `syllabi/ECON8310_2027Spring.md` and waits for the owner's review. Items 3, 5, 6, 9, and 10 are
+not started.
 
 Decided by the owner on December 24, 2026:
 
@@ -56,9 +58,16 @@ Decided by the owner on December 24, 2026:
   Both sets are listed in the student repository's `QUARTO_GUIDE.md`, under "The versions this course
   uses". Update the second column there if the list changes before January 11.
 - The project's AI rule is a separate matter, to be settled on its own and not with the syllabus.
-- Individual meetings continue, at 10 or 20 minutes each. The owner will send a Calendly link.
+- Individual meetings continue, at 10 or 20 minutes each, on Zoom or in person. The owner will send a
+  Calendly link.
+- The proposal is due in Week 8, on March 7. Its 50 points are 15 each for the business question and
+  preliminary EDA, and 10 each for the dataset and planned methods. Ratings on 15 points are 15, 12, 10, 7,
+  0, as in the homework rubric, and on 10 points 10, 8, 7, 5, 0, as before.
+- Homework must be in Python. The R edition of the textbook is for reading only.
 
-Still open: online office hours.
+Still open: online office hours, the Calendly link, and the other dates the draft syllabus proposes
+(group names February 7, bonus problems January 31, recorded presentation May 4, questions May 6, report
+May 7).
 
 Everything here is in Week 1, or students need it in Week 1.
 
@@ -84,7 +93,9 @@ Everything here is in Week 1, or students need it in Week 1.
 9. **Week 0 module**: three short videos (mean, spread, and correlation; one regression line; one test
    with a p-value), a practice page, and the bonus problems.
 10. **Canvas, Week 0 and Week 1**: setup before the lab in the To-Do list; Sunday deadline; the group
-    formation points moved into the proposal.
+    formation points moved into the proposal, on the project rubric and proposal guidelines pages. Point
+    `build_syllabus_page.py` at the Spring syllabus. The site's week list (`scripts/site.yml`) still has
+    Fall's weeks and due dates, so it changes before the site is next published.
 
 Record, in this order: the Lecture 1 trial video from short notes; the rest of Lecture 1; Lab 1; the
 Getting Started walkthrough; the Week 0 videos.

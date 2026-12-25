@@ -46,6 +46,7 @@ lead-ins should still be a full sentence."*
 | Where | Hooks | Bold lead-ins |
 |---|---|---|
 | Documents, Canvas pages | none | none |
+| Labs | none | labels stay, such as "Your turn" and "Notice" (owner, December 24, 2026) |
 | Slides | none | bold labels stay |
 | Narration | trim them; any that stays is a full sentence (owner, October 31, 2026: *"The hooks must be a full sentence."*) | bold speaker cues stay; no bold labels (style guide rule 2) |
 | Messages to the owner | none | none |
@@ -304,7 +305,8 @@ with the week-by-week schedule. The tables below still describe Fall 2026 where 
 - Weeks open Monday, and work is due Sunday at 11:59 p.m. Central. The owner records every video.
 - 800 points: 12 assignments at 50, counting a new Getting Started assignment in Week 1 and dropping
   Assignment 7, plus a project of 200 (proposal 50, presentation 50, report 100; no points for forming
-  a group). Up to 20 bonus points for an optional Week 0 module on regression and hypothesis testing.
+  a group). The proposal is due in Week 8 (March 7), and its criteria are 15 each for the business
+  question and preliminary EDA, and 10 each for the dataset and planned methods. Up to 20 bonus points for an optional Week 0 module on regression and hypothesis testing.
 - Labs are recorded, ungraded, and done before the assignment they lead into.
 - The Bayesian part is Lecture 10 with the forecast interval, then Lecture 11 Part 2. Lecture 11 Part 1
   and Lecture 12 are not taught. Lecture 12's price scenario is dropped, because it does not hold up.
@@ -327,7 +329,9 @@ with the week-by-week schedule. The tables below still describe Fall 2026 where 
 - The project's AI rule is a separate matter, not part of the syllabus draft.
 - As each lab is revised, its plots are made to fit the page (the style rule in Lab 1's front matter) and
   its classroom lines are removed.
-- Individual meetings continue, at 10 or 20 minutes each, booked through a Calendly link.
+- Individual meetings continue, at 10 or 20 minutes each, on Zoom or in person, booked through a Calendly
+  link.
+- Homework must be in Python. The R edition of the textbook is for reading only.
 **Note:** The pre-redesign lecture set (Lecture01_Intro through Lecture12_Capstone) was removed in the Fall 2026 cleanup; it remains recoverable from git history. Its QA reports were kept in `quality_reports/`. Its lab notebooks (`scripts/Lecture*.ipynb`) were **deleted 2026-08-31**: they had been kept as "the only worked Python outside Homework/", which stopped being true once the 14 executable labs landed, and their filenames collided with the current numbering (`Lecture10_NeuralNets.ipynb` beside a Lecture 10 that is Bayesian Foundations). They loaded `statsmodels` toy data, never the course datasets. Recoverable from git history.
 
 | Lecture | Beamer | Quarto | Key Content |
