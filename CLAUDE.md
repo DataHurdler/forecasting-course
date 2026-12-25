@@ -298,6 +298,36 @@ exists.
 Lecture 13 carries the October exploration (`explorations/transformer-features/`): its scoreboard
 keeps the labs' numbers, and a slide after it shows the networks retrained. The labs, Homework 5
 and its key, Lecture 9 Part 1, and the book preface keep the labs' conclusions until decided.
+**Owner decisions, 2026-12-24 (Spring 2027, fully online, starts January 11, 2027):** the approved
+plan is [`quality_reports/plans/2026-12-24_spring-2027-online-plan.md`](quality_reports/plans/2026-12-24_spring-2027-online-plan.md),
+with the week-by-week schedule. The tables below still describe Fall 2026 where the two differ.
+- Weeks open Monday, and work is due Sunday at 11:59 p.m. Central. The owner records every video.
+- 800 points: 12 assignments at 50, counting a new Getting Started assignment in Week 1 and dropping
+  Assignment 7, plus a project of 200 (proposal 50, presentation 50, report 100; no points for forming
+  a group). Up to 20 bonus points for an optional Week 0 module on regression and hypothesis testing.
+- Labs are recorded, ungraded, and done before the assignment they lead into.
+- The Bayesian part is Lecture 10 with the forecast interval, then Lecture 11 Part 2. Lecture 11 Part 1
+  and Lecture 12 are not taught. Lecture 12's price scenario is dropped, because it does not hold up.
+- ChatGPT, signed in with a UNO account, is required for homework and the final project, and is the
+  only assistant allowed. The syllabus states the overall AI policy; each assignment states its own,
+  which may differ from one assignment to the next, and the project has its own requirement (owner,
+  December 24, 2026; the course designer agreed).
+  The shared chat is the prompt log if the owner's test of a student's link works; otherwise the
+  written log stays. In homework, an answer written by AI, or AI use the log does not show, earns zero on
+  Interpretation, Reasoning, and AI use (30 of 50). Going over the prompt budget can cost up to all
+  five AI points. The penalties are in the syllabus and in every assignment.
+- Each student gets one store and category where the assignment uses one series, and a program checks
+  the numbers.
+- A non-business dataset as a choice for Assignments 1 to 5 is wanted later, not for January.
+- Every smoothing model names its start setting, `initialization_method="estimated"`, in labs, figures,
+  and assignments. Without it `SimpleExpSmoothing` and `Holt` stop with an error on statsmodels 0.15.
+- Students and the course materials may use different package versions, stated clearly: both sets are in
+  `../Forecasting-Env/QUARTO_GUIDE.md`, under "The versions this course uses". Python 3.15 does not work,
+  because pyGAM does not support it.
+- The project's AI rule is a separate matter, not part of the syllabus draft.
+- As each lab is revised, its plots are made to fit the page (the style rule in Lab 1's front matter) and
+  its classroom lines are removed.
+- Individual meetings continue, at 10 or 20 minutes each, booked through a Calendly link.
 **Note:** The pre-redesign lecture set (Lecture01_Intro through Lecture12_Capstone) was removed in the Fall 2026 cleanup; it remains recoverable from git history. Its QA reports were kept in `quality_reports/`. Its lab notebooks (`scripts/Lecture*.ipynb`) were **deleted 2026-08-31**: they had been kept as "the only worked Python outside Homework/", which stopped being true once the 14 executable labs landed, and their filenames collided with the current numbering (`Lecture10_NeuralNets.ipynb` beside a Lecture 10 that is Bayesian Foundations). They loaded `statsmodels` toy data, never the course datasets. Recoverable from git history.
 
 | Lecture | Beamer | Quarto | Key Content |
