@@ -314,15 +314,16 @@ with the week-by-week schedule. The tables below still describe Fall 2026 where 
   only assistant allowed. The syllabus states the overall AI policy; each assignment states its own,
   which may differ from one assignment to the next, and the project has its own requirement (owner,
   December 24, 2026; the course designer agreed).
-  The shared chat is the prompt log if the owner's test of a student's link works; otherwise the
-  written log stays. In homework, an answer written by AI, or AI use the log does not show, earns zero on
+  The shared chat is the prompt log. A link from a current student opened for the owner on December 27, 2026,
+  but it also opened without signing in, so it was probably a personal account; a link from a UNO account is
+  not tested yet. If those fail, the written log stays. In homework, an answer written by AI, or AI use the log does not show, earns zero on
   Interpretation, Reasoning, and AI use (30 of 50). Going over the prompt budget can cost up to all
   five AI points. The penalties are in the syllabus and in every assignment.
 - Each student gets one store and category where the assignment uses one series, and a program checks
   the numbers.
 - The AI rules and opening prompt in a homework are written by `python scripts/build_ai_rules.py` from
   `Homework/_ai_rules.yml`, one entry per homework; never edit between the markers. All 14 have
-  them. They assume the shared chat; if the owner's link test fails, change that script and run it again.
+  them. To change the wording everywhere, change that script and run it again.
 - A homework on one series starts with `STORE, CATEGORY` and ends with a Key Numbers cell. Its default,
   CA_1 FOODS, is the lecture's series and is given to nobody. The key for all 30 series, the program that
   compares them, and the script that deals out series are in the instructor repo.

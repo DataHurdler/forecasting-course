@@ -46,7 +46,7 @@ scripts are 35,747 words, about 4.0 hours. Assignment walkthroughs are extra.
 State on December 24, 2026: items 1, 2, 7, and 8 are done. Speaking notes for the
 trial video are in `Narration/Lecture01_Part3_notes.md`. Item 4 is
 drafted in `syllabi/ECON8310_2027Spring.md` and waits for the owner's review. Items 3, 5, 6, and 9 are
-written and published, and item 10's pages are ready to paste into Canvas; the AI rules assume the shared chat works. The project
+written and published, and item 10's pages are ready to paste into Canvas; a link from a UNO account is not tested yet. The project
 rubric and proposal guidelines pages wait until the owner asks for them.
 
 Decided by the owner on December 24, 2026:
@@ -203,6 +203,12 @@ Approved with the plan, December 24, 2026.
 - DECIDED by the owner, December 24: ChatGPT is required for homework, because every student has it
   through UNO. No other assistant is supported, so there is one opening prompt and no version for
   coding assistants. It covers the final project too, under a requirement of its own.
+- CORRECTION, December 27: students do not get ChatGPT from UNO automatically (owner). UNO's faculty page says a
+  faculty member can request up to 50 enterprise licenses for students in their classes, one semester at a time, and
+  the University of Nebraska message of November 5, 2026, says that faculty may request the enterprise version for
+  students. UNO's page of August 27, 2025, says users finish a short cybersecurity training first and that students
+  are removed at the end of each semester, so read the chats before then. OPEN, for the owner: request the licenses,
+  and say what students use until they have them.
 - DECIDED by the owner, December 24, with the course designer's agreement: the syllabus gives the
   overall AI policy, and each assignment gives its own, which may differ. Both state the penalties.
 - The rules an assignment starts from. The script below keeps one entry per assignment, so any of them
@@ -244,8 +250,11 @@ Approved with the plan, December 24, 2026.
   `policy/homework_limits.json`, and `grade_check.py` all change to match.
 - The link needs a UNO sign-in, so a script cannot read the chat. If a saved PDF of the chat is readable,
   students submit that too, so a copy remains if a student deletes the link.
-- The owner is testing the link. It opens only for members of the UNO workspace, and an administrator can
-  turn sharing off. If it fails, the written log stays.
+- NOT settled. On December 27, 2026, the owner opened a link shared by a current UNO student, but it also opened
+  without signing in, which a UNO workspace link should not do. The student was probably in a personal account. OpenAI's help page (article 7925741, read December 27) says a workspace link opens
+  only for members of that workspace and can include messages added after sharing. A personal account's link opens
+  for anyone and is a snapshot until the student updates it. Both begin with https://chatgpt.com/share/, which is what
+  the checkers look for, and deleting a chat removes its link.
 
 ## All term
 
@@ -295,4 +304,6 @@ Approved with the plan, December 24, 2026.
 
 ## Not checked
 
-- Whether a UNO chat link opens for the owner (the owner is testing this).
+- Whether a link from a student signed in to the UNO workspace opens for the owner.
+- Whether a saved PDF of a chat is readable. Nothing depends on it.
+- How a real Canvas download of submissions is named (`grade_check.py` follows Canvas's documented pattern).
