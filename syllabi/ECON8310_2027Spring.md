@@ -133,13 +133,15 @@ This is the policy for the whole course. Each homework also states its own AI ru
 ### The Assistant You Use
 Use **ChatGPT, signed in with your UNO account**. It is required, and it is the only AI assistant allowed. It cannot see the files on your computer, so you will run its code yourself and paste back the output or the error.
 
+UNO accounts for ChatGPT are not automatic. Until you have yours, use a free personal ChatGPT account. This applies to every homework, even where the homework's own rules mention only the UNO account.
+
 ### What It May Do, and What You Must Do
 ChatGPT may write code, explain output, and explain errors. It may also check an answer you wrote, as long as you paste your own version into the chat first.
 
 You must write every interpretation, recommendation, and reflection yourself, in your own words. These answers are half of every homework grade. You are also responsible for the code: what is graded is your understanding of the output on your own computer.
 
 ### Your Chat Is Your Prompt Log
-Keep one chat for each homework, and begin it with the opening prompt the homework gives you. Put the chat's share link at the top of your `.qmd`. Do not delete the chat before the term's grades are final.
+Keep one chat for each homework, and begin it with the opening prompt the homework gives you. Put the chat's share link at the top of your `.qmd`. Share the chat when you finish. If you add to it later, update the link. Do not delete the chat before the term's grades are final.
 
 ### Prompt Budget
 Each homework has a prompt budget, so that you decide what is worth asking. Start each new request with its number, such as "Prompt 3 of 4." The opening prompt does not count, and neither does pasting back output or an error. The opening prompt asks ChatGPT to tell you when you have one prompt left, but it can miscount, so keep your own count.

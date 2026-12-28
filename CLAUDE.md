@@ -316,7 +316,9 @@ with the week-by-week schedule. The tables below still describe Fall 2026 where 
   December 24, 2026; the course designer agreed).
   The shared chat is the prompt log. A link from a current student opened for the owner on December 27, 2026,
   but it also opened without signing in, so it was probably a personal account; a link from a UNO account is
-  not tested yet. If those fail, the written log stays. In homework, an answer written by AI, or AI use the log does not show, earns zero on
+  not tested yet. If those fail, the written log stays.
+  UNO accounts are not automatic, so the syllabus lets students use a free personal ChatGPT account until
+  theirs arrives, in every homework (owner, December 27, 2026: in the syllabus). In homework, an answer written by AI, or AI use the log does not show, earns zero on
   Interpretation, Reasoning, and AI use (30 of 50). Going over the prompt budget can cost up to all
   five AI points. The penalties are in the syllabus and in every assignment.
 - Each student gets one store and category where the assignment uses one series, and a program checks

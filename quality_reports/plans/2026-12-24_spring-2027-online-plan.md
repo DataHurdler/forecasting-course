@@ -207,8 +207,9 @@ Approved with the plan, December 24, 2026.
   faculty member can request up to 50 enterprise licenses for students in their classes, one semester at a time, and
   the University of Nebraska message of November 5, 2026, says that faculty may request the enterprise version for
   students. UNO's page of August 27, 2025, says users finish a short cybersecurity training first and that students
-  are removed at the end of each semester, so read the chats before then. OPEN, for the owner: request the licenses,
-  and say what students use until they have them.
+  are removed at the end of each semester, so read the chats before then. The syllabus lets students
+  use a free personal account until they have a UNO one (owner, December 27). OPEN, for the owner: request the
+  licenses.
 - DECIDED by the owner, December 24, with the course designer's agreement: the syllabus gives the
   overall AI policy, and each assignment gives its own, which may differ. Both state the penalties.
 - The rules an assignment starts from. The script below keeps one entry per assignment, so any of them
